@@ -1,0 +1,97 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:10-multiagent-umf-and-partial-observability",
+  "kind": "domain_synthesis",
+  "domain_id": "princeton-warren-powell-sda",
+  "title": "Why do central planners get fooled by field requests and blind-state puzzles, and how do we model what each side actually sees?",
+  "question_and_purpose": "A regional warehouse asks headquarters for extra supplies because running out hurts the field team more than headquarters. How should a planner model what each side actually knows and why classic belief-tree methods break?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "view",
+    "belief",
+    "request",
+    "bias",
+    "mismatch"
+  ],
+  "layer_1_plain_answer": "Every side in a system holds a different view of the world and builds its own belief from partial clues. When a field team faces higher penalties for running short, it pads its request with upward bias. A central planner who ignores that bias or assumes a perfect model of the world suffers from a structural mismatch. However, if both sides share honest costs and direct measurements, the bias disappears.",
+  "why_ladder": {
+    "what_changed": "Powell's multiagent UMF separates the environment (agent q=0) from each controlling agent q with its own state S_t^q = (R_t^q, I_t^q, B_t^q) and explicit information/bias flows (z_t^{qq'i}, beta^{qq'i}, delta^{qq'i}), replacing intractable POMDP belief-space Bellman equations.",
+    "why_it_helps": "Instead of forcing exact Bayesian updates over a high-dimensional latent state under an assumed-exact model, UMF explicitly tracks what each agent observes, its belief state, structural specification error, and strategic reporting bias so policies can filter or hedge against distorted signals.",
+    "why_that_matters": "Prevents information bottlenecks, reporting delays, and strategic signal distortion from cascading into upstream over-ordering or misallocation.",
+    "fundamental_limit": "information",
+    "simple_picture": "A restaurant kitchen and a waiter: the waiter sees hungry customers and exaggerates the rush to get plates faster, so the chef learns to discount the waiter's panic by twenty percent.",
+    "disproof_test": "If a central planner using raw, unadjusted field requests achieves identical total cost to a planner that estimates and corrects for field-agent request bias in the Two-Agent Newsvendor game, modeling inter-agent bias is unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A store manager pads holiday inventory orders because an empty shelf costs a lost bonus, while headquarters pays the storage bill for unsold boxes.",
+    "what_analogy_does_not_preserve": "Human managers negotiate informally, whereas Powell's UMF formalizes separate agent state vectors, travel lags, communication energy, and numerical bias parameters."
+  },
+  "concepts": [
+    {
+      "word": "view",
+      "meaning": "The limited slice of facts and measurements that one side can actually see."
+    },
+    {
+      "word": "belief",
+      "meaning": "A side's current estimate of hidden conditions or another side's behavior."
+    },
+    {
+      "word": "request",
+      "meaning": "A message sent from one agent to another asking for resources."
+    },
+    {
+      "word": "bias",
+      "meaning": "A systematic upward or downward slant in a message caused by uneven penalties."
+    },
+    {
+      "word": "mismatch",
+      "meaning": "The gap between a planner's simplified model and how the real world behaves."
+    }
+  ],
+  "relationships": [
+    "Even a single controller faces an environment agent that holds hidden true dynamics.",
+    "Asymmetric shortage penalties induce systematic upward bias in field requests.",
+    "Simplified controller models suffer structural mismatch, not just unknown parameter values."
+  ],
+  "mechanism": [
+    "Assign agent index q=0 to the true environment and distinct indices q to each decision-maker.",
+    "Represent each agent's state with its physical resources, local information, and belief state.",
+    "Model message flows with explicit lag, precision, and bias terms, then design scalable policies over those states."
+  ],
+  "boundary": "UMF does not automatically solve equilibrium behavior in adversarial games; it provides the modeling language to capture partial observability, specification error, and bias so simulator-tuned policies can be tested.",
+  "precise_terms": [
+    {
+      "term": "Multiagent UMF (S_t^q)",
+      "plain_anchor": "Tracking what each separate side owns, sees, and believes instead of one giant shared state"
+    },
+    {
+      "term": "POMDP Intractability",
+      "plain_anchor": "Why updating exact probabilities over every hidden world state fails to scale in real problems"
+    },
+    {
+      "term": "Specification Error",
+      "plain_anchor": "A structural mismatch between the planner's simplified equations and the environment's true physics"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/10-multiagent-umf-and-partial-observability.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not prove that any single bias-correction heuristic converges to a Nash equilibrium across arbitrary multi-echelon supply networks.",
+    "source_sha256": "221dd0127e3f5141c6313f2e277937eacd488928af02b97af7c8df453038f16c"
+  },
+  "challenge": "A theorist asks why not just formulate the Two-Agent Newsvendor or Flu Mitigation problem as a classical POMDP. Check: Flu Mitigation has structural specification error between the true simulator and the controller's regression model, and high-dimensional belief-space Bellman updates are computationally intractable.",
+  "transfer": {
+    "scenario": "A hospital ER director requests ICU beds from a central bed-control team. The ER director faces severe penalties for holding patients in hallways, while bed control faces penalties for leaving staffed beds idle.",
+    "question": "Why will bed control over-allocate beds if it treats ER requests as unbiased ground truth, and what should bed control track in its belief state?"
+  },
+  "rubric": {
+    "strong": "Identifies that asymmetric shortage penalties cause the ER director to inflate requests, and explains that bed control must track a belief over the ER's reporting bias and actual post-event patient arrivals.",
+    "partial": "Notes that the ER might ask for too many beds without linking it to asymmetric penalties or updating a belief state.",
+    "misconception": "Assumes the ER is simply bad at forecasting and that giving the ER a better statistical model will eliminate the inflation."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

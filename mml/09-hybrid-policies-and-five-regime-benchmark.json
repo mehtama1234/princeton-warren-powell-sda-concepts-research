@@ -1,0 +1,97 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:09-hybrid-policies-and-five-regime-benchmark",
+  "kind": "domain_synthesis",
+  "domain_id": "princeton-warren-powell-sda",
+  "title": "Why does no single decision rule win in all five energy-storage regimes, and when does a blend beat every pure rule?",
+  "question_and_purpose": "A town battery operator faces wild electricity prices one month and steady weather forecasts the next. Why does a single fixed rule lose money when the weather or price pattern shifts?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "rule",
+    "forecast",
+    "buffer",
+    "shift",
+    "blend"
+  ],
+  "layer_1_plain_answer": "Each simple rule relies on one shortcut, such as trusting a price cutoff or trusting a weather forecast. When prices swing wildly or a forecast turns noisy, that shortcut breaks down. Adding a tunable buffer to a planned rule creates a blend that absorbs forecast errors during a shift. However, if the shift happens faster than you can tune the buffer, even a blend falls behind.",
+  "why_ladder": {
+    "what_changed": "Powell and Meisel benchmarked all four pure policy classes (PFA, CFA, VFA, deterministic DLA) and hybrid combinations (DLA+CFA, VFA+PFA, CFA+PFA) across five distinct regimes of the same energy storage problem.",
+    "why_it_helps": "Each pure policy relies on a different structural proxy—price cutoffs ignore time-varying load, deterministic lookaheads trust point forecasts, and static value tables lag shifting regimes—whereas a hybrid pairs a forward plan or value table with a tunable reserve parameter tuned directly in a simulator.",
+    "why_that_matters": "Closes the mismatch between a simplified planning proxy and the true stochastic payoff when volatility and forecast accuracy change across regimes.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Driving with both a weather map and a spare gas can: the map plans your route for tomorrow's hills, while the spare can protects you when the forecast misses a headwind.",
+    "disproof_test": "If a single pure policy class (such as pure deterministic DLA or pure threshold PFA) achieves the highest fraction of posterior-optimal profit across all five energy-storage regimes without hybridization or regime-specific switching, the multi-regime hybrid advantage is falsified."
+  },
+  "familiar_situation": {
+    "example": "A baker uses a weekly sales forecast to order flour, but keeps a tuned extra sack on the shelf whenever weekend foot traffic becomes unpredictable.",
+    "what_analogy_does_not_preserve": "A baker adjusts flour stock by intuition once a week, whereas a DLA+CFA storage controller solves a multi-period linear program every hour with reserve bounds tuned over simulated sample paths."
+  },
+  "concepts": [
+    {
+      "word": "rule",
+      "meaning": "A repeatable method for choosing whether to charge, hold, or discharge energy."
+    },
+    {
+      "word": "forecast",
+      "meaning": "A forward prediction of future prices, wind supply, or customer demand."
+    },
+    {
+      "word": "buffer",
+      "meaning": "A safety margin of stored energy kept to absorb unexpected swings."
+    },
+    {
+      "word": "shift",
+      "meaning": "A change in how noisy, spiky, or predictable the market and weather behave."
+    },
+    {
+      "word": "blend",
+      "meaning": "A combined rule that pairs forward planning with a tuned safety margin."
+    }
+  ],
+  "relationships": [
+    "No single pure rule dominates every combination of price spikes, forecast noise, and nonstationarity.",
+    "Forecast errors create a gap between what a deterministic plan expects and what the battery actually earns.",
+    "Tuning a safety buffer inside a forward planner aligns the blend with real simulated outcomes."
+  ],
+  "mechanism": [
+    "Diagnose the regime across noise level, tail heaviness, stationarity, and forecast accuracy.",
+    "Select a base planner (such as a rolling-horizon lookahead or value table) that matches the dominant structure.",
+    "Attach tunable buffer or threshold parameters and optimize them inside a realistic simulator."
+  ],
+  "boundary": "Hybrid policies add tuning overhead and require a simulator that reflects true nonstationary dynamics; in low-noise regimes with accurate forecasts, a pure deterministic lookahead already suffices.",
+  "precise_terms": [
+    {
+      "term": "Five-Regime Energy Storage Benchmark",
+      "plain_anchor": "Five test worlds built from one battery model where each of the four pure rules and a blend wins in its matching world"
+    },
+    {
+      "term": "DLA+CFA Hybrid",
+      "plain_anchor": "A rolling forward plan paired with tunable reserve bounds that protect against bad forecasts"
+    },
+    {
+      "term": "VFA+PFA Hybrid",
+      "plain_anchor": "A learned future-value table paired with fast price-cutoff rules for sudden spikes"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/09-hybrid-policies-and-five-regime-benchmark.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not provide a closed-form theorem predicting exact regime boundaries without running simulator evaluations on the specific cost and noise distributions.",
+    "source_sha256": "dd09bb529a623a4290503a9a789772dde9a49b07782a452d1936f0b90c939b59"
+  },
+  "challenge": "An engineer insists deterministic rolling-horizon optimization is always enough if you re-solve every hour. Check: in Regime 5 with noisy forecasts and nonstationary prices, a deterministic planner repeatedly over-commits to false wind predictions unless a tuned CFA buffer hedges the lookahead.",
+  "transfer": {
+    "scenario": "A cloud computing team allocates servers using a 24-hour traffic forecast. During calm weeks the forecast is 98% accurate, but during product launches traffic spikes unpredictably and forecast errors double.",
+    "question": "Why should the team switch from a pure forecast-driven planner to a hybrid planner with a tuned capacity buffer during launch weeks?"
+  },
+  "rubric": {
+    "strong": "Explains that during calm weeks a pure forward plan matches reality, but during launch weeks forecast errors create a proxy gap so pairing the planner with a simulator-tuned reserve buffer prevents under-provisioning.",
+    "partial": "Suggests adding extra servers during launches without connecting the choice to forecast noise or tuning the buffer against simulated cost.",
+    "misconception": "Claims the pure forecast planner will fix itself simply by re-running more frequently, or claims a static cutoff rule can replace forecasting altogether."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

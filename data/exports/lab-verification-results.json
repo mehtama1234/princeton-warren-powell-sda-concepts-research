@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T21:52:42+00:00",
-  "lab_count": 8,
+  "generated_at": "2026-12-13T21:59:08+00:00",
+  "lab_count": 12,
   "labs": [
     {
       "lab_id": "lab01_problem_framing_and_expertise_filtering",
@@ -112,6 +112,62 @@
         "uniform_opp_cost": 0.6365
       },
       "takeaway": "With zero tunable parameters and a tight 12-test budget over 8 options, Knowledge Gradient achieves 0.61 correct selection (opportunity cost 0.3935) vs. 0.525 uniform and 0.375 greedy."
+    },
+    {
+      "lab_id": "lab09_hybrid_policies_and_five_regime_benchmark",
+      "topic": "Hybrid Policies & 5-Regime Energy Storage Benchmark",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "regime1_pfa_profit": 69.91,
+        "regime1_det_dla_profit": 64.07,
+        "regime1_hybrid_profit": 51.93,
+        "regime4_pfa_profit": -51.84,
+        "regime4_det_dla_profit": 287.93,
+        "regime4_hybrid_profit": 33.12,
+        "regime5_pfa_profit": 51.74,
+        "regime5_det_dla_profit": 19.19,
+        "regime5_hybrid_profit": 54.15
+      },
+      "takeaway": "No pure policy wins all regimes: PFA leads in heavy-tailed Regime 1 (69.91 vs 64.07 DLA), Det-DLA leads in low-noise Regime 4 (287.93 vs -51.84 PFA), and Hybrid DLA+CFA wins in nonstationary noisy Regime 5 (54.15 vs 19.19 DLA and 51.74 PFA)."
+    },
+    {
+      "lab_id": "lab10_multiagent_umf_and_partial_observability",
+      "topic": "Multiagent UMF & Partial Observability",
+      "fundamental_limit": "information",
+      "metrics": {
+        "naive_central_avg_cost": 21.786,
+        "bias_aware_central_avg_cost": 6.638,
+        "learned_field_bias": 4.104,
+        "beer_game_bullwhip_ratio": 5.663
+      },
+      "takeaway": "Tracking field reporting bias in central command's belief state cuts central average cost from 21.786 to 6.638 (learned bias 4.104), while Beer Game anchor-and-adjustment amplifies demand variance by 5.663x."
+    },
+    {
+      "lab_id": "lab11_vector_resource_allocation_and_piecewise_vfas",
+      "topic": "Vector Resource Allocation & Piecewise-Linear VFAs",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "myopic_shortage_cost": 146.95,
+        "spwl_shortage_cost": 133.0,
+        "myopic_total_cost": 155.31,
+        "spwl_total_cost": 148.96,
+        "spwl_slope_unit_1": 20.54,
+        "spwl_slope_unit_4": 4.0
+      },
+      "takeaway": "Learning concave marginal slopes (unit 1: 20.54 -> unit 4: 4.0) prevents wasting universal O- blood on non-urgent substitutions, cutting shortage cost from 146.95 (myopic) to 133.0 (SPWL)."
+    },
+    {
+      "lab_id": "lab12_stepsizes_and_nonconvex_policy_tuning",
+      "topic": "Stepsizes & Nonconvex Stochastic Policy Tuning",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "harmonic_post_shift_mse": 25.736,
+        "kesten_post_shift_mse": 8.727,
+        "bakf_post_shift_mse": 2.694,
+        "single_rsg_obj": 2.387,
+        "two_phase_rsg_obj": -1.463
+      },
+      "takeaway": "After a mid-run regime shift, harmonic a/(a+n) stalls with 25.736 MSE, while adaptive Kesten (8.727) and BAKF (2.694) track the new regime; 2-RSG selection improves nonconvex objective from 2.387 to -1.463."
     }
   ]
 }

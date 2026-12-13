@@ -6,6 +6,11 @@
       "bytes": 1310
     },
     {
+      "file": "raw-material/frontier-sources/multiagent-umf-and-pomdp-critique.md",
+      "sha256": "9b62a1d34f4cabda09eed781588e4bac7f760cb61a6c6b91b4ba7eb8e4f10554",
+      "bytes": 1424
+    },
+    {
       "file": "raw-material/frontier-sources/optimal-learning-and-knowledge-gradient.md",
       "sha256": "b26110b8618e5c665b1ce48e4dbc7ed21b3d03c65619fd40ff81c50ad7f67a00",
       "bytes": 1620
@@ -14,6 +19,11 @@
       "file": "raw-material/frontier-sources/parametric-cost-function-approximations.md",
       "sha256": "c4289a8808952393ad6228158039c7c84b20566320d284b9da2ff6adcd128712",
       "bytes": 1586
+    },
+    {
+      "file": "raw-material/frontier-sources/rlso-20-chapter-architecture-and-convex-adp.md",
+      "sha256": "199b073eb66072e137a278a1ead41df0cb6f047e2c8feaada73751fff9130ae4",
+      "bytes": 1307
     },
     {
       "file": "raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md",

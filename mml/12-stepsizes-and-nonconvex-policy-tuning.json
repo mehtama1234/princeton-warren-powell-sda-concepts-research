@@ -1,0 +1,97 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:12-stepsizes-and-nonconvex-policy-tuning",
+  "kind": "domain_synthesis",
+  "domain_id": "princeton-warren-powell-sda",
+  "title": "Why does a steady shrinking learning step freeze up when the world shifts, and how do you keep adapting without chasing noise?",
+  "question_and_purpose": "A pricing system updates its estimate every day using a shrinking step size 1/n. After a year, customer demand jumps, yet the estimate barely budges—why did it stall, and how can a smart step size adapt?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "step",
+    "noise",
+    "stall",
+    "shift",
+    "flip"
+  ],
+  "layer_1_plain_answer": "A fixed shrinking step treats every new clue as weaker than all past clues combined. After many days, the step becomes so tiny that the system will stall right through a real shift in demand. An adaptive rule watches whether errors keep pointing the same way or flip back and forth. It keeps the step large during a steady shift and shrinks it only when errors flip around noisy equilibrium. However, if random noise looks like a brief streak, the adaptive step can temporarily overreact.",
+  "why_ladder": {
+    "what_changed": "Powell treats the stepsize alpha_n as a sequential decision policy—contrasting deterministic harmonic rules a/(a+n) with state-dependent adaptive rules (Kesten's sign-flip rule and the Bias-Adjusted Kalman Filter BAKF)—while Ghadimi analyzes O(1/epsilon^4) stationary-point complexity and 2-RSG selection for nonconvex policy tuning.",
+    "why_it_helps": "Harmonic stepsizes decay monotonically with iteration count n regardless of error structure, whereas Kesten and BAKF measure gradient sign persistence or bias-to-variance ratio so alpha_n stays near 1 during transient shifts and decays toward 1/n only under stationary noise.",
+    "why_that_matters": "Resolves the tension between delayed adaptation to new regime feedback and excessive noise amplification during stationary averaging.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Adjusting a shower faucet: when the water suddenly turns freezing, you turn the knob fast (big step); once it is warm and just wobbling slightly, you make tiny nudges (small step).",
+    "disproof_test": "If a deterministic harmonic stepsize a/(a+n) tracks a mid-run regime shift with lower mean-squared error than Kesten or BAKF adaptive stepsizes without manual resets, the adaptive tracking advantage is falsified."
+  },
+  "familiar_situation": {
+    "example": "A thermostat learns how much heat a room needs, but if it locks in its average over last winter, it will ignore a newly opened window in spring.",
+    "what_analogy_does_not_preserve": "A thermostat reacts to raw temperature directly, whereas Kesten and BAKF compute running sign-change counts or Kalman bias-variance ratios inside stochastic gradient and ADP value updates."
+  },
+  "concepts": [
+    {
+      "word": "step",
+      "meaning": "The fraction of weight given to the newest observation when updating an estimate."
+    },
+    {
+      "word": "noise",
+      "meaning": "Random day-to-day fluctuations around the true underlying trend."
+    },
+    {
+      "word": "stall",
+      "meaning": "Freezing an estimate in place because the update step shrank too close to zero."
+    },
+    {
+      "word": "shift",
+      "meaning": "A real change in the underlying target or environment distribution."
+    },
+    {
+      "word": "flip",
+      "meaning": "A reversal in error direction from positive to negative, signaling oscillation around a target."
+    }
+  ],
+  "relationships": [
+    "Deterministic 1/n or a/(a+n) stepsizes are optimal only for stationary means and stall under nonstationarity.",
+    "Consistent error signs signal transient bias or a regime shift, whereas frequent sign flips signal stationary noise.",
+    "Nonconvex policy tuning cannot guarantee global optimality rates and relies on stationary-point convergence and multi-run selection."
+  ],
+  "mechanism": [
+    "Track consecutive update directions (Kesten) or estimate bias vs. noise variance (BAKF).",
+    "Shrink the stepsize only when updates oscillate (sign flips) rather than on every clock tick.",
+    "In nonconvex policy search, run randomized or chained trajectories (RSG / 2-RSG) and pick the candidate with smallest empirical gradient."
+  ],
+  "boundary": "Adaptive stepsizes still face a bias-variance tradeoff if regime shifts are smaller than observation noise; in nonconvex landscapes, RSG guarantees epsilon-stationarity (local flatness) rather than global optimality.",
+  "precise_terms": [
+    {
+      "term": "Harmonic Stepsize a/(a+n)",
+      "plain_anchor": "A fixed schedule that shrinks strictly with time n, guaranteeing convergence on stationary targets but stalling on shifts"
+    },
+    {
+      "term": "Kesten / BAKF Adaptive Stepsize",
+      "plain_anchor": "State-dependent stepsize rules that stay large during consistent drift and shrink only when updates flip back and forth"
+    },
+    {
+      "term": "Randomized Stochastic Gradient (RSG / 2-RSG)",
+      "plain_anchor": "Ghadimi's nonconvex tuning method that stops at a random step and picks the flattest candidate across runs"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/12-stepsizes-and-nonconvex-policy-tuning.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not establish a finite-time global optimality rate for nonconvex policy search or guarantee zero false triggers under heavy-tailed outliers.",
+    "source_sha256": "3f424cbc5ac1283c33e52d534797122b0a24a4cfb460d22222f33c0acd36d2e6"
+  },
+  "challenge": "A student argues that Robbins-Monro proved 1/n is mathematically optimal, so adaptive stepsizes are unnecessary. Check: 1/n is optimal only for estimating a stationary mean; Powell explicitly warns that in ADP value iteration and shifting environments, data is nonstationary and 1/n works very poorly.",
+  "transfer": {
+    "scenario": "A ride-sharing app estimates average wait time at an airport using a running average with weight 1/n. After 10,000 rides, a new terminal opens and true wait times double.",
+    "question": "Why will the 1/n estimator take thousands of rides to catch up, and how would a sign-flip stepsize rule react?"
+  },
+  "rubric": {
+    "strong": "Explains that at n=10,000 the harmonic weight is 0.0001 so new errors barely move the average (stalling), whereas a sign-flip rule sees consecutive positive errors with zero flips and keeps the stepsize large to track the new wait time.",
+    "partial": "Notes that 1/n is too small after 10,000 rides without explaining how sign-flips distinguish drift from noise.",
+    "misconception": "Claims 1/n will adapt immediately because it satisfies Robbins-Monro, or claims setting alpha=1 permanently solves the problem without noise amplification."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
