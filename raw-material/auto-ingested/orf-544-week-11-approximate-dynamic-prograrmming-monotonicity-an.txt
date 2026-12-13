@@ -1,0 +1,2677 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/05/ORF-544-Week-11-Approximate-dynamic-prograrmming-Monotonicity-and-convexity.pdf
+
+=== PAGE 1/195 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/195 ===
+Week 11 
+Forward approximate dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 3/195 ===
+Approximate dynamic programming
+Exploiting monotonicity
+© 2018 W.B. Powell Slide 3
+
+=== PAGE 4/195 ===
+Exploiting monotonicity
+Monotonicity in dynamic programming
+» There are many problems where the value function 
+increases (or decreases) monotonically with all 
+dimensions of a state variable:
+» Operations research
+• Optimal equipment replacement – Replace when a measure of 
+deterioration exceeds some point
+• Dispatching customers in a queue – Costs increase 
+monotonically with the number of customers in the queue.  
+Dispatch when the queue is over some number.
+© 2019 Warren B. Powell
+Queue length0
+1Repair/ dispatch
+Do nothing
+
+=== PAGE 5/195 ===
+Exploiting monotonicity
+Monotonicity in dynamic programming (cont’d)
+» Energy
+• Buy when electricity price is below one number, sell when 
+above another number:
+• Value of energy in storage increases with amount being held 
+(and perhaps price, speed of wind, demand, …)
+© 2019 Warren B. Powell
+Price0
+1Sell
+Do nothing
+Buy -1
+
+=== PAGE 6/195 ===
+Exploiting monotonicity
+Monotonicity in dynamic programming (cont’d)
+» Health
+• Dosage of a diabetes drug increases with blood sugar.
+• Dosage of statins (for reducing cholesterol) increase as the 
+cholesterol level increases (and also increases with age, 
+weight).
+» Finance
+• The value of holding cash in a mutual fund increases with the 
+amount of redemptions, stock indices, and interest rates.
+• The value of holding an option increases with price and 
+volatility. 
+© 2019 Warren B. Powell
+
+=== PAGE 7/195 ===
+0.00
+20.00
+40.00
+60.00
+80.00
+100.00
+120.00
+140.00
+1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55 57 59 61 63 65 67 69 71
+Bid is placed at 1pm, consisting of charge and 
+discharge prices between 2pm and 3pm.
+Discharge
+1,2pm pmb
+Charge
+1,2pm pmb
+Exploiting monotonicity
+1pm 2pm 3pm
+© 2019 Warren B. Powell
+
+=== PAGE 8/195 ===
+Exploiting monotonicity
+The exact value function
+© 2019 Warren B. Powell
+
+=== PAGE 9/195 ===
+Exploiting monotonicity
+Approximate value function 
+without monotonicity
+© 2019 Warren B. Powell
+
+=== PAGE 10/195 ===
+Exploiting monotonicity
+Maintaining monotonicity
+© 2019 Warren B. Powell
+
+=== PAGE 11/195 ===
+Exploiting monotonicity
+Maintaining monotonicity
+© 2019 Warren B. Powell
+
+=== PAGE 12/195 ===
+Exploiting monotonicity
+Maintaining monotonicity
+© 2019 Warren B. Powell
+
+=== PAGE 13/195 ===
+Exploiting monotonicity
+Maintaining monotonicity
+© 2019 Warren B. Powell
+
+=== PAGE 14/195 ===
+Exploiting monotonicity
+© 2019 Warren B. Powell
+
+=== PAGE 15/195 ===
+Exploiting monotonicity
+Benchmarking
+» M-ADP and AVI (no. of iterations)
+© 2019 Warren B. Powell
+
+=== PAGE 16/195 ===
+Exploiting monotonicity
+Observations
+» Initial experiments using various machine learning 
+approximations produced poor results (60-80 percent of 
+optimal)
+» Vanilla lookup table works poorly (within computing 
+budgets that spanned days)
+» Lookup table with monotonicity worked quite well
+» We have run this algorithm on problems with up to 7 
+dimensions (but that is our limit)
+© 2019 Warren B. Powell
+
+=== PAGE 17/195 ===
+Backward ADP
+Backward ADP for a clinical trial problem
+» Problem is to learn the value of a new drug within a 
+budget of patients to be tested.
+» Backward MDP required 268-485 hours.
+» Forward ADP exploiting monotonicity (we will cover 
+thiss later) required 18-30 hours.
+» Backward ADP required 20 minutes, with a solution 
+that was 1.2 percent within optimal.
+© 2019 Warren B. Powell
+
+=== PAGE 18/195 ===
+Approximate dynamic programming
+Driverless EV problem
+© 2018 W.B. Powell Slide 18
+
+=== PAGE 19/195 ===
+Driverless EV optimization
+Current Uber logic:
+» Show nearest 8 drivers.
+» Contact closest driver to 
+confirm assignment.
+» If driver does not confirm, 
+contact second closest driver.
+Limitations:
+» Ignores potential future 
+opportunities for each driver.
+© 2019 Warren B. Powell
+
+=== PAGE 20/195 ===
+Driverless EV optimization
+Closest car…. but it 
+moves car away from 
+busy downtown area
+and strands other car in 
+low density area. 
+Assigning car in less 
+dense area allows closer 
+car to handle potential 
+demands in more dense 
+areas.
+© 2019 Warren B. Powell
+
+=== PAGE 21/195 ===
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 22/195 ===
+Driverless EV optimization
+The central operator should think about:
+• Should it accept this trip?
+• What is the best car to assign to the trip considering
+– The type of car
+– The charge level of the battery
+» If it doesn’t assign a car to a trip, should it:
+• Sit where it is?
+• Reposition to a better location?
+• Recharge the battery?
+• Move to a parking facility?
+© 2019 Warren B. Powell
+
+=== PAGE 23/195 ===
+Driverless EV optimization
+RidersCars
+© 2019 Warren B. Powell
+
+=== PAGE 24/195 ===
+Driverless EV optimization
+t t+1 t+2
+© 2019 Warren B. Powell
+
+=== PAGE 25/195 ===
+Driverless EV optimization
+t t+1 t+2
+© 2019 Warren B. Powell
+
+=== PAGE 26/195 ===
+Driverless EV optimization
+t t+1 t+2
+The assignment of cars to riders evolves over time, with new riders 
+arriving, along with updates of cars available.
+© 2019 Warren B. Powell
+
+=== PAGE 27/195 ===
+Driverless EV optimization
+Policies based on value function approximations
+» Exact value functions are rare:
+• Discrete states and actions, with a computable one-step transition 
+matrix.
+» Approximate value functions are defined by:
+• Approximation architecture
+– Linear, nonlinear separable, nonlinear
+• Learning strategy
+– Pure forward pass, two-pass
+ 
+1,( ) arg max ( , ) ( , )
+t
+VFA n n n M x n
+tt x ttt ttX SCSxVSSx
+Contribution for taking 
+decision 𝑥௧ from state 𝑆௧ ௡
+Expected Value of the Post-
+decision State
+© 2019 Warren B. Powell
+
+=== PAGE 28/195 ===
+Driverless EV optimization
+11ta rc
+'
+1()va
+1
+Time
+Locationa Battery
+Fleet
+
+
+
+
+
+''
+1()va
+12ta rc
+© 2019 Warren B. Powell
+
+=== PAGE 29/195 ===
+11
+'
+1()ta rcva
+12
+''
+1()ta rcva
+1
+Time
+Locationa Battery
+Fleet
+
+
+
+
+
+'
+1()va
+''
+1()va
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 30/195 ===
+'
+1()va
+'
+2()va
+''
+1()va
+''
+2()va
+''
+3()va
+'
+4()va
+1a
+2a
+3a
+4a
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 31/195 ===
+'
+1()va
+'
+2()va
+'
+4()va
+1ˆ()va 1a
+2a
+3a
+4a
+''
+1()va
+''
+2()va
+''
+3()va
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 32/195 ===
+'
+1()va
+'
+2()va
+'
+4()va
+1a
+2a
+3a
+4a
+''
+1()va
+''
+2()va
+''
+3()va
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 33/195 ===
+'
+1()va
+'
+2()va
+'
+4()va
+1a
+2a
+3a
+4a
+New car assignments:
+New future values
+''
+2()va
+''
+3()va
+''
+4()va
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 34/195 ===
+Original solution
+'
+1()va
+'
+2()va
+'
+4()va
+1a
+2a
+3a
+4a
+''
+1()va
+''
+2()va
+''
+3()va
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 35/195 ===
+'
+1()va
+'
+2()va
+'
+4()va
+1a
+2a
+3a
+4a
+New solution
+''
+2()va
+''
+3()va
+''
+4()va
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 36/195 ===
+'
+1()va
+'
+2()va
+'
+4()va
+1ˆ()va 1a
+2a
+3a
+4a
+Difference = 1ˆ()va
+'' ''
+12() ()va va
+'' ''
+23() ()va va
+'' ''
+34() ()va va
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 37/195 ===
+'
+1()va
+'
+2()va
+'
+4()va
+1ˆ()va 1a
+2a
+3a
+4a
+'' ''
+12() ()va va
+'' ''
+23() ()va va
+'' ''
+34() ()va va
+Difference in assignment costs
+Changes in future values
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 38/195 ===
+Driverless EV optimization
+Assignment network
+» Capture the value of 
+downstream driver.
+»
+» Add this value to the 
+assignment arc.
+Drivers
+3a
+31(,)Maad
+32(, )Maad
+33(, )Maad
+34(, )Maad
+35(, )Maad
+Loads
+4a
+5a
+2a
+1a
+Future attributes
+31( , ) Attribute vector of 
+                    driverin the future 
+                    given a decision .
+Maad
+d
+© 2019 Warren B. Powell
+
+=== PAGE 39/195 ===
+Driverless EV optimization
+Finding the marginal value of a driver:
+» Dual variables
+• Can provide unreliable estimates.
+• Need to get the marginal value of drivers who are not actually 
+there.
+» Numerical derivatives:
+© 2019 Warren B. Powell
+
+=== PAGE 40/195 ===
+Estimating average values:
+1 ˆ() (1 ) () ( ) ()nnnva v a va
+ 
+Attribute of car
+Old estimate of the value of a 
+car with attribute a
+ 
+New estimate of the value of a 
+cars with attribute a
+ 
+Driverless EV optimization
+© 2019 Warren B. Powell
+
+=== PAGE 41/195 ===
+Driverless EV optimization
+We had to use two statistical techniques to 
+accelerate learning:
+» Monotonicity with respect to time and charge level.
+» Hierarchical aggregation (just as we did with the 
+trucking example).
+© 2019 Warren B. Powell
+
+=== PAGE 42/195 ===
+Marginal value
+Driverless fleets of EVs using ADP
+The value of a vehicle in the future
+» Value function approximation captures charge level, as 
+well as time and location.
+» Hierarchical aggregation accelerated the learning process
+
+=== PAGE 43/195 ===
+Driverless EV optimization
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+,1,
+11 11 1 1ˆ()(1 ) ()nxn n xn n tt nt t ntVS V S v
+
+    
+ 
+1,ˆ min ( , ) ( (        ,)  )nnnMxn txtttt ttv CSx V S Sx
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Simulation
+Deterministic
+optimization
+Recursive
+statistics
+“on policy learning”
+nx
+© 2019 Warren B. Powell
+
+=== PAGE 44/195 ===
+Driverless EV optimization
+ 22000 zones
+ 2000 cars
+ Battery capacity: 50KWh
+ 31560 Trips
+© 2019 Warren B. Powell
+
+=== PAGE 45/195 ===
+Driverless EV optimization
+No aggregation – (!!) Solution gets worse! 
+© 2019 Warren B. Powell
+Profit versus number of iterations
+
+=== PAGE 46/195 ===
+Driverless EV optimization
+Three levels of aggregation - Better
+© 2019 Warren B. Powell
+Profit versus number of iterations
+
+=== PAGE 47/195 ===
+Driverless EV optimization
+Five levels of aggregation – old VFAs
+© 2019 Warren B. Powell
+Profit versus number of iterations
+
+=== PAGE 48/195 ===
+Driverless EV optimization
+Five levels of aggregation – new VFAs
+© 2019 Warren B. Powell
+Profit versus number of iterations
+
+=== PAGE 49/195 ===
+Driverless EV optimization
+Trip requests over time
+» Challenge is to recharge during off-peak periods
+© 2019 Warren B. Powell
+Trip Requests vs Time
+
+=== PAGE 50/195 ===
+Driverless fleets of EVs using ADP
+Heuristic dispatch vs. ADP-based policies
+» Effect of value function approximations on recharging
+Total battery charge
+Trip requests
+Actual trips
+Heuristic recharging logic
+Recharging during peak period No recharging during peak period
+Recharging controlled by 
+approximate dynamic programming
+Peak
+ Peak
+
+=== PAGE 51/195 ===
+The economics of driverless fleets
+Profit ($)
+We can simulate different fleet sizes and battery capacities, properly modeling 
+recharging behaviors given battery capacity.
+
+=== PAGE 52/195 ===
+Approximate dynamic programming
+Exploiting convexity in an inventory 
+problem
+© 2018 W.B. Powell Slide 52
+
+=== PAGE 53/195 ===
+Exploiting convexity
+Single inventory problem
+» With pre-decision state:
+» With post-decision state:
+  
+1
+11 1arg max ( , ) ( , , ) | t
+nnnn
+t x tt t t ttt tx CSx V S SxW S
+ 
+X 
+  
+,1arg max ( , ) ( , )
+t
+nnxnxn
+txttttttx CSx V SSx
+ 
+X
+
+=== PAGE 54/195 ===
+Exploiting convexity
+Updating strategies
+» Forward pass (approximate value iteration) updating as 
+we go (also known as TD(0)):
+• Compute the value of being in a state by “bootstrapping” the 
+downstream value function approximation:
+• Now compute the marginal value using
+• Use this to update the piecewise linear value functions.
+© 2019 Warren B. Powell
+  
+,1ˆ ()max (,) (,)
+t
+nn n xn xn
+tt x tt t tttVS CSx V SSx
+ 
+X
+ˆˆ()()ˆ nn nn n tt tt t VS VSv d d +-=
+
+=== PAGE 55/195 ===
+Exploiting convexity
+Updating strategies
+» Double pass: 
+• Perform forward pass simulating the policy for 𝑡ൌ0,…,𝑇:
+• Now perturb state by 𝛿 and solve again:
+Update 𝑆௧ାଵ ௡ ൌ𝑆௧ ௡ ൅𝑥௧ ௡ (remember 𝑥௧ ௡ may be negative).  Store 
+𝑆௧ ௡ as you proceed.  Also store incremental cost
+• Perform backward pass, computing marginal values (and 
+performing updates):
+1
+1
+11 1 1 1
+ˆˆ(,)
+ˆ() ( (),,)
+nnnn
+tttt
+nn Vn n nn
+tt t t tt
+vCSxv
+VS UV S Sv
+d +
+-
+-- - - -
+=+
+¬
+  
+,1arg max ( , ) ( , )
+t
+nnxnxn
+t x tt t tttxCSxVSSx
+ 
+X
+  
+,,1arg max ( , ) ( , )
+t
+nnxnxn
+txttttttx CSxVSSx
+
+ 
+X
+,(,)(,)nn n nn ttt ttCCS x CSxddd+=+ -
+
+=== PAGE 56/195 ===
+Exploiting convexity
+We update the piecewise linear value functions by 
+computing estimates of slopes using a backward 
+pass:
+» The cost along the marginal path is the derivative of the 
+simulation with respect to the flow perturbation.
+S
+
+=== PAGE 57/195 ===
+Exploiting convexity
+From pre- to post-decision state
+» Get marginal value of inventory, ௧ ௡, at time for 
+inventory level ௧ ௡ during iteration .
+» Use this to update the value function around the 
+previous post-decision state ௧ିଵ ௫,௡ to obtain ௧ିଵ ௫,௡
+© 2019 Warren B. Powell
+
+=== PAGE 58/195 ===
+Exploiting convexity
+Updating strategies
+» The choice between a pure forward pass (TD(0)) versus 
+a double pass (TD(1)) is highly problem dependent.  
+Every problem has a natural “horizon.”
+» We have found that in our fleet management problems, 
+the pure forward pass works fine and is much easier to 
+implement.
+» For energy storage problems, it is essential that we use 
+a double pass, since a decision at time can have an 
+impact hundreds of time periods into the future.  
+© 2019 Warren B. Powell
+
+=== PAGE 59/195 ===
+© 2004 Warren B. Powell Slide 59
+Exploiting convexity
+ It is important to maintain concavity:
+,k
+tv
+,k
+tv
+
+=== PAGE 60/195 ===
+© 2004 Warren B. Powell Slide 60
+0v
+1v
+ˆn
+itV
+2v
+k
+it
+
+3v
+Value
+function
+A concave function…
+0v
+1v
+2v
+0u 1u 2uk
+itR
+Slopes … has monotonically decreasing 
+slopes.  But updating the function 
+with a stochastic gradient may 
+violate this property.
+0u 1u 2un itR 3u
+Exploiting convexity
+
+=== PAGE 61/195 ===
+© 2004 Warren B. Powell Slide 61
+0v
+1v
+0u 1u 2uk
+itR
+2v
+Exploiting convexity
+
+=== PAGE 62/195 ===
+© 2004 Warren B. Powell Slide 62
+0v
+1v
+0u 1u 2uk
+itR
+ˆn itv
+2v
+Exploiting convexity
+
+=== PAGE 63/195 ===
+© 2004 Warren B. Powell Slide 63
+0v
+1v
+2v
+0u 1u 2uk
+itR
+1 ˆ(1 )nnn it it itvvv
+
+ 
+Exploiting convexity
+
+=== PAGE 64/195 ===
+© 2004 Warren B. Powell Slide 64
+0v
+1v
+2v
+0u 1u 2uk
+itR
+1 ˆ(1 )nnn it it itvvv
+
+ 
+Exploiting convexity
+
+=== PAGE 65/195 ===
+© 2004 Warren B. Powell Slide 65
+0v
+1v
+2v
+0u 1u 2uk
+itR
+1 ˆ(1 )nnn it it itvvv
+
+ 
+Exploiting convexity
+
+=== PAGE 66/195 ===
+Exploiting convexity
+Ways for maintaining concavity (monotonicity in 
+the slopes):
+» CAVE algorithm – Use updated slope at one point to 
+update over a range ௡ which shrinks with 
+iterations (shrinking factor is tunable parameter). 
+Expand if needed to ensure concavity is maintained.
+• Works well! But we could never prove convergence.
+» Leveling algorithm – Update at a point ௡.  
+• Force monotonicity in slopes by increasing/decreasing slopes 
+farther from 𝑥௡ as needed. 
+• Works fine, without tunable parameters
+» SPAR algorithm – Perform nearest point projection 
+onto space of monotone functions.
+• Nice theoretical convergence proof – could never get it to 
+work.
+© 2019 Warren B. Powell
+
+=== PAGE 67/195 ===
+Exploiting convexity
+Derivatives are used to estimate a piecewise linear 
+approximation
+()ttVR
+tR
+
+=== PAGE 68/195 ===
+1200000
+1300000
+1400000
+1500000
+1600000
+1700000
+1800000
+1900000
+0 100 200 300 400 500 600 700 800 900 1000
+Objective function
+Iterations
+Exploiting convexity
+With luck, your objective function improves
+Objective function
+Iterations0       10       20       30       40       50       60       70       80       90      100
+
+=== PAGE 69/195 ===
+Exploiting convexity
+Testing on a time-
+dependent, deterministic 
+problem
+» Blue = optimal (found by 
+solving a single linear 
+program over entire 
+horizon)
+» Black = ADP solution
+© 2014 W. B. Powell
+Optimal
+solution
+
+=== PAGE 70/195 ===
+Exploiting convexity
+Stochastic, time-dependent problems
+0
+20
+40
+60
+80
+100
+120
+1 2 3 4 5 6 7 8 9 101112131415161718192021
+Percent of optimal
+Benchmark storage problems
+Percent of optimal
+
+=== PAGE 71/195 ===
+Exploiting convexity
+Stochastic, time-dependent problems
+95
+96
+97
+98
+99
+100
+101
+1 2 3 4 5 6 7 8 9 101112131415161718192021
+Percent of optimalPercent of optimal
+Storage problem
+
+=== PAGE 72/195 ===
+Approximate dynamic programming
+Resource allocation (freight cars) for two-
+stage problem
+© 2018 W.B. Powell Slide 72
+
+=== PAGE 73/195 ===
+© 2004 Warren B. Powell Slide 73
+
+=== PAGE 74/195 ===
+© 2004 Warren B. Powell
+Forecasts of Car Demands
+Forecast Actual
+
+=== PAGE 75/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+Two-stage resource allocation under uncertainty
+
+=== PAGE 76/195 ===
+© 2004 Warren B. Powell
+Optimization frameworks
+We obtain piecewise linear recourse functions for each 
+regions.
+
+=== PAGE 77/195 ===
+© 2004 Warren B. Powell
+Optimization frameworks
+The function is piecewise linear on the integers.
+We approximate the value of cars in 
+the future using a separable 
+approximation.
+0            1           2            3            4            5
+Number of vehicles at a location
+Profits
+
+=== PAGE 78/195 ===
+© 2004 Warren B. Powell
+Optimization frameworks
+Using standard network transformation:
+Each link captures the marginal
+reward of an additional car.
+
+=== PAGE 79/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+
+=== PAGE 80/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+
+=== PAGE 81/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+1
+nR 
+2
+nR 
+3
+nR 
+4
+nR 
+5
+nR 
+
+=== PAGE 82/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+We estimate the functions by sampling from our distributions.
+1
+nR 
+2
+nR 
+3
+nR 
+4
+nR 
+5
+nR 
+1 ()nD
+
+2 ()nD w
+3 ()nD w
+()n CD w
+1()nv
+
+2 ()nv
+
+3 ()nv
+
+4 ()nv
+
+5 ()nv
+
+Marginal value:
+
+=== PAGE 83/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+The time t subproblem:
+1tR
+2tR
+3tR
+t
+123(, , )n ta t t tVRRR
+(i-1,t+3)
+(i,t+1)
+(i+1,t+5)
+11
+22
+33
+Gradients:
+ˆˆ(, )
+ˆˆ(, )
+ˆˆ(, )
+nn
+tt
+nn
+tt
+nn
+tt
+vv
+vv
+vv
+
+
+
+
+=== PAGE 84/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+Left and right gradients are found by solving flow 
+augmenting path problems.
+3tR
+t
+i
+123(, , )n ta t t tVRRR
+(i-1,t+3)
+Gradients:
+3ˆ()n tv 
+The right derivative (the value of 
+one more unit of that resource) is a 
+flow augmenting path from that 
+node to the supersink.
+
+=== PAGE 85/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+Left and right derivatives are used to build up a nonlinear 
+approximation of the subproblem.
+R1t
+1()k it tVR
+R1t k
+
+=== PAGE 86/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+Left and right derivatives are used to build up a nonlinear 
+approximation of the subproblem.
+R1t
+k
+tvk
+tv
+Right derivativeLeft derivative
+R1t k
+1()k it tVR
+
+=== PAGE 87/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+Each iteration adds new segments, as well as refining old ones.
+R1t
+(1)k
+tv (1)k
+tv 
+R1t k1
+1()k it tVR
+
+=== PAGE 88/195 ===
+© 2004 Warren B. Powell
+Two-stage problems
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+012345678910
+Variable Value, s
+Functional Value, f(s) = ln(1+s)
+Exact
+1 Iter
+2 Iter
+5 Iter
+10 Iter
+15 Iter
+20 Iter
+Number of resources
+
+=== PAGE 89/195 ===
+© 2004 Warren B. Powell
+What we can prove
+SPAR algorithm
+» Powell, Ruszczynski and Topaloglu, Mathematics of Operations 
+Research (2004)
+Leveling algorithm
+» Topaloglu and Powell, Operations Research Letters, 2003.
+But so far, our fastest convergence is with the original 
+version, called the CAVE algorithm, for which 
+convergence has not been proven.
+» Godfrey and Powell, Management Science, 2001.
+
+=== PAGE 90/195 ===
+Approximate dynamic programming
+Blood management problem
+Management multiple resources
+© 2018 W.B. Powell Slide 90
+
+=== PAGE 91/195 ===
+Slide 91
+Blood management
+Managing blood inventories over time
+t=0
+0S
+11
+ˆˆ,R D
+1S
+Week 1
+1x
+22
+ˆˆ,R D 
+2S
+Week 2
+2x
+2
+xS
+33
+ˆˆ,R D 
+3S
+3x
+Week 3
+3
+xS
+t=1 t=2 t=3
+Week 0
+0x
+© 2018 Warren B. Powell
+
+=== PAGE 92/195 ===
+O-,1
+O-,2
+O-,3
+AB+,2
+AB+,3
+O-,0
+,
+ˆ
+tABD 
+AB+,0
+AB+,1
+AB+,2
+
+O-,0
+O-,1
+O-,2
+
+
+,( ,0)tABR 
+,( ,1)tABR 
+,( ,2)tABR 
+,( ,0)tOR 
+,( ,1)tOR 
+,( ,2)tOR 
+,
+ˆ
+tABD 
+,
+ˆ
+tAD 
+,
+ˆ
+tABD 
+,
+ˆ
+tABD 
+,
+ˆ
+tABD 
+,
+ˆ
+tABD 
+AB+
+AB-
+A+
+A-
+B+
+B-
+O+
+O-
+x
+tR
+
+
+AB+,0
+AB+,1
+,
+ˆ
+tABD 
+Satisfy a demand Hold 
+tS   ˆ         ,             ttRD
+© 2018 Warren B. Powell
+
+=== PAGE 93/195 ===
+AB+,0
+AB+,1
+AB+,2
+tR
+
+O-,0
+O-,1
+O-,2
+
+x
+tR
+AB+,0
+AB+,1
+AB+,2
+AB+,3
+
+O-,0
+O-,1
+O-,2
+O-,3
+
+AB+,0
+AB+,1
+AB+,2
+AB+,3
+
+O-,0
+O-,1
+O-,2
+O-,3
+1,
+ˆ
+tABR 
+1tR
+1,
+ˆ
+tOR 
+
+ˆ
+tD
+,( ,0)tABR 
+,( ,1)tABR 
+,( ,2)tABR 
+,( ,0)tOR 
+,( ,1)tOR 
+,( ,2)tOR 
+© 2018 Warren B. Powell
+
+=== PAGE 94/195 ===
+AB+,0
+AB+,1
+AB+,2
+tR x tR
+
+O-,0
+O-,1
+O-,2
+AB+,0
+AB+,1
+AB+,2
+AB+,3
+
+O-,0
+O-,1
+O-,2
+O-,3
+
+
+ˆ
+tD
+,( ,0)tABR 
+,( ,1)tABR 
+,( ,2)tABR 
+,( ,0)tOR 
+,( ,1)tOR 
+,( ,2)tOR 
+© 2018 Warren B. Powell
+
+=== PAGE 95/195 ===
+()tFR
+AB+,0
+AB+,1
+AB+,2
+tR x tR
+
+O-,0
+O-,1
+O-,2
+AB+,0
+AB+,1
+AB+,2
+AB+,3
+
+O-,0
+O-,1
+O-,2
+O-,3
+
+
+ˆ
+tD
+,( ,0)tABR 
+,( ,1)tABR 
+,( ,2)tABR 
+,( ,0)tOR 
+,( ,1)tOR 
+,( ,2)tOR 
+Solve this as a 
+linear program.
+© 2018 Warren B. Powell
+
+=== PAGE 96/195 ===
+()tFR
+AB+,0
+AB+,1
+AB+,2
+tR x tR
+
+O-,0
+O-,1
+O-,2
+AB+,0
+AB+,1
+AB+,2
+AB+,3
+
+O-,0
+O-,1
+O-,2
+O-,3
+
+
+ˆ
+tD
+Dual variables give 
+value additional 
+unit of blood..
+Duals
+,( ,0)ˆtAB
+ 
+,( ,1)ˆtAB
+ 
+,( ,2)ˆtAB
+ 
+,( ,0)ˆtO
+ 
+,( ,1)ˆtO
+ 
+,( ,2)ˆtO
+ 
+© 2018 Warren B. Powell
+
+=== PAGE 97/195 ===
+Updating the value function approximation
+Estimate the gradient at 
+,( ,2)
+n
+tABR 
+,( ,2)ˆn tAB
+ 
+n
+tR
+()tFR
+© 2018 Warren B. Powell
+
+=== PAGE 98/195 ===
+Updating the value function approximation
+Update the value function at 
+,
+1
+xn
+tR
+1
+11()nx ttVR  
+,
+1
+xn
+tR
+,( ,2)ˆn tAB
+ 
+()tFR
+,( ,2)
+n
+tABR 
+© 2018 Warren B. Powell
+
+=== PAGE 99/195 ===
+Updating the value function approximation
+Update the value function at , 1 xn tR
+,( ,2)ˆn tAB
+ 
+,
+1
+xn
+tR
+1
+11()nx ttVR  
+© 2018 Warren B. Powell
+
+=== PAGE 100/195 ===
+Updating the value function approximation
+Update the value function at , 1 xn tR
+,
+1
+xn
+tR
+1
+11()nx ttVR  
+11()nx ttVR
+© 2018 Warren B. Powell
+
+=== PAGE 101/195 ===
+Updating the value function approximation
+Notes:
+» We get a marginal value for each supply node.
+» These are provided automatically by linear 
+programming solvers.
+» Be careful when the supply at the node = 0.  While we 
+would like to have the marginal value of one more, if 
+we use the marginal values produced by the linear 
+programming code, it might be the slope to the left 
+(where the “supply” would be negative).   
+© 2018 Warren B. Powell
+
+=== PAGE 102/195 ===
+Exploiting concavity
+Derivatives are used to estimate a piecewise linear 
+approximation
+()ttVR
+tR
+© 2018 Warren B. Powell
+
+=== PAGE 103/195 ===
+Approximate value iteration
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain      and dual variables     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+,1,
+11 11 1 1ˆ()(1 ) ()nxn n xn n tt nt t ntVS V S v
+
+    
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Simulation
+Deterministic
+optimization
+Recursive
+statistics
+ˆn tiv
+ 
+1,max ( , ) ( ( , ))           nnMxn xttt t ttCS x V S S x
+n
+tx
+© 2018 Warren B. Powell
+
+=== PAGE 104/195 ===
+Slide 104
+Approximate value iteration
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain      and dual variables     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+,1,
+11 11 1 1ˆ()(1 ) ()nxn n xn n tt nt t ntVS V S v
+
+    
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Simulation
+Deterministic
+optimization
+Recursive
+statistics
+ 
+1,max ( , ) ( ( , ))           nnMxn xttt t ttCS x V S S x
+ˆn tivn tx
+© 2018 Warren B. Powell
+
+=== PAGE 105/195 ===
+Approximate value iteration
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain      and dual variables     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+ 
+1,max ( , ) ( ( , ))           nnMxn xttt t ttCS x V S S x
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Simulation
+Deterministic
+optimization
+Recursive
+statistics
+ˆn tiv
+n
+tx
+© 2018 Warren B. Powell
+
+=== PAGE 106/195 ===
+Approximate value iteration
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain      and dual variables     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+n
+tx
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Simulation
+Deterministic
+optimization
+Recursive
+statistics
+ˆn tiv
+ 
+1,max ( , ) ( ( , ))           nnMxn xttt t ttCS x V S S x
+© 2018 Warren B. Powell
+
+=== PAGE 107/195 ===
+Iterative learning
+t
+© 2018 Warren B. Powell
+
+=== PAGE 108/195 ===
+Iterative learning
+© 2018 Warren B. Powell
+
+=== PAGE 109/195 ===
+Iterative learning
+© 2018 Warren B. Powell
+
+=== PAGE 110/195 ===
+Iterative learning
+© 2018 Warren B. Powell
+
+=== PAGE 111/195 ===
+Approximate dynamic programming
+Grid level storage
+© 2018 W.B. Powell Slide 111
+
+=== PAGE 112/195 ===
+Slide 112
+Grid level storage
+ Imagine 25 large storage devices spread around the PJM grid:
+© 2019 Warren B. Powell
+
+=== PAGE 113/195 ===
+Slide 113
+Grid level storage
+ Optimizing battery storage
+© 2019 Warren B. Powell
+
+=== PAGE 114/195 ===
+Slide 114
+Value function approximations
+© 2019 Warren B. Powell
+
+=== PAGE 115/195 ===
+Slide 115
+Value function approximations
+Monday
+
+Time :05
+ :10
+ :15
+ :20
+© 2019 Warren B. Powell
+
+=== PAGE 116/195 ===
+Slide 116
+Value function approximations
+Monday
+
+Time :05
+ :10
+ :15
+ :20
+© 2019 Warren B. Powell
+
+=== PAGE 117/195 ===
+Slide 117
+Value function approximations
+Monday
+
+Time :05
+ :10
+ :15
+ :20
+© 2019 Warren B. Powell
+
+=== PAGE 118/195 ===
+Exploiting concavity
+Derivatives are used to estimate a piecewise linear 
+approximation
+()ttVR
+tR
+© 2019 Warren B. Powell
+
+=== PAGE 119/195 ===
+1200000
+1300000
+1400000
+1500000
+1600000
+1700000
+1800000
+1900000
+0 100 200 300 400 500 600 700 800 900 1000
+Objective function
+Iterations
+Approximate dynamic programming
+… a typical performance graph.
+© 2019 Warren B. Powell
+
+=== PAGE 120/195 ===
+Grid level storage control
+Without storage
+© 2019 Warren B. Powell
+
+=== PAGE 121/195 ===
+Grid level storage control
+With storage
+© 2019 Warren B. Powell
+
+=== PAGE 122/195 ===
+Approximate dynamic programming
+Locomotive application
+© 2018 W.B. Powell Slide 122
+
+=== PAGE 123/195 ===
+© 2019 Warren B. Powell
+
+=== PAGE 124/195 ===
+© 2019 Warren B. Powell
+
+=== PAGE 125/195 ===
+© 2019 Warren B. Powell
+
+=== PAGE 126/195 ===
+© 2019 Warren B. Powell
+
+=== PAGE 127/195 ===
+© 2008 Warren B. Powell Slide 127
+© 2019 Warren B. Powell
+
+=== PAGE 128/195 ===
+The locomotive assignment problem
+Locomotives Trains Yards
+Atlanta
+Baltimore
+Jacksonville
+© 2019 Warren B. Powell
+
+=== PAGE 129/195 ===
+The locomotive assignment problem
+LocomotivesHorsepower
+4400
+4400
+6000
+4400
+5700
+4600
+6200 Consist-breakup costs Shop routing bonuses/ penalties
+Leader logic
+© 2019 Warren B. Powell
+
+=== PAGE 130/195 ===
+The locomotive assignment problem
+4400
+4400
+6000
+4400
+5700
+4600
+6200
+Locomotives coming in on same train
+LocomotivesHorsepower
+© 2019 Warren B. Powell
+
+=== PAGE 131/195 ===
+The locomotive assignment problem
+4400
+4400
+6000
+4400
+5700
+4600
+6200
+Train reward function
+LocomotivesHorsepower
+© 2019 Warren B. Powell
+
+=== PAGE 132/195 ===
+The locomotive assignment problem
+The train reward function
+Goal
+Power
+Minimum
+Train reward
+Repositioning
+© 2019 Warren B. Powell
+
+=== PAGE 133/195 ===
+The locomotive assignment problem
+LocomotivesHorsepower
+4400
+4400
+6000
+4400
+5700
+4600
+6200
+Train may need 12,130 horsepower. Solutions:
+4400 + 4400 + 6000 = 14,400
+4400+4400+4400 = 13,200 
+6000+6200 = 12,200
+© 2019 Warren B. Powell
+
+=== PAGE 134/195 ===
+The locomotive assignment problem
+LocomotivesHorsepower
+4400
+4400
+6000
+4400
+5700
+4600
+6200
+Train may need 12,130 horsepower. Solutions:
+4400 + 4400 + 6000 = 14,400
+4400+4400+4400 = 13,200 
+6000+6200 = 12,200
+© 2019 Warren B. Powell
+
+=== PAGE 135/195 ===
+The locomotive assignment problem
+LocomotivesHorsepower
+4400
+4400
+6000
+4400
+5700
+4600
+6200
+Locomotive
+buckets
+The value of locomotives in the future 
+is captured through nonlinear 
+approximations.
+© 2019 Warren B. Powell
+
+=== PAGE 136/195 ===
+The locomotive assignment problem
+4400
+4400
+6000
+4400
+5700
+4600
+6200
+Locomotive subproblem can be solved quickly using Cplex
+© 2019 Warren B. Powell
+
+=== PAGE 137/195 ===
+Iterative learning
+t
+Approximate dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 138/195 ===
+Iterative learning
+Approximate dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 139/195 ===
+Iterative learning
+Approximate dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 140/195 ===
+Simulation
+Recursive
+statistics
+Approximate dynamic programming
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+,1,
+11 11 1 1ˆ()(1 ) ()nxn n xn n tt nt t ntVS V S v
+
+    
+ 
+1,ˆ max ( , ) ( (        ,)  )nnnMxn txtttt ttv CSx V S Sx
+n
+tx
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Deterministic
+optimization
+© 2019 Warren B. Powell
+
+=== PAGE 141/195 ===
+Approximate dynamic programming
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+,1,
+11 11 1 1ˆ()(1 ) ()nxn n xn n tt nt t ntVS V S v
+
+    
+ 
+1,ˆ max ( , ) ( (        ,)  )nnnMxn txtttt ttv CSx V S Sx
+n
+tx
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Simulation
+Deterministic
+optimization
+Recursive
+statistics
+© 2019 Warren B. Powell
+
+=== PAGE 142/195 ===
+Laboratory testing
+ADP as a percent of IP optimal 
+» 3 day horizon
+» Five locomotive types
+© 2019 Warren B. Powell
+
+=== PAGE 143/195 ===
+Laboratory testing
+Train delay with uncertain transit times and yard delays
+Train delay using deterministically trained VFAs
+Train delay using stochastically trained VFAs
+Train delay
+© 2019 Warren B. Powell
+
+=== PAGE 144/195 ===
+How do we do it?
+» The stochastic model keeps more power in inventory.  The 
+challenge is knowing when and where.
+Laboratory testing
+Time period within simulation
+Stochastic training
+Deterministic training
+© 2019 Warren B. Powell
+
+=== PAGE 145/195 ===
+Experiments with ADP for energy 
+storage
+“Does anything work”
+© 2018 W.B. Powell Slide 145
+
+=== PAGE 146/195 ===
+Energy storage model
+𝐸௧
+Wind Energy
+𝐺rid G,
+with LMP 𝑃௧
+𝐿௧
+Load
+𝑅௧
+Energy in Storage
+𝑥௧ ா௅
+𝑥௧ ாோ
+𝑥௧ ீோ
+𝑥௧ ீ௅
+𝑥௧ ோ௅
+𝑥௧ ோீ
+𝐶 𝑆௧,𝑥௧ ൌെ𝑃௧ሺ𝑥௧ ீோ ൅𝑥௧ ீ௅ െ𝜂𝑥௧ ோீ ሻ
+Slide 32
+© 2019 Warren B. Powell
+
+=== PAGE 147/195 ===
+A storage problem
+Energy storage with stochastic prices, supplies and demands.
+wind
+tE
+grid
+tP
+tD
+battery
+tR
+11
+11
+11
+1
+ˆ
+ˆ
+ˆ
+wind wind wind
+ttt
+grid grid grid
+ttt
+load load load
+ttt
+battery battery
+tt t
+EEE
+PPP
+DDD
+R RAx
+
+
+
+
+
+
+
+
+1 Exogenous inputstW  State variabletS 
+Controllable inputstx 
+© 2019 Warren B. Powell
+
+=== PAGE 148/195 ===
+A storage problem
+Bellman’s optimality equation
+  11() min (,) ( (,, )| ttx tt tttttVS CS x VS S xW S
+X 
+wind
+t
+grid
+t
+load
+t
+battery
+t
+E
+P
+D
+R
+
+
+
+
+
+
+wind battery
+t
+wind load
+t
+grid battery
+t
+grid load
+t
+battery load
+t
+x
+x
+x
+x
+x
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+1
+1
+1
+ˆ
+ˆ
+ˆ
+wind
+t
+grid
+t
+load
+t
+E
+P
+D
+
+
+
+ 
+ 
+ 
+ 
+  
+These are the “three curses of dimensionality.”
+© 2019 Warren B. Powell
+
+=== PAGE 149/195 ===
+Approximate policy iteration
+Step 1: Start with a pre-decision state 
+Step 2: Inner loop: Do for m=1,…,M:
+Step 2a: Solve the deterministic optimization using
+an approximate value function:
+to obtain     . 
+Step 2b: Update the value function approximation
+Step 2c: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 3: Update           using                 and return to step 1. 
+1, , 1, 1 ,
+11ˆ()(1 ) ()nm xm nm xm m mmVS V S v
+
+ 
+ 
+1,       ˆ min ( ,) ( ( ,))  mmnMxm xv CSx V S Sx
+n
+tS
+1 (,,())mMmm mSSSxW
+ 
+1, ()nMVS
+mx
+()mW
+
+()nVS
+© 2019 Warren B. Powell
+
+=== PAGE 150/195 ===
+Approximate policy iteration
+Machine learning methods (coded in R)
+» SVR - Support vector regression with Gaussian radial 
+basis kernel
+» LBF – Weighted linear combination of polynomial basis 
+functions
+» GPR – Gaussian process regression with Gaussian RBF
+» LPR – Kernel smoothing with second-order local 
+polynomial fit
+» DC-R – Dirichlet clouds – Local parametric regression.
+» TRE – Regression trees with constant local fit.
+© 2019 Warren B. Powell
+
+=== PAGE 151/195 ===
+Approximate policy iteration
+Test problem sets
+» Linear Gaussian control
+• P1 = Linear-quadratic regulation
+• Remaining problems (P2-P7) are nonquadratic
+» Finite horizon energy storage problems (Salas 
+benchmark problems)
+• 100 time-period problems
+• Value functions are fitted for each time period
+© 2019 Warren B. Powell
+
+=== PAGE 152/195 ===
+Linear Gaussian control
+SVR - Support vector regression
+GPR - Gaussian process regression
+DC-R – local parametric regression 
+LPR – kernel smoothing 
+LBF – linear basis functions 
+LBF – regression trees
+100
+80
+60
+40
+20
+0
+© 2019 Warren B. Powell
+
+=== PAGE 153/195 ===
+Energy storage applications
+SVR - Support vector regression
+GPR - Gaussian process regression
+LPR – kernel smoothing 
+DC-R – local parametric regression 
+100
+80
+60
+40
+20
+0
+© 2019 Warren B. Powell
+
+=== PAGE 154/195 ===
+A tale of two distributions
+»The sampling distribution, which governs the 
+likelihood that we sample a state.
+»The learning distribution, which is the distribution of 
+states we would visit given the current policy
+Approximate policy iteration
+State  S
+()Vs
+1()Vs
+2 ()Vs
+© 2019 Warren B. Powell
+
+=== PAGE 155/195 ===
+Approximate policy iteration
+Using the optimal value function
+Now we are going to use 
+the optimal policy to fit 
+approximate value 
+functions and watch the 
+stability.
+Optimal value function …with quadratic fit
+State distribution using 
+optimal policy
+© 2019 Warren B. Powell
+
+=== PAGE 156/195 ===
+Approximate policy iteration
+• Policy evaluation: 500 samples 
+(problem only has 31 states!)
+• After 50 policy improvements with 
+optimal distribution: divergence in 
+sequence of VFA’s, 40%-70% 
+optimality.
+• After 50 policy improvements with 
+uniform distribution: stable VFAs, 
+90% optimality.
+State distribution using 
+optimal policy
+VFA estimated after 50 policy 
+iterations
+VFA estimated after 51 policy 
+iterations
+© 2019 Warren B. Powell
+
+=== PAGE 157/195 ===
+Policy iteration with parametric VFA
+Observations
+» Experiments using a number of machine learning 
+approximations produced poor results (60-80 percent of 
+optimal)
+» Policy search using a simple error correction term 
+works surprisingly well (for this problem)
+» Using low-order polynomial approximations fit using 
+state distributions simulated using the optimal policy
+works poorly!
+© 2019 Warren B. Powell
+
+=== PAGE 158/195 ===
+“I think you give a too rosy a picture of ADP….”
+Andy Barto, in comments on a paper  (2009) 
+“Is the RL glass half full, or half empty?” 
+Rich Sutton, NIPS workshop, (2014) 
+Approximate value functions can work very well, but you 
+need structure to guide the learning process. ADP needs 
+benchmarks and careful tuning. WBP
+© 2019 Warren B. Powell
+
+=== PAGE 159/195 ===
+Least squares approximate policy 
+iteration
+…and comparison to policy search
+© 2018 W.B. Powell Slide 159
+
+=== PAGE 160/195 ===
+Least squares API vs. policy search
+Assume we approximate our value function using 
+a linear model:
+Using the post-decision state
+In steady state, we might write
+© 2019 Warren B. Powell
+() () ()T ff
+fF
+VS S Sqf f q
+Î
+==å
+() () ()xx T ff
+fF
+VS S Sqf f q
+Î
+==å
+{}1() max(,) ()|x xxxxx tx ttVS CSx VS Sg- =+
+
+=== PAGE 161/195 ===
+Least squares API vs. policy search
+Least squares policy iteration (Lagoudakis and Parr)
+» Bellman’s equation (infinite horizon)
+» … is equivalent to (for a fixed policy)
+» Rearranging gives:
+» … where “X” is our explanatory variable.  But we cannot compute 
+this exactly (due to the expectation) so we can sample it.
+Need to sample introduces
+“errors in variable” formulation
+© 2019 Warren B. Powell
+
+=== PAGE 162/195 ===
+Least squares API vs. policy search
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Myopic policy
+© 2019 Warren B. Powell
+
+=== PAGE 163/195 ===
+Least squares API vs. policy search
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Myopic policy
+LSAPI
+© 2019 Warren B. Powell
+
+=== PAGE 164/195 ===
+Least squares API vs. policy search
+Variations of LSAPI:
+» Theorem (W. Scott and W.B.P.) Bellman error using instrumental 
+variables and projected Bellman error minimization are the same!
+© 2019 Warren B. Powell
+
+=== PAGE 165/195 ===
+Least squares API vs. policy search
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Myopic policy
+LSAPI
+© 2019 Warren B. Powell
+
+=== PAGE 166/195 ===
+Least squares API vs. policy search
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Myopic policy
+LSAPI
+LSAPI-Proj. Bellman
+© 2019 Warren B. Powell
+
+=== PAGE 167/195 ===
+Least squares API vs. policy search
+Finding the best policy (“policy search”)
+» Assume our policy is given by
+» We wish to minimize the function
+2
+1
+
+
+0
+max ( ) , ( | )
+T
+t
+tt
+t
+FCSXS
+
+
+
+
+
+ 
+( | ) arg max ( , ) ( ( , ))            nxn txttffttt
+f
+XS CSx SSx
+
+
+
+
+
+
+ˆ (, )F
+
+
+© 2019 Warren B. Powell
+
+=== PAGE 168/195 ===
+Least squares API vs. policy search
+Two solution methods
+» Forward approximate dynamic programming
+• Use least squares approximate policy iteration (LSAPI) 
+to solve
+» Policy search
+• Find     to optimize
+where
+  11
+1 1
+( ) min (,) ((,))|
+( ) min (,) ((,))|
+xx xx x
+txtttttt
+xxnx
+ff t x t t ff t t t t
+ff
+VS CSx VSSx S
+SCSxSSxS
+ 
+
+ 
+
+   
+  
+
+
+( | )arg min ( , ) ( ( , ))
+
+
+
+ 
+
+
+x
+txttffttt
+f
+XS CSx SSx
+
+0
+min ( ) , ( | )
+T
+t
+tt
+t
+FCSXS
+
+
+
+
+
+ 
+
+© 2019 Warren B. Powell
+
+=== PAGE 169/195 ===
+Least squares API vs. policy search
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Myopic policy
+LSAPI
+LSAPI-Inst.Var.
+© 2019 Warren B. Powell
+
+=== PAGE 170/195 ===
+Least squares API vs. policy search
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Policy search.
+© 2019 Warren B. Powell
+
+=== PAGE 171/195 ===
+Least squares API vs. policy search
+Notes:
+» Using various parametric approximations for the value 
+function did not work well (but it did work well with 
+the trucking application!)
+» Using the same functions, but fitted using policy 
+search, worked quite well.
+» We do not know how general this conclusion is.  For 
+example, when we can exploit problem structure, value 
+function approximations, fitted using Bellman’s 
+equation, can work quite well.
+» It appears that the value function approximations need 
+to be quite accurate, and not just locally.
+© 2019 Warren B. Powell
+
+=== PAGE 172/195 ===
+Least squares API vs. policy search
+Notes
+» So why don’t we always do policy search?
+• It simply doesn’t work all the time.
+• Unable to handle time-dependent policies.
+• The vector 𝜃 needs to be fairly low dimensional if we do not 
+have access to derivatives (and derivatives where the CFA 
+term is in the objective can be tricky).  
+» One strategy is to use both:
+• Start by trying to fit 𝜃 to approximate the value function.  Use 
+this to get an initial value of 𝜃.  
+• Then use policy search to tune it to something even better.
+© 2019 Warren B. Powell
+
+=== PAGE 173/195 ===
+Approximate dynamic programming
+Stochastic dual dynamic programming
+© 2018 W.B. Powell Slide 173
+
+=== PAGE 174/195 ===
+ADP with Benders cuts (SDDP)
+ADP with Benders decomposition
+» Mario Pereira (1991) was the first to notice that we 
+could approximate stochastic linear programs (which 
+are convex) using Benders cuts.
+» SDDP requires two approximations:
+• We are limited to solving a sampled model.  That is, we are 
+limited to a small set of sample paths.
+• We have to assume that new information arriving at time t+1 is 
+independent of the information at time t.
+» SDDP is approximate dynamic programming using a 
+two-pass procedure:
+• We simulate forward using the current value function 
+approximation (represented using a set of cuts).
+• We then perform a backward pass to create a new cut for each 
+time period, averaging over the set of samples.
+© 2019 Warren B. Powell
+
+=== PAGE 175/195 ===
+ADP with Benders cuts (SDDP)
+© 2019 Warren B. Powell
+
+=== PAGE 176/195 ===
+ADP with Benders cuts (SDDP)
+The forward pass
+Post-decision state variable
+Post-decision state variable
+© 2019 Warren B. Powell
+
+=== PAGE 177/195 ===
+ADP with Benders cuts (SDDP)
+The set of sample paths (of wind)
+© 2019 Warren B. Powell
+
+=== PAGE 178/195 ===
+ADP with Benders cuts (SDDP)
+  
+© 2019 Warren B. Powell
+
+=== PAGE 179/195 ===
+ADP with Benders cuts (SDDP)
+
+
+
+
+
+
+© 2019 Warren B. Powell
+
+=== PAGE 180/195 ===
+ADP with Benders cuts (SDDP)
+We need to solve a linear 
+program for each sample 
+path (“scenario”) which is 
+why this cannot be very 
+large.
+We then need to average 
+over all of these linear 
+programs.
+© 2019 Warren B. Powell
+
+=== PAGE 181/195 ===
+ADP with Benders cuts (SDDP)
+Regularization
+» In the 1990’s, Ruszczynski showed that Benders works 
+much better if you introduce a regularization term, 
+which penalizes deviations from the current solution.
+» This powerful idea (now widely used in statistics) has 
+not been generalized in a practical way to multiperiod
+(“multistage”) problems.
+» In recent work, Tsvetan Asamov introduced a practical 
+way to do regularization for multiperiod problems (with 
+hundreds of time periods). A key feature is that the 
+regularization term does not depend on history.
+» The method is very easy to implement.  
+© 2019 Warren B. Powell
+
+=== PAGE 182/195 ===
+ADP with Benders cuts (SDDP)
+We penalize deviations 
+from the previous 
+resource state.  This is not 
+indexed by the sample 
+path.
+We simply retain the previous 
+resource state.
+© 2019 Warren B. Powell
+
+=== PAGE 183/195 ===
+ADP with Benders cuts (SDDP)
+UB w/o reg.   
+LB w/o reg.
+UP w reg.
+LB w reg.
+With regularization
+Without regularization
+SDDP with regularization
+» Regularization slightly 
+improves the upper bound, 
+but dramatically improves 
+the lower bound.
+» There is minimal additional 
+computational cost to 
+introduce regularization for 
+multiperiod problems.
+© 2019 Warren B. Powell
+
+=== PAGE 184/195 ===
+ADP with Benders cuts (SDDP)
+Comparisons on a deterministic grid problem
+» SPWL – Separable, piecewise linear approximations
+» SDDP – Benders cuts
+» 25 batteries
+SDDP lower bound
+SDDP upper bound
+SPWL
+Slightly faster convergence 
+using SPWL VFAs. 
+© 2019 Warren B. Powell
+
+=== PAGE 185/195 ===
+ADP with Benders cuts (SDDP)
+Comparisons on a deterministic grid problem
+» SPWL – Separable, piecewise linear approximations
+» SDDP – Benders cuts
+» 50 batteries
+SDDP lower bound
+SDDP upper bound
+SPWL
+Much faster convergence 
+using SPWL VFAs. 
+© 2019 Warren B. Powell
+
+=== PAGE 186/195 ===
+ADP with Benders cuts (SDDP)
+Comparisons on a stochastic grid problem
+» SPWL – Separable, piecewise linear approximations
+» SDDP – Benders cuts
+» 25 batteries
+SDDP Lower bound 100 scenarios
+SPWL VFAs still 
+exhibit slightly faster 
+convergence. 
+SDDP Lower bound 20 scenarios
+SDDP upper bounds 20 and 100 scenarios
+© 2019 Warren B. Powell
+
+=== PAGE 187/195 ===
+ADP with Benders cuts (SDDP)
+Comparisons on a stochastic grid problem
+» SPWL – Separable, piecewise linear approximations
+» SDDP – Benders cuts
+» 50 batteries
+SDDP Lower bound 100 scenarios
+SPWL VFAs still 
+exhibit slightly faster 
+convergence. 
+SDDP Lower bound 20 scenarios
+SDDP upper bounds 20 and 100 scenarios
+© 2019 Warren B. Powell
+
+=== PAGE 188/195 ===
+ADP with Benders cuts (SDDP)
+Comparisons on a stochastic grid problem
+» SPWL – Separable, piecewise linear approximations
+» SDDP – Benders cuts
+» 100 batteries
+Performance is very 
+similar, despite high 
+dimensionality (100 
+batteries)
+SDDP upper bounds 20 and 100 scenarios
+SPWL upper bounds 20 and 100 scenarios
+© 2019 Warren B. Powell
+
+=== PAGE 189/195 ===
+Problem classes
+Learning policies (“algorithms”):
+Approximate dynamic programming
+Q-learning
+SDDP (see next slide)
+© 2019 Warren B. Powell
+
+=== PAGE 190/195 ===
+ADP with Benders cuts (SDDP)
+© 2019 Warren B. Powell
+
+=== PAGE 191/195 ===
+Notes:
+» SDDP is a form of learning policy.  This is a method 
+for learning the cuts of the value function.
+» It is parameterized by the regularization term
+» So our learning policy is determined by:
+• The SDDP structure.
+• The parameters of the regularization term 
+• The graphs above represent optimization of the learning 
+policy.
+» Then we have to test the cuts as an implementation 
+policy, and compare to other VFA approximations.
+ADP with Benders cuts (SDDP)
+0(,)r
+
+© 2019 Warren B. Powell
+0kkr
+
+
+=== PAGE 192/195 ===
+ADP with Benders cuts (SDDP)
+The forward pass
+The value function approximation defines the implementation policy!
+© 2019 Warren B. Powell
+
+=== PAGE 193/195 ===
+ADP with Benders cuts (SDDP)
+More complex information processes
+» We can easily approximate convex functions (using 
+Benders or separable, piecewise linear value functions).
+» But what if we have an external information process 
+that affects the system?
+• Weather
+• Economy
+» In the next slide, we show how the algorithm 
+changes when we no longer enjoy “intertemporal
+independence.”
+» Assume that the information state is “weather” that 
+may be sunny, cloudy or stormy.
+© 2019 Warren B. Powell
+
+=== PAGE 194/195 ===
+ADP with Benders cuts (SDDP)
+Weather states
+© 2019 Warren B. Powell
+
+=== PAGE 195/195 ===
+ADP with Benders cuts (SDDP)
+More complex information processes (cont’d)
+» In this algorithm, we are using a lookup table function 
+for weather:
+» We generate a new cut for each information state.  This 
+can work quite well if the information state is simple, 
+but not if it has multiple dimensions.
+© 2019 Warren B. Powell

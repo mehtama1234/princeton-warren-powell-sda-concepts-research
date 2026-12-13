@@ -1,0 +1,1682 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/02/ORF-544-Week-1-Introduction-and-overview.pdf
+
+=== PAGE 1/103 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/103 ===
+Week 1 - Monday
+Introduction
+© 2019 Warren Powell Slide 2
+
+=== PAGE 3/103 ===
+Sample applications
+© 2019 Warren Powell Slide 3
+
+=== PAGE 4/103 ===
+My experience
+Economics
+» Analysis of SREC certificates 
+for valuing solar energy 
+credits.
+» System for valuing 10-year 
+forward contracts for 
+electricity.
+» Optimizing cash for mutual 
+funds.
+© 2019 Warren Powell
+
+=== PAGE 5/103 ===
+© 2019 Warren Powell Slide 5
+
+=== PAGE 6/103 ===
+Learning the market in Africa
+How do African consumers 
+respond to energy pricing 
+strategies for recharging cell 
+phones?
+» Cell phone use is widespread in 
+Africa, but the lack of a reliable 
+power grid complicates recharging 
+cell phone batteries.
+» A low cost strategy is to encourage 
+an entrepreneurial market to 
+develop which sells energy from 
+small, low cost solar panels.
+» We do not know the demand curve, 
+and we need to learn it as quickly 
+as possible.
+© 2019 Warren Powell
+
+=== PAGE 7/103 ===
+Drug discovery
+Designing molecules
+» X and Y are sites where we can hang substituents to change the 
+behavior of the molecule
+© 2019 Warren Powell
+
+=== PAGE 8/103 ===
+Drug discovery
+We express our belief using a linear, additive QSAR model
+»
+»
+0
+  
+ij ij
+sites i substituents j
+YX
+
+Indicator variable for molecule .mm ij ij XX m
+© 2019 Warren Powell
+
+=== PAGE 9/103 ===
+Drug discovery
+Knowledge gradient versus pure exploration for 99 compoundsPerformance under best possible
+Number of molecules tested (out of 99)
+Pure exploration
+Optimal learning
+© 2019 Warren Powell
+
+=== PAGE 10/103 ===
+Health applications
+Health sciences
+» Sequential design of 
+experiments for drug discovery
+» Drug delivery – Optimizing the 
+design of protective 
+membranes to control drug 
+release
+» Medical decision making –
+Optimal learning for medical 
+treatments.
+© 2019 Warren Powell
+
+=== PAGE 11/103 ===
+State-dependent applications
+Materials science
+» Optimizing payloads: reactive 
+species, biomolecules, 
+fluorescent markers, …
+» Controllers for robotic scientist 
+for materials science 
+experiments
+» Optimizing nanoparticles to 
+maximize photoconductivity
+© 2019 Warren Powell
+
+=== PAGE 12/103 ===
+E-commerce
+Revenue management
+» Optimizing prices to maximize 
+total revenue for a particulate 
+night in a hotel.
+Ad-click optimization
+» How much to bid for ads on the 
+internet.
+Personalized offer 
+optimization
+» Designing offers for individual 
+customers.
+© 2019 Warren Powell
+
+=== PAGE 13/103 ===
+Policy function approximations
+Battery arbitrage – When to charge, when to 
+discharge, given volatile LMPs
+© 2019 Warren Powell
+
+=== PAGE 14/103 ===
+0.00
+20.00
+40.00
+60.00
+80.00
+100.00
+120.00
+140.00
+1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55 57 59 61 63 65 67 69 71
+Grid operators require that batteries bid charge and 
+discharge prices, an hour in advance.
+We have to search for the best values for the policy 
+parameters 
+Discharge
+
+Charge
+
+Charge Dischargeand .
+
+Policy function approximations
+© 2019 Warren Powell
+
+=== PAGE 15/103 ===
+Policy function approximations
+Our policy function might be the parametric 
+model (this is nonlinear in the parameters):
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+Energy in storage:
+Price of electricity:
+© 2019 Warren Powell
+
+=== PAGE 16/103 ===
+Policy function approximations
+Finding the best policy
+» We need to maximize
+» We cannot compute the expectation, so we run simulations:
+Discharge
+Charge
+
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+© 2019 Warren Powell Slide 16
+
+=== PAGE 17/103 ===
+Energy storage
+How much energy to store in a battery to handle the 
+volatility of wind and spot prices to meet demands?
+© 2019 Warren Powell
+
+=== PAGE 18/103 ===
+Planning cash reserves
+How much money should we hold in cash given variable 
+market returns and interest rates to meet the needs of a 
+business?
+Bonds
+Stock prices
+© 2019 Warren Powell
+
+=== PAGE 19/103 ===
+© 2019 Warren Powell Slide 19
+
+=== PAGE 20/103 ===
+© 2019 Warren Powell Slide 20
+
+=== PAGE 21/103 ===
+Electricity forward contracts
+© 2019 Warren Powell
+
+=== PAGE 22/103 ===
+Fleet management
+Fleet management problem
+» Optimize the assignment of drivers to loads over time.
+» Tremendous uncertainty in loads being called in
+© 2019 Warren Powell
+
+=== PAGE 23/103 ===
+Pre-decision state: we see the demands
+$300
+$150
+$350
+$450
+Nomadic trucker illustration
+ˆ(,)tt
+TXSDt  
+© 2019 Warren Powell
+
+=== PAGE 24/103 ===
+We use initial value function approximations…
+0 ()0VCO
+0 ()0VMN
+$300
+$150
+$350
+$450
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+ˆ(,)tt
+TXSDt  
+© 2019 Warren Powell
+
+=== PAGE 25/103 ===
+… and make our first choice:  
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+1x
+()1 x t NYS t  
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 26/103 ===
+Update the value of being in Texas.
+1( ) 450VTX
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+()1 x t NYS t  
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 27/103 ===
+Now move to the next state, sample new demands and make a new 
+decision
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+1( ) 450VTX
+Nomadic trucker illustration
+11
+ˆ(,)1 tt
+NYSDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 28/103 ===
+Update value of being in NY
+0 ( ) 600VNY
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+1( ) 450VTX
+Nomadic trucker illustration
+1 ()2 x t CAS t   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 29/103 ===
+Move to California.
+$150
+$400
+$200
+$350
+0 ()0VCA
+0 ()0VCO
+1( ) 450VTX
+Nomadic trucker illustration
+0 ( ) 600VNY
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 30/103 ===
+Make decision to return to TX and update value of being in CA
+$150
+$400
+$200
+$350
+0 ()800VCA
+0 ()0VCO
+1( ) 450VTX
+0 ( ) 500VNY
+Nomadic trucker illustration
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 31/103 ===
+Updating the value function:
+» We are updating the previous post-decision state 
+(describe).
+1
+2
+212
+Old value:
+     ( ) $450
+New estimate:
+ˆ      ( ) $800
+How do we merge old with new?
+ˆ      ( ) (1 ) ( ) ( ) ( )
+                   (0.90)$450+(0.10)$800
+                   $485
+VTX
+vTX
+VTX VTX vTX
+
+
+
+ 
+
+
+Nomadic trucker illustration
+© 2019 Warren Powell
+
+=== PAGE 32/103 ===
+An updated value of being in TX
+1( ) 485VTX
+0 ()0VCO
+0 ( ) 600VNY
+$275
+$800
+$385
+$125
+Nomadic trucker illustration
+0 ()800VCA
+33
+ˆ(,)3 tt
+TXSDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 33/103 ===
+Real-time logistics
+Uber
+» Provides real-time, on-demand 
+transportation.
+» Drivers are encouraged to enter or leave 
+the system using pricing signals and 
+informational guidance.
+Decisions:
+» How to price to get the right balance of 
+drivers relative to customers.
+» Assigning and routing drivers to 
+manage Uber-created congestion.
+» Real-time management of drivers.
+» Pricing (trips, new services, …)
+» Policies (rules for managing drivers, 
+customers, …)
+© 2019 Warren Powell
+
+=== PAGE 34/103 ===
+Effect of Current Decision on the Future
+Closest car…. but it 
+moves car away from 
+busy downtown area
+and strands other car in 
+low density area. 
+Assigning car in less 
+dense area allows closer 
+car to handle potential 
+demands in more dense 
+areas.
+© 2019 Warren Powell
+
+=== PAGE 35/103 ===
+Cost function approximations
+RidersCars
+© 2019 Warren Powell
+
+=== PAGE 36/103 ===
+Optimizing over time
+t t+1 t+2
+© 2019 Warren Powell
+
+=== PAGE 37/103 ===
+Optimizing over time
+t t+1 t+2
+© 2019 Warren Powell
+
+=== PAGE 38/103 ===
+Optimizing over time
+t t+1 t+2
+The assignment of cars to riders evolves over time, with new riders 
+arriving, along with updates of cars available.
+© 2019 Warren Powell
+
+=== PAGE 39/103 ===
+t t+1 t+2
+Autonomous EVs
+© 2019 Warren Powell
+
+=== PAGE 40/103 ===
+Matching buyers with sellers
+Now we have a logistic curve for 
+each origin-destination pair (i,j)
+Number of offers for each (i,j) pair 
+is relatively small.
+Need to generalize the learning 
+across hundreds to thousands of 
+markets.
+0
+0(, |)
+1
+ 
+ 
+
+
+ 
+a
+ij ij ij
+a
+ij ij ij
+pa
+Y
+pa
+ePpa
+e
+Buyer Seller
+Offered price
+© 2019 Warren Powell
+
+=== PAGE 41/103 ===
+Industrial sponsors
+Air Liquide
+» Largest industrial gases 
+company with 64,000 
+employees.
+» Consumes 0.1 percent of 
+global electricity.
+Challenges
+» Faces a variety of 
+challenges to manage risk:
+» Spikes in natural gas prices, 
+electricity prices.
+» Pipeline outages due to 
+storms.
+© 2019 Warren Powell
+
+=== PAGE 42/103 ===
+An energy generation portfolio 
+© 2019 Warren Powell Slide 42
+
+=== PAGE 43/103 ===
+Wind in the U.S.
+© 2019 Warren Powell
+
+=== PAGE 44/103 ===
+Energy from wind
+1 year
+ Wind power from all PJM wind farms
+Jan     Feb     March    April    May    June    July    Aug    Sept      Oct    Nov     Dec 
+© 2019 Warren Powell Slide 44
+
+=== PAGE 45/103 ===
+Energy from wind
+30 days
+ Wind from all PJM wind farms
+© 2019 Warren Powell Slide 45
+
+=== PAGE 46/103 ===
+© 2019 Warren Powell
+
+=== PAGE 47/103 ===
+Solar energy
+Princeton solar array
+Solar energy in the PJM region
+© 2019 Warren Powell
+
+=== PAGE 48/103 ===
+Solar energy
+PSE&G solar farms
+Sept    Oct     Nov     Dec     Jan      Feb     March     April     May     June     July    Aug   
+© 2019 Warren Powell
+
+=== PAGE 49/103 ===
+Solar energy
+Solar from a single solar farm
+© 2019 Warren Powell
+
+=== PAGE 50/103 ===
+Solar energy
+Within-day sample trajectories
+© 2019 Warren Powell
+
+=== PAGE 51/103 ===
+Locational marginal prices on the grid
+LMPs – Locational marginal prices
+$977/MW !!!
+© 2019 Warren Powell
+
+=== PAGE 52/103 ===
+Locational marginal prices on the grid
+© 2019 Warren Powell
+
+=== PAGE 53/103 ===
+Planning under uncertainty
+Battery arbitrage – When to charge, when to 
+discharge, given volatile LMPs
+© 2019 Warren Powell
+
+=== PAGE 54/103 ===
+Planning under uncertainty
+Snapshot of electricity prices for New Jersey:
+© 2019 Warren Powell
+
+=== PAGE 55/103 ===
+Planning under uncertainty
+Stochastic prices
+© 2019 Warren Powell
+
+=== PAGE 56/103 ===
+The models in these papers allow decisions to see into the 
+future:
+» Strategy posed by the battery manufacturer: “Buy low, sell high”
+0.00
+20.00
+40.00
+60.00
+80.00
+100.00
+120.00
+140.00
+1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55 57 59 61 63 65 67 69 71
+Price  
+Buy
+Sell
+Buy
+Sell
+Buy
+Sell
+Buy
+Sell
+Buy
+Sell
+Planning under uncertainty
+Buy
+Sell
+
+=== PAGE 57/103 ===
+Don’t gamble; take all your savings 
+and buy some good stock and hold 
+it till it goes up, then sell it.  If it 
+don’t go up, don’t buy it.
+Will Rogers
+It is not enough to mix “optimization” (intelligent decision 
+making) and uncertainty.  You have to be sure that each decision 
+has access to the information available at the time.
+Planning under uncertainty
+© 2019 Warren Powell
+
+=== PAGE 58/103 ===
+From deterministic to stochastic
+Imagine that you would like to solve the time-dependent 
+linear program:
+» subject to
+We can convert this to a proper stochastic model by 
+replacing     with              and taking an expectation:
+The policy               has to satisfy                   with transition function:
+0 ,...,
+0
+min
+T
+T
+xx tt
+t
+cx
+
+
+00 0
+11 ,    1.tt t t t
+Ax b
+Ax B x b t
+
+
+tx ()ttXS
+
+0
+min ( )
+T
+tt t
+t
+cX S
+
+
+
+
+()ttXS
+
+tt tA xR
+ 11,,M ttttSSSxW
+© 2019 Warren Powell
+
+=== PAGE 59/103 ===
+Known customers in outage
+
+
+
+Unknown outages
+Outage calls
+(known)
+Network outages
+(unknown)
+Storm 
+© 2019 Warren Powell
+
+=== PAGE 60/103 ===
+Problem Description - Emergency Storm Response
+XX
+X
+X
+X
+cal
+l
+cal
+l
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+© 2019 Warren Powell
+
+=== PAGE 61/103 ===
+XX
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+Escalation Algorithm
+cal
+l
+cal
+l
+X
+X
+X
+© 2019 Warren Powell
+
+=== PAGE 62/103 ===
+XX
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+Escalation Algorithm
+cal
+l
+cal
+l
+X
+X
+X
+© 2019 Warren Powell
+
+=== PAGE 63/103 ===
+XX
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+Escalation Algorithm
+cal
+l
+cal
+l
+X
+X
+X
+© 2019 Warren Powell
+
+=== PAGE 64/103 ===
+XX
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+Escalation Algorithm
+cal
+l
+cal
+l
+X
+© 2019 Warren Powell
+
+=== PAGE 65/103 ===
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+Escalation Algorithm
+cal
+l
+cal
+l
+cal
+l
+X
+X
+X
+X
+X
+© 2019 Warren Powell
+
+=== PAGE 66/103 ===
+Lookahead policies
+Decision trees:
+© 2019 Warren Powell
+
+=== PAGE 67/103 ===
+Decision         Outcome     Decision      Outcome      Decision
+© 2019 Warren Powell
+
+=== PAGE 68/103 ===
+Monte Carlo tree search
+Steps of MCTS:
+C. Browne, E. Powley, D. Whitehouse, S. Lucas, P. I. Cowling, P. Rohlfshagen, S. Tavener, D. Perez,  S. Samothrakis and S. 
+Colton, “A survey of Monte Carlo tree search methods,” IEEE Transactions on Computational Intelligence and AI in Games, 
+vol. 4, no. 1, pp. 1–49, March 2012. © 2019 Warren Powell
+
+=== PAGE 69/103 ===
+© 2019 Warren Powell
+
+=== PAGE 70/103 ===
+Monte Carlo tree search
+AlphaGo
+» Much more complex state 
+space.
+» Uses hybrid of policies:
+•MCTS
+• PFA
+•VFA
+© 2017 Warren B. Powell
+
+=== PAGE 71/103 ===
+Canonical problems
+© 2019 Warren Powell Slide 71
+
+=== PAGE 72/103 ===
+Stochastic 
+programming
+Markov 
+decision 
+processes
+Reinforcement 
+learning
+Optimal 
+control
+Model 
+predictive 
+control
+Robust 
+optimization
+Approximate 
+dynamic 
+programming
+Online 
+computation
+Simulation 
+optimization
+Stochastic 
+search
+Decision
+analysis
+Stochastic 
+control
+Simulation 
+optimization
+Dynamic
+Programming
+and
+control
+Optimal 
+learning
+Bandit
+problems
+© 2019 Warren Powell Slide 72
+
+=== PAGE 73/103 ===
+Canonical problems
+Decision trees
+© 2019 Warren Powell
+
+=== PAGE 74/103 ===
+Canonical problems
+Stochastic search (derivative based)
+» Basic problem:
+» Stochastic gradient
+» Asymptotic convergence:
+» Finite time performance
+max ( , )x F xW
+11(, )nn nn nxxx FxW
+
+*lim ( , ) ( , )n n Fx W Fx W 
+
+
+
+
+Manufacturing network (x=design)
+Unit commitment problem (x=day ahead decisions)
+Inventory system (x=design, replenishment policy)
+Battery system (x=choice of material)
+Patient treatment cost (x=drug, treatments)
+Trucking company (x=fleet size and mix)
+,max ( , )     where  is an algorithm (or policy)nFx W
+
+
+
+© 2019 Warren Powell
+
+=== PAGE 75/103 ===
+Canonical problems
+Ranking and selection (derivative free)
+» Basic problem:
+» We need to design a policy              that finds a design 
+given by 
+» We refer to this objective as maximizing the final 
+reward.
+1 ,...,max ( , ) Mxx x F xW 
+()nX S
+
+ 
+,max ,NFx W
+
+ 
+,Nx
+© 2019 Warren Powell
+
+=== PAGE 76/103 ===
+Canonical problems
+Multi-armed bandit problems
+» We learn the reward from playing each 
+“arm”
+» We need to find a policy             for 
+playing machine x that maximizes:
+where
+We refer to this problem as maximizing 
+cumulative reward.
+()nX S
+
+1
+1
+0
+max ( ( ), )
+N
+nn
+n
+FX S W
+
+
+
+
+
+
+1 "winnings"
+State of knowledge 
+()
+
+ 
+
+
+n
+n
+nn
+W
+S
+xXS Choose next “arm” to play
+New information
+What we know about each slot machine
+© 2019 Warren Powell
+
+=== PAGE 77/103 ===
+Canonical problems
+(Discrete) Markov decision processes
+» Bellman’s optimality equation
+» This is also the same as solving
+where the optimal policy has the form
+  11
+111
+'
+()min (,) ( )|
+min ( , ) ( '| ,) ( )
+t
+t
+tt a tt t t t
+att t tttt
+s
+VS CSa V S S
+CS a pS s S a V S
+ 
+
+
+
+
+A
+A
+
+{}()11() argmin (,) ( )| , tt x tt t t ttX SCSxVSSxp ++=+
+0
+0
+min , ( ) |
+T
+ttt
+t
+E CS X S S
+
+
+
+
+© 2019 Warren Powell
+
+=== PAGE 78/103 ===
+Value function approximations
+Reinforcement learning (computer science)
+» Q-learning (for discrete actions)
+» The second edition of Reinforcement Learning (Sutton 
+and Barto, forthcoming) includes other solution 
+approaches:
+• Policy search (Boltzmann policies)
+• Upper confidence bounding
+• Monte Carlo tree search
+1
+'
+1
+11
+ˆ      ( , ) ( , ) max ( ', ')
+ˆ      ( , ) (1 ) ( , ) ( , )
+Policy:
+      ( ) arg max ( , )
+nn n n n n
+a
+nn n n n n nn n
+nn
+n
+a
+qsa rsa Q sa
+Qsa Q sa qsa
+sQsa
+g
+aa
+p
+-
+-
+--
+=+
+=- +
+=
+
+=== PAGE 79/103 ===
+Canonical problems
+Optimal stopping I
+» Model:
+• Exogenous process:
+• Decision:
+• Reward:
+» Optimization problem:
+where      is a “stopping time” (or                                              )
+1 If we stop and sell at time () 0 Otherwise                          t tX
+ 
+
+ 12, ,..., Sequence of stock pricesTpp p
+ 
+Price received if we stop at time tpt
+max p X
+
+
+ " measurable function"tF 
+© 2019 Warren Powell
+
+=== PAGE 80/103 ===
+Canonical problems
+Optimal stopping II
+» Model:
+• Exogenous process:
+• State:
+• Policy:
+» Optimization problem:
+1              (|) 0 Otherwise              tt tt ppXS
+
+ 
+
+12
+1
+, ,..., Sequence of stock prices
+(1 )
+T
+ttt
+pp p
+ppp
+
+
+ 
+00
+max ( | )max (| )
+TT
+tt tt
+tt
+pX S pX S
+
+
+
+
+
+
+1 if we are holding asset, 0 otherwise.
+(,, )
+t
+tttt
+R
+SRpp
+=
+=
+© 2019 Warren Powell
+
+=== PAGE 81/103 ===
+Canonical problems
+Linear quadratic regulation (LQR)
+» A popular optimal control problem in engineering 
+involves solving:
+» where:
+» Possible to show that the optimal policy looks like:
+where      is a complicated function of Q and R.
+0 ,...,
+0
+min ( ) ( )
+T
+T
+TT
+uu t t t t
+t
+x Qx u Ru
+
+
+1
+State at time 
+Control at time  (must be measurable)
+( , )     (  is random at time )
+t
+tt
+ttttt
+xt
+utF
+xfxuww t
+
+
+
+* ()tt ttUx Kx
+tK
+© 2019 Warren Powell
+
+=== PAGE 82/103 ===
+Canonical problems
+Stochastic programming
+» A (two-stage) stochastic programming problem
+where
+» This is the canonical form of stochastic programming, 
+which might also be written over multiple periods:
+0000 0 1min ( , )xXcx Qx
+  
+110 1 () () 1 1( , ()) min ()()xXQx c x
+
+
+
+00
+1
+min ( ) ( ) ( )
+T
+tt
+t
+cx p c x
+
+
+
+ 
+
+© 2019 Warren Powell
+
+=== PAGE 83/103 ===
+Canonical problems
+Stochastic programming
+» A (two-stage) stochastic programming policy
+where
+» This is the canonical form of stochastic programming, 
+which might also be written over multiple periods:
+1min ( , ) ttxX tt t tcx Q x
+ 
+111()()11(, ()) min () () tttt x X t tQx c x
+
+
+
+
+''
+'1
+min ( ) ( ) ( )
+tt
+tH
+tt t tt tt
+tt
+cx p c x
+
+
+
+
+  
+ 
+© 2019 Warren Powell
+
+=== PAGE 84/103 ===
+Canonical problems
+A robust optimization problem would be written
+» This means finding the best design x for the worst 
+outcome w in an “uncertainty set” 
+» This has been adapted to multiperiod problems
+()min max ( , )xX w F xw
+W
+01 0,..., ( ,..., ) ( ) ' ' '
+'0
+min max ( )
+T
+T
+x xww ttt
+t
+cwx
+
+
+
+()
+© 2019 Warren Powell
+
+=== PAGE 85/103 ===
+Canonical problems
+A robust optimization problem would be written
+» This means finding the best design x for the worst 
+outcome w in an “uncertainty set” 
+» … but it is often used as a policy
+()min max ( , )xX w F xw
+W
+()
+,..., ( ,..., ) ( ) ' ' '
+'
+min max ( )
+ttH t tH
+tH
+x xww ttt
+tt
+cwx
+
+
+
+
+
+© 2019 Warren Powell
+
+=== PAGE 86/103 ===
+Canonical problems
+Stochastic control (from text by Rene Carmona)
+» This is mathematically correct, but does not suggest a path 
+to computation, or even how to model a real problem.
+© 2019 Warren Powell
+
+=== PAGE 87/103 ===
+Canonical problems
+Why do we need a unified framework?
+» The classical frameworks and algorithms are fragile.  
+» Small changes to problems invalidate optimality 
+conditions, or make algorithmic approaches 
+intractable. 
+» Practitioners need robust approaches that will provide 
+high quality solutions for all problems.
+© 2019 Warren Powell
+
+=== PAGE 88/103 ===
+A modeling framework
+© 2019 Warren Powell Slide 88
+
+=== PAGE 89/103 ===
+Modeling
+We propose to model problems along five 
+fundamental dimensions:
+» State variables
+» Decision variables
+» Exogenous information
+» Transition function
+» Objective function
+» This framework draws heavily from Markov decision 
+processes and the control theory communities, but it is 
+not the standard form used anywhere.
+© 2019 Warren Powell
+
+=== PAGE 90/103 ===
+Modeling dynamic problems
+The system state:
+
+Controls community
+        "Information state"
+Operations research/MDP/Computer science
+        , , System state, where:
+             Resource state (physical state)
+                     Loca
+t
+tttt
+t
+x
+SRIK
+R
+
+
+
+tion/status of truck/train/plane
+                     Energy in storage
+             Information state
+                    Prices
+                    Weather
+            Knowledge state ("belief stat
+t
+t
+I
+K
+
+ e")
+                    Belief about traffic delays
+                    Belief about the status of equipment
+
+
+
+
+
+
+
+
+
+Bizarrely, only the controls community has a tradition of 
+actually defining state variables.  We return to state 
+variables later.© 2019 Warren Powell Slide 90
+
+=== PAGE 91/103 ===
+Modeling dynamic problems
+Decisions:
+Markov decision processes/Computer science
+     Discrete action
+Control theory
+     Low-dimensional continuous vector
+Operations research
+     Usually a discrete or continuous but high-dimensional
+t
+t
+t
+a
+u
+x
+
+
+
+             vector of decisions.
+
+
+
+
+
+
+
+
+
+At this point, we do not specify  to make a decision.
+Instead, we define the function ( ) (or ( ) or ( )),  
+where  specifies the type of policy. " " carries information
+about the type of functi
+how
+Xs As Us
+
+
+.on , and any tunable parameters ff
+
+© 2019 Warren Powell Slide 91
+
+=== PAGE 92/103 ===
+Problem classes
+Types of decisions
+»Binary
+» Finite
+» Continuous scalar
+» Continuous vector
+» Discrete vector
+» Categorical
+0,1xX
+1, 2,...,x XM
+ ,x Xab
+1( ,..., ),    Kkxx x x
+1( ,..., ),    Kkxx x x
+1( ,..., ),     is a category (e.g. red/green/blue)Iixa a a
+© 2019 Warren Powell
+
+=== PAGE 93/103 ===
+Modeling dynamic problems
+Exogenous information:
+
+
+
+
+
+
+
+
+
+
+New information that first became known at time 
+ˆˆ ˆˆ     = , , ,
+ˆ    Equipment failures, delays, new arrivals
+            New drivers being hired to the network
+ˆ    New customer demands
+t
+tttt
+t
+t
+Wt
+RDpE
+R
+D
+
+
+
+ˆ    Changes in prices
+ˆ     Information about the environment (temperature, ...) 
+t
+t
+p
+E
+
+
+Note: Any variable indexed by t is known at time t. This 
+convention, which is not standard in control theory, 
+dramatically simplifies the modeling of information.
+
+12Below, we let  represent a sequence of actual observations , ,....  
+ refers to a sample realization of the random variable .t t
+WW
+WW
+
+
+© 2019 Warren Powell Slide 93
+
+=== PAGE 94/103 ===
+Modeling dynamic problems
+The transition function
+
+
+
+
+
+
+
+
+
+11
+11
+11
+11
+(,  ,  )
+ˆ             Inventories
+ˆ                     Spot prices
+ˆ                 Market demands
+M
+tttt
+tttt
+tt t
+tt t
+SSSxW
+RRxR
+pp p
+DD D
+
+
+
+
+
+
+
+
+Also known as the:
+“System model”
+“State transition model”
+“Plant model”
+“Plant equation”
+“Transition law”
+“Transfer function”
+“Transformation function”
+“Law of motion”
+“Model”
+For many applications, these equations are unknown. This 
+is known as “model-free” dynamic programming. 
+© 2019 Warren Powell Slide 94
+
+=== PAGE 95/103 ===
+Modeling dynamic problems
+The objective function
+
+
+
+
+
+
+
+
+
+Dimensions of objective functions
+» Type of performance metric
+» Final cost vs. cumulative cost
+» Expectation or risk measures
+» Mathematical properties (convexity, 
+monotonicity, continuity, 
+unimodularity, …)
+» Time to compute (fractions of seconds 
+to minutes, to hours, to days or months)
+© 2019 Warren Powell Slide 95
+
+=== PAGE 96/103 ===
+Objective functions
+» Cumulative reward (“online learning”)
+• Policies have to work well over time.
+» Final reward (“offline learning”)
+• We only care about how well the final decision 𝑥గ,ே works.
+»Risk
+10
+0
+max , ( ), |
+T
+tt t t t
+t
+CSX SW S
+
+ 
+
+
+ 
+,
+0
+ˆmax ( , ) |NF xWS
+ 
+000 111 0max ( , ( )), ( , ( )),..., ( , ( )) |TTTCS X S CS X S CS X S S
+ 
+
+
+Elements of a dynamic model
+© 2019 Warren Powell
+
+=== PAGE 97/103 ===
+The complete model:
+» Objective function
+• Cumulative reward (“online learning”)
+• Final reward (“offline learning”)
+•Risk:
+» Transition function:
+» Exogenous information:
+10
+0
+max , ( ), |
+T
+tt t t t
+t
+CSX SW S
+
+ 
+
+  
+Elements of a dynamic model
+ 11,,M ttttSSSxW
+ 012, , ,..., TSWW W
+ 
+,
+0
+ˆmax ( , ) |NF xWS
+ 
+ 000 111 0max ( , ( )), ( , ( )),..., ( , ( )) |TTTCS X S CS X S CS X S S
+ 
+
+
+© 2019 Warren Powell
+
+=== PAGE 98/103 ===
+Elements of a dynamic model
+The modeling process
+» I conduct a conversation with a domain expert to fill in 
+the elements of a problem:
+State
+variables
+Decision
+variables
+New
+information
+Transition
+function
+Objective
+function
+What we need to know
+(and only what we need)
+What we control
+What we didn’t know
+when we made our decision
+How the state variables evolve
+Performance metrics
+© 2019 Warren Powell
+
+=== PAGE 99/103 ===
+Course overview
+© 2019 Warren Powell Slide 99
+
+=== PAGE 100/103 ===
+Course overview
+Requirements
+» Weekly problem sets.  These will emphasize modeling 
+and the testing of different algorithmic strategies
+» Take-home midterm and final
+» “Diary problem” – You will propose a problem of your 
+choosing, and we will periodically return to this 
+problem to develop a model and suggest solution 
+approaches.
+» Active participation in class – We have a diverse class 
+with different backgrounds and contexts.  I need active 
+discussion to relate the notation to your problems.
+© 2019 Warren Powell
+
+=== PAGE 101/103 ===
+Course overview
+Programming
+» Most numerical work will require nothing more than 
+Excel.
+» We have two libraries available for testing more 
+advanced algorithms:
+• Python – This is a newer set of modules.
+• Matlab – We have an older package, MOLTE, that was 
+developed to illustrate a wide range of algorithms.
+© 2019 Warren Powell
+
+=== PAGE 102/103 ===
+Course overview
+Prerequisites
+» ORF 544 primarily needs a basic course in statistics and 
+probability.  From this we will need:
+• General understanding of probability distributions and random 
+variables.
+• Basic understanding of conditional probability and Bayes 
+theorem.
+• In this course, we will emphasize recursive statistics which is 
+covered in chapter 3.
+» So why is this a grad course?
+• Translating real problems into notation (mathematical 
+modeling) requires some patience and an interest in solving 
+problems using analytics.
+• Stochastic modeling, which means modeling the flow of 
+decisions and information, can be fairly subtle.
+© 2019 Warren Powell
+
+=== PAGE 103/103 ===
+Course overview
+What you have to do.
+» Most important, ask questions!!! If you are not going to 
+ask questions, then just read the book!
+» The course will follow the structure of the book 
+Stochastic Optimization and Learning.  I will present  
+selected topics from most chapters, with the goal that 
+you will feel comfortable reading the rest of the chapter 
+on your own.
+» You will best understand the material when you can 
+relate the notation to problems you are familiar with.
+» I will do my best to provide a range of applications, but 
+it really helps when you contribute your own problems.  
+© 2019 Warren Powell

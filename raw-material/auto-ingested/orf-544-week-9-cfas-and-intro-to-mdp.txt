@@ -1,0 +1,2336 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/04/ORF-544-Week-9-CFAs-and-intro-to-MDP.pdf
+
+=== PAGE 1/143 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/143 ===
+Week 9
+Cost function approximations
+© 2019 Warren B. Powell
+
+=== PAGE 3/143 ===
+A general CFA policy:
+» Define our policy:
+subject to
+» We tune     by optimizing:
+Cost function approximations
+( ) arg max ( , | )txttXCSx
+
+
+
+
+0
+min ( ) ( , ( ))
+T
+tt
+t
+FCSX
+
+
+
+
+
+ 
+()Ax b
+
+
+Parametrically
+modified costs
+Parametrically
+modified constraints
+© 2018 Warren B. Powell
+
+=== PAGE 4/143 ===
+A general CFA policy:
+» Define our policy:
+subject to
+» We tune     by optimizing:
+Cost function approximations
+( ) arg max ( , ) ( , )t x tt ff tt
+fF
+XCSxSx
+
+
+
+
+
+
+
+0
+min ( ) ( , ( ))
+T
+tt
+t
+FCSX
+
+
+
+
+
+ 
+cbAx b
+
+© 2018 Warren B. Powell
+
+=== PAGE 5/143 ===
+Cost function approximation
+Notes
+» CFAs can handle high-dimensional decision vectors.
+» There is no difference doing policy search for PFAs or 
+CFAs.  
+» We can apply the same methods we have used before:
+• Derivative-free
+• Derivative-based
+» Parameterized policies are easy to compute than the 
+lookahead versions, but policy search remains 
+challenging.
+© 2019 Warren B. Powell
+
+=== PAGE 6/143 ===
+Cost function approximation
+© 2019 Warren Powell Slide 6
+Logistics
+
+=== PAGE 7/143 ===
+Cost function approximations
+Inventory management
+» How much product 
+should I order to 
+anticipate future 
+demands?
+» Need to accommodate 
+different sources of 
+uncertainty.
+• Market behavior
+• Transit times
+• Supplier uncertainty
+• Product quality
+© 2018 Warren B. Powell
+
+=== PAGE 8/143 ===
+Cost function approximations
+Imagine that we want to purchase parts from 
+different suppliers.  Let      be the amount of 
+product we purchase at time t from supplier p to 
+meet forecasted demand      .  We would solve 
+» This assumes our demand forecast      is accurate.  
+tD
+tpx
+tD
+          ( ) arg max
+ttt x ptp
+pP
+XS cx
+
+
+ 
+subject to
+            
+                 
+                 0
+tp t
+pP
+tp p
+tp
+xD
+xu
+x
+
+
+
+
+
+t
+
+
+
+
+© 2018 Warren B. Powell
+
+=== PAGE 9/143 ===
+Imagine that we want to purchase parts from 
+different suppliers.  Let      be the amount of 
+product we purchase at time t from supplier p to 
+meet forecasted demand      .  We would solve 
+» This is a “parametric cost function approximation”
+()
+Reserve
+buffer
+          ( | ) arg max
+subject to
+            
+                 
+                 
+ttt ptpx pP
+tp t
+pP
+tp p
+tp
+XS cx
+xD
+xu
+x
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+()t
+
+
+
+
+
+Cost function approximations
+tD
+tpx
+Reserve
+Buffer stock
+© 2018 Warren B. Powell
+
+=== PAGE 10/143 ===
+Cost function approximation
+© 2019 Warren Powell Slide 10
+Driver dispatching for truckload
+
+=== PAGE 11/143 ===
+Schneider National
+© 2019 Warren B. Powell
+
+=== PAGE 12/143 ===
+Slide 12
+© 2019 Warren B. Powell
+
+=== PAGE 13/143 ===
+Cost function approximations
+DemandsDrivers
+© 2019 Warren B. Powell
+
+=== PAGE 14/143 ===
+Cost function approximations
+t t+1 t+2
+The assignment of drivers to loads evolves over time, with new loads 
+being called in, along with updates to the status of a driver.
+© 2019 Warren B. Powell
+
+=== PAGE 15/143 ===
+Cost function approximations
+A purely myopic policy would solve this problem 
+using
+where
+What if a load it not assigned to any driver, and has been 
+delayed for a while?  This model ignores the fact that we 
+eventually have to assign someone to the load.
+1 If we assign driver  to load 
+0 Otherwise                              
+Cost of assigning driver  to load  at time 
+tdl
+tdl
+dlx
+cdlt
+
+
+
+minx tdl tdl
+dl
+cx
+© 2019 Warren B. Powell
+
+=== PAGE 16/143 ===
+Cost function approximations
+We can minimize delayed loads by solving a 
+modified objective function:
+where
+We refer to our modified objective function as a cost 
+function approximation.
+How long load  has been delayed by time 
+Bonus for moving a delayed load
+tl lt
+ 
+
+
+minx tdl tl tdl
+dl
+cx
+
+© 2019 Warren B. Powell
+
+=== PAGE 17/143 ===
+Cost function approximations
+We now have to tune our policy, which we define 
+as:
+We can now optimize    , another form of  policy search, 
+by solving
+(|)argmintxtdltltdl
+dl
+X Scx
+
+
+0
+min ( ) ( , ( | ))
+T
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+
+ 
+(, |)ttCSx
+
+
+© 2019 Warren B. Powell
+
+=== PAGE 18/143 ===
+Cost function approximation
+© 2019 Warren B. Powell
+SMART-Invest
+One-dimensional parameter search
+
+=== PAGE 19/143 ===
+SMART-Invest
+Fossil 
+backup
+Battery
+storage
+Wind &
+solar
+20 GW
+750 GWhr battery!
+© 2019 Warren B. Powell
+
+=== PAGE 20/143 ===
+SMART-Invest
+Model used in 99 percent paper:
+» If wind+solar > load, store excess in battery (if 
+possible)
+» If wind+solar < load, draw from battery (if available)
+» If outage, assume we can get what we need from the 
+grid.
+» Simulate over 8,760 hours.
+Now, optimize 
+» Enumerate 28 billion combinations of wind, solar and 
+storage.
+» Find the least cost combination that meets some level of 
+coverage (e.g. 80 percent, or 99.9 percent)
+© 2019 Warren B. Powell
+
+=== PAGE 21/143 ===
+SMART-Invest
+Limitations:
+» Ignores the reality that you are going to need a 
+significant portion from slow and fast fossil.
+» Ignores the cost of uncertainty when planning fossil 
+generations.
+» Ignores the marginal cost of investment.
+• Choosing the least cost to get 99 percent ignores the marginal 
+cost of getting to 99 percent.
+To fix these problems:
+» We created “SMART-Invest” using a Lookahead-CFA 
+to plan a full energy portfolio.
+© 2019 Warren B. Powell
+
+=== PAGE 22/143 ===
+SMART-Invest
+Elements of SMART-Invest
+» Simulates energy planning process each hour over 
+entire year (8760 hours), planning 36 hours into the 
+future.
+» Properly models advance commitment decisions for 
+slow fossil, fast fossil, and real time ramping and 
+storage.
+It does not model:
+» The grid
+» Individual fossil generators
+© 2019 Warren B. Powell
+
+=== PAGE 23/143 ===
+8760
+,
+1
+min ( ) ( , ( | ))Inv
+i
+inv inv opr opr inv
+ttttxiI
+t
+Cx CSX Sx
+
+
+SMART-Invest
+The investment problem:
+Investment cost in wind, solar
+and storage.
+Capital investment cost in
+wind, solar and storage
+()opr tX S is the operating policy.
+Operating costs of fossil generators,
+energy losses from storage, misc. 
+operating costs of renewables. 
+Wind
+Solar
+© 2019 Warren B. Powell
+
+=== PAGE 24/143 ===
+SMART-Invest
+Operational planning
+» Meet demand while minimizing operating costs
+» Observe day-ahead notification requirements for 
+generators
+» Includes reserve constraints to manage uncertainty
+» Meet aggregate ramping constraints (but does not 
+schedule individual generators)
+24 hour notification of steam
+1 hour notification of gas
+Real-time storage and ramping decisions (in hourly increments)
+36 hour planning horizon using forecasts of wind and solar
+© 2019 Warren B. Powell
+
+=== PAGE 25/143 ===
+SMART-Invest
+Operational planning model
+» Model plans using rolling 36 hour horizon
+» Steam plants are locked in 24 hours in advance
+» Gas turbines are decided 1 hour in advance
+Slow fossil running units
+1 24 36
+1 24 36
+Slow fossil running units1 24 36
+Slow fossil running units1 24 36
+Slow fossil running units
+1 24 36
+Slow fossil running units1 24 36
+Slow fossil running units1 24 36
+Slow fossil running units1 24 36
+Slow fossil running units
+…
+…
+…
+1 2345 8760
+1 year
+Lock in steam generation 
+decisions 24 hours in advanceThe tentative plan is discarded
+© 2019 Warren B. Powell
+
+=== PAGE 26/143 ===
+SMART-Invest
+Lookahead model:
+» Objective function
+» Reserve constraint:
+» Other constraints:
+• Ramping
+• Capacity constraints
+• Conservation of flow in storage
+•….
+Tunable policy parameter
+© 2019 Warren B. Powell
+
+=== PAGE 27/143 ===
+SMART-Invest
+The objective function
+Given a system model (transition function)
+And exogenous information process:
+This involves running a simulator.
+
+0
+min , ( )
+T
+t
+ttt
+t
+ECSXS
+
+
+
+
+  
+ 11,, ()M ttttSSSxW
+
+© 2019 Warren B. Powell
+00 11 1( , , , ,..., , , )tttSxWS x WS
+
+=== PAGE 28/143 ===
+SMART-Invest
+For this project, we used numerical derivatives:
+» Objective function is
+» Numerical derivative is
+»or
+© 2019 Warren B. Powell
+
+0
+(, ) ( ), ( ( )| )
+T
+ttt
+t
+FCSXS
+
+
+
+
+ 
+(,)(,)    ( )x FFF
+
+
+ 
+
+
+
+(,)(,)    ( ) 2 x FFF
+
+
+  
+
+
+
+
+=== PAGE 29/143 ===
+SMART-Invest
+Optimizing the investment parameters
+» The model optimizes investment in:
+•Wind
+•Solar
+•Storage
+• Fast and slow fossil (for some times of runs)
+» Algorithm
+• Stochastic gradient using numerical derivatives
+• Custom stepsize formula
+» Research opportunity:
+• Use adaptive learning model using some sort of parametric or 
+local parametric belief model.
+© 2019 Warren B. Powell
+
+=== PAGE 30/143 ===
+SMART-Invest
+Stage 1:
+Investment
+Hour 1 Hour 2 Hour 3 Hr 8758 Hr 8759 Hr 8760…
+Wind Capacity
+Solar Capacity
+Battery Capacity
+Fossil Capacity
+Wind
+Solar
+Find search direction
+Update investments
+
+=== PAGE 31/143 ===
+The search algorithm
+Results
+» The stochastic search algorithm reliably finds the optimum 
+from different starting points.
+Different Starting Points© 2019 Warren B. Powell
+
+=== PAGE 32/143 ===
+The search algorithm
+Empirical performance of algorithm
+» Starting the algorithm from different starting points 
+appears to reliably find the optimal (determined using a 
+full grid search).
+» Algorithm tended to require < 15 iterations:
+• Each iteration required 4-5 simulations to compute the 
+complete gradient
+• Required 1-8 evaluations to find the best stepsize
+• Worst case number of function evaluations is 15 x (8+5) = 195.
+• Budischak paper required “28 billion” for full enumeration 
+(used super computer)
+» Run times
+• Aggregated supply stack: ~100 minutes
+• Full supply stack: ~100 hours
+© 2019 Warren B. Powell
+
+=== PAGE 33/143 ===
+SMART-Invest
+Policy search – Optimizing reserve parameter
+Low carbon tax, 
+increased usage 
+of slow fossil, 
+requires higher 
+reserve margin 
+~19 percent
+High carbon 
+tax, shift from 
+slow to fast 
+fossil, requires 
+minimal reserve 
+margin ~1 pct
+© 2019 Warren B. Powell
+
+=== PAGE 34/143 ===
+Policy studies
+Renewables as a function of cost of fossil fuels
+Solar
+Wind
+$/MWhr cost of fossil fuels              
+100
+80
+60
+40
+20
+0
+Percent from renewable
+Total renewables
+0     20   50   60   70   80   90   100  150 300  400 500 1000     3000 
+© 2019 Warren B. Powell
+
+=== PAGE 35/143 ===
+Cost function approximation
+© 2019 Warren Powell Slide 35
+Energy storage example
+Multi-dimensional parameter space
+
+=== PAGE 36/143 ===
+Energy storage optimization
+Notes:
+» In this set of slides, we are going to illustrate the use of 
+a parametrically modified lookahead policy.
+» This is designed to handle a nonstationary problem with 
+rolling forecasts.  This is just what you do when you 
+plan your path with google maps.
+» The lookahead policy is modified with a set of 
+parameters that factor the forecasts.  These parameters 
+have to be tuned using the basic methods of policy 
+search.
+© 2018 W.B. Powell
+
+=== PAGE 37/143 ===
+Energy storage optimization
+An energy storage problem:
+
+=== PAGE 38/143 ===
+Energy storage optimization
+Forecasts evolve over time as new information arrives:
+Actual
+Rolling forecasts, 
+updated each 
+hour.
+
+
+
+Forecast made at 
+midnight:
+
+=== PAGE 39/143 ===
+Energy storage optimization
+Benchmark policy – Deterministic lookahead
+''''
+'''
+'' '
+max
+'' '
+'' '
+arg
+''
+arg
+''
+wd rd gd D
+tt tt tt tt
+gd gr G
+tt tt tt
+rd rg
+tt tt tt
+wr gr
+tt tt tt
+wr wd E
+tt tt tt
+wr gr ch e
+tt tt
+rd rg disch e
+tt tt
+xxxf
+xxf
+xxR
+x xR R
+xx f
+xx
+xx
+b
+g
+g
+++£
++£
++£
++£ -
++£
++£
++£
+
+
+
+
+
+
+
+
+=== PAGE 40/143 ===
+Energy storage optimization
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 41/143 ===
+Energy storage optimization
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 42/143 ===
+Energy storage optimization
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 43/143 ===
+Energy storage optimization
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 44/143 ===
+Energy storage optimization
+Benchmark policy – Deterministic lookahead
+''''
+'''
+'' '
+max
+'' '
+'' '
+arg
+''
+arg
+''
+wd rd gd D
+tt tt tt tt
+gd gr G
+tt tt tt
+rd rg
+tt tt tt
+wr gr
+tt tt tt
+wr wd E
+tt tt tt
+wr gr ch e
+tt tt
+rd rg disch e
+tt tt
+xxxf
+xxf
+xxR
+x xR R
+xx f
+xx
+xx
+b
+g
+g
+++£
++£
++£
++£ -
++£
++£
++£
+
+
+
+
+
+
+
+
+=== PAGE 45/143 ===
+Energy storage optimization
+Parametric cost function approximations
+» Replace the constraint 
+with:
+» Lookup table modified forecasts (one adjustment term for 
+each time in the future):
+» We can simulate the performance of a parameterized policy
+» The challenge is to optimize the parameters:
+'tt
+  
+''''
+wr wd E
+tt tt t t ttxx f
+ 
+'
+wr
+ttx '
+wd
+ttx
+
+0
+(, ) ( ), ( ( )| )
+T
+ttt
+t
+FCSXS
+
+
+
+
+ 
+
+0
+min , ( | )
+T
+ttt
+t
+CSX S
+
+
+
+
+
+
+=== PAGE 46/143 ===
+Energy storage optimization
+One-dimensional contour plots – perfect forecast
+௜ for i=1,…, 8 hours into the future.
+q
+0.0                      0.2                       0.4                       0.6                       0.8                   1.0                       1.2 
+* 1 for perfect forecasts.iq =
+
+=== PAGE 47/143 ===
+Energy storage optimization
+One-dimensional contour plots-uncertain forecast
+௜ for i=9,…, 15 hours into the future
+0.0       0.2        0.4         0.6        0.8          1.0        1.2       1.4           1.6        1.8        2.0      2.2  2.4
+q
+
+=== PAGE 48/143 ===
+Energy storage optimization
+2.0
+1.8
+1.6
+1.4
+1.2
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+1q
+10q
+0.0      0.2           0.4            0.6           0.8            1.0           1.2           1.4           1.6           1.8  2.0
+
+=== PAGE 49/143 ===
+Energy storage optimization
+2.0
+1.8
+1.6
+1.4
+1.2
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+1q
+2q
+0.0      0.2           0.4            0.6           0.8            1.0           1.2           1.4           1.6           1.8  2.0
+
+=== PAGE 50/143 ===
+Energy storage optimization
+2.0
+1.8
+1.6
+1.4
+1.2
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+2q
+3q
+0.0      0.2           0.4            0.6           0.8            1.0           1.2           1.4           1.6           1.8  2.0
+
+=== PAGE 51/143 ===
+Energy storage optimization
+2.0
+1.8
+1.6
+1.4
+1.2
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+3q
+5q
+0.0      0.2           0.4            0.6           0.8            1.0           1.2           1.4           1.6           1.8  2.0
+
+=== PAGE 52/143 ===
+Energy storage optimization
+Simultaneous perturbation stochastic approximation
+»Let:
+•𝑥௡ be a p െ dimensional vector.
+•𝛿௡ be a scalar perturbation
+•𝑍௡ be a pെdimensional vector, with each element drawn from a normal (0,1) 
+distribution.
+» We can obtain a sampled estimate of the gradient 𝛻௫𝐹ሺ𝑥௡,𝑊௡ାଵሻ
+using two function evaluations: 𝐹 𝑥௡ ൅𝛿௡𝑍௡ and 𝐹 𝑥௡ െ𝛿௡𝑍௡
+1
+1
+2
+()()
+2
+()()
+2(, )
+()()
+2
+nnn nnn
+nn
+nnn nnn
+nnnn
+x
+nnn nnn
+nn
+p
+F xZFxZ
+Z
+F xZFxZ
+ZFx W
+F xZFxZ
+Z
+dd
+d
+dd
+d
+dd
+d
++
+é ù+--ê úê úê úê ú+--ê úê ú=ê úê úê úê úê ú+--ê úê úë û 
+
+=== PAGE 53/143 ===
+Energy storage optimization
+Notes:
+» The next three slides represent applications of the 
+SPSA algorithm with different stepsize rules.
+» These illustrate the importance of tuning stepsizes (or 
+more generally, stepsize policies).
+» In fact, it is necessary to tune the stepsize depending on 
+the starting point (or at least the starting region).
+» These were done with RMSProp.
+
+=== PAGE 54/143 ===
+Energy storage optimization
+Effect of starting points
+» Using a single starting point is fairly reliable.
+Pct. Improvement over benchmark lookaheadStarting point
+
+=== PAGE 55/143 ===
+Energy storage optimization
+Tuning the parameters
+𝜃௜ ൌ1 𝜃௜ ∈ ሾ0,1ሿ 𝜃௜ ∈ ሾ0.5,1.5ሿ 𝜃௜ ∈ ሾ1,2ሿ
+
+=== PAGE 56/143 ===
+Energy storage optimization
+Tuning the parameters
+𝜃௜ ൌ1 𝜃௜ ∈ ሾ0,1ሿ 𝜃௜ ∈ ሾ0.5,1.5ሿ 𝜃௜ ∈ ሾ1,2ሿ
+
+=== PAGE 57/143 ===
+Energy storage optimization
+Tuning the parameters
+𝜃௜ ൌ1 𝜃௜ ∈ ሾ0,1ሿ 𝜃௜ ∈ ሾ0.5,1.5ሿ 𝜃௜ ∈ ሾ1,2ሿ
+
+=== PAGE 58/143 ===
+Energy storage optimization
+Notes:
+» Stepsize policies are extremely random.
+» While there are rate of convergence results, 
+convergence is very random.
+Research directions:
+» Performing one-dimensional search using a “noisy 
+Fibonacci search”
+» Using a homotopy method:
+• Exploits the fact that 𝜃ൌ1when the noise in the forecast error 
+= zero.
+• Parameterize the noise by 𝜂𝜎ଶ and vary 𝜂 from 0 to 1.
+• Try to find 𝜃∗ሺ𝜂ሻ starting with 𝜃∗ 0ൌ1.
+© 2019 Warren B. Powell
+
+=== PAGE 59/143 ===
+Case application – Stochastic unit 
+commitment
+© 2019 Warren B. Powell
+
+=== PAGE 60/143 ===
+The unit commitment problem
+© 2019 Warren B. Powell
+
+=== PAGE 61/143 ===
+© 2019 Warren B. Powell
+
+=== PAGE 62/143 ===
+The timing of decisions
+Day-ahead planning (slow – predominantly steam)
+Intermediate-term planning (fast – gas turbines)
+Real-time planning (economic dispatch)
+© 2019 Warren B. Powell
+
+=== PAGE 63/143 ===
+The timing of decisions
+The day-ahead unit commitment problem
+Midnight
+Noon
+Midnight Midnight Midnight
+Noon Noon Noon
+© 2019 Warren B. Powell
+
+=== PAGE 64/143 ===
+The timing of decisions
+Intermediate-term unit commitment problem
+1:15 pm 1:45 pm
+1:30
+2:15 pm
+1:00 pm 2:00 pm 3:00 pm
+2:30 pm
+© 2019 Warren B. Powell
+
+=== PAGE 65/143 ===
+The timing of decisions
+Intermediate-term unit commitment problem
+1:15 pm 1:45 pm
+1:30
+2:15 pm
+1:00 pm 2:00 pm 3:00 pm
+2:30 pm
+© 2019 Warren B. Powell
+
+=== PAGE 66/143 ===
+The timing of decisions
+Intermediate-term unit commitment problem
+Turbine 3
+Turbine 2
+3
+2
+
+Turbine 1
+1
+Notification time
+1:15 pm
+1:30
+2:00 pm 3:00 pm
+
+Ramping, but 
+no on/off 
+decisions.
+
+Commitment
+decisions
+© 2019 Warren B. Powell
+
+=== PAGE 67/143 ===
+The timing of decisions
+Real-time economic dispatch problem
+1pm 2pm
+1:05 1:10 1:15 1:20 1:25 1:30
+© 2019 Warren B. Powell
+
+=== PAGE 68/143 ===
+The timing of decisions
+Real-time economic dispatch problem
+1pm 2pm
+1:05 1:10 1:15 1:20 1:25 1:30
+Run economic dispatch to perform 
+5 minute ramping
+Run AC power flow model
+© 2019 Warren B. Powell
+
+=== PAGE 69/143 ===
+The timing of decisions
+Real-time economic dispatch problem
+1pm 2pm
+1:05 1:10 1:15 1:20 1:25 1:30
+Run economic dispatch to perform 
+5 minute ramping
+Run AC power flow model
+© 2019 Warren B. Powell
+
+=== PAGE 70/143 ===
+The timing of decisions
+Real-time economic dispatch problem
+1pm 2pm
+1:05 1:10 1:15 1:20 1:25 1:30
+Run economic dispatch to perform 
+5 minute ramping
+Run AC power flow model
+© 2019 Warren B. Powell
+
+=== PAGE 71/143 ===
+Parallel implementation
+Nested decisions are optimized in parallel
+» We exploit the gap between when a model is run, and 
+when unit commitment decisions are made, to continue 
+optimizing nested decisions.
+Midnight Midnight NoonNoon
+Day-ahead
+Intermediate
+Real-time
+© 2019 Warren B. Powell
+
+=== PAGE 72/143 ===
+The time-staging of decisions
+'tt
+Day-ahead unit commitment
+Load curtailment notification
+Natural gas generation
+Tapping spinning reserve
+© 2019 Warren B. Powell
+
+=== PAGE 73/143 ===
+© 2019 Warren B. Powell
+'tt
+The nesting of decisions
+
+=== PAGE 74/143 ===
+'tt
+The nesting of decisions
+© 2019 Warren B. Powell
+
+=== PAGE 75/143 ===
+SMART-ISO: Offshore wind study
+Mid-Atlantic Offshore Wind 
+Integration and Transmission 
+Study (U. Delaware & partners, 
+funded by DOE) 
+29 offshore sub-blocks in 5 
+build-out scenarios:
+»1: 8GW
+» 2: 28 GW
+» 3: 40 GW
+» 4: 55 GW
+» 5: 78 GW
+© 2019 Warren B. Powell
+
+=== PAGE 76/143 ===
+Generating wind sample paths
+Methodology for creating off-shore wind samples
+» Use actual forecasts from on-shore wind to develop a stochastic 
+error model
+» Generate sample paths of wind by sampling errors from on-shore 
+stochastic error model
+» Repeat this for base case and five buildout levels
+Our sample paths are based on:
+» Four months: January, April, July and October
+» WRF forecasts from three weeks each month
+» Seven sample paths generated around each forecast, creating a total 
+of 84 sample paths.
+» The next four screens show the WRF forecasts for each month, 
+followed by a screen with one forecast, and the seven sample paths 
+generated around that forecast.
+© 2019 Warren B. Powell
+
+=== PAGE 77/143 ===
+WRF simulations for offshore wind
+January                            April                               
+July                              October                             
+© 2019 Warren B. Powell
+
+=== PAGE 78/143 ===
+Stochastic lookahead policies
+Creating wind scenarios (Scenario #1)
+© 2019 Warren B. Powell
+
+=== PAGE 79/143 ===
+Stochastic lookahead policies
+Creating wind scenarios (Scenario #2)
+© 2019 Warren B. Powell
+
+=== PAGE 80/143 ===
+Stochastic lookahead policies
+Creating wind scenarios (Scenario #3)
+© 2019 Warren B. Powell
+
+=== PAGE 81/143 ===
+Stochastic lookahead policies
+Creating wind scenarios (Scenario #4)
+© 2019 Warren B. Powell
+
+=== PAGE 82/143 ===
+Stochastic lookahead policies
+Creating wind scenarios (Scenario #5)
+© 2019 Warren B. Powell
+
+=== PAGE 83/143 ===
+Offshore wind – Buildout level 5 – ARMA error model
+Forecasted wind Sample paths
+Modeling forecast errors
+© 2019 Warren B. Powell
+
+=== PAGE 84/143 ===
+The robust CFA for unit commitment
+The robust cost function approximation
+» The ISOs today use simple rules to obtain robust solutions, 
+such as scheduling reserves.
+» These strategies are fairly sophisticated:
+• Spinning
+• Non-spinning
+• Distributed spatially across the regions.
+» This reserve strategy is a form of robust cost function 
+approximation.  They represent a parametric modification 
+of a base cost policy, and have been tuned over the years in 
+an online setting (called the real world).
+» The ISOs use what would be a hybrid: the robust CFA 
+concept applied to a deterministic lookahead base model.
+© 2019 Warren B. Powell
+
+=== PAGE 85/143 ===
+1) Policy function approximations (PFAs)
+» Lookup tables, rules, parametric functions
+2) Cost function approximation (CFAs)
+»
+3) Policies based on value function approximations (VFAs)
+»
+4) Lookahead policies
+» Deterministic lookahead:
+» Stochastic lookahead (e.g. stochastic trees)
+Four classes of policies
+()(|)argmin (,|) tt
+CFA
+tttxXS CSx
+
+
+
+ X
+Xt LAD (St )  arg minC( Stt , xtt ) 
+ t 'tC( Stt ' , xtt ' )
+t 't1
+T
+xtt , xt,t1,..., xt,tT
+ () argmin (,) (,) t
+VFA x x
+tt x tt ttttX S CSx V S Sx
+
+'
+''
+'1
+() argmin( , ) () ( (), ())
+t
+T
+LA S t t
+t t tt tt tt tt
+tt
+XS CSx p CS x
+
+
+
+
+
+
+
+xtt , xt,t1,..., xt,tT
+© 2019 Warren B. Powell
+
+=== PAGE 86/143 ===
+A deterministic lookahead model
+» Optimize over all decisions at the same time
+» In a deterministic model, we mix generators with different 
+notification times:
+• Steam generation is made day-ahead
+• Gas turbines can be planned an hour ahead or less
+A hybrid lookahead-CFA policy
+Gas turbines
+' '1,...,24
+''1,...,24
+''
+'
+()
+   min   ( , )
+tt t
+tt
+tH
+tt ttx tt
+yt
+Cx y
+
+
+
+
+
+Steam generation
+© 2019 Warren B. Powell
+
+=== PAGE 87/143 ===
+A deterministic lookahead policy
+» This is the policy produced by solving a deterministic 
+lookahead model
+» No ISO uses a deterministic lookahead model.  It would 
+never work, and for this reason they have never used it.  
+They always modify the model to produce a robust 
+solution.
+A hybrid lookahead-CFA policy
+Steam generation
+' '1,...,24
+''1,...,24
+''
+'
+()
+   ( )= min   ( , )
+tt t
+tt
+tH
+t t tt ttx tt
+yt
+X SCxy
+
+
+
+
+
+
+Gas turbines
+© 2019 Warren B. Powell
+
+=== PAGE 88/143 ===
+A robust CFA policy
+» The ISOs introduce reserves:
+» This modification is a form of parametric function (a 
+parametric cost function approximation).  It has to be 
+tuned to produce a robust policy.
+A hybrid lookahead-CFA policy
+max
+,' ,' '
+max
+,' ,' '
+        Up-ramping reserve
+      Down-ramping reserve
+up
+tt tt tt
+down
+tt tt tt
+xx L
+xx L
+ 
+
+
+' ' 1,...,24
+''1,...,24
+''
+'
+()
+   ( | )= min   ( , )
+tt t
+tt t
+tH
+t t tt ttx tt
+y
+X SCxy
+
+
+
+
+
+
+
+© 2019 Warren B. Powell
+
+=== PAGE 89/143 ===
+A robust CFA policy
+» The ISOs introduce reserves:
+» It is easy to tune this policy when there are only two 
+parameters                          
+» But we might want the parameters to depend on 
+information such as forecasts.
+A hybrid lookahead-CFA policy
+max
+,' ,' '
+max
+,' ,' '
+        Up-ramping reserve
+      Down-ramping reserve
+up
+tt tt tt
+down
+tt tt tt
+xx L
+xx L
+ 
+
+
+' ' 1,...,24
+''1,...,24
+''
+'
+()
+   ( | )= min   ( , )
+tt t
+tt t
+tH
+t t tt ttx tt
+y
+X SCxy
+
+
+
+
+
+
+
+ ,up down
+
+© 2019 Warren B. Powell
+
+=== PAGE 90/143 ===
+Stochastic unit commitment
+Properties of a parametric cost function 
+approximation
+» It allows us to use domain expertise to control the 
+structure of the solution
+» We can force the model to schedule extra reserve:
+• At all points in time (or just during the day)
+• Allocated across regions
+» This is all accomplished without using a multiscenario
+model.
+» The next slides illustrate the solution before the reserve 
+policy is imposed, and after.  Pay attention to the 
+change pattern of gas turbines (in maroon).
+© 2019 Warren B. Powell
+
+=== PAGE 91/143 ===
+Stochastic lookahead policies
+Load shedding event:
+© 2019 Warren B. Powell
+
+=== PAGE 92/143 ===
+Stochastic lookahead policies
+Load shedding event:
+© 2019 Warren B. Powell
+
+=== PAGE 93/143 ===
+Stochastic lookahead policies
+Load shedding event:
+Actual wind
+Hour 
+ahead
+forecast
+© 2019 Warren B. Powell
+
+=== PAGE 94/143 ===
+Stochastic unit commitment
+The outage appears to happen under the following 
+conditions:
+» It is July (we are maxed out on gas turbines – we were 
+unable to schedule more gas reserves than we did).
+» The day-ahead forecast of energy from wind was low 
+(it is hard to see, but the day-ahead forecast of wind 
+energy was virtually zero).
+» The energy from wind was above the forecast, but then 
+dropped suddenly.
+» It was the sudden drop, and the lack of sufficient 
+turbine reserves, that created the load shedding event.
+» Note that it is very important to capture the actual 
+behavior of wind.
+© 2019 Warren B. Powell
+
+=== PAGE 95/143 ===
+Stochastic unit commitment
+What is next:
+» We are going to try to fix the outage by allowing the 
+day-ahead model to see the future.
+» This will fix the problem, by scheduling additional 
+steam, but it does so by scheduling extra steam at 
+exactly the time that it is needed.
+» This is the power of the sophisticated tools that are used 
+by the ISOs (which we are using).  If you allow a code 
+such as Cplex (or Gurobi) to optimize across hundreds 
+of generators, you will get almost exactly what you 
+need.
+© 2019 Warren B. Powell
+
+=== PAGE 96/143 ===
+Stochastic lookahead policies
+ Note the dip in steam just when the outage occurs – This is 
+because we forecasted that wind would cover the load.
+© 2019 Warren B. Powell
+
+=== PAGE 97/143 ===
+Stochastic lookahead policies
+ When we allow the model to see into the future (the drop 
+in wind), it schedules additional steam the day before.  But 
+only when we need it! 
+© 2019 Warren B. Powell
+
+=== PAGE 98/143 ===
+SMART-ISO: Offshore wind study
+0 
+20000 
+40000 
+60000 
+80000 
+100000 
+120000 
+140000 
+1 
+36 
+71 
+106 
+141 
+176 
+211 
+246 
+281 
+316 
+351 
+386 
+421 
+456 
+491 
+526 
+561 
+596 
+631 
+666 
+701 
+736 
+771 
+806 
+841 
+876 
+911 
+946 
+981 
+1016 
+1051 
+1086 
+1121 
+1156 
+1191 
+1226 
+1261 
+1296 
+1331 
+1366 
+1401 
+1436 
+1471 
+1506 
+1541 
+1576 
+1611 
+1646 
+1681 
+1716 
+1751 
+1786 
+1821 
+1856 
+1891 
+1926 
+1961 
+1996 
+MW 
+5‐min Time Intervals 
+SMART‐ISO ‐ Unconstrained Grid ‐ 22‐28 Jul 2010 
+Wind Buildout 4 ‐ No ramping reserves 
+Actual Demand (Exc) 
+Simulated (Used) Wind 
+Simulated Storage Power 
+Simulated Fast Power 
+Simulated Slow Power 
+© 2019 Warren B. Powell
+
+=== PAGE 99/143 ===
+SMART-ISO: Offshore wind study
+0 
+20000 
+40000 
+60000 
+80000 
+100000 
+120000 
+140000 
+1 
+36 
+71 
+106 
+141 
+176 
+211 
+246 
+281 
+316 
+351 
+386 
+421 
+456 
+491 
+526 
+561 
+596 
+631 
+666 
+701 
+736 
+771 
+806 
+841 
+876 
+911 
+946 
+981 
+1016 
+1051 
+1086 
+1121 
+1156 
+1191 
+1226 
+1261 
+1296 
+1331 
+1366 
+1401 
+1436 
+1471 
+1506 
+1541 
+1576 
+1611 
+1646 
+1681 
+1716 
+1751 
+1786 
+1821 
+1856 
+1891 
+1926 
+1961 
+1996 
+MW 
+5‐min Time Intervals 
+SMART‐ISO ‐ Unconstrained Grid ‐ 22‐28 Jul 2010 
+Wind Buildout 4 ‐ No ramping reserves 
+Actual Demand (Exc) 
+Simulated (Used) Wind 
+Simulated Storage Power 
+Simulated Fast Power 
+Simulated Slow Power 
+0 
+20000 
+40000 
+60000 
+80000 
+100000 
+120000 
+140000 
+1 
+36 
+71 
+106 
+141 
+176 
+211 
+246 
+281 
+316 
+351 
+386 
+421 
+456 
+491 
+526 
+561 
+596 
+631 
+666 
+701 
+736 
+771 
+806 
+841 
+876 
+911 
+946 
+981 
+1016 
+1051 
+1086 
+1121 
+1156 
+1191 
+1226 
+1261 
+1296 
+1331 
+1366 
+1401 
+1436 
+1471 
+1506 
+1541 
+1576 
+1611 
+1646 
+1681 
+1716 
+1751 
+1786 
+1821 
+1856 
+1891 
+1926 
+1961 
+1996 
+MW 
+5‐min Time Intervals 
+SMART‐ISO ‐ Unconstrained Grid ‐ 22‐28 Jul 2010 
+Wind Buildout 4 ‐ Ramping reserves 9GW 
+Actual Demand (Exc) 
+Simulated (Used) Wind 
+Simulated Storage Power 
+Simulated Fast Power 
+Simulated Slow Power 
+Notice that we get uniformly more 
+gas turbine reserves at all points in 
+time (because we asked for it)
+© 2019 Warren B. Powell
+
+=== PAGE 100/143 ===
+Discrete Markov decision processes
+© 2019 Warren B. Powell
+Modeling
+
+=== PAGE 101/143 ===
+Discrete Markov decision processes
+Dynamic programming
+» A “dynamic program” is any sequential decision 
+process which can be written
+» The problem is to find an effective policy గ ௧ , in 
+the presence of the uncertainties ଵ ଶ
+© 2019 Warren B. Powell
+00 0 111 1 2 2( , ( ), , , ( ), , ,...)Sx X S WSx X SWS
+
+
+=== PAGE 102/143 ===
+Discrete Markov decision processes
+Our modeling framework consists of:
+» States
+• Initial state 𝑆଴
+• Dynamic states 𝑆௧
+» Decisions/actions/controls   ௧ ௧ ௧
+» Exogenous information  ௧
+» Transition function:
+•𝑆௧ାଵ ൌ𝑆ெሺ𝑆௧,𝑥௧,𝑊௧ାଵሻ
+» Objective function
+© 2019 Warren B. Powell
+0
+0
+max , ( ) |
+
+
+
+   T ttt t ECSXSS
+
+=== PAGE 103/143 ===
+Discrete Markov decision processes
+“Canonical model” from Puterman (Ch. 3)
+© 2019 Warren B. Powell
+
+=== PAGE 104/143 ===
+Discrete Markov decision processes
+The optimality equation – deterministic problem
+» The decision out of node 1 depends on what we are planning on 
+doing out of node 2.
+© 2019 Warren B. Powell
+
+=== PAGE 105/143 ===
+Discrete Markov decision processes
+Bellman for deterministic problems
+» The best decision out of node ௧ is given by
+» where 
+» The essential idea is that you can make the best 
+decision now (out of state ௧) given the contribution of 
+decision ௧, given by ௧ ௧ , plus the optimal value 
+of the state ௧ାଵ that the decision ௧ takes us to.
+© 2019 Warren B. Powell
+ 
+*
+11( ) argmax ( , ) ( ) ttt x tt t tXS CSx V S
+ 11() arg max ( , ) ( ) ttt x tt t tVS CSx V S
+
+=== PAGE 106/143 ===
+Discrete Markov decision processes
+The optimality equations for stochastic problems:
+» We start with our objective:
+» An optimal policy finds the best decision given the optimal value 
+of the state that the decision takes us to:
+» We then replace the downstream value of starting in state 𝑆௧ାଵ
+with a value function:
+» The “optimality equations” are then
+© 2019 Warren B. Powell
+0
+0
+max , ( ) |
+
+
+
+ T ttt t E CS X S S
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt XS CSx CSX S S Sx
+  
+*
+11() argmax (,) ( )| , ttt x tt t t ttX S CSx V S Sx
+
+=== PAGE 107/143 ===
+Discrete Markov decision processes
+Bellman for stochastic problems
+© 2019 Warren B. Powell
+
+=== PAGE 108/143 ===
+Discrete Markov decision processes
+© 2019 Warren B. Powell
+
+=== PAGE 109/143 ===
+Discrete Markov decision processes
+Decision tree without learning
+© 2019 Warren B. Powell
+$50P =
+
+=== PAGE 110/143 ===
+Discrete Markov decision processes
+Some vocabulary:
+» Square nodes are:
+• Decision nodes – Links emanating from the squares are 
+decisions
+• Also represents the state of our system (it implicitly captures 
+all the information we need to make a decision).
+• Also known as the “pre-decision state.”
+» Circle nodes are:
+• Outcome nodes – Links emanating from circles represent 
+random events.
+• Represents the state after a decision is made.
+• Also known as the “post-decision state.”
+» Nodes in a decision tree always imply the information in the 
+entire path leading up to the node.
+© 2019 Warren B. Powell
+
+=== PAGE 111/143 ===
+Discrete Markov decision processes
+Rolling back the tree
+© 2019 Warren B. Powell
+
+=== PAGE 112/143 ===
+Decision         Outcome     Decision      Outcome      Decision
+© 2019 Warren B. Powell
+
+=== PAGE 113/143 ===
+Discrete Markov decision processes
+Decision trees:
+» Discuss the concept of a “state” in a decision tree.
+» Implicit in a decision node is the entire history leading 
+up to the decision, which is unique.
+» We may not need the entire history, but we do not need 
+to articulate this.
+» This is how sequential decisions were approached 
+before Richard Bellman.
+© 2019 Warren B. Powell
+
+=== PAGE 114/143 ===
+Decision        Outcome     Decision      Outcome      Decision      Outcome
+Pre-decision state
+Post-decision state
+S S S
+© 2019 Warren B. Powell
+
+=== PAGE 115/143 ===
+Discrete Markov decision processes
+Notes:
+» “Dynamic programming” (or more precisely, discrete 
+Markov decision processes) exploits the property that 
+there is (or may be) a compact set of states that all paths 
+return to.
+» Capturing this avoids the explosion that happens with 
+decision trees.
+© 2019 Warren B. Powell
+
+=== PAGE 116/143 ===
+Discrete Markov decision processes
+Optimality equations in matrix form
+© 2019 Warren B. Powell
+
+=== PAGE 117/143 ===
+Discrete Markov decision processes
+© 2019 Warren B. Powell
+
+=== PAGE 118/143 ===
+Discrete Markov decision processes
+Computing the one-step transition matrix
+» The MDP community treats the one-step transition matrix as data, 
+but it is usually computationally intractable.
+© 2019 Warren B. Powell
+
+=== PAGE 119/143 ===
+Discrete Markov decision processes
+Bellman’s equations using operator notation
+© 2019 Warren B. Powell
+
+=== PAGE 120/143 ===
+Discrete Markov decision processes
+Bellman’s equations using operator notation
+© 2019 Warren B. Powell
+
+=== PAGE 121/143 ===
+Discrete Markov decision processes
+© 2019 Warren B. Powell
+Backward dynamic programming
+Value iteration
+Policy iteration
+Average reward
+
+=== PAGE 122/143 ===
+Backward dynamic programming
+Finite horizon
+» Backward MDP
+» So, if we can compute the one-step transition matrix, 
+this gives us the optimal solution.
+© 2019 Warren B. Powell
+
+=== PAGE 123/143 ===
+Backward dynamic programming
+Backward dynamic programming in one dimension
+11 1Step 0:  Initialize ( ) 0 for 
+Step 1:  Step backward , 1, 2,...
+     Step 2: Loop over 
+          Step 3: Loop over all actions 
+               Step 4: Take the expectation over
+TT T
+t
+s
+VS S S
+tTT T
+SS
+aA
+  
+
+
+
+100
+11
+0
+*
+ exogenous information:
+                     Compute ( , ) ( , ) ( ( , , ) ( )
+               End step 4;
+          End Step 3;
+          Find ( ) max ( , )
+          Stor
+t
+MW
+tt tt t t tt
+w
+tt A tt
+QS a CS a V S S S a wP w
+VS QSa
+
+
+ 
+
+
+*
+e ( ) arg max ( , ).  (This is our policy)
+     End Step 2;
+End Step 1;
+ttt x ttXS QSa
+ 
+© 2019 Warren B. Powell
+
+=== PAGE 124/143 ===
+Backward dynamic programming
+Notes:
+» If you can compute the one-step transition matrix 
+ᇱ , then backward dynamic programming for a 
+finite horizon is trivial.
+» The problem is that the matrix ᇱ is rarely 
+computable:
+• State variables may be vector valued and/or continuous
+• Actions may be vector valued and/or continuous
+• The exogenous information 𝑊 (implicit in the one-step 
+transition matrix) may be vector valued and/or continuous.
+» The MDP community transitioned to infinite horizon 
+problems that dominate the field.
+© 2019 Warren B. Powell
+
+=== PAGE 125/143 ===
+Backward dynamic programming
+Infinite horizon MDP
+© 2019 Warren B. Powell
+
+=== PAGE 126/143 ===
+Backward dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 127/143 ===
+Backward dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 128/143 ===
+Backward dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 129/143 ===
+Backward dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 130/143 ===
+Backward dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 131/143 ===
+Discrete MDPs
+© 2019 Warren B. Powell
+
+=== PAGE 132/143 ===
+Backward dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 133/143 ===
+Backward dynamic programming
+Policy iteration
+© 2019 Warren B. Powell
+
+=== PAGE 134/143 ===
+Backward dynamic programming
+© 2019 Warren B. Powell
+
+=== PAGE 135/143 ===
+Discrete MDPs
+© 2019 Warren B. Powell
+
+=== PAGE 136/143 ===
+Backward MDP and the curse of 
+dimensionality
+© 2019 Warren B. Powell
+
+=== PAGE 137/143 ===
+Curse of dimensionality
+The ultimate policy is to optimize from now on:
+Ideally, we would like to replace the future contributions 
+with a single value function:
+Sometimes we can compute this function exactly!
+  
+*
+11() argmax (,) ( )| , ttt x tt t t ttXS CSx V S Sx
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+© 2019 Warren B. Powell
+
+=== PAGE 138/143 ===
+Curse of dimensionality
+Energy storage with stochastic prices, supplies and demands.
+wind
+tE
+grid
+tP
+tD
+battery
+tR
+11
+11
+11
+1
+ˆ
+ˆ
+ˆ
+wind wind wind
+ttt
+grid grid grid
+ttt
+load load load
+ttt
+battery battery
+tt t
+EEE
+PPP
+DDD
+R RAx
+
+
+
+
+
+
+
+
+1 Exogenous inputstW  State variabletS 
+Controllable inputstx 
+© 2019 Warren B. Powell
+
+=== PAGE 139/143 ===
+Curse of dimensionality
+Bellman’s optimality equation
+  11() min (,) ( (,, )| ttx tt tttttVS CS x VS S xW S
+X 
+wind
+t
+grid
+t
+load
+t
+battery
+t
+E
+P
+D
+R
+
+
+
+
+
+
+wind battery
+t
+wind load
+t
+grid battery
+t
+grid load
+t
+battery load
+t
+x
+x
+x
+x
+x
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+1
+1
+1
+ˆ
+ˆ
+ˆ
+wind
+t
+grid
+t
+load
+t
+E
+P
+D
+
+
+
+ 
+ 
+ 
+ 
+  
+These are the “three curses of dimensionality.”
+© 2019 Warren B. Powell
+
+=== PAGE 140/143 ===
+Curse of dimensionality
+Backward dynamic programming in one dimension
+11 1
+max
+Step 0:  Initialize ( ) 0 for 0,1,...,100
+Step 1:  Step backward , 1, 2,...
+     Step 2: Loop over 0,1,...,100
+          Step 3: Loop over all decisions ( )
+              
+TT T
+t
+ttt
+VR R
+tTT T
+R
+RRxR
+ 
+
+
+
+
+100
+max
+1
+0
+ Step 4: Take the expectation over exogenous information:
+                     Compute ( , ) ( , ) (min , ) ( )
+               End step 4;
+          End Step 3;
+          Find 
+W
+tt tt t t
+w
+t
+QR x CR x V R R x w P w
+V
+
+
+ 
+*
+* ()max (,)
+          Store ( ) arg max ( , ).  (This is our policy)
+     End Step 2;
+End Step 1;
+t
+t
+txtt
+tt x tt
+RQRx
+XR QRx
+
+
+
+© 2019 Warren B. Powell
+
+=== PAGE 141/143 ===
+Curse of dimensionality
+
+11Step 0:  Initialize ( ) 0 for all states.
+Step 1:  Step backward , 1, 2,...
+     Step 2: Loop over = , , ,   (four loops)
+          Step 3: Loop over all decisions  (all dimensions)
+  
+TT
+ttttt
+t
+VS
+tTT T
+SRDpE
+x
+
+
+
+111231
+ˆˆˆ             Step 4: Take the expectation over each random dimension , ,
+               Compute ( , ) ( , )
+                                             , , ( , , ) ( ,
+ttt
+tt tt
+MW
+tttt
+DpE
+QS x CS x
+VSSxW www Pww
+
+
+123
+*
+100 100 100
+23
+000
+*
+,)
+               End step 4;
+          End Step 3;
+          Find ( ) max ( , )
+          Store ( ) arg max ( , ).  (This is our policy)
+     End Step 2;
+End Step
+t
+t
+ww w
+tt x tt
+tt x tt
+w
+VS QSx
+XS QSx
+
+
+
+
+
+ 1;
+Dynamic programming in multiple dimensions
+© 2019 Warren B. Powell
+
+=== PAGE 142/143 ===
+Curse of dimensionality
+Notes:
+» There are potentially three “curses of dimensionality” 
+when using backward dynamic programming:
+• The state variable – We need to enumerate all states.  If the 
+state variable is a vector with more than two dimensions, the 
+state space gets very big, very quickly.
+• The random information – We have to sum over all possible 
+realizations of the random variable.  If this has more than two 
+dimensions, this gets very big, very quickly.
+• The decisions – Again, decisions may be vectors (our energy 
+example has five dimensions).  Same problem as the other two.
+» Some problems fit this framework, but not very.  
+However, when we can use this framework, we obtain 
+something quite rare: an optimal policy.
+© 2019 Warren B. Powell
+
+=== PAGE 143/143 ===
+Curse of dimensionality
+Strategies for computing/approximating value 
+functions:
+» Backward dynamic programming
+• Exact using lookup tables
+• Backward approximate dynamic programming:
+– Linear regression
+– Low rank approximations
+» Forward approximate dynamic programming
+• To be covered next week
+© 2019 Warren B. Powell

@@ -1,0 +1,10220 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/03/ORF-411-lecture-notes-Fall-2018-First-half.pdf
+
+=== PAGE 1/743 ===
+.
+ORF 411
+Sequential decision analytics and modeling
+Fall, 2018
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/743 ===
+Week 0 - Wednesday
+Introduction
+© 2018 W.B. Powell Slide 2
+
+=== PAGE 3/743 ===
+Some administrative issues
+© 2018 W.B. Powell Slide 3
+
+=== PAGE 4/743 ===
+Administration
+Distribute course questionnaire
+When to hold office hours?
+» Monday afternoon and evening – how many cannot 
+make one of these two slots.
+» For the first problem set, we need to set up a session to 
+introduce students who need it to github and the python 
+library.  Please sign up on the doodle poll.  
+Ask questions in class!!
+© 2018 W.B. Powell
+
+=== PAGE 5/743 ===
+Illustrations of sequential decision 
+problems
+© 2018 W.B. Powell Slide 5
+
+=== PAGE 6/743 ===
+Learning the market in Africa
+How do African consumers 
+respond to energy pricing 
+strategies for recharging cell 
+phones?
+» Cell phone use is widespread in 
+Africa, but the lack of a reliable 
+power grid complicates recharging 
+cell phone batteries.
+» A low cost strategy is to encourage 
+an entrepreneurial market to 
+develop which sells energy from 
+small, low cost solar panels.
+» We do not know the demand curve, 
+and we need to learn it as quickly 
+as possible.
+© 2018 W.B. Powell
+
+=== PAGE 7/743 ===
+Roomsage.com
+Robert Wojciechowski ‘98
+© 2018 W.B. Powell
+
+=== PAGE 8/743 ===
+Revenue management
+Earning vs. learning
+» You want to maximize 
+revenues, but you do not 
+know how demand 
+responds to price.
+You earn the most with 
+prices near the middle, but 
+you do not learn anything.
+You learn the most by sampling 
+endpoints, but then you do not 
+earn anything.
+
+=== PAGE 9/743 ===
+Health applications
+Health sciences
+» Sequential design of 
+experiments for drug discovery
+» Drug delivery – Optimizing the 
+design of protective 
+membranes to control drug 
+release
+» Medical decision making –
+Optimal learning for medical 
+treatments.
+© 2018 W.B. Powell
+
+=== PAGE 10/743 ===
+Drug discovery
+Optimizing the configuration of molecules
+Design of effective policies can 
+accelerate the search process for 
+new drugs.
+© 2018 W.B. Powell
+
+=== PAGE 11/743 ===
+Can we efficiently learn the accessible regions of an 
+RNA molecule?
+Accessibility of an RNA molecule
+• The accessibility of a region of 
+an RNA molecule mediates 
+interaction with other molecules.
+• Depends on how you define 
+interactions, resulting in several 
+methods for accessing 
+accessibility.
+• Mechanical
+• Energetic
+Mechanically 
+accessible 
+regionWell-
+protected 
+region = 
+inaccessible
+Image courtesy Adams et al., RNA (2004) 
+A-C-C-G-U-A-C-U-G
+Contreras Group, UT Austin© 2018 W.B. Powell
+
+=== PAGE 12/743 ===
+Binding Probe/Reporter Complex
+New Methodology: attempt to bind probe/reporter complex with 
+fluorescent marker. If bound, we observe strong fluorescence 
+signal. 
+Probe/Reporter 
+complex
+If probe can bind, 
+we get fluorescence 
+signal, indicating 
+accessibility.
+If a probe cannot 
+bind, then we get no 
+fluorescence signal, 
+indicating 
+inaccessibility.
+Image courtesy Adams et al., RNA (2004) 
+Contreras Group, UT Austin© 2018 W.B. Powell
+
+=== PAGE 13/743 ===
+Contreras Group, UT Austin
+Use KG scores as a 
+guideline to picking 
+the next experiment.
+The primer for this  
+highest scoring probe 
+need to be ordered
+But we have this 
+primer in stock, and 
+it has a reasonably 
+large KG value.
+Knowledge Gradient scores
+© 2018 W.B. Powell
+
+=== PAGE 14/743 ===
+© 2018 W.B. Powell Slide 14
+
+=== PAGE 15/743 ===
+Energy arbitrage
+Battery arbitrage – When to charge, when to 
+discharge, given volatile LMPs
+© 2018 W.B. Powell
+
+=== PAGE 16/743 ===
+0.00
+20.00
+40.00
+60.00
+80.00
+100.00
+120.00
+140.00
+1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55 57 59 61 63 65 67 69 71
+Grid operators require that batteries bid charge and 
+discharge prices, an hour in advance.
+We have to search for the best values for the policy 
+parameters 
+Discharge
+
+Charge
+
+Charge Dischargeand .
+
+Policy function approximations
+© 2018 W.B. Powell
+
+=== PAGE 17/743 ===
+Energy storage
+How much energy to store in a battery to handle the 
+volatility of wind and spot prices to meet demands?
+© 2018 W.B. Powell
+
+=== PAGE 18/743 ===
+Energy usage management
+Chilled water management at Princeton University
+» Major issue is how much to store in chilled water tank
+© 2016 W.B. Powell
+
+=== PAGE 19/743 ===
+Energy usage management
+Real time spot prices
+© 2016 W.B. Powell
+Green line is real-time (5 minute) electricity spot prices
+
+=== PAGE 20/743 ===
+Planning cash reserves
+How much money should we hold in cash given variable 
+market returns and interest rates to meet the needs of a 
+business?
+Bonds
+Stock prices
+© 2018 W.B. Powell
+
+=== PAGE 21/743 ===
+Amazon distribution 
+network
+» Small number of DC’s
+» Uses UPS, FedEx, for 
+final distribution
+© 2016 W.B. Powell
+ Walmart distribution 
+network
+» Extensive retail network
+» Limited need for 
+distribution centers
+» Increasing role of internet 
+sales
+
+=== PAGE 22/743 ===
+Amazon
+First supply chain logistics 
+conference in 2015
+Still running off of 
+spreadsheets developed by 
+Jeff Bezos
+Numerous instances where 
+uncertainty is an important 
+element.
+Exclusively using 
+deterministic optimization 
+tools at that time.
+© 2016 W.B. Powell
+
+=== PAGE 23/743 ===
+Supply chain management
+Amazon-UPS meltdown, Christmas, 2013
+» Amazon promised 2-day service (based on UPS service 
+guarantees). UPS was overwhelmed.
+© 2016 W.B. Powell
+
+=== PAGE 24/743 ===
+© 2016 W.B. Powell
+
+=== PAGE 25/743 ===
+Global logistics
+Apple, Inc.
+© 2016 W.B. Powell
+
+=== PAGE 26/743 ===
+Fleet management
+Fleet management problem
+» Optimize the assignment of drivers to loads over time.
+» Tremendous uncertainty in loads being called in
+© 2018 W.B. Powell
+
+=== PAGE 27/743 ===
+Real-time logistics
+Uber
+» Provides real-time, on-demand 
+transportation.
+» Drivers are encouraged to enter or leave 
+the system using pricing signals and 
+informational guidance.
+Decisions:
+» How to price to get the right balance of 
+drivers relative to customers.
+» Assigning and routing drivers to 
+manage Uber-created congestion.
+» Real-time management of drivers.
+» Pricing (trips, new services, …)
+» Policies (rules for managing drivers, 
+customers, …)
+© 2018 W.B. Powell
+
+=== PAGE 28/743 ===
+Effect of Current Decision on the Future
+Closest car…. but it 
+moves car away from 
+busy downtown area
+and strands other car in 
+low density area. 
+Assigning car in less 
+dense area allows closer 
+car to handle potential 
+demands in more dense 
+areas.
+© 2018 W.B. Powell
+
+=== PAGE 29/743 ===
+Cost function approximations
+RidersCars
+© 2018 W.B. Powell
+
+=== PAGE 30/743 ===
+Optimizing over time
+t t+1 t+2
+© 2018 W.B. Powell
+
+=== PAGE 31/743 ===
+Optimizing over time
+t t+1 t+2
+© 2018 W.B. Powell
+
+=== PAGE 32/743 ===
+Optimizing over time
+t t+1 t+2
+The assignment of cars to riders evolves over time, with new riders 
+arriving, along with updates of cars available.
+© 2018 W.B. Powell
+
+=== PAGE 33/743 ===
+Matching buyers with sellers
+Now we have a logistic curve for 
+each origin-destination pair (i,j)
+Number of offers for each (i,j) pair 
+is relatively small.
+Need to generalize the learning 
+across hundreds to thousands of 
+markets.
+0
+0(, |)
+1
+ 
+ 
+
+
+ 
+a
+ij ij ij
+a
+ij ij ij
+pa
+Y
+pa
+ePpa
+e
+Buyer Seller
+Offered price
+
+=== PAGE 34/743 ===
+An energy generation portfolio 
+© 2018 W.B. Powell Slide 34
+
+=== PAGE 35/743 ===
+The PJM planning process
+Day-ahead planning (slow – predominantly steam)
+Intermediate-term planning (fast – gas turbines)
+Real-time planning (economic dispatch)
+
+=== PAGE 36/743 ===
+The PJM planning process
+The day-ahead unit commitment problem
+Midnight
+Noon
+Midnight Midnight Midnight
+Noon Noon Noon
+
+=== PAGE 37/743 ===
+The PJM planning process
+Intermediate-term unit commitment problem
+1:15 pm 1:45 pm
+1:30
+2:15 pm
+1:00 pm 2:00 pm 3:00 pm
+2:30 pm
+
+=== PAGE 38/743 ===
+The PJM planning process
+Intermediate-term unit commitment problem
+1:15 pm 1:45 pm
+1:30
+2:15 pm
+1:00 pm 2:00 pm 3:00 pm
+2:30 pm
+
+=== PAGE 39/743 ===
+The PJM planning process
+Intermediate-term unit commitment problem
+Turbine 3
+Turbine 2
+3
+2
+
+Turbine 1
+1
+Notification time
+1:15 pm
+1:30
+2:00 pm 3:00 pm
+
+Ramping, but 
+no on/off 
+decisions.
+
+Commitment
+decisions
+
+=== PAGE 40/743 ===
+Electricity
+© 2016 W.B. Powell
+The PJM power grid
+
+=== PAGE 41/743 ===
+Emergency storm response
+Hurricane Sandy
+» Once in 100 years?
+» Rare convergence of events
+» But, meteorologists did an 
+amazing job of forecasting 
+the storm.
+ The power grid
+» Loss of power creates 
+cascading failures (lack of 
+fuel, inability to pump water)
+» How to plan?
+» How to react?
+© 2016 W.B. Powell
+
+=== PAGE 42/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 43/743 ===
+Known customers in outage
+
+
+
+Unknown outages
+Outage calls
+(known)
+Network outages
+(unknown)
+Storm 
+© 2018 W.B. Powell
+
+=== PAGE 44/743 ===
+Problem Description - Emergency Storm Response
+XX
+X
+X
+X
+cal
+l
+cal
+l
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+© 2018 W.B. Powell
+
+=== PAGE 45/743 ===
+XX
+X
+X
+X
+X
+callcall
+call
+call
+call
+call
+call
+0.26 0.38 0.78 0.6 0.6
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Emergency storm response
+
+=== PAGE 46/743 ===
+XX
+X
+X
+X
+X
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.032
+0.048
+0.05
+6 0.056
+0.08
+0.0604
+0.06040.0604 0.0604
+0.51 0.51
+0.51 0.51 0
+0.62 0.62
+00.990.08
+0.08
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Emergency storm response
+callcall
+call
+call
+call
+call
+call
+
+=== PAGE 47/743 ===
+XX
+X
+X
+X
+X
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+00.0
+Emergency storm response
+callcall
+call
+call
+call
+call
+call
+
+=== PAGE 48/743 ===
+Modeling
+“To do good modeling, all you have to do is listen.”
+© 2018 W.B. Powell
+Click here for decisions.
+
+=== PAGE 49/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 50/743 ===
+Modeling frameworks
+© 2018 W.B. Powell Slide 50
+
+=== PAGE 51/743 ===
+Modeling stochastic, dynamic problems
+Before we can solve complex problems, we have 
+to know how to think about them.
+The biggest challenge when making decisions 
+under uncertainty is modeling.  
+Min E {cx}
+Ax = b
+x > 0
+Mathematician
+Software
+Organize class
+libraries, and set up
+communications and 
+databases
+© 2018 W.B. Powell
+
+=== PAGE 52/743 ===
+Stochastic 
+programming
+Markov 
+decision 
+processes
+Reinforcement 
+learning
+Optimal 
+control
+Model 
+predictive 
+control
+Robust 
+optimization
+Approximate 
+dynamic 
+programming
+Online 
+computation
+Simulation 
+optimization
+Stochastic 
+search
+Decision
+analysis
+Stochastic 
+control
+Simulation 
+optimization
+Dynamic
+Programming
+and
+control
+Optimal 
+learning
+Bandit
+problems
+© 2018 W.B. Powell Slide 52
+
+=== PAGE 53/743 ===
+Stochastic 
+programming
+Markov 
+decision 
+processes
+Reinforcement 
+learning
+Optimal 
+control
+Model 
+predictive 
+control
+Robust 
+optimization
+Approximate 
+dynamic 
+programming
+Online 
+computation
+Simulation 
+optimization
+Stochastic 
+search
+Decision
+analysis
+Stochastic 
+control
+Simulation 
+optimization
+Dynamic
+Programming
+and
+control
+Optimal 
+learning
+Bandit
+problems
+© 2018 W.B. Powell Slide 53
+
+=== PAGE 54/743 ===
+Canonical modeling frameworks
+» Statistics
+• Nonlinear model: ݕൌ݂ሺݔ|ߠሻ
+• Linear model: ݕൌߠ଴ ൅ߠଵ߶ଵ ݔ൅ߠଶ߶ଶ ݔ൅⋯
+» Linear programming
+•min
+௫
+ݔܿ
+Subject to ݔܣ ൌ ݔ,ܾ ൒ 0.
+» Markov chains
+•ܲሺܵ௡ାଵ ൌݏᇱ|ܵ௡ ൌݏሻ
+» Sequential decision problems lack a standard canonical 
+framework.
+© 2018 W.B. Powell
+
+=== PAGE 55/743 ===
+Modeling dynamic systems
+Almost all sequential decision problems can be 
+modeled using five core components:
+» State variables
+• What is in the state variable?  What do we need to know at 
+time t?
+» Decision variables
+• What are our decisions?
+» Exogenous information
+• What do we learn for the first time between t and t+1?
+» Transition function
+• How does the problem evolve from t to t+1.
+» Objective function
+• What are we minimizing and how?
+© 2018 W.B. Powell
+
+=== PAGE 56/743 ===
+Board setup:
+» List all five elements across upper two boards
+» Then work through each element providing notation 
+and description.
+» Erase and do uncertainty modeling on left, then design 
+policies on the right.  
+» For asset selling, start over with all five elements, and 
+move organically through the problem.  
+© 2018 W.B. Powell
+
+=== PAGE 57/743 ===
+Modeling dynamic problems
+The state variable:
+
+Controls community
+        "Information state"
+Operations research/MDP/Computer science
+        , , System state, where:
+             Resource state (physical state)
+                     Loca
+t
+tttt
+t
+x
+SRIB
+R
+
+
+
+tion/status of truck/train/plane
+                     Energy in storage
+             Information state
+                    Prices
+                    Weather
+            Belief state ("state of knowl
+t
+t
+I
+B
+
+ edge")
+                    Belief about traffic delays
+                    Belief about the status of equipment
+
+
+
+
+
+
+
+
+
+© 2018 W.B. Powell Slide 57
+
+=== PAGE 58/743 ===
+Modeling
+© 2018 W.B. Powell
+
+=== PAGE 59/743 ===
+State variables (cont’d)
+© 2018 W.B. Powell
+
+=== PAGE 60/743 ===
+State variables (cont’d)
+© 2018 W.B. Powell
+
+=== PAGE 61/743 ===
+Modeling dynamic problems
+Decisions:
+Markov decision processes/Computer science
+     Discrete action
+Control theory
+     Low-dimensional continuous vector
+Operations research
+     Usually a discrete or continuous but high-dimensional
+t
+t
+t
+a
+u
+x
+
+
+
+             vector of decisions.
+
+
+
+
+
+
+
+
+
+At this point, we do not specify  to make a decision.
+Instead, we define the function ( ) (or ( ) or ( )),  
+where  specifies the type of policy. " " carries information
+about the type of functi
+how
+Xs As Us
+
+
+.on , and any tunable parameters ff
+
+© 2018 W.B. Powell Slide 61
+
+=== PAGE 62/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 63/743 ===
+The decision variables
+Styles of decisions
+»Binary
+» Finite
+» Continuous scalar
+» Continuous vector
+» Discrete vector
+» Categorical
+0,1xX
+1, 2,...,x XM
+ ,x Xab
+1( ,..., ),    Kkxx x x
+1( ,..., ),    Kkxx x x
+1( ,..., ),     is a category (e.g. red/green/blue)Iixa a a
+© 2018 W.B. Powell
+
+=== PAGE 64/743 ===
+Modeling dynamic problems
+Exogenous information:
+
+
+
+
+
+
+
+
+
+
+New information that first became known at time 
+ˆˆ ˆˆ     = , , ,
+ˆ    Equipment failures, delays, new arrivals
+            New drivers being hired to the network
+ˆ    New customer demands
+t
+tttt
+t
+t
+Wt
+RDpE
+R
+D
+
+
+
+ˆ    Changes in prices
+ˆ     Information about the environment (temperature, ...) 
+t
+t
+p
+E
+
+
+Note: Any variable indexed by t is known at time t. This convention, 
+which is not standard in control theory, dramatically simplifies the 
+modeling of information.
+
+12Below, we let  represent a sequence of actual observations , ,....  
+ refers to a sample realization of the random variable .t t
+WW
+WW
+
+
+© 2018 W.B. Powell Slide 64
+
+=== PAGE 65/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 66/743 ===
+Modeling dynamic problems
+The transition function
+
+
+
+
+
+
+
+
+
+11
+11
+11
+11
+(,  ,  )
+ˆ             Inventories
+ˆ                     Spot prices
+ˆ                 Market demands
+M
+tttt
+tttt
+tt t
+tt t
+SSSxW
+RRxR
+pp p
+DD D
+
+
+
+
+
+
+
+
+Also known as the:
+“System model”
+“State transition model”
+“Plant model”
+“Plant equation”
+“State equation”
+“Transfer function”
+“Transformation function”
+“Law of motion”
+“Model”
+“transition function”
+For many applications, these equations are unknown. This 
+is known as “model-free” dynamic programming. © 2018 W.B. Powell Slide 66
+
+=== PAGE 67/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 68/743 ===
+Modeling stochastic, dynamic problems
+Objective functions
+» Performance metrics:
+• Rewards, profits, revenues, costs, contributions, rewards
+(business)
+• Gains, losses (engineering)
+• Strength, conductivity, diffusivity (materials science)
+• Tolerance, toxicity, effectiveness (health)
+• Stability, reliability (engineering)
+• Risk, volatility (finance)
+• Utility (economics)
+• Errors (machine learning)
+• Time (to complete a task)
+© 2018 W.B. Powell
+
+=== PAGE 69/743 ===
+Modeling stochastic, dynamic problems
+Objective functions
+» Uncertainty metrics:
+• Expectations
+• Risk measures
+–Variance
+– Quantiles
+– Expected semi-deviations
+– Var, CVaR, …
+• Robust (worst-case)
+max ( , )x QFxW
+
+max min ( , )xwQFxw
+
+© 2018 W.B. Powell
+
+=== PAGE 70/743 ===
+Objective functions
+» Cumulative reward (“online learning”)
+• Policies have to work well over time.
+» Final reward (“offline learning”)
+• We only care about how well the final decision ݔగ,ே works.
+»Risk
+10
+0
+max , ( ), |
+T
+tt t t t
+t
+CSX SW S
+
+ 
+
+  
+Modeling stochastic, dynamic problems
+ 
+,
+0
+ˆmax ( , )|NF xWS
+ 
+000 111 0max ( , ( )), ( , ( )),..., ( , ( )) |TTTCS X S CS X S CS X S S
+ 
+
+
+
+=== PAGE 71/743 ===
+The modeling process:
+» The narrative
+• This is a plain English description of the problem.  This should 
+be fairly short, but should give the audience a sense of the 
+problem.
+» The model
+• This consists of the five elements:
+» The modeling process
+• Filling in the elements of the model is not linear.  State 
+variables are built up as part of the process. 
+States           Decisions          Exogenous             Transition            Objective  
+information              function              function
+© 2018 W.B. Powell
+
+=== PAGE 72/743 ===
+The modeling process
+Modeling real applications
+» I conduct a conversation with a domain expert to fill in 
+the elements of a problem:
+State
+variables
+Decision
+variables
+New
+information
+Transition
+function
+Objective
+function
+What we need to know
+(and only what we need)
+What we control
+What we didn’t know
+when we made our decision
+How the state variables evolve
+Performance metrics
+
+=== PAGE 73/743 ===
+Modeling 
+Deterministic 
+» Objective function
+» Decision variables:
+» Constraints: 
+• at time t
+• Transition function
+Stochastic
+» Objective function
+» Policy
+» Constraints at time t
+» Transition function
+» Exogenous information
+10
+0
+max , ( ), |
+
+ 
+
+   T tt t t t t ECSXSWS 0 ,..., 0 min T T ttxxt cx  
+()ttt txXS
+
+11ttttR bBx  11,,M ttttSSSxW
+012( , , ,..., )TSWW W
+0
+tt t
+t
+A xR
+x
+
+ t
+
+
+
+
+0 ,..., Tx x :XS
+  
+
+=== PAGE 74/743 ===
+An asset selling problem
+© 2018 W.B. Powell Slide 74
+
+=== PAGE 75/743 ===
+The narrative
+© 2018 W.B. Powell
+
+=== PAGE 76/743 ===
+State variables
+» Highlight:
+• Physical state ܴ௧
+• Information state ݌௧
+© 2018 W.B. Powell
+
+=== PAGE 77/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 78/743 ===
+Exogenous information
+» We could drill into the probability model, but we are 
+going to put “uncertainty modeling” after the basic 
+model. 
+© 2018 W.B. Powell
+
+=== PAGE 79/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 80/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 81/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 82/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 83/743 ===
+Modeling uncertainty
+© 2018 W.B. Powell Slide 83
+
+=== PAGE 84/743 ===
+© 2018 W.B. Powell
+Exogenous information
+Guessing what is happening in the real world 
+» Is the stock market going (further) down?
+» What do you think?
+
+=== PAGE 85/743 ===
+© 2018 W.B. Powell
+Exogenous information
+Guessing what is happening in the real world 
+» What about the price of the barrel of crude oil?
+
+=== PAGE 86/743 ===
+Exogenous information
+» We could drill into the probability model, but we are 
+going to put “uncertainty modeling” after the basic 
+model. 
+© 2018 W.B. Powell
+
+=== PAGE 87/743 ===
+© 2018 W.B. Powell
+Exogenous information
+We need a system for indexing time.  In particular, it is 
+important to know the mapping between discrete and 
+continuous time.
+1t  2t  3t  4t 
+0t  1t  2t  3t  4t 
+1ˆp 2ˆp 3ˆp 4ˆp
+00,Sx 11,Sx 22,Sx 33,Sx 44,Sx
+Continuous
+time
+Discrete
+time
+It is useful to think of information as arriving continuously over time. 
+Functions (states, decisions) are measured at a point in time.
+At time t, anything  t’ <= t  is known, anything  t’ > t  is unknown.
+
+=== PAGE 88/743 ===
+Exogenous information
+12
+All the information arriving would then be:
+         , ,..., ,...
+ is not a random variable (although some people treat it as one).  We sometimes
+need a random variable which is a function provid
+t
+t
+ 
+
+
+ing the information that 
+arrive during time period .  If we do not have a specific variable such as a 
+price, quantity or demand, we can use the generic notation:
+ The information arriving in tt
+might
+t
+W 
+t
+ime .
+We use  because it "looks like" .  We can also write:
+ ()
+tt
+t
+t
+W
+W
+
+
+
+=== PAGE 89/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 90/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 91/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 92/743 ===
+The probability model
+© 2018 W.B. Powell
+
+=== PAGE 93/743 ===
+Discuss:
+» How to simulate a normally distributed random variable
+» Simulating other distributions
+© 2018 W.B. Powell
+
+=== PAGE 94/743 ===
+Evaluating policies
+© 2018 W.B. Powell Slide 94
+
+=== PAGE 95/743 ===
+Modeling simulations
+» Introduce notation
+» Concept of a sample path
+• Purely exogenous information
+ܹଵ ܹ,߱ଶ ܹ,…,்߱ሺ߱ሻ
+• Full process with states, actions and new information.
+ܵ଴,ݔ଴,ܹଵ,ܵଵ,ݔଵ,ܹଶ,ܵଶ,…,ܵ௧,ݔ௧,ܹ௧ାଵ,…
+where ݔ௧ ൌܺగ ܵ௧
+We can also write with iteration ݊:
+ܵ଴,ݔ଴,ܹଵ,ܹଵ,ݔଵ,ܹଶ,ܵଶ,…,ܵ௡,ݔ௡,ܹ௡ାଵ,…
+© 2018 W.B. Powell
+
+=== PAGE 96/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 97/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 98/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 99/743 ===
+Designing policies
+© 2018 W.B. Powell Slide 99
+
+=== PAGE 100/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 101/743 ===
+Discuss:
+» Tuning parameters of a policy is actually its own 
+sequential decision problem.  
+» For now, let’s just do an ad-hoc search.  As the course 
+unfolds, we will be able to do a better job of this.
+© 2018 W.B. Powell
+
+=== PAGE 102/743 ===
+The objective function
+Search for the best value of beta (click here for spreadsheet)
+© 2018 W.B. Powell
+Alpha Beta
+0.1 0.60 RXC sum= 5.462638
+Price Smoothed
+1 8.23 8.23 1 0 0
+2 7.57 8.163733 1 0 0
+3 6.74 8.021005 1 0 0
+4 6.22 7.840923 1 0 0
+5 5.88 7.645048 1 0 0
+6 5.87 7.467439 1 0 0
+7 5.29 7.249638 1 0 0
+8 4.57 6.98159 1 0 0
+9 4.15 6.698608 1 0 0
+10 3.62 6.390541 1 0 0
+11 4.04 6.155371 1 0 0
+12 3.09 5.848898 1 0 0
+13 2.88 5.551598 1 0 0
+14 1.97 5.19386 1 0 0
+15 2.95 4.969746 1 0 0
+16 3.39 4.812055 1 0 0
+17 4.35 4.765712 1 0 0
+18 4.00 4.6895 1 0 0
+19 4.96 4.716665 1 0 0
+20 5.06 4.751376 1 0 0
+21 4.52 4.72774 1 0 0
+22 5.46 4.801229 1 1 5.462638
+23 4.66 4.787369 0 0 0
+24 4.34 4.74304 0 0 0
+25 4.16 4.684932 0 0 0
+26 4.41 4.65746 0 0 0
+27 3.79 4.571039 0 0 0
+28 3.50 4.463759 0 0 0
+29 4.13 4.430225 0 0 0
+30 3.91 4.378293 0 0 0
+0.00
+1.00
+2.00
+3.00
+4.00
+5.00
+6.00
+7.00
+8.00
+9.00
+1 7 13 19 25 31 37 43 49 55 61 67 73 7
+
+=== PAGE 103/743 ===
+Asset selling exercise
+» Click on image for spreadsheet
+© 2018 W.B. Powell
+
+=== PAGE 104/743 ===
+© 2018 W.B. Powell
+The objective function
+Simulated price process
+0.00
+1.00
+2.00
+3.00
+4.00
+5.00
+6.00
+7.00
+8.00
+9.00
+1 6 11 16 21 26 31 36 41 46 51 56 61 66 71 76 81 86 91 96
+
+=== PAGE 105/743 ===
+Extensions
+© 2018 W.B. Powell Slide 105
+
+=== PAGE 106/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 107/743 ===
+Basket of assets
+» Imagine that we sell based on an index that reflects a 
+basket of assets, each of which are evolving on their 
+own.
+» Now the price ௧ becomes a vector ௧ ௧௜
+© 2018 W.B. Powell
+
+=== PAGE 108/743 ===
+Week 1 - Monday
+Adaptive market planning
+© 2018 W.B. Powell Slide 108
+
+=== PAGE 109/743 ===
+Narrative
+© 2018 W.B. Powell Slide 109
+
+=== PAGE 110/743 ===
+Narrative
+© 2018 W.B. Powell
+
+=== PAGE 111/743 ===
+Narrative
+© 2018 W.B. Powell
+
+=== PAGE 112/743 ===
+Narrative
+© 2018 W.B. Powell
+
+=== PAGE 113/743 ===
+Narrative
+Notes:
+» With enough handwaving, we can boil any stochastic 
+optimization problem down to
+ॱܨܹ,ݔ 
+» The newsvendor problem with the distribution of W is 
+known is an instance of a stochastic optimization 
+problem that we can solve exactly when we can 
+compute the expectation.
+» In this problem, we are going to assume the distribution 
+of W is unknown, but we can adaptively set ௡ and 
+then observe ௡ାଵ
+© 2018 W.B. Powell
+
+=== PAGE 114/743 ===
+Stochastic gradient algorithms
+© 2018 W.B. Powell Slide 114
+
+=== PAGE 115/743 ===
+Adaptive market planning
+Gradient-based stochastic search
+» Powerful algorithm, but it an important class of 
+sequential decision problem
+© 2018 W.B. Powell
+
+=== PAGE 116/743 ===
+Adaptive market planning
+Stepsize rules
+» Harmonic stepsize formula (deterministic
+» Kesten’s rule (stochastic)
+» Discuss:
+• Scaling
+• Handling bias (learning) vs. noise (smoothing)
+© 2018 W.B. Powell
+
+=== PAGE 117/743 ===
+Adaptive market planning
+Harmonic stepsize rules
+© 2018 W.B. Powell
+
+=== PAGE 118/743 ===
+Basic model
+Kesten’s stepsize rule
+© 2018 W.B. Powell Slide 118
+
+=== PAGE 119/743 ===
+Basic model
+© 2018 W.B. Powell
+
+=== PAGE 120/743 ===
+Basic model
+© 2018 W.B. Powell
+
+=== PAGE 121/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 122/743 ===
+Derivative-based stochastic search
+Mapping to ଵ ଶ
+nx
+11(, )nn nn nxyx FxW
+
+126xx 
+1 1
+1
+nnxx
+  
+© 2018 W.B. Powell
+
+=== PAGE 123/743 ===
+Derivative-based stochastic search
+Mapping to box constraints
+1
+nx
+11
+11 1(, )nn nn nxyx FxW
+
+© 2018 W.B. Powell
+11
+22 2(, )nn nn nxyx FxW
+
+1
+1
+nx 
+1
+2
+nx 
+2
+nx
+
+=== PAGE 124/743 ===
+Basic model
+Objective function
+© 2018 W.B. Powell
+
+=== PAGE 125/743 ===
+Basic model
+© 2018 W.B. Powell
+
+=== PAGE 126/743 ===
+Uncertainty modeling
+© 2018 W.B. Powell Slide 126
+
+=== PAGE 127/743 ===
+Modeling uncertainty
+Observations of ௧ (or ௡ might come from
+» Probability distributions.
+• This requires that we develop a mathematical model of the 
+distribution of W.  We will return to this topic later.
+» Field observations
+• We may have a dataset of observations from some exogenous 
+source.
+• We can run our algorithms on these observations without ever 
+developing a mathematical model.
+• This process is known as data driven.
+© 2018 W.B. Powell
+
+=== PAGE 128/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 129/743 ===
+Designing policies
+© 2018 W.B. Powell Slide 129
+
+=== PAGE 130/743 ===
+Policies
+Stepsize policies
+» Harmonic (deterministic)
+© 2018 W.B. Powell
+
+=== PAGE 131/743 ===
+Policies
+Stepsize policies
+» Kesten (stochastic
+© 2018 W.B. Powell
+
+=== PAGE 132/743 ===
+Policies
+Stepsize policies
+» AdaGrad (stochastic)
+» Discuss variable scaling
+© 2018 W.B. Powell
+
+=== PAGE 133/743 ===
+Policy evaluation
+© 2018 W.B. Powell Slide 133
+
+=== PAGE 134/743 ===
+Policies
+Simulating a policy
+» Walk through steps of a simulation
+» Represent a sample path of realizations as 
+© 2018 W.B. Powell
+
+=== PAGE 135/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 136/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 137/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 138/743 ===
+Extensions
+© 2018 W.B. Powell Slide 138
+
+=== PAGE 139/743 ===
+Extensions
+© 2018 W.B. Powell
+
+=== PAGE 140/743 ===
+Extensions
+© 2018 W.B. Powell
+
+=== PAGE 141/743 ===
+Extensions
+© 2018 W.B. Powell
+
+=== PAGE 142/743 ===
+Extensions
+© 2018 W.B. Powell
+
+=== PAGE 143/743 ===
+Week 1 - Wednesday
+Statistical modeling
+© 2018 W.B. Powell Slide 143
+
+=== PAGE 144/743 ===
+Three core approximation architectures
+» Lookup tables
+» Parametric models
+• Linear in the parameters
+• Nonlinear (in the parameters)
+» Nonparametric
+© 2018 W.B. Powell
+
+=== PAGE 145/743 ===
+Approximating strategies
+Lookup tables
+» Independent beliefs
+» Correlated beliefs
+• A few dozen observations can 
+teach us about thousands of 
+points.
+» Hierarchical models
+• Create beliefs at different levels of 
+aggregation and then use weighted 
+combinations
+ 1( , )   ,...,n xMFxW x x x
+ 
+© 2018 W.B. Powell
+
+=== PAGE 146/743 ===
+Approximating strategies
+Parametric models
+» Linear models
+• Might include sparse-additive, 
+where many parameters are zero.
+» Nonlinear models
+• (Shallow) Neural networks, …
+|()ff
+fF
+Fx x
+
+
+ 
+
+011
+011
+()...
+()...| 1
+x
+x
+eFx e
+
+
+
+  
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 147/743 ===
+Approximating strategies
+Nonparametric models
+» Kernel regression
+• Weighted average of neighboring 
+points
+• Limited to low dimensional 
+problems
+» Locally linear methods
+• Dirichlet process mixtures
+• Radial basis functions
+» Splines
+» Support vector machines
+» Deep neural networks
+ tS tx
+© 2018 W.B. Powell
+
+=== PAGE 148/743 ===
+Lookup tables
+Frequentist
+Bayesian – Independent
+Bayesian - correlated
+© 2018 W.B. Powell Slide 148
+
+=== PAGE 149/743 ===
+Lookup tables
+Frequentist updating - Batch
+© 2018 W.B. Powell
+
+=== PAGE 150/743 ===
+Lookup tables
+Frequentist updating - Recursive
+© 2018 W.B. Powell
+
+=== PAGE 151/743 ===
+Lookup tables
+Bayesian – independent beliefs
+» Discuss Bayesian setting
+ ,  is called a "sufficient statistic" - same
+as a state variable.
+nn
+
+© 2018 W.B. Powell
+
+=== PAGE 152/743 ===
+Lookup tables
+Bayesian – independent beliefs
+© 2018 W.B. Powell
+
+=== PAGE 153/743 ===
+Lookup tables
+Bayesian updating – correlated beliefs
+© 2018 W.B. Powell
+
+=== PAGE 154/743 ===
+Lookup tables
+Bayesian updating – correlated beliefs
+© 2018 W.B. Powell
+
+=== PAGE 155/743 ===
+Lookup tables
+Bayesian updating – correlated beliefs
+© 2018 W.B. Powell
+
+=== PAGE 156/743 ===
+Lookup tables
+Bayesian updating – correlated beliefs
+© 2018 W.B. Powell
+
+=== PAGE 157/743 ===
+Lookup tables
+Bayesian updating – correlated beliefs
+© 2018 W.B. Powell
+
+=== PAGE 158/743 ===
+Correlated beliefs
+© 2018 W.B. Powell
+
+=== PAGE 159/743 ===
+159
+ After four measurements:
+» Whenever we measure at a point, the value of another measurement at the 
+same point goes down.  The knowledge gradient guides us to measuring 
+areas of high uncertainty.
+Correlated beliefs
+Measurement
+Value of another measurement 
+at same location.
+Estimated concentration Knowledge gradient
+New optimum
+© 2018 W.B. Powell
+
+=== PAGE 160/743 ===
+160
+Correlated beliefs
+ After five measurements:
+Estimated concentration Knowledge gradient
+© 2018 W.B. Powell
+
+=== PAGE 161/743 ===
+Linear models
+© 2018 W.B. Powell Slide 161
+
+=== PAGE 162/743 ===
+Linear models
+Examples:
+» Independent variables, covariates, basis functions
+© 2018 W.B. Powell
+
+=== PAGE 163/743 ===
+Linear models
+© 2018 W.B. Powell
+
+=== PAGE 164/743 ===
+Linear models
+© 2018 W.B. Powell
+
+=== PAGE 165/743 ===
+Linear models
+Recursive least squares-Stationary data
+© 2018 W.B. Powell
+
+=== PAGE 166/743 ===
+Nonlinear models
+Sampled nonlinear models
+© 2018 W.B. Powell Slide 166
+
+=== PAGE 167/743 ===
+Nonlinear models
+» This means “nonlinear in the parameters”
+» Examples:
+• Logistic regression
+• Parametric rules (energy storage)
+12
+12
+()
+0 ()(| ) 1
+ii
+i
+x
+ii x
+eRx e
+
+
+
+ 
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 168/743 ===
+Fitting a nonlinear model.
+» Solving the fitting problem of a linear model is easy
+» Solving nonlinear problems is much harder (see next slide).
+© 2018 W.B. Powell
+
+=== PAGE 169/743 ===
+Maximum likelihood estimation for nonlinear problems
+© 2018 W.B. Powell
+
+=== PAGE 170/743 ===
+Fitting a nonlinear model using sampled beliefs:
+» Assume our nonlinear model is a logistic function:
+» We charge a price ௡ and then observe the customer 
+response of ௡ାଵ (decline or accept the price).
+» For this course, we are going to handle nonlinear problems 
+using the technique of a sampled belief model.
+•Let ݂ሺݔ|ߠሻ be our nonlinear function, and assume that ߠ∈
+ሼߠଵ,ߠଶ,…,ߠ௄ሽ.
+•Let ݌௞ ௡ ൌܾ݋ݎܲሾߠൌߠ௞ሽ after ݊ iterations (or, given the history ܪ௡).
+• Assume we observe the customer accepting our price, so ܹ௡ାଵ ൌ1.
+12
+12
+()
+()( | ) Prob[Accept price ]1
+x
+W
+x
+ef xxe
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 171/743 ===
+Fitting a nonlinear model using sampled beliefs:
+» Update probabilities using Bayes theorem: 
+» It is often the case that the denominator of Bayes theorem can be 
+hard to compute.  By using our sampled belief model, it is 
+relatively easy.
+11
+1
+1
+1
+1
+11
+1
+Prob[ = | 1, ]
+Prob[ 1| ,]Prob[=| ]
+Prob[ 1| ]
+Prob[ 1| ]
+Prob[ 1| ]
+Prob[ 1| ] Prob[ 1| ]
+nnn
+kk
+nnn
+kk
+nn
+nn
+kk
+nn
+K
+nn n n
+kk
+k
+pWH
+WHH
+WH
+Wp
+WH
+WH W p
+
+ 
+
+
+
+
+
+
+
+
+
+ 
+ 
+
+© 2018 W.B. Powell
+
+=== PAGE 172/743 ===
+Learning with a sampled belief model
+A sampled belief model
+1
+
+2
+
+3
+
+4
+
+Concentration/temperature
+Response        
+12
+12
+()
+0 ()(| ) 1
+ii
+i
+x
+ii x
+eRx e
+
+
+
+ 
+012,,iiii
+
+
+Thickness proportional to n kp
+© 2018 W.B. Powell
+
+=== PAGE 173/743 ===
+Learning with a sampled belief model
+Possible experimental outcomes
+nx x
+1
+
+2
+
+3
+
+4
+
+
+
+
+Possible
+responses
+Concentration/temperature
+Response        
+Thickness proportional to n kp
+© 2018 W.B. Powell
+
+=== PAGE 174/743 ===
+Learning with a sampled belief model
+Running an experiment – here we see the actual 
+realization
+1
+
+2
+
+3
+
+4
+
+Actual response
+Concentration/temperature
+Response        
+nx x
+Thickness proportional to n kp
+© 2018 W.B. Powell
+
+=== PAGE 175/743 ===
+Learning with a sampled belief model
+Updated posterior reflects proximity to each curve
+nnx p
+1
+
+2
+
+3
+
+4
+
+Concentration/temperature
+Response        
+Thickness proportional to n kp
+© 2018 W.B. Powell
+
+=== PAGE 176/743 ===
+Hierarchical aggregation
+Defer to later
+© 2018 W.B. Powell Slide 176
+
+=== PAGE 177/743 ===
+Pre-decision state: we see the demands
+$300
+$150
+$350
+$450
+Approximate dynamic programming
+ˆ(,)tt
+TXSDt  
+© 2018 W.B. Powell
+
+=== PAGE 178/743 ===
+We use initial value function approximations…
+0 ()0VCO
+0 ()0VMN
+$300
+$150
+$350
+$450
+0 ()0VCA
+0 ()0VNY
+Approximate dynamic programming
+ˆ(,)tt
+TXSDt  
+© 2018 W.B. Powell
+
+=== PAGE 179/743 ===
+… and make our first choice:  
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Approximate dynamic programming
+1x
+()1 x t NYS t  
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 180/743 ===
+Update the value of being in Texas.
+1( ) 450VTX
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Approximate dynamic programming
+()1 x t NYS t  
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 181/743 ===
+Now move to the next state, sample new demands and make a new 
+decision
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+1( ) 450VTX
+Approximate dynamic programming
+11
+ˆ(,)1 tt
+NYSDt   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 182/743 ===
+Update value of being in NY
+0 ( ) 600VNY
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+1( ) 450VTX
+Approximate dynamic programming
+1 ()2 x t CAS t   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 183/743 ===
+Move to California.
+$150
+$400
+$200
+$350
+0 ()0VCA
+0 ()0VCO
+1( ) 450VTX
+Approximate dynamic programming
+0 ( ) 600VNY
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 184/743 ===
+Make decision to return to TX and update value of being in CA
+$150
+$400
+$200
+$350
+0 ()800VCA
+0 ()0VCO
+1( ) 450VTX
+0 ( ) 500VNY
+Approximate dynamic programming
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 185/743 ===
+Updating the value function:
+1
+2
+212
+Old value:
+     ( ) $450
+New estimate:
+ˆ      ( ) $800
+How do we merge old with new?
+ˆ      ( ) (1 ) ( ) ( ) ( )
+                   (0.90)$450+(0.10)$800
+                   $485
+VTX
+vTX
+VTX VTX vTX
+
+
+
+ 
+
+
+Approximate dynamic programming
+© 2018 W.B. Powell
+
+=== PAGE 186/743 ===
+An updated value of being in TX
+1( ) 485VTX
+0 ()0VCO
+0 ( ) 600VNY
+$275
+$800
+$385
+$125
+Approximate dynamic programming
+0 ()800VCA
+33
+ˆ(,)3 tt
+TXSDt   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 187/743 ===
+Resource attribute:
+"State" that the trucker is currently ina
+decision d
+da
+Approximate dynamic programming
+© 2018 W.B. Powell Slide 187
+
+=== PAGE 188/743 ===
+Approximate dynamic programming
+decision d’
+'da
+© 2018 W.B. Powell Slide 188
+
+=== PAGE 189/743 ===
+'()?dva
+'
+'()?dva
+Approximate dynamic programming
+© 2018 W.B. Powell Slide 189
+
+=== PAGE 190/743 ===
+1
+2
+n
+a
+a
+a
+
+
+
+
+
+
+
+1
+2
+n
+a
+a
+a
+ 
+ 
+ 
+ 
+ 
+ 
+
+1
+2
+n
+a
+a
+a
+
+
+
+
+
+
+
+1
+2
+n
+a
+a
+a
+ 
+ 
+ 
+ 
+ 
+ 
+
+Approximate dynamic programming
+© 2018 W.B. Powell
+
+=== PAGE 191/743 ===
+1(, )Cad 2(, )Cad
+'
+1()Va
+'
+2()Va
+Approximate dynamic programming
+© 2018 W.B. Powell Slide 191
+
+=== PAGE 192/743 ===
+NE region
+PA
+TX
+?PAv 
+NEv
+PANEvv
+Approximate dynamic programming
+© 2018 W.B. Powell Slide 192
+
+=== PAGE 193/743 ===
+Lookup tables–Hierarchical aggregation
+Discuss:
+» Curse of dimensionality for lookup tables
+» Hierarchical aggregation:
+• Ignoring attributes
+• Aggregating attributes
+Examples:
+» Drugs and drug classes
+» Spatial
+» Temporal
+© 2018 W.B. Powell
+
+=== PAGE 194/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 195/743 ===
+1
+2
+n
+a
+a
+a
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+11
+1100 11 22
+11 12
+12
+13
+aa a
+aawV a wV wV aa a    
+Approximate dynamic programming
+© 2018 W.B. Powell Slide 195
+
+=== PAGE 196/743 ===
+Lookup tables–Hierarchical aggregation
+© 2018 W.B. Powell
+
+=== PAGE 197/743 ===
+Lookup tables–Hierarchical aggregation
+State dependent weight:
+© 2018 W.B. Powell
+
+=== PAGE 198/743 ===
+Lookup tables–Hierarchical aggregation
+Computing bias and variance
+© 2018 W.B. Powell
+
+=== PAGE 199/743 ===
+Lookup tables–Hierarchical aggregation
+Computing bias and variance:
+© 2018 W.B. Powell
+
+=== PAGE 200/743 ===
+Lookup tables–Hierarchical aggregation
+© 2018 W.B. Powell
+
+=== PAGE 201/743 ===
+Lookup tables–Hierarchical aggregation
+© 2018 W.B. Powell
+
+=== PAGE 202/743 ===
+Lookup tables–Hierarchical aggregation
+© 2018 W.B. Powell
+
+=== PAGE 203/743 ===
+Lookup tables–Hierarchical aggregation
+© 2018 W.B. Powell
+
+=== PAGE 204/743 ===
+Lookup tables–Hierarchical aggregation
+© 2018 W.B. Powell
+
+=== PAGE 205/743 ===
+Lookup tables–Hierarchical aggregation
+© 2018 W.B. Powell
+
+=== PAGE 206/743 ===
+Lookup tables–Hierarchical aggregation
+© 2018 W.B. Powell
+
+=== PAGE 207/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 208/743 ===
+Neural networks
+Skip for now
+© 2018 W.B. Powell Slide 208
+
+=== PAGE 209/743 ===
+Neural networks
+Start by illustrating with linear model
+© 2018 W.B. Powell
+
+=== PAGE 210/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 211/743 ===
+Neural networks
+© 2018 W.B. Powell
+
+=== PAGE 212/743 ===
+Neural networks
+© 2018 W.B. Powell
+
+=== PAGE 213/743 ===
+Neural networks
+© 2018 W.B. Powell
+
+=== PAGE 214/743 ===
+Nonparametric methods
+Definition:
+» A nonparametric model has the property that as the 
+amount of data goes to infinity, modeling errors go to 
+zero.
+Illustrate:
+» K-nearest neighbor
+» Kernel regression
+© 2018 W.B. Powell
+
+=== PAGE 215/743 ===
+Nonparametric methods
+© 2018 W.B. Powell
+
+=== PAGE 216/743 ===
+Nonparametric models
+© 2018 W.B. Powell Slide 216
+
+=== PAGE 217/743 ===
+Nonparametric methods
+© 2018 W.B. Powell
+
+=== PAGE 218/743 ===
+Nonparametric methods
+Kernels
+© 2018 W.B. Powell
+
+=== PAGE 219/743 ===
+Approximating a function
+Parametric vs. nonparametric
+» Robust CFAs are parametric
+» Scenario trees are nonparametric
+True function
+Nonparametric fit
+Parametric fit
+Observations
+Price of product
+Total revenue
+© 2018 W.B. Powell
+
+=== PAGE 220/743 ===
+Nonparametric methods
+Lookup table belief models (Frazier)
+» Independent beliefs
+» Correlated beliefs
+Linear, parametric belief models (Frazier)
+Nonparametric models
+» Hierarchical aggregation (Mes)
+» Kernel regression (Barut)
+Local parametric models
+» Dirichlet clouds with RBF (Jamshidi)
+» KG derivation (Harvey Cheng)
+Generalized linear models
+» KG derivation (Si Chen)
+12345
+© 2018 W.B. Powell
+
+=== PAGE 221/743 ===
+Locally parametric approximations
+Dirichlet process mixtures of generalized 
+linear regression models (Hannah, Blei and 
+WBP, 2011).
+» Very general, but very slow.
+» Cannot be implemented recursively.
+Dirichlet clouds using radial basis functions 
+(Jamshidi and WBP, 2012)
+» Local parametric approximations.
+» Produces variable order approximation that 
+adapts to the function.
+© 2018 W.B. Powell
+
+=== PAGE 222/743 ===
+Locally parametric approximations
+© 2018 W.B. Powell
+
+=== PAGE 223/743 ===
+Nonparametric methods
+Discussion:
+» Local smoothing methods struggle with curse of 
+dimensionality.  In high dimensions, no two data points 
+are ever “close.”
+» Nonparametric representations are very high-
+dimensional, which makes it hard to “store” a model. 
+© 2018 W.B. Powell
+
+=== PAGE 224/743 ===
+Nonparametric methods
+More advanced methods
+» Deep neural networks
+• Before, we described neural networks as a nonlinear 
+parametric model.  
+• Deep neural networks, which have the property of being able 
+to approximate any function, are classified as nonparametric.
+• These have proven to be very powerful on image processing 
+and voice recognition, but not in stochastic optimization.
+» Support vector machines (classification)
+» Support vector regression (continuous)
+• We have had surprising but limited success with SVM, but 
+considerably more empirical research is needed.
+© 2018 W.B. Powell
+
+=== PAGE 225/743 ===
+Week 2 - Monday
+Learning diabetes medication
+© 2018 W.B. Powell Slide 225
+
+=== PAGE 226/743 ===
+Narrative
+© 2018 W.B. Powell Slide 226
+
+=== PAGE 227/743 ===
+Narrative
+Type 2 diabetes: Insulin resistance
+© 2018 W.B. Powell
+
+=== PAGE 228/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 229/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 230/743 ===
+Diabetes medications
+© 2018 W.B. Powell
+
+=== PAGE 231/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 232/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 233/743 ===
+Basic model
+© 2018 W.B. Powell Slide 233
+
+=== PAGE 234/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 235/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 236/743 ===
+Discuss sources of uncertainty/randomness
+» The truth ௫
+•Prior ߤ௫ ∼ܰሺߤ̅଴,ߪതଶ,଴ሻ
+• Prior is stored in the initial state ܵ଴
+» The observation of the truth ௫௡ାଵ
+» Computing an observation:
+௫௡ାଵ ௫ ௫௡ାଵ
+» Describe how to run simulations
+• Generate μ
+• Generate series of ߳ଵ,…,߳ே
+© 2018 W.B. Powell
+
+=== PAGE 237/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 238/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 239/743 ===
+Uncertainty modeling
+© 2018 W.B. Powell Slide 239
+
+=== PAGE 240/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 241/743 ===
+Notes:
+» We can think of the truth ௫ as a normally distributed 
+random variable, but we might also think of it as a 
+sampled set of values:
+ଵ ଶ ௄
+» Might assume that each is equally likely.  
+» First sample a truth ௞
+» Then sample the noise ௡ାଵ.  This is usually normally 
+distributed, but a uniform distribution can be 
+convenient if we want to avoid negative values for 
+௡ାଵ.
+© 2018 W.B. Powell
+
+=== PAGE 242/743 ===
+Designing policies
+© 2018 W.B. Powell Slide 242
+
+=== PAGE 243/743 ===
+243 243
+Learning policies
+Policies
+» Pure exploitation – Always make the choice that appears to be the 
+best.
+ܺ௘௫௣௟௢௜௧ ܵ௡ ൌ ݔܽ݉݃ݎܽ௫ߤ̅௫௡
+» But we only learn about drugs we try.  The actual truth for a drug 
+may be higher than our estimate.
+© 2018 W.B. Powell
+
+=== PAGE 244/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 245/743 ===
+Evaluating policies
+© 2018 W.B. Powell Slide 245
+
+=== PAGE 246/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 247/743 ===
+Nested sampling
+© 2018 W.B. Powell
+
+=== PAGE 248/743 ===
+Simultaneous sampling
+© 2018 W.B. Powell
+
+=== PAGE 249/743 ===
+Extensions
+© 2018 W.B. Powell Slide 249
+
+=== PAGE 250/743 ===
+Extensions
+Contextual learning
+» Learning about a particular patient
+» Prior comes from population data
+•Let ܭ଴ be prior knowledge about response to medications.
+» nth Patient walks in with attribute 
+•ܽ௡ ൌሺܩ	ݎ݁݀݊݁ܩ௡,ܻ	݁݃ܽ௡, ܧ	ݕݐ݄݅ܿ݅݊ݐ݁௡ሻ	
+» Imagine that we just have gender ௡
+• Sequence of states, decisions and information:
+» If we use a lookup table belief model, everything we 
+learn and actions we take depend on .
+© 2018 W.B. Powell
+
+=== PAGE 251/743 ===
+Extensions
+Notational note:
+© 2018 W.B. Powell
+
+=== PAGE 252/743 ===
+Extensions
+Other extensions:
+» Discuss what happens when we use a vector of patient attributes 
+rather than just gender.
+» What if we use a linear model:
+© 2018 W.B. Powell
+
+=== PAGE 253/743 ===
+Week 2 - Wednesday
+Thompson sampling
+Knowledge gradient policies
+© 2018 W.B. Powell Slide 253
+
+=== PAGE 254/743 ===
+Overview of policies
+© 2018 W.B. Powell Slide 254
+
+=== PAGE 255/743 ===
+255 255
+Learning policies
+Heuristic learning policies
+» Pure exploitation – Always make the choice that appears to be the 
+best.
+» Pure exploration – Make choices at random so that you are 
+always learning more.
+» Epsilon-greedy
+• Explore with probability     and exploit with probability
+• Epsilon-greedy exploration – explore with probability                . Goes 
+to zero as               , but not too quickly.
+Discuss
+» Convergence
+» Applying to large problems
+ 1
+
+/n cn
+ 
+n 
+© 2018 W.B. Powell
+
+=== PAGE 256/743 ===
+256 256
+Learning policies
+Heuristic measurement policies
+» Boltzmann exploration
+• Explore choice x with probability
+•
+» Upper confidence bounding
+» Thompson sampling – Highlight this
+» Interval estimation (or upper confidence bounding)
+• Choose x which maximizes
+'
+'
+()
+
+
+ 
+
+n
+x
+n
+x
+n
+x
+x
+eP
+e
+(| )argmax
+
+IE n IE n IE n x xxXS
+0
+
+n
+xz
+log(| )argmax
+ UCB n UCB n UCB xx n x nXS N
+1ˆˆ()arg max    where ( , )
+
+ TS n n n n n x xxxxXS N
+[0,1]U 
+© 2018 W.B. Powell
+
+=== PAGE 257/743 ===
+Thompson sampling
+» Sample from the prior:
+•ߤො௫௡ ∼ܰሺߤ̅௫௡,ߠ்ௌߪത௫ ଶ,௡ሻ
+where ߠ்ௌ is a tunable parameter
+» Thompson sampling policy:
+•்ܺௌ ܵ௡|ߠ்ௌ ൌ ݔܽ݉݃ݎܽ௫ߤො௫௡
+» Notes:
+• Enjoys good optimality properties
+• Easy to implement, popular in internet applications
+• Suited to applications with high volumes of data (e.g. choosing 
+news articles).
+© 2018 W.B. Powell
+
+=== PAGE 258/743 ===
+The knowledge gradient
+Offline learning/final reward
+© 2018 W.B. Powell Slide 258
+
+=== PAGE 259/743 ===
+
+
+=== PAGE 260/743 ===
+
+
+=== PAGE 261/743 ===
+
+
+=== PAGE 262/743 ===
+Knowledge gradient
+» Discuss ߤ̅௫ᇱ௡ାଵሺݔሻ as the estimated updated belief if we run experiment 	ݔ.
+» Think of this estimate as looking one step into the future.
+» Think about how we might estimate the expectations using simulation:
+» Review how means are updated given estimates in ܵ௡ (which contains ߤ̅௫௡) 
+and the observation ܹ௫ ௟|௞ for a truth ߤ௫௞ and noise ߳௟
+» Remember that ߤ௫௞ is a possible true value of ߤ ,not the estimate. We have 
+an estimate, but the random outcome W comes from the truth.
+ 
+,1
+|'' ''max ( )| maxKGn n n n x Wxx xxxS
+
+
+
+,1|
+'' ''
+11
+11max ( | , ) max KL KG n n n l k k l n x xx x x xx
+kl
+xS WKL
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 263/743 ===
+Ranking and selection
+Knowledge gradient policy
+» We want to measure the weighted area under the curve 
+for option 5 that is over the value for option 4.  
+12 345
+© 2018 W.B. Powell
+
+=== PAGE 264/743 ===
+264 264
+The knowledge gradient
+Derivation
+»Notation
+» We update the precision using
+» In terms of the variance, this is the same as
+2
+1
+Precision (inverse variance) of our estimate  of the value of .
+Precision of the measurement noise ( 1/ )
+Measurement of  in iteration 1 (unknown at )
+n n
+x x
+W
+W
+n
+x
+x
+wxnn
+
+
+
+
+1   nnW xx
+ 
+     
+1112, 1 2, 2
+2,
+2, 1
+2, 21/
+nn
+xxW
+n
+n x
+x n
+xW
+
+
+
+
+
+
+
+ 
+© 2018 W.B. Powell
+
+=== PAGE 265/743 ===
+265 265
+The knowledge gradient
+Derivation
+» The change in variance can be found to be
+» Next compute the normalized influence:
+»Let
+» Knowledge gradient is computed using  
+2, 1
+2, 2, 1
+2,
+22,
+|
+1/
+
+
+ 
+
+
+
+
+ 
+ nnnn xxx
+nn
+xx
+n
+x
+n
+Wx
+Var S
+( ) ( ) ( )       ( ) Cumulative standard normal distribution
+                                         ( ) Standard normal density
+f
+
+
+
+
+   
+
+ 
+KG n n
+x xxf
+
+
+ 
+© 2018 W.B. Powell
+
+=== PAGE 266/743 ===
+The knowledge gradient
+The normal distribution
+Computing the cdf
+» Matlab – normcdf(x,mu,sigma)
+» Excel – normdist(x,mu,sigma,prob)  z = standard normal
+© 2018 W.B. Powell
+
+=== PAGE 267/743 ===
+267 267
+The knowledge gradient
+Knowledge gradient
+12 345
+''max
+Normalized distance to best (or second best)
+
+
+
+
+
+
+nn
+n xxxx
+x n
+x
+n
+x
+
+x
+5
+KG
+
+© 2018 W.B. Powell
+
+=== PAGE 268/743 ===
+KG calculations
+» To link to spreadsheet, click here.
+Sigma^n Decision & $\mu^n$ & $\beta^n$ & $\beta^{n+1}$ & $\sigmatilde$ & $max_x' x'$ & $\zeta$ & $f(z)$ & $\nu^{KG)_x$
+5.00 1 & 3.0 & 0.0400 & 1.0400 & 4.9029 & 5 & -0.4079 & 0.2277 & 1.1165
+8.00 2 & 4.0 & 0.0156 & 1.0156 & 7.9382 & 5 & -0.1260 & 0.3391 & 2.6920
+8.00 3 & 5.0 & 0.0156 & 1.0156 & 7.9382 & 4.5 & -0.0630 & 0.3682 & 2.9232
+9.00 4 & 4.5 & 0.0123 & 1.0123 & 8.9450 & 5 & -0.0559 & 0.3716 & 3.3241
+10.00 5 & 3.5 & 0.0100 & 1.0100 & 9.9504 & 5 & -0.1507 & 0.3281 & 3.2646
+© 2018 W.B. Powell
+
+=== PAGE 269/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 270/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 271/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 272/743 ===
+Knowledge gradient
+The S-curve effect
+© 2018 W.B. Powell Slide 272
+
+=== PAGE 273/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 274/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 275/743 ===
+S-curve
+The marginal value of information
+» Imagine that we are choosing between an uncertain 
+alternative we can measure, and a certain one. Click 
+here for spreadsheet.
+© 2018 W.B. Powell
+
+=== PAGE 276/743 ===
+S-curve
+The marginal value of information
+» Imagine that we are choosing between an uncertain 
+alternative we can measure, and a certain one. Click 
+here for spreadsheet.
+© 2018 W.B. Powell
+
+=== PAGE 277/743 ===
+S-curve
+The KG(*) policy
+» Assume that we are going to make enough 
+measurements to maximize the average value of an 
+alternative:
+© 2018 W.B. Powell
+
+=== PAGE 278/743 ===
+S-curve
+The KG(*) policy
+» The KG(*) policy is just like the KG policy with one twist…
+» Instead of updating the precision with
+ߚ௡ାଵ ൌߚ௡ ൅ߚௐ
+» … we use instead
+ߚ௡ାଵ ൌߚ௡ ൅݊∗ߚௐ
+» What we are doing is pretending that the experiment is more 
+precise than it is.
+» As an alternative, we can introduce a tunable parameter ߬:
+ߚ														௡ାଵሺ߬ሻ ൌ ߚ௡ ൅ߚ߬ௐ
+»Now let ߥ௫ ௄ீ,௡ሺ߬ሻ be the knowledge gradient computed using 
+precision ߚ߬ௐ instead of ߚௐ.  Now we have a one-step lookahead
+policy, but with a parameter ߬ that now has to be tuned just as we 
+did with the earlier heuristic policies.
+» When the value of information is not concave, this can be quite 
+valuable. © 2018 W.B. Powell
+
+=== PAGE 279/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 280/743 ===
+Comparison of policies on health application
+» Patients arrive at random with a set of characteristics a
+» Choice x is a medical decision
+» y = 1 if medical episode is a “success”, 0 otherwise. 
+© 2018 W.B. Powell
+
+=== PAGE 281/743 ===
+Week 3 - Monday
+KG for online learning
+Bernoulli belief model
+Stochastic shortest paths - I
+© 2018 W.B. Powell Slide 281
+
+=== PAGE 282/743 ===
+Knowledge gradient
+Online learning/cumulative reward
+© 2018 W.B. Powell Slide 282
+
+=== PAGE 283/743 ===
+Knowledge gradient
+© 2018 W.B. Powell
+
+=== PAGE 284/743 ===
+Knowledge gradient
+© 2018 W.B. Powell
+
+=== PAGE 285/743 ===
+Knowledge gradient
+Notes:
+» Asymptotically finds optimal arm as 
+» Knowledge gradient seems to be the only policy with distinct 
+forms for offline (final reward) and online (cumulative reward):
+Offline learning
+,,()
+
+ KG OL n n KG n xx xNn ,KG n x
+
+Online learning
+1
+ 
+© 2018 W.B. Powell
+
+=== PAGE 286/743 ===
+Knowledge gradient
+Discounted finite horizon
+Discounted infinite horizon
+Tunable versions:
+© 2018 W.B. Powell
+
+=== PAGE 287/743 ===
+Knowledge gradient
+Knowledge gradient policy
+» For finite-horizon on-line problems:
+» For infinite-horizon discounted problems:
+Compare to Gittins indices for bandit problems
+…interval estimation
+… and UCB
+,,()
+
+ KG OL n n KG n xx xNn
+,,
+1
+
+
+
+  KG OL n n KG n xxx
+(, )
+
+Gittins n xx Wn
+1 log4
+
+
+UCB n xx n
+x
+n
+N
+,
+
+
+IE n n n x xxz
+Slide 287
+
+=== PAGE 288/743 ===
+Knowledge gradient
+KG versus interval estimation
+» Recall that with IE, you choose the alternative with the 
+highest: ,IE n n IE n
+x xx
+
+
+Tunable parameter
+IE beats KG
+IE
+KG
+IE parameter z
+Opportunity cost
+© 2018 W.B. Powell
+
+=== PAGE 289/743 ===
+Lookahead learning model
+Beta-Bernoulli belief
+© 2018 W.B. Powell Slide 289
+
+=== PAGE 290/743 ===
+Learning using decision trees
+Decision tree without learning
+
+=== PAGE 291/743 ===
+Learning using decision trees
+Some vocabulary:
+» Square nodes are:
+• Decision nodes – Links emanating from the squares are 
+decisions
+• Also represents the state of our system (it implicitly captures 
+all the information we need to make a decision).
+• Also known as the “pre-decision state.”
+» Circle nodes are:
+• Outcome nodes – Links emanating from circles represent 
+random events.
+• Represents the state after a decision is made.
+• Also known as the “post-decision state.”
+» Nodes in a decision tree always imply the information in the 
+entire path leading up to the node.
+» We receive a reward whenever we sell.
+
+=== PAGE 292/743 ===
+Learning using decision trees
+Rolling back the tree
+
+=== PAGE 293/743 ===
+Choose 
+hitter
+A
+B
+C
+Hit?
+1
+0
+1
+0
+1
+0
+Choose 
+hitter
+Hit?
+.360
+.640
+.333
+.667
+.318
+.682
+.366
+.333
+.318
+.356
+.333
+.318
+.360
+.500
+.318
+.360
+.250
+.318
+.360
+.333
+.348
+.360
+.333
+.304
+293
+Hidden in each node is the 
+updated belief state after new 
+observations are made.
+We could assume that we do 
+not learn, but here we are 
+learning, and new 
+observations produce updated 
+estimates of probabilities.
+
+=== PAGE 294/743 ===
+A
+B
+C
+1
+0
+1
+0
+1
+0
+.366
+.333
+.318
+.356
+.333
+.318
+.360
+.500
+.318
+.360
+.250
+.318
+.360
+.333
+.348
+.360
+.333
+.304
+.360
+.640
+.333
+.667
+.318
+.682
+294
+
+=== PAGE 295/743 ===
+A
+B
+C
+1
+0
+1
+0
+1
+0
+.366
+.356
+.500
+.360
+.360
+.360
+.360
+.640
+.333
+.667
+.318
+.682
+295
+
+=== PAGE 296/743 ===
+A
+B
+C
+.720 =
+.360(1+.366)+
+.640(0+.356)
+.740
+.678
+Notes:
+» We choose player B, who 
+does not have the highest 
+average.
+» Discuss the impact of the 
+uncertainty about player B.
+» What if all the players had 
+100’s of at bats?
+
+=== PAGE 297/743 ===
+0/1 outcomes
+» Does an internet customer click on a link or buy a 
+product.
+» Did the baseball player get a hit?
+» Did the drug work for the patient?
+» Did the student accept our offer of admission?
+© 2018 W.B. Powell
+
+=== PAGE 298/743 ===
+Multi-step lookahead policies
+Learning with a beta-Bernoulli model
+» Each experiment has two outcomes:
+» Beta distribution of belief on success probability ୶
+» Updating equations
+© 2018 W.B. Powell
+1 1 If success 
+0Otherwise
+n
+xW + ìïï= íïïî
+11()( | , ) (1 )     ( ) !()()f xxababrab r rab --G+=-G=GG
+
+=== PAGE 299/743 ===
+Continue
+Stop
+Decision         Outcome         Decision        Outcome
+Continue1
+1
+2
+W
+wp
+
+
+Stop
+0
+0
+1
+1
+a
+b
+=
+=
+0
+0
+2
+1
+a
+b
+=
+=
+0
+0
+3
+1
+a
+b
+=
+=
+0
+0
+1
+2
+a
+b
+=
+=
+0
+0
+2
+2
+a
+b
+=
+=
+Continue
+Stop
+0
+0
+2
+2
+a
+b
+=
+=
+0
+0
+1
+3
+a
+b
+=
+=
+0
+1
+2
+W
+wp
+
+
+1
+2
+3
+W
+wp
+
+
+0
+1
+3
+W
+wp
+
+
+1
+1
+3
+W
+wp
+
+
+0
+2
+3
+W
+wp
+
+
+Continue
+Stop
+0
+0
+3
+2
+a
+b
+=
+=
+0
+0
+2
+3
+a
+b
+=
+=
+1
+2
+4
+W
+wp
+
+
+0
+2
+4
+W
+wp
+
+
+Continue
+Stop
+0
+0
+4
+1
+a
+b
+=
+=
+0
+0
+3
+2
+a
+b
+=
+=
+1
+3
+4
+W
+wp
+
+
+0
+1
+4
+W
+wp
+
+
+As a decision tree (some states are duplicated)
+© 2018 W.B. Powell Slide 299
+
+=== PAGE 300/743 ===
+Continue
+Stop
+Decision         Outcome         Decision        Outcome
+Continue1
+1
+2
+W
+wp
+
+
+Stop
+0
+0
+1
+1
+a
+b
+=
+=
+0
+0
+2
+1
+a
+b
+=
+=
+0
+0
+3
+1
+a
+b
+=
+=
+0
+0
+1
+2
+a
+b
+=
+=
+Continue
+Stop
+0
+0
+2
+2
+a
+b
+=
+=
+0
+0
+1
+3
+a
+b
+=
+=
+0
+1
+2
+W
+wp
+
+
+1
+2
+3
+W
+wp
+
+
+0
+1
+3
+W
+wp
+
+
+1
+1
+3
+W
+wp
+
+
+0
+2
+3
+W
+wp
+
+
+Continue
+Stop
+0
+0
+2
+3
+a
+b
+=
+=
+1
+2
+4
+W
+wp
+
+
+0
+2
+4
+W
+wp
+
+
+Continue
+Stop
+0
+0
+4
+1
+a
+b
+=
+=
+0
+0
+3
+2
+a
+b
+=
+=
+1
+3
+4
+W
+wp
+
+
+0
+1
+4
+W
+wp
+
+
+As a dynamic program (duplicate states removed)
+© 2018 W.B. Powell Slide 300
+  11() min (,) ( (,, )| ttx tt tttttVS CS x VS S xW S
+X 
+
+=== PAGE 301/743 ===
+Decision         Outcome     Decision      Outcome      Decision
+© 2017 Warren B. Powell
+
+=== PAGE 302/743 ===
+Discrete MDPs
+Decision trees:
+» Discuss the concept of a “state” in a decision tree.
+» Implicit in a decision node is the entire history leading 
+up to the decision, which is unique.
+» We may not need the entire history, but we do not need 
+to articulate this.
+» The complexity of a decision tree is independent of the 
+complexity of the state variable.  Instead, it depends on 
+the number of possible decisions (actions) and 
+outcomes.
+© 2017 Warren B. Powell
+
+=== PAGE 303/743 ===
+Decision        Outcome     Decision      Outcome      Decision      Outcome
+Decision node
+Outcome node
+S S S
+
+=== PAGE 304/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 305/743 ===
+Shortest path example
+Optional – if time
+© 2018 W.B. Powell Slide 305
+
+=== PAGE 306/743 ===
+306
+Finding the best path
+Figure out 
+Manhattan:
+» Walking
+» Subway/walking
+»Taxi
+» Street bus
+» Driving
+Paths may  be 
+intertwined
+» Trying one path may 
+inform you about the 
+performance of other 
+paths.
+ © 2018 W.B. Powell Slide 306
+
+=== PAGE 307/743 ===
+Finding the best path
+Finding the best path to work
+» Four paths, but everyone time I drive on one, I sample a 
+new time.
+» I want to choose the path that is best on average.
+© 2018 W.B. Powell
+
+=== PAGE 308/743 ===
+Information acquisition
+The shortest path game:  
+» Starting with the estimates at the top, choose paths so 
+that you discover the best path.
+Path
+1234Chosen path
+25.00 24.00 22.00 20.00 1
+18.49 24.00 22.00 20.00 1
+12.11 24.00 22.00 20.00 1
+23.92 24.00 22.00 20.00 4
+23.92 24.00 22.00 27.76 3
+23.92 24.00 16.31 27.76 3
+23.92 24.00 32.95 27.76 1
+28.46 24.00 32.95 27.76 2
+28.46 24.09 32.95 27.76 2
+28.46 27.85 32.95 27.76 4
+28.46 27.85 32.95 24.76 4
+28.46 27.85 32.95 32.77
+    
+    
+    
+    
+    
+    
+    
+    
+© 2018 W.B. Powell
+
+=== PAGE 309/743 ===
+Information acquisition
+The shortest path game:  
+» Starting with the estimates at the top, choose paths so 
+that you discover the best path.
+Path
+Day 1234Chosen path
+1 25.00 24.00 22.00 20.00
+2    
+3    
+4    
+5    
+6    
+7    
+8    
+9    
+10    
+11    
+12    
+13    
+14    
+15    
+16    
+17    
+18    
+19    
+20    © 2018 W.B. Powell
+
+=== PAGE 310/743 ===
+Information acquisition
+The shortest path game:  
+» Starting with the estimates at the top, choose paths so 
+that you discover the best path.
+Path
+Day 1234Chosen path
+1 25.00 24.00 22.00 20.00
+2    
+3    
+4    
+5    
+6    
+7    
+8    
+9    
+10    
+11    
+12    
+13    
+14    
+15    
+16    
+17    
+18    
+19    
+20    © 2018 W.B. Powell
+
+=== PAGE 311/743 ===
+Finding the best path
+What do we know?
+» The real average path times:
+» Mean time
+• Path 1 20 minutes
+• Path 2 22 minutes
+• Path 3 24 minutes
+• Path 4 26 minutes
+• Errors are +/- 10 minutes
+» What we think:
+• Path 1 25 minutes
+• Path 2 24 minutes
+• Path 3 22 minutes
+• Path 4 20 minutes
+» We act by choosing the path that we “think” is the best.  The only 
+way we learn anything new is by choosing a path.
+© 2018 W.B. Powell
+
+=== PAGE 312/743 ===
+Finding the best path
+Illustration of calculations:
+Means 20222426 25242220
+Spread 20 6
+Stepsize 0.1 3
+Day 1234 Path 1Path 2Path 3Path 4
+1 16.91 17.29 14.43 33.46 25.00 24.00 22.00 20.00
+2 20.49 12.90 30.19 16.43 25.00 24.00 22.00 26.73
+3 20.77 22.57 32.90 17.61 25.00 24.00 24.73 26.73
+4 22.50 18.69 25.67 16.72 25.00 23.64 24.73 26.73
+5 19.08 16.38 19.15 25.18 25.00 22.65 24.73 26.73
+Paths 1
+Actual travel times
+
+Estimated travel times
+
+True average travel times    Initial estimates of  travel times   
+© 2018 W.B. Powell
+
+=== PAGE 313/743 ===
+Finding the best path
+0.00
+5.00
+10.00
+15.00
+20.00
+25.00
+30.00
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+21
+Iteration
+Time
+Path 1
+Path 2
+Path 3
+Path 4
+© 2018 W.B. Powell
+
+=== PAGE 314/743 ===
+Finding the best path
+0.00
+5.00
+10.00
+15.00
+20.00
+25.00
+30.00
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+21
+Iteration
+Time
+Path 1
+Path 2
+Path 3
+Path 4
+© 2018 W.B. Powell
+
+=== PAGE 315/743 ===
+Finding the best path
+0.00
+5.00
+10.00
+15.00
+20.00
+25.00
+30.00
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+21
+Iteration
+Time
+Path 1
+Path 2
+Path 3
+Path 4
+© 2018 W.B. Powell
+
+=== PAGE 316/743 ===
+Finding the best path
+0.00
+5.00
+10.00
+15.00
+20.00
+25.00
+30.00
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+21
+Iteration
+Time
+Path 1
+Path 2
+Path 3
+Path 4
+© 2018 W.B. Powell
+
+=== PAGE 317/743 ===
+Stochastic shortest paths I
+© 2018 W.B. Powell Slide 317
+
+=== PAGE 318/743 ===
+Narrative
+© 2018 W.B. Powell Slide 318
+
+=== PAGE 319/743 ===
+A deterministic shortest path problem
+© 2018 W.B. Powell
+
+=== PAGE 320/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 321/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 322/743 ===
+Basic model
+Stochastic network – costs revealed after 
+decisions are made
+© 2018 W.B. Powell Slide 322
+
+=== PAGE 323/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 324/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 325/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 326/743 ===
+The objective function
+» In other words, we can think of this as a well defined problem 
+where we call a black box solver.  This could be a linear 
+programming solver, or a shortest path algorithm.
+© 2018 W.B. Powell
+
+=== PAGE 327/743 ===
+Modeling uncertainty
+© 2018 W.B. Powell Slide 327
+
+=== PAGE 328/743 ===
+Modeling uncertainty
+» Discuss modeling the uncertainty of the realizations:
+• Data driven modeling
+• Empirical distributions
+• Moment fitting for parametrics (e.g. normal)
+© 2018 W.B. Powell
+
+=== PAGE 329/743 ===
+Designing policies
+© 2018 W.B. Powell Slide 329
+
+=== PAGE 330/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 331/743 ===
+Notes:
+» This basic problem is just a deterministic shortest path 
+problem, which we can solve using the generic 
+backward DP method we introduced at the beginning.
+» The policy is optimal, since we are solving the original 
+problem.  This means we do not have to do tuning or 
+policy evaluation.
+© 2018 W.B. Powell
+
+=== PAGE 332/743 ===
+Week 3 - Wednesday
+Stochastic shortest paths
+© 2018 W.B. Powell Slide 332
+
+=== PAGE 333/743 ===
+Stochastic shortest paths II
+Adaptive routing
+© 2018 W.B. Powell Slide 333
+
+=== PAGE 334/743 ===
+From last time - deterministic
+From deterministic to stochastic
+» Pure deterministic
+•ݒ௜ ൌmin ௝ ሺܿ௜௝ ൅ݒ௝ሻ
+» Stochastic, see costs after making decision
+•ݒ௜ ൌmin ௝ ܧሺܿ̂௜௝ ൅ݒ௝ሻ
+or
+•ܸ௧ ܵ௧ ൌmin ௝ ܧሼܿ̂௜௝ ൅ܸ௧ାଵሺܵ௧ାଵሻ|ܵ௧ሽ
+– Explain that ܵ௧ is state after “t” link transitions.
+» Stochastic – see costs before making a decision
+•ܸ௧ ܵ௧ ൌminE ௝ ሼܿ̂௜௝ ൅ܸ௧ାଵሺܵ௧ାଵሻ|ܵ௧ሽ
+•ܸ௧ ܵ௧ ൌmin ௝ ሺܿ̂௜௝ ൅ܧሼܸ௧ାଵሺܵ௧ାଵሻ|ܵ௧ሽሻ
+–Note that ܿ̂௜௝ is not random given ܵ௧© 2018 W.B. Powell
+
+=== PAGE 335/743 ===
+The state variable
+Illustrating state variables
+» A deterministic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12.6
+8.4
+9.2 3.6
+8.1
+17.4
+15.9
+16.5 20.2
+13.5
+8.9
+12.7
+15.9
+2.34.5
+7.3
+9.6
+5.7
+?tS  ()6ttSN
+© 2018 W.B. Powell
+
+=== PAGE 336/743 ===
+The state variable
+Illustrating state variables
+» A stochastic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS 
+© 2018 W.B. Powell
+
+=== PAGE 337/743 ===
+The state variable
+Illustrating state variables
+» A stochastic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS     ,,, 6, 12.7,8.9,13.5 ttttNjj SNc
+tR
+
+tI
+ 
+© 2018 W.B. Powell
+
+=== PAGE 338/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 339/743 ===
+© 2018 W.B. Powell
+But ܵ௧ାଵ is random when we are at time ݐ !Need to introduce
+an expectation:
+
+=== PAGE 340/743 ===
+Finding a policy
+» We could try using Bellman’s equation, but now the transition 
+from ܵ௧ to ܵ௧ାଵ is stochastic because of revealing the new link 
+times, so we have to write Bellman’s equation as:
+© 2018 W.B. Powell
+
+=== PAGE 341/743 ===
+Challenges:
+» Computing Bellman’s equation for a single state is hard 
+enough.
+» We have to compute it for each state ௧.  But instead of 
+just being anode, it is now a four dimensional vector.  
+In our network example, our state was:
+» If we discretize costs into, say, 20 buckets, then our 
+state space would be number of nodes.
+» This is just not going to work.
+   ,,, 6, 12.7,8.9,13.5 ttttNjj SNc
+© 2018 W.B. Powell
+
+=== PAGE 342/743 ===
+Solution approach:
+» Introduce post-decision state ௧ ௫ the state immediately 
+after a decision has been made.
+» In our network example above, the post-decision state 
+when we are at ௧:
+» Note that we are still at node 6, but we have made the 
+decision to go to node 9 (but have not yet arrived 
+there).  So we do not yet know the costs on the links out 
+of node 9.
+6, 12.7,8.9,13.5 (9)x ttSS
+© 2018 W.B. Powell
+
+=== PAGE 343/743 ===
+Bellman’s original equation:
+From pre- to post-decision state:
+From post- to pre-decision state:
+This expectation is still hard to compute, but we 
+have tricks…
+© 2018 W.B. Powell
+
+=== PAGE 344/743 ===
+We are going to use an approach called 
+“approximate dynamic programming”
+© 2018 W.B. Powell
+
+=== PAGE 345/743 ===
+Steps (create notation board to review all notation)
+»Use ܸത௧ ௫,௡ିଵ to make a decision.  Imagine we are at node ݅௧ ௡ at time 
+ݐ ,while we are simulating the ݄ݐ݊ path.
+݅௧ାଵ ௡ ൌݔܽ݉݃ݎܽ௝	ሺܿ̂௜௝ ൅ܸത௧௝ ௫,௡ିଵሻ
+» This tells us which node to go to, arriving at time ݐ൅1.
+» When we arrive at the next node ݅௧ାଵ ௡ , we then randomly sample 
+the costs on links out of node ݅௧ାଵ ௡ . This avoids having to 
+enumerate all possible costs.
+» Compute
+ݒො௧,௜೟ ೙௡ ൌݔܽ݉௝	ܿ̂௜೟ ೙,௝ ൅ܸത௧௝ ௫,௡ିଵ
+» Now update the previous, post-decision state:
+ܸത௧ିଵ,௜೟షభ ೙ ௫,௡ ൌ 1െܸߙ ത௧ିଵ,௜೟షభ ೙ ௫,௡ିଵ ൅ݒߙො௧,௜೟ ೙௡
+© 2018 W.B. Powell
+
+=== PAGE 346/743 ===
+Basic idea
+» Use the value function approximations around the post-
+decision state ௧௝ ௫,௡ିଵ to create a policy to determine 
+what to do next.
+» As you transition to a pre-decision state (that is, you 
+reveal the costs), then obtain a sampled estimate of the 
+value of the pre-decision state ௧,௜೟ ೙௡ .
+» Use this to update the previous post-decision state.
+» This is known as (single pass) approximate value 
+iteration.
+© 2018 W.B. Powell
+
+=== PAGE 347/743 ===
+Stepsizes
+Stepsizes:
+» Approximate value iteration requires updates of the 
+form:
+1
+11 11 1 1ˆ()(1 ) ()nx n x n tt nt t ntVS V S v
+
+    
+Old estimate New observationUpdated estimate
+The stepsize
+“Learning rate”
+“Smoothing factor”
+© 2017 Warren B. Powell
+
+=== PAGE 348/743 ===
+Stepsizes
+Single state, single action Markov chain
+» Updating – receives reward=1 at last node. All other rewards = 0. 
+» Same as adding up random rewards with mean of 1.  Noise may be 
+zero, or quite high.
+0 0 0 0 00 1 2 3 4 5 1
+
+=== PAGE 349/743 ===
+Stepsizes
+Bound on performance using 1/n:
+210 410 610 810 1010 1210
+Single state, single action
+0 1
+n
+n
+cVcg g ¥ = ==-å
+1
+11
+ˆ
+ˆ(1 )
+nn
+nnn
+nn
+vcv
+vvv
+g
+aa
++
+++
+=+
+=- +
+
+=== PAGE 350/743 ===
+Stepsizes
+Some basic tricks:
+» Use a constant stepsize, but you have to tune.
+» Harmonic stepsize, but again – careful tuning.
+» Use a stepsize = 1 for T iterations (T = horizon), then 
+switch to harmonic.
+© 2018 W.B. Powell
+
+=== PAGE 351/743 ===
+Stepsize policies
+BAKF stepsize rule (from chapter 6)
+» Properties:
+• With static mean, ߙ௡ ൌ
+ଵ
+௡
+• With no noise, ߙ௡ ൌ1
+• At all times, ߙ௡ ൒
+ଵ
+௡
+© 2017 Warren B. Powell
+
+=== PAGE 352/743 ===
+Stepsizes
+Single pass version
+» For the single-pass version, stepsizes are tricky.  
+» I recommend using a stepsize of for L steps, 
+where L is roughly the length of a path.
+» Then switch to something smaller – perhaps 0.20, but 
+the choice depends on how much noise there is in the 
+costs.
+• Less noise, increase ߙ toward 1.
+• More noise, decrease ߙ toward 1/݊.
+» More sophisticated: BAKF
+© 2018 W.B. Powell
+
+=== PAGE 353/743 ===
+A double-pass version
+» The single pass version, where we update as we 
+progress forward, can exhibit slow backward 
+communication.  
+» A different strategy is to simulate the full path forward 
+without doing any updating.
+» Then do a backward pass, retracing steps along the 
+same pass while computing:
+௧,௜೟ ೙௡ ௝ ௜೟ ೙,௝ ௧,௜೟శభ ೙௡
+» Finally update as we did before:
+•ܸത௧ିଵ,௜೟షభ ೙ ௫,௡ ൌ 1െܸߙ ത௧ିଵ,௜೟షభ ೙ ௫,௡ିଵ ൅ݒߙො௧,௜೟ ೙௡
+© 2018 W.B. Powell
+
+=== PAGE 354/743 ===
+Stepsizes
+Double pass version
+» Harmonic stepsize rule likely to be best.
+© 2018 W.B. Powell
+
+=== PAGE 355/743 ===
+The policy
+» Regardless of strategy, when we are done, the policy 
+looks like
+గ ௧ ௝ ௜௝ ௧௝ ௫,௡ିଵ
+» The performance of the policy depends on the 
+algorithmic strategies used to compute the value 
+function approximations.
+© 2018 W.B. Powell
+
+=== PAGE 356/743 ===
+Q-learning
+© 2018 W.B. Powell Slide 356
+
+=== PAGE 357/743 ===
+Q-learning
+Mouse in a maze problem
+© 2017 Warren B. Powell
+
+=== PAGE 358/743 ===
+Q-learning
+AlphaGo
+» Much more complex state 
+space.
+» Uses hybrid of policies:
+• PFA
+•VFA
+• Lookahead (DLA)
+© 2017 Warren B. Powell
+
+=== PAGE 359/743 ===
+Q-learning
+Basic Q-learning algorithm
+» Basic update:
+where
+» Given a state ௡ and action ௡, we simulate our way to 
+state . 
+» Need to determine:
+• State sampling process/policy
+• Action sampling policy
+1
+'
+1
+11
+ˆ (, ) (, ) max (',')
+ˆ(, ) (1 ) (, ) (, )
+nn n n n n
+a
+nn n n n n nn n
+nn
+qsa Csa Q sa
+Qsa Q sa qsa
+
+
+
+
+
+
+ 
+ 
+1',,Mnn nsSsaW
+© 2017 Warren B. Powell
+
+=== PAGE 360/743 ===
+Q-learning
+Some terms from reinforcement learning:
+» “Behavior policy” is the policy used to choose actions
+• E.g. these are actions observed by a real system
+» “Target policy” is the policy that we are trying to learn, 
+which is to say the policy we want to implement.
+» When the target policy is different from the behavior 
+policy, then this is termed “off policy learning”
+In this course
+» The “learning policy” is the policy (often called an 
+algorithm) that learns the value functions (or Q-factors)
+» The “implementation policy” is the policy determined 
+by the value functions (or Q-factors).
+© 2017 Warren B. Powell
+
+=== PAGE 361/743 ===
+Q-learning
+Learning policy
+» This is the policy that determines what action to choose 
+as a part of learning the Q-factors.
+»
+ܽ௡ ൌݔܽ݉݃ݎܽ௔ᇲ ܳത௡ ݏ௡,ܽᇱ
+» Other policies that involve exploration:
+• Epsilon-greedy – Choose greedy policy with probability ߳ ,and 
+explore with probability 1െ߳.
+• Policies based on upper confidence bounding, Thompson 
+sampling, knowledge gradient, …
+• This is learning with a physical state.
+© 2017 Warren B. Powell
+
+=== PAGE 362/743 ===
+Q-learning
+State sampling policies
+» Trajectory following
+ݏ௡ାଵ ൌܵெ ݏ௡,ܽ௡,ܹ௡ାଵ
+• Helps	to	avoid	sampling	states	that	never	happen
+• Problem	is	that	a	suboptimal	policy	may	mean	that	you	are	
+not	sampling	important	states.
+» Exploration
+• Pick a state at random	
+» Hybrid
+• Use trajectory following with randomization, e.g.
+ݏ௡ାଵ ൌܵெ ݏ௡,ܽ௡,ܹ௡ାଵ ൅߳௡ାଵ
+© 2017 Warren B. Powell
+
+=== PAGE 363/743 ===
+Q-learning
+Implementation policy
+» This is the policy we are going to follow based on the Q-factors:
+ܣగሺݏሻ ൌ ݔܽ݉݃ݎܽ௔ᇱܳത௡ሺܽ,ݏ ᇱሻ
+The value of the implementation policy:
+»or
+The goal is to find an effective learning policy so that we 
+obtain the best implementation policy.
+© 2017 Warren B. Powell
+,
+11 1
+0
+( , ( ), ( ))   where  ( , ( ), ( ))
+T
+nM
+ttt t ttt
+t
+F CSXSW S S SXSWpp pww++ +
+=
+==å
+1
+,
+11 1
+10
+1 ( , ( ), ( ))   where  ( , ( ), ( ))) NT nnMn ttt t ttt
+nt
+F CSX S W S S SX S WN pp pww
+-
+++ +
+==
+==åå
+
+=== PAGE 364/743 ===
+Q-learning
+Convergence rates:
+© 2017 Warren B. Powell
+
+=== PAGE 365/743 ===
+Q-learning
+On vs off-policy learning:
+» On-policy learning – Behavior according to the policy dictated by 
+the Q-factors::
+» Off-policy learning:
+• Sample actions according to a learning policy (called “behavior 
+policy” in the RL literature). This is the policy used for learning the 
+implementation policy (called the “target policy” in the RL literature).
+• Needs to be combined with a state sampling policy.
+'
+1
+11
+1
+From a state , choose action
+    argmax ( , ')
+Now go to state :
+    ( , , )
+Where  is observed or sampled from some distribution.
+n
+nnn
+a
+n
+nMnnn
+n
+s
+aQsa
+s
+sSsaW
+W
+
+
+
+
+
+© 2017 Warren B. Powell
+
+=== PAGE 366/743 ===
+Q-learning
+Model-free vs. model-based
+» Model-based means we have a mathematical statement of how the 
+problem evolves that can be simulated in the computer.
+» Model-free refers to a physical process that can be observed, but 
+where we do not have equations describing the evolution over 
+time.
+• The behavior of a human or animal
+• The behavior of the climate
+• The behavior of a complex system such as a chemical plant
+» Q-learning is often described as “model free” because it can be 
+learned while observing a system.
+» The resulting policy does not require a model:
+•ܣగሺݏሻ ൌ ݔܽ݉݃ݎܽ௔ܳത௡ሺܽ,ݏ ሻ
+© 2017 Warren B. Powell
+
+=== PAGE 367/743 ===
+Q-learning
+Notes
+» Lookup table belief models are most popular, but do 
+not scale (limit of 3 dimensions).
+» Various smoothing strategies have been suggested 
+(basically nonparametric statistics), but still limited to 3 
+dimensions.  
+» Need to be very careful with stepsizes.  Q-learning is a 
+form of approximate value iteration where the 
+backward learning is slowed by the use of stepsizes.
+© 2017 Warren B. Powell
+
+=== PAGE 368/743 ===
+Q-learning
+Max operator bias:
+» Second issue arises when there is randomness in the reward.
+» Imagine that we are purchasing energy at a price ݌௧ which evolves 
+randomly from one time period to the next.
+» Imagine buying and selling energy using real time prices:
+© 2017 Warren B. Powell
+
+=== PAGE 369/743 ===
+Q-learning
+Max operator bias (cont’d)
+» This introduces noise in ௡ ௡ ௡
+» Finding the max over a set of noisy estimates ௡ ௡ ௡
+introduces bias in the estimates ௡ିଵ ᇱ ᇱ .  This bias 
+can be quite large.
+» Testing on roulette 
+1
+'
+1
+11
+ˆ (, ) (, ) max (',')
+ˆ(, ) (1 ) (, ) (, )
+nn n n n n
+a
+nn n n n n nn n
+nn
+qsa Csa Q sa
+Qsa Q sa qsa
+
+
+
+
+
+
+ 
+© 2017 Warren B. Powell
+
+=== PAGE 370/743 ===
+Q-learning
+Roulette
+» Optimal solution is not to play – optimal value of game is zero
+» Q-learning over 10,000 iterations
+© 2017 Warren B. Powell
+
+=== PAGE 371/743 ===
+Q-learning
+Roulette
+» Optimal solution is not to play – optimal value of game is zero
+» Q-learning over 10,000 iterations
+© 2017 Warren B. Powell
+
+=== PAGE 372/743 ===
+Roulette
+» Optimal solution is not to play – optimal value of game is zero
+© 2017 Warren B. Powell
+
+=== PAGE 373/743 ===
+Policy evaluation
+© 2018 W.B. Powell Slide 373
+
+=== PAGE 374/743 ===
+Notes:
+» Policies based on value function approximations should 
+be good, but are not optimal.
+» We have seen different strategies:
+• Forward pass, backward pass
+• Choice of stepsize formulas
+» To find the best algorithmic strategy, we need to 
+evaluate the performance of the policy by simulating it.
+௞ ௞ ௧ ௞ గ ௧
+்
+௧ୀ଴
+గ ௞ ௞
+௄
+௞ୀଵ© 2018 W.B. Powell
+
+=== PAGE 375/743 ===
+Week 4 - Monday
+Dynamic shortest paths
+© 2018 W.B. Powell Slide 375
+
+=== PAGE 376/743 ===
+Narrative
+© 2018 W.B. Powell Slide 376
+
+=== PAGE 377/743 ===
+The google maps story:
+» Use current estimates of 
+travel times on links to find 
+the best path at a time t.
+» As time passes, google gets 
+updated information on 
+travel times.
+» The shortest path may 
+change over time since costs 
+are dynamic (and of course 
+stochastic).
+» We want to model this 
+process.
+© 2018 W.B. Powell
+
+=== PAGE 378/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 379/743 ===
+Basic model
+© 2018 W.B. Powell Slide 379
+
+=== PAGE 380/743 ===
+Problem variations
+» Deterministic base model
+• We assume the real problem does not change over time.
+» Stochastic base model
+• Use static point estimates of costs that do not change over 
+time, but we experience actual costs as we traverse links.
+• Use estimates of costs that are updated as we traverse links.  
+Estimates of costs evolve over time, but are not time 
+dependent.
+• Use time-dependent estimates of costs that evolve as time 
+passes.
+© 2018 W.B. Powell
+
+=== PAGE 381/743 ===
+Stochastic, dynamic lookahead
+» We could use a stochastic lookahead model.  This 
+comes in two flavors:
+• Arc costs are known after we make a decision – This is a 
+deterministic shortest path problem that we can solve as a 
+linear program or a classical deterministic shortest path 
+problem.
+• Arc costs are known before we make a decision – Now we 
+would have to use approximate dynamic programming to solve 
+the lookahead model.  This then  has to be re-optimized as the 
+mean arc costs are updated.
+» We are going to design a policy where we traverse the 
+network repeatedly, sampling arc costs as we proceed.
+© 2018 W.B. Powell
+
+=== PAGE 382/743 ===
+The state variable
+A stochastic network, costs revealed as we arrive to a 
+node:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+© 2018 W.B. Powell
+
+=== PAGE 383/743 ===
+Modeling:
+» State variable (iteration n, time t)
+•ܴ௧ ௡ ൌ ݁݀݋݊	ݐ݊݁ݎݎݑܿ ൌ ݅௧ ௡	during pass ݊
+ܫ•௧ ௡ ൌ ݊݋݅ݐܽ݉ݎ݋݂݊݅ ൌ ܿ̅௧௜௝ ௡ ൌ ݐ	݁݉݅ݐ	ݐܽ	ݏݐݏ݋ܿ	݂݋	ݏ݁ݐܽ݉݅ݐݏ݁
+during pass ݊
+ܵ•௧ ௡ ൌሺܴ௧ ௡, ܫ௧ ௡)
+» Decisions
+௧,௜೟ ೙,௝=1 if we traverse ௧ ௡ at time 
+• We want a policy ܺ௧ గ ܵ௧ ൌ ݔ௧,௜೟ ೙ୀ௜,௝ గ ௜௝ for all links .݆,݅ 
+»Costs
+•ܿ̂௧௜௝ ൌActual realization of costs at time ݐ to traverse ሺ݆,݅ ሻ
+© 2018 W.B. Powell
+
+=== PAGE 384/743 ===
+Modeling:
+» Objective function
+• Cost per period
+୲ ୲
+గ
+௧ ௧
+గ
+௧ ் ௧
+௧,௜೟ ೙,௝ గ
+௜,௝
+௧௜௝
+Costs incurred at time t.
+• Total costs:
+min
+గ
+ॱ ∑ CሺS୲,X୲ గ ܵ௧ ሻ் ௧ୀ଴
+» This is the base model.
+© 2018 W.B. Powell
+
+=== PAGE 385/743 ===
+A policy based on a lookahead model
+» At each time we are going to optimize over an 
+estimate of the network that we are going to call the 
+lookahead model.
+» Notation: all variables in the lookahead model have 
+tilde’s, and two time indices.
+• First time index, ݐ ,is the time at which we are making a 
+decision.  This determines the information content of all 
+parameters (e.g. costs) and decisions.
+• A second time index, ′ݐ ,is the time within the lookahead
+model.
+» Decisions
+•ݔ෤௧௜௝ ൌ1if we plan on traversing link ݆,݅ in the lookahead
+model.
+•ܿ̃௧௜௝ ൌ Estimated cost at time ݐ of traversing link ሺ݆,݅ ሻ in the 
+lookahead model. © 2018 W.B. Powell
+
+=== PAGE 386/743 ===
+A policy based on a lookahead model
+» Static lookahead problem (one set of costs for the entire 
+network.
+•min
+௫
+∑ ܿ̃௧௜௝ݔ෤௧௜௝௜௝
+» Dynamic lookahead problem (costs depend on the time 
+that we arrive at the link):
+•min
+௫
+∑∑ܿ̃௧,௧ᇲ,௜௝ݔ෤௧,௧ᇲ,௜௝௜௝ ் ௧ᇱୀ௧
+© 2018 W.B. Powell
+
+=== PAGE 387/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 388/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 389/743 ===
+The state variable
+A static, deterministic network
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12.6
+8.4
+9.2 3.6
+8.1
+17.4
+15.9
+16.5 20.2
+13.5
+8.9
+12.7
+15.9
+2.34.5
+7.3
+9.6
+5.7
+© 2018 W.B. Powell
+
+=== PAGE 390/743 ===
+Time dependent representation
+t
+t + 1
+t + 2
+t + 3
+© 2018 W.B. Powell
+A time-dependent, deterministic network
+
+=== PAGE 391/743 ===
+The base model
+The lookahead model
+t 1t 2t 3t
+.  .  .  .
+Time dependent representation
+© 2018 W.B. Powell
+A time-dependent, deterministic lookahead network
+'tt
+'1tt
+'2tt
+'3tt
+'4tt
+
+=== PAGE 392/743 ===
+The base model
+t 1t 2t 3t
+.  .  .  .
+Time dependent representation
+© 2018 W.B. Powell
+A time-dependent, deterministic lookahead network
+The lookahead model'tt
+'1tt
+'2tt
+'3tt
+'4tt
+
+=== PAGE 393/743 ===
+The base model
+t 1t 2t 3t
+.  .  .  .
+Time dependent representation
+© 2018 W.B. Powell
+A time-dependent, deterministic lookahead network
+The lookahead model'tt
+'1tt
+'2tt
+'3tt
+'4tt
+
+=== PAGE 394/743 ===
+Notes:
+» I suspect that google maps uses a static lookahead, 
+since these can be solved much more quickly.
+• This means if you are traveling from Connecticut to Princeton, 
+passing New York City, leaving at 3pm, the algorithm will use 
+estimates of going through New York at 3pm, rather than at 
+5pm.
+» Deterministic, dynamic networks are much larger, since 
+you have a cost for every link, for every point in time.
+» Stochastic, dynamic networks are even harder than 
+deterministic, dynamic networks.
+© 2018 W.B. Powell
+
+=== PAGE 395/743 ===
+Forecasts of travel times
+» Evolution of costs:
+© 2018 W.B. Powell
+
+=== PAGE 396/743 ===
+» Can also think of this as a linear program.
+© 2018 W.B. Powell
+
+=== PAGE 397/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 398/743 ===
+Imagine that the lookahead is just a black box:
+» Solve the optimization problem
+» subject to
+» This is a deterministic shortest path problem that we 
+could solve using Bellman’s equation, but for now we 
+will just view it as a black box optimization problem.
+( ) arg min    
+i
+nn
+tt tijtij
+iNjN
+XS cxp
++Î Î
+= åå
+,
+,
+,,
+1   Flow out of current node where we are located
+1    Flow into destination node 
+ 0  for all other nodes. 
+n
+tij j
+ir
+i
+ij jk
+ik
+x
+xr
+xx
+=
+=
+-=
+å
+å
+åå
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 399/743 ===
+Simulating a lookahead policy
+,,
+0,
+,', 1,', 2,',
+We would like to compute
+ˆ     ( )
+but this is intractable.
+Let  be a sample realization of costs 
+ˆˆ ˆ     ( ), ( ), ( ),...
+Now simulate the policy
+     
+T
+tij t tij
+tij
+t t ij t t ij t t ij
+FXSc
+cc c
+pp
+w
+ww w
+=
+++
+= åå
+,,
+0,
+1
+ˆ ˆ() (()) ()
+Finally, get the average performance
+1 ˆ     ( )
+T
+nnn
+tij t tij
+tij
+N
+n
+n
+FXSc
+FFN
+pp
+pp
+www
+w
+=
+=
+=
+=
+åå
+å
+Talk through how this 
+works.
+© 2018 W.B. Powell
+
+=== PAGE 400/743 ===
+Discuss:
+» Make distinction between sampled costs ௧௜௝ and 
+forecasted costs ௧௜௝
+» Both are updated with time and from one iteration to 
+another.
+© 2018 W.B. Powell
+
+=== PAGE 401/743 ===
+Policy for stochastic lookahead
+© 2018 W.B. Powell Slide 401
+
+=== PAGE 402/743 ===
+Solving a stochastic lookahead
+» Assume that the travel gets to see the costs out of a 
+node once she arrives at the node.
+» Further assume that we have a forecast, but model the 
+uncertainty around the forecast.
+» We would have to us approximate dynamic 
+programming to solve the stochastic shortest path 
+problem.
+» This is computationally very cumbersome – unlikely to 
+ever be used in practice!
+© 2018 W.B. Powell
+
+=== PAGE 403/743 ===
+Notes:
+» The deterministic lookahead is still a policy for a 
+stochastic problem.
+» Can we make it better?
+Idea:
+» Instead of using the expected cost, what about using a 
+percentile.
+» Use pdf of ௜௝ to find percentile (e.g. ).  Let 
+௜௝
+௣ The percentile of ௜௝
+» Which means ௜௝ ௜௝ ௣
+© 2018 W.B. Powell
+
+=== PAGE 404/743 ===
+The percentile policy.
+» Solve the linear program (shortest path problem):
+» subject to
+» This is a deterministic shortest path problem that we 
+could solve using Bellman’s equation, but for now we 
+will just view it as a black box optimization problem.
+( | ) arg min ( )     (Vector with 1 if decision is to take ( , ))
+i
+np
+t t tij tij tij
+iNjN
+XS c x x ijp qq
++Î Î
+==åå
+,, 1   Flow out of current node where we are located
+1    Flow into destination node 
+ 0  for all other nodes. 
+n
+tti j j
+tir
+i
+tij tjk
+ik
+x
+xr
+xx
+=
+=
+-=
+å
+å
+åå
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 405/743 ===
+Simulating a lookahead policy
+,', 1,', 2,',
+,',
+0,
+Let  be a sample realization of costs 
+ˆˆ ˆ(), (), (),...
+Now simulate the policy
+ˆ ˆ() () (()|)
+Finally, get the average performance
+1 ˆ() (
+t t ij t t ij t t ij
+T
+nn
+tt ij t t
+tij
+n
+cc c
+FcXS
+FFN
+pp
+pp
+w
+ww w
+wwwq
+qw
+++
+=
+=
+=
+åå
+1
+)
+N
+n=
+å
+© 2018 W.B. Powell
+
+=== PAGE 406/743 ===
+Policy tuning
+» Cost vs. lateness (risk)
+© 2018 W.B. Powell
+
+=== PAGE 407/743 ===
+Week 4 - Wednesday
+Modeling
+© 2018 W.B. Powell Slide 407
+
+=== PAGE 408/743 ===
+Modeling frameworks
+State variables
+© 2018 W.B. Powell Slide 408
+
+=== PAGE 409/743 ===
+© 2018 W.B. Powell
+The state variables
+What is a state variable?
+» Surprisingly, the academic community has generally 
+avoided defining a state variable. 
+» Bellman’s classic text on dynamic programming (1957) 
+describes the state variable with:
+• “… we have a physical system characterized at any stage by a 
+small set of parameters, the state variables.”
+» The most popular book on dynamic programming 
+(Puterman, 2005, p.18) “defines” a state variable with 
+the following sentence:
+• “At each decision epoch, the system occupies a state.”
+» Needless to say, these are not “definitions” in any 
+formal sense of the word.
+
+=== PAGE 410/743 ===
+© 2018 W.B. Powell
+The state variables
+What is a state variable?
+» Wikipedia:
+• “State commonly refers to either the present condition of a 
+system or entity”  or….
+• A state variable is one of the set of variables that are used to 
+describe the mathematical ‘state’ of a dynamical system
+» Kirk (2004), an introduction to control theory, offers 
+the definition:
+• A state variable is a set of quantities                           which if  
+known at time            are determined for            by specifying 
+the inputs for the system for          .
+• True, but too vague to be useful.
+» What was the state variable for our cash balance 
+problem?
+12(), (),...x txt
+0tt 0tt
+0tt
+
+=== PAGE 411/743 ===
+© 2018 W.B. Powell
+The state variables
+Dimensions of a state variable:
+» I often find it useful to use three perspectives of a state 
+variable:
+• Physical state
+– This is a snapshot of the state of the physical system at a 
+point in time
+• Information state
+– This is any information needed that is not in the physical 
+state that we need to model the system
+• Belief/knowledge state
+– This captures what we believe (in the form of probability 
+distributions) about unobservable parameters.
+» The issue of Markovian vs. history dependent systems 
+arises when people equate state with physical state.  
+Different communities handle this issue differently.
+tR
+tI
+tK
+
+=== PAGE 412/743 ===
+© 2018 W.B. Powell
+The state variables
+The physical state
+» What is the price of the stock (right now)?
+» At what node are you located on a graph?
+» How much inventory do you have in stock?
+» These are all variables indexed by t.
+The information state
+» We use this to include all the information other than what is in the 
+physical state:
+• Your model that forecasts future weather, demands, stock prices.
+• Any history (variables index by t-1, t-2, …) needed to make decisions, 
+compute costs or model the future.
+The belief state
+» This consists of probability distributions about unknown parameters
+• How many books will I sell at price p?
+• What is the average global temperature?
+• How will a patient respond to a particular medication?
+» Each of these are unknown parameters.  We might assume that we 
+model our belief using normal distributions.  Our belief state would 
+include the normality assumption along with means and variances.
+
+=== PAGE 413/743 ===
+The state variable
+Illustrating state variables
+» A deterministic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12.6
+8.4
+9.2 3.6
+8.1
+17.4
+15.9
+16.5 20.2
+13.5
+8.9
+12.7
+15.9
+2.34.5
+7.3
+9.6
+5.7
+?tS  ()6ttSN
+© 2018 W.B. Powell
+
+=== PAGE 414/743 ===
+The state variable
+Illustrating state variables
+» A stochastic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS 
+© 2018 W.B. Powell
+
+=== PAGE 415/743 ===
+The state variable
+Illustrating state variables
+» A stochastic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS     ,,, 6, 12.7,8.9,13.5 ttttNjj SNc
+tR
+
+tI
+ 
+© 2018 W.B. Powell
+
+=== PAGE 416/743 ===
+The state variable
+Illustrating state variables
+» A stochastic graph with left turn penalties
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.6
+8.4
+9.2
+15.9
+?tS     ,, 1,,6,12,7,8.9,13.5,3 ttttNjtj SNc N
+tR
+
+tI
+
+12.7( .7)
+© 2018 W.B. Powell
+
+=== PAGE 417/743 ===
+The state variable
+Illustrating state variables
+» A stochastic graph with generalized learning
+1
+2
+3
+4
+8
+9 11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS 
+10
+5
+6
+7
+© 2018 W.B. Powell
+
+=== PAGE 418/743 ===
+The state variable
+Illustrating state variables
+» A stochastic graph with generalized learning
+1
+2
+3
+4
+8
+9 11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS 
+10
+5
+6
+7
+  ,,, ,                  ttttNjj SNc
+tR
+
+tI
+  
+tK
+© 2018 W.B. Powell
+
+=== PAGE 419/743 ===
+The state variable
+Variant of problem in Puterman (2005):
+» Find best path from 1 to 11 that minimizes the second 
+highest arc cost along the path:
+» If the traveler is at node 9, what is her state?
+1 3
+2
+4
+6
+5
+7
+8
+8
+12
+12
+14
+8
+7
+3
+11 16
+11
+8
+9
+8
+10
+1
+12
+4
+5
+10
+15
+815
+( , highest,second highest) (9,15,12)ttSN?tS 
+© 2018 W.B. Powell
+
+=== PAGE 420/743 ===
+The state variable
+Classes of state variables
+» Technically these are nested sets….
+» … but we treat them as if they are distinct.
+tR
+Resource/physical state
+tI
+Information state
+tK
+Knowledge/belief state
+© 2018 W.B. Powell
+
+=== PAGE 421/743 ===
+© 2018 W.B. Powell
+The state variables
+Let’s illustrate our new notation with a new 
+optimization problem… selling a stock.
+1
+Let  be the price of the stock at time . One way to model
+the evolution of our stock price is using
+ˆ         
+ˆIn this representation, we view  as the exogenous information.
+We would write
+t
+tt t
+t
+pt
+pp p
+p
+
+ˆ  as a random variable (that is, it is random
+ˆbefore time ), and ( ) as a sample realization when we are 
+following sample path 
+t
+t
+p
+tp
+ 
+
+=== PAGE 422/743 ===
+© 2018 W.B. Powell 422
+The state variables
+Selling a stock
+1
+When should we sell our stock?  It makes sense to sell when the 
+price gets too much higher than a long term trend.
+Estimate the trend using
+          (1 )
+For this problem, our state variable
+tttppp
+ 
+
+ is
+     , ,     1 if we are still holding the stock, 0 otherwise
+Let
+1 If we sell at time  (requires 1)      ( ) 0 Otherwise                                       
+One possible rule for 
+tttt t
+t
+t
+SppRR
+tRXS
+
+
+selling the stock might be to use
+       ( ) 1 if 
+So our policy  represents both this type of rule, plus
+the parameter .
+tttXS p p
+
+
+ 
+
+
+=== PAGE 423/743 ===
+© 2018 W.B. Powell
+The state variables
+We can use different ways for tracking prices:
+» Instead of using the smoothing
+» … we used a moving average over the last three 
+periods:
+» In this case, what is the state of our system?
+1(1 )tttp pp
+
+ 
+12
+1
+3
+ttttpppp
+
+=== PAGE 424/743 ===
+© 2018 W.B. Powell
+The state variables
+Moving average pricing problem 
+» State variable
+» Transition function
+» Compare this state and transition with the first pricing 
+problem using exponentially weighted prices.
+12(, , ,)tttttSpppR
+11
+1
+11 11
+ˆ
+(,,,)
+ttt
+ttt
+ttttt
+ppp
+RRx
+SpppR
+
+
+ 
+
+
+
+
+=== PAGE 425/743 ===
+The state variable
+Two definitions:
+1) The state  is a function of history that, combined 
+with the exogenous information, is necessary and 
+sufficient to calculate cost function, transition 
+function, and decision function (policy)  from time t 
+onward.
+2) The state      is a function of history that, combined 
+with the exogenous information, is necessary and 
+sufficient to calculate costs, constraints and 
+transitions,  from time t onward.
+» Using these definitions, all properly modeled problems 
+are Markovian!
+tS
+tS
+© 2018 W.B. Powell
+
+=== PAGE 426/743 ===
+The state variables
+There are two types of state variables
+» The initial state      - This includes:
+• Static information that does not vary over time
+– The tax rate on long term capital gains.
+– The amount of energy lost when being stored in a battery
+– The speed of an aircraft
+• Probabilistic information about unobservable parameters
+– Distribution of the price of a stock in 6 months
+– Distribution of the possible functions relating demand to price
+» Dynamic information that varies over time -
+• The demand for a product
+• The price of a stock
+» By convention,     only includes dynamic information.  
+Static information is captured implicitly in     .
+© 2018 W.B. Powell
+0S
+, 0tSt
+tS
+0S
+
+=== PAGE 427/743 ===
+The state variables
+The state variable (dynamic information) comes in 
+three flavors:
+» Endogenously controllable
+• The cash in a mutual fund
+• The water in a reservoir (which can include exogenous rainfall)
+» Exogenous information
+• The weather
+• The price of a stock (assuming I cannot influence the market)
+• The number of patients needing blood
+» Exogenous information that can be endogenously 
+influenced
+• The price of a stock if I am a big player
+• The rate of new HIV infections (if I am working on policies to 
+reduce transmission)
+© 2018 W.B. Powell
+
+=== PAGE 428/743 ===
+© 2018 W.B. Powell
+The state variables
+To illustrate 
+» Consider our pricing problem where our decision uses 
+the three most recent prices. The state variable is:
+» So what if we chose to write it as:
+•Or
+» What if we write it as
+• What is wrong with this?  It has all the information we need.
+12(, , ,)tttttSpppR
+1(, ,)ttttSppR
+12(, , )ttttSppp
+123(, , , ,)ttttttSppppR
+
+=== PAGE 429/743 ===
+© 2018 W.B. Powell
+The state variables
+An energy storage problem
+» In the battery arbitrage problem, we can store energy in 
+a battery from the grid when prices are low, or sell back 
+to the grid when prices are high.
+»Let
+» We might make decisions using
+Our decision depends on 
+max
+Purchase price for electricity from the grid
+How much we decide to buy (>0) or sell (<0) between t and t+1.
+Amount of energy in the battery at time 
+Capacity of our battery
+t
+t
+t
+p
+x
+Rt
+R
+
+
+
+
+ max 1arg max ( ) tttttttRxR Rx px V R x 
+and .ttpR
+
+=== PAGE 430/743 ===
+Modeling frameworks
+Decision variables
+© 2018 W.B. Powell Slide 430
+
+=== PAGE 431/743 ===
+The decision variables
+There are three common notational systems for 
+decisions:
+© 2018 W.B. Powell
+Computer science
+     Discrete action
+Control theory
+     Low-dimensional continuous vector
+Operations research
+     Usually a discrete or continuous but high-dimensional
+             vector of dec
+t
+t
+t
+a
+u
+x
+
+
+
+isions.
+
+=== PAGE 432/743 ===
+The decision variables
+Notes
+» It is extremely important that making a decision at time 
+t can only use information in the state      at time t.
+A definition of a “decision”
+»An endogenously controllable information class.
+How do we make decisions?
+» We use policies, which are rules for making decisions. 
+We will use notation such as:
+Here,      is a label that determines the type of function.
+© 2018 W.B. Powell
+tS
+( ) The policy for determining an action 
+( )  The policy for determining a control 
+( ) The policy for determining a decision
+A sa
+Us u
+Xs x
+  
+
+
+
+
+
+=== PAGE 433/743 ===
+The decision variables
+Defining decisions
+» In some settings (e.g. finance), it is relatively easy to 
+identify decisions:
+• What stock to buy?
+• How much to allocate into different assets?
+• What price to sell a stock?
+» In more complex settings (business, policy), it is easier 
+to identify goals (improve cost/service, improve health 
+coverage), but it is not always easy to identify 
+decisions.
+• How should Amazon improve its profits?
+• How should we increase health coverage?
+We know the goals, but we do not know how…
+© 2018 W.B. Powell
+
+=== PAGE 434/743 ===
+The decision variables
+Take a look at the decisions spreadsheet you 
+compiled over the summer:
+» Click here for sheet.
+© 2018 W.B. Powell
+
+=== PAGE 435/743 ===
+Modeling frameworks
+Exogenous information
+© 2018 W.B. Powell Slide 435
+
+=== PAGE 436/743 ===
+© 2018 W.B. Powell
+Exogenous information
+Guessing what is happening in the real world 
+» Is the stock market going (further) down?
+» What do you think?
+
+=== PAGE 437/743 ===
+© 2018 W.B. Powell
+Exogenous information
+Guessing what is happening in the real world 
+» What about the price of the barrel of crude oil?
+
+=== PAGE 438/743 ===
+© 2018 W.B. Powell
+Exogenous information
+Often, we need to estimate what will happen in the future to make a decision now.
+Let:
+       Our  of the customer demand in future time period .
+Our  of the market price at time 
+t
+t
+D forecast t
+p forecast t
+
+
+
+
+11 2 2
+.
+The future looks like:
+      , , , ,..., ,
+We say that ,  is the  arriving at time .  It is sometimes useful to
+have a single variable to represent the new information arriving to
+tt
+tt
+Dp Dp Dp
+D p information t
+t
+the system at 
+time .  There is not standard notation for modeling information.  Some people let:
+The information arriving in time .
+ represents a realization of the information that arrives in t
+t
+t
+t
+
+
+
+ime period .  t
+
+=== PAGE 439/743 ===
+© 2018 W.B. Powell
+Exogenous information
+We need a system for indexing time.  In particular, it is 
+important to know the mapping between discrete and 
+continuous time.
+1t  2t  3t  4t 
+0t  1t  2t  3t  4t 
+1
+ˆD 2 ˆD 3 ˆD 4 ˆD
+00,Ry 11,Ry 22,Ry 33,Ry 44,Ry
+Continuous
+time
+Discrete
+time
+It is useful to think of information as arriving continuously over time. 
+Functions (states, decisions) are measured at a point in time.
+At time t, anything  t’ <= t  is known, anything  t’ > t  is unknown.
+
+=== PAGE 440/743 ===
+Exogenous information
+12
+All the information arriving would then be:
+         , ,..., ,...
+ is not a random variable (although some people treat it as one).  We sometimes
+need a random variable which is a function provid
+t
+t
+ 
+
+
+ing the information that 
+arrive during time period .  If we do not have a specific variable such as a 
+price, quantity or demand, we can use the generic notation:
+ The information arriving in tt
+might
+t
+W 
+t
+ime .
+We use  because it "looks like" .  We can also write:
+ ()
+tt
+t
+t
+W
+W
+
+
+
+=== PAGE 441/743 ===
+Exogenous information
+
+
+For our example, we would write:
+,
+In the future, we do not know what might happen.  Assume that the only type of new information 
+ arriving is customer demands.  That is, W .
+Assume that there 
+ttt
+tt
+WDp
+D
+
+
+are only 10 possible sets of demands that might happen in the future:
+ D1 D2 D3 D4 D5 D6 D7 D8 D9
+1 1816131017 6 4 1516
+212717155 3 4148
+361879113447
+4 2 11 16 16 1 2 13 0 13
+5185061017832
+6 3 18 5 201316181110
+7 1214 4 1119 3 201918
+8 6 15 15 14 2 7 14 1 11
+9 19 10 5 19 13 14 16 11 17
+10 18 15 14 4 6 17 16 10 9
+It is absolutely standard notation to index these outcomes by  (don't ask why). The set
+of outcomes (the sample space) is referred to as   So an element  refers to a 
+particular set of potential 
+
+ 
+outcomes.
+
+=== PAGE 442/743 ===
+Exogenous information
+We would say that  is a random variable because we do not know the demand  right now.
+We might, for example, assume that  follows some probability distribution so that we can describe
+the range of
+t t
+t
+DD
+D
+ possible outcomes.
+Sometimes we need to refer to a particular realization.  For this, we let:
+( )  A sample realization of the demand at time .
+( ) is not a random variable.  Let's say =6.  Then, 
+t
+t
+Dt
+D
+
+
+
+   
+    (6)tD  6 3 18 5 201316181110 1D 2D 3D 4D
+
+=== PAGE 443/743 ===
+© 2018 W.B. Powell
+Exogenous information
+At this point, we have:
+» Illustrated some actual stochastic optimization 
+problems
+» Reviewed the core dimensions of a problem
+» Illustrated some policies
+» Hinted at how you can find the best policy.
+» But we have brushed by some concepts that deserve a 
+little more time.
+
+=== PAGE 444/743 ===
+Modeling frameworks
+Transition function
+© 2018 W.B. Powell Slide 444
+
+=== PAGE 445/743 ===
+© 2018 W.B. Powell
+The transition function
+The transition function captures the evolution over 
+time:
+» The transition function goes by many names:
+ 11,,M ttttSSSxW
+• System model
+• Plant model
+• Plant equation
+• State equation
+• Law of motion
+• State equation
+• Transition law
+• Transfer function
+• “Model”
+
+=== PAGE 446/743 ===
+© 2018 W.B. Powell
+The transition function
+The transition function captures the evolution over 
+time:
+» At time t:
+ 11,,M ttttSSSxW
+1
+ is known (deterministic)
+ is a deterministic function of 
+ is random
+t
+tt
+t
+S
+x S
+W 
+
+=== PAGE 447/743 ===
+© 2018 W.B. Powell
+The transition function
+Two frameworks:
+» Model-based 
+• This is where we have a set of equations that describe the 
+transition.
+• In computer science, it refers to problems where the one-step 
+transition matrix is known.
+» Model-free
+• Here, we do not know the transition function.
+• Typical for complex problems (describing human behavior, the 
+economy, climate, a complex physical problem)
+• In this case, we simply observe the next state without knowing 
+how we got there.
+
+=== PAGE 448/743 ===
+© 2018 W.B. Powell
+The transition function
+Illustrations
+» Our deterministic shortest path problem
+» The stochastic shortest path problem
+1
+ = node = 
+Decision 1
+t
+ij
+t
+Si
+x
+Sj
+
+
+  
+
+1
+11
+ˆ = ,
+Decision 1
+ˆ = ,
+ttijj
+ij
+t
+ttjkk
+SRc
+x
+Rj
+SRc
+
+
+
+
+
+=== PAGE 449/743 ===
+© 2018 W.B. Powell
+The transition function
+Illustrations
+» The first pricing problem
+• State variable
+• Transition function
+(,,)ttttSppR
+
+11
+11
+1
+ˆ
+1
+ttt
+ttt
+ttt
+ppp
+p pp
+RRx
+
+
+
+
+
+ 
+
+
+=== PAGE 450/743 ===
+Modeling frameworks
+Objective function
+© 2018 W.B. Powell Slide 450
+
+=== PAGE 451/743 ===
+The objective function
+Types of objectives:
+» Rewards, profits, revenues, contributions (business)
+» Gains, losses (engineering)
+» Strength, conductivity, diffusivity (materials science)
+» Stability
+» Tolerance, toxicity, effectiveness (health)
+» Risk, volatility (finance)
+» Utility (finance)
+© 2018 W.B. Powell
+
+=== PAGE 452/743 ===
+The objective function
+Objective functions
+» Ways of writing objective functions:
+» The most general is
+where decisions are given by
+1
+ or ( )  Linear or nonlinear cost (deterministic)
+( , ) Function does not depend on state, but does depend
+                       on noisy implementation 
+( , ) Cost/contribution determinis
+
+
+
+
+tt
+nn
+tt
+cx f x
+Fx W
+W
+CS x
+1
+1
+tic function of state and action
+( , , ) Cost/cont. depends on state, action and random information.
+( , , ) Cost/cont. depends on state, action and next observed state
+
+
+
+
+tt t
+ttt
+CS xW
+CS x S
+1
+1( , , )    or    ( , , ) nn n tt tCS xW CS x W 
+( )        or        ( )nn ttxXS x XS
+
+© 2018 W.B. Powell
+
+=== PAGE 453/743 ===
+The objective function
+Objective functions
+» Final-reward version – Just look at the performance of 
+the final implementation decision:
+» Cumulative reward version – You have to add up the 
+rewards as we progress:
+or:
+ 
+,
+0max ( , ) |
+
+
+NFX W S
+1
+1
+0
+0
+max ( ( ), ) |
+
+
+
+
+
+   N nn n F XSW S
+10
+0
+max ( , ( ), ) |
+
+ 
+
+   T tt t t t t CSX S W S
+© 2018 W.B. Powell
+
+=== PAGE 454/743 ===
+Our most general form (up to the expectation)
+The objective function
+© 2018 W.B. Powell
+10
+0
+max ( , ( ), ) |
+
+ 
+
+   T tt t t t t CSX S W S
+ 0max ( , ) |
+
+ TCX W S
+0
+0
+max ( , ( )) |
+
+
+
+ T ttt t CS X S S
+10
+0
+max ( ( ), ) |
+
+ 
+
+ T tt t t CX S W S
+ 
+,
+0max ( , ) |
+
+
+NFX W S
+
+=== PAGE 455/743 ===
+The objective function
+Ways to perform an evaluation:
+» Offline learning (learning in a simulator)
+• This is where you learn from a simulated system, usually on 
+the computer (for our field).
+•Strengths:
+– Can evaluate many policies in a relatively short period of 
+time.
+• Weaknesses:
+– Good computer simulators can be difficult to build (can 
+take years)
+– Despite this, you still have to live with your modeling 
+assumptions, in particular about uncertainty.
+© 2018 W.B. Powell
+
+=== PAGE 456/743 ===
+The objective function
+Ways to perform an evaluation:
+» Online learning (learn as you go)
+• This is where we implement a policy in the field, and watch 
+how well it works.
+•Strengths:
+– You do not need to live with simplified models of 
+complex phenome.
+– You can experience sources of uncertainty that you cannot 
+even identify.
+• Weaknesses:
+– Very slow!  Takes a year to simulate a year.
+– Very hard to compare new policies.
+– You have to live with your mistakes.
+© 2018 W.B. Powell
+
+=== PAGE 457/743 ===
+The objective function
+Characteristics of the objective function
+» Analytical behavior 
+• Concave/convex, unimodal, monotone,  smooth,…
+» Computational cost:
+• Fractions of a second – Analytical functions
+• Minutes – Computer simulations
+• Hours – Laboratory experiments/computer simulations
+• Days (or longer) – Laboratory/field experiments
+• Weeks to months – Field experiments
+» Startup/switching costs
+• What is involved to observe function for different inputs? Is 
+there a cost to switch to different inputs?
+» Experimental noise (low to high noise, nature of noise)
+© 2018 W.B. Powell
+
+=== PAGE 458/743 ===
+The objective function
+There are different uncertainty that we can:
+» Expectations
+» Risk measures
+» Worst case (“robust optimization”)
+min ( , )x F xW
+ 
+
+2
+min ( , ) ( , )
+min ( , )           Convex/coherent risk measures
+x
+x
+FxW FxW f
+FxW
+
+
+
+
+
+
+ 
+min max ( , )xwF xw
+© 2018 W.B. Powell
+
+=== PAGE 459/743 ===
+Modeling 
+Deterministic 
+» Objective function
+» Decision variables:
+» Constraints: 
+• at time t
+• Transition function
+Stochastic
+» Objective function
+» Policy
+» Constraints at time t
+» Transition function
+» Exogenous information
+10
+0
+max , ( ), |
+
+
+ 
+
+ T t ttt t t ECSXSWS 0 ,..., 0 min T T ttxxt cx  
+()ttt txXS
+  
+11ttttR bBx  11,,M ttttSSSxW
+12( , ,..., )TWW W
+0
+tt t
+t
+A xR
+x
+
+ t
+
+
+
+
+0 ,..., Tx x :XS
+  
+© 2018 W.B. Powell Slide 459
+
+=== PAGE 460/743 ===
+Week 4 - Wednesday
+Policies
+© 2018 W.B. Powell Slide 460
+
+=== PAGE 461/743 ===
+Designing policies
+We have to start by describing what we mean by a 
+policy.
+» Definition:
+A policy is a mapping from a state to an action.  
+… any mapping.
+How do we search over an arbitrary space of 
+policies?
+© 2018 W.B. Powell
+
+=== PAGE 462/743 ===
+Designing policies
+“Policies” and the English language
+Behavior Habit Procedure
+Belief Laws/bylaws Process
+Bias Manner Protocols
+Commandment Method Recipe
+Conduct Mode Ritual
+Convention Mores Rule
+Culture Patterns Style
+Customs Plans Technique
+Dogma Policies Tenet
+Etiquette Practice Tradition
+Fashion Prejudice Way of life
+Formula Principle
+© 2018 W.B. Powell
+
+=== PAGE 463/743 ===
+Review of policies in previous problems
+© 2018 W.B. Powell Slide 463
+
+=== PAGE 464/743 ===
+Start:
+» List all the different policies covered in the class with 
+some explanation (all boards)
+» End with bulleted list on the left-most boards 
+» Erase remaining boards
+© 2018 W.B. Powell
+
+=== PAGE 465/743 ===
+Asset selling
+» Sell signal:
+»or
+»or
+© 2018 W.B. Powell
+
+=== PAGE 466/743 ===
+Adaptive market planning
+Stepsize policies
+» Harmonic stepsize formula (deterministic
+» Kesten’s rule (stochastic)
+» Discuss:
+• Scaling
+• Handling bias (learning) vs. noise (smoothing)
+© 2018 W.B. Powell
+
+=== PAGE 467/743 ===
+Choosing diabetes medication
+» Upper confidence bounding policies
+» Interval estimation
+© 2018 W.B. Powell
+
+=== PAGE 468/743 ===
+Shortest paths – static/stationary
+» Deterministic, or stochastic (but we see costs after we 
+choose the link):
+» Stochastic (we see costs before we make a decision)
+గ ௧ ௝ ௜௝ ௧௝ ௫,௡ିଵ
+© 2018 W.B. Powell
+
+=== PAGE 469/743 ===
+Knowledge gradient (one step lookahead)
+» Discuss ߤ̅௫ᇱ௡ାଵሺݔሻ as the estimated updated belief if we run experiment 	ݔ.
+» Think of this estimate as looking one step into the future.
+» Think about how we might estimate the expectations using simulation:
+» Review how means are updated given estimates in ܵ௡ (which contains ߤ̅௫௡) 
+and the observation ܹ௫ ௟|௞ for a truth ߤ௫௞ and noise ߳௟
+» Remember that ߤ௫௞ is a possible true value of ߤ ,not the estimate. We have 
+an estimate, but the random outcome W comes from the truth.
+ 
+,1
+|'' ''max ( )| maxKGn n n n x Wxx xxxS
+
+
+
+,1|
+'' ''
+11
+11max ( | , ) max KL KG n n n l k k l n x xx x x xx
+kl
+xS WKL
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 470/743 ===
+Imagine that the lookahead is just a black box:
+» Solve the optimization problem
+» subject to
+» This is a deterministic shortest path problem that we 
+could solve using Bellman’s equation, but for now we 
+will just view it as a black box optimization problem.
+( ) arg min    
+i
+nn
+tt tijtij
+iNjN
+XS cxp
++Î Î
+= åå
+,
+,
+,,
+1   Flow out of current node where we are located
+1    Flow into destination node 
+ 0  for all other nodes. 
+n
+tij j
+ir
+i
+ij jk
+ik
+x
+xr
+xx
+=
+=
+-=
+å
+å
+åå
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 471/743 ===
+The percentile policy.
+» Solve the linear program (shortest path problem):
+» subject to
+» This is a deterministic shortest path problem that we 
+could solve using Bellman’s equation, but for now we 
+will just view it as a black box optimization problem.
+( | ) arg min ( )     (Vector with 1 if decision is to take ( , ))
+i
+np
+t t tij tij tij
+iNjN
+XS c x x ijp qq
++Î Î
+==åå
+,, 1   Flow out of current node where we are located
+1    Flow into destination node 
+ 0  for all other nodes. 
+n
+tti j j
+tir
+i
+tij tjk
+ik
+x
+xr
+xx
+=
+=
+-=
+å
+å
+åå
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 472/743 ===
+Erase boards.  Put this list of policies on left boards:
+» Sell if price is above a number
+» Buy low, sell high
+» Stepsize policies
+» Upper confidence bounding
+» Interval estimation
+» Value functions for shortest paths
+» Approximate value functions (shortest path)
+» Knowledge gradient
+» Dynamic shortest paths
+» Paramterized stochastic shortest path
+© 2018 W.B. Powell
+
+=== PAGE 473/743 ===
+Four classes of policies
+© 2018 W.B. Powell Slide 473
+
+=== PAGE 474/743 ===
+Designing policies
+Two strategies for designing policies
+1) Policy search – Search over a class of functions for 
+making decisions to optimize some metric.
+2) Lookahead approximations – Approximate the impact 
+of a decision now on the future. 
+0(, )
+0
+max , ( | ) |ff
+T
+tttfF
+t
+ECSXS S
+
+
+ 
+
+  
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+© 2018 W.B. Powell
+
+=== PAGE 475/743 ===
+Designing policies
+Policy search:
+1a) Policy function approximations (PFAs)
+• Lookup tables 
+– “when in this state, take this action”
+• Parametric functions
+– Order-up-to policies: if inventory is less than s, order up to S.
+– Affine policies -
+– Neural networks
+• Locally/semi/non parametric
+– Requires optimizing over local regions
+1b) Cost function approximations (CFAs)
+• Optimizing a deterministic model modified to handle uncertainty 
+(buffer stocks, schedule slack)
+()( | )arg max ( , | ) tt
+CFA
+tttxXS CSx
+
+
+
+
+ X
+( | )PFA ttxX S
+
+( | )()PFA tt fft
+fF
+xX S S
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 476/743 ===
+Designing policies
+Lookahead approximations:
+2a) Policies based on value function approximations (VFAs)
+• Using pre-decision state:
+• Using post-decision state
+2b) Direct lookaheads (DFAs)
+• Optimizing some approximation of the future (might be 
+deterministic, might be stochastic).  A deterministic lookahead
+might be written
+  11(|)argmax (,) ( )|VFA txtttttX SCSxVSS
+ 
+ ( | )arg max ( , ) ( )VFA x x txttttX SCSxVS
+ 
+,1 ,
+'', ,..., '1 () arg max (,) ( , ) ttt ttH
+T
+LA D
+t t t t tt ttxx x tt X SCSxCSx 
+
+
+  
+© 2018 W.B. Powell
+
+=== PAGE 477/743 ===
+The ultimate lookahead policy is optimal
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+Designing policies
+
+=== PAGE 478/743 ===
+Designing policies
+Lookahead approximations – Approximate the impact of a 
+decision now on the future:
+» An optimal policy (based on looking ahead):
+2a) Approximating the value of being in a downstream state using 
+machine learning (“value function approximations”)
+  
+
+
+*
+11
+11
+( ) arg max ( , ) ( ) | ,
+( ) arg max ( , ) ( ) | ,
+arg max ( , ) ( )
+t
+t
+t
+tt x tt t t tt
+VFA
+tt x tt tt tt
+xx
+xtttt
+XS CSx V S Sx
+XS CSx VS Sx
+CS x V S
+
+
+
+
+
+
+
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+
+=== PAGE 479/743 ===
+Designing policies
+Lookahead approximations – Approximate the impact of a 
+decision now on the future:
+» An optimal policy (based on looking ahead):
+2a) Approximating the value of being in a downstream state using 
+machine learning (“value function approximations”)
+  
+
+
+*
+11
+11
+( ) arg max ( , ) ( ) | ,
+( ) arg max ( , ) ( ) | ,
+arg max ( , ) ( )
+t
+t
+t
+tt x tt t t tt
+VFA
+tt x tt tt tt
+xx
+xtttt
+XS CSx V S Sx
+XS CSx VS Sx
+CS x V S
+
+
+
+
+
+
+
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+
+=== PAGE 480/743 ===
+Designing policies
+Lookahead approximations – Approximate the impact of a 
+decision now on the future:
+» An optimal policy (based on looking ahead):
+2a) Approximating the value of being in a downstream state using 
+machine learning (“value function approximations”)
+  
+
+
+*
+11
+11
+( ) arg max ( , ) ( ) | ,
+( ) arg max ( , ) ( ) | ,
+arg max ( , ) ( )
+t
+t
+t
+tt x tt t t tt
+VFA
+tt x tt tt tt
+xx
+xtttt
+XS CSx V S Sx
+XS CSx VS Sx
+CS x V S
+
+
+
+
+
+
+
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+
+=== PAGE 481/743 ===
+Designing policies
+The ultimate lookahead policy is optimal
+» 2b) Expectations and max over policies are not 
+computable. Instead, we have to solve an 
+approximation called the lookahead model:
+» A lookahead policy works by approximating the 
+lookahead model.
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+*
+''' ,1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+t
+tH
+tt x tt tt tttt tt tt
+tt
+X SCSx CSXSSSx
+
+
+
+
+
+    
+
+=== PAGE 482/743 ===
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+Designing policies
+The ultimate lookahead policy is optimal
+Expectations that we 
+cannot compute
+Maximization that we 
+cannot compute
+
+=== PAGE 483/743 ===
+Designing policies
+Types of lookahead approximations 
+» One-step lookahead – Widely used in pure learning 
+policies:
+• Bayes greedy/naïve Bayes
+• Thompson sampling
+• Value of information (knowledge gradient)
+» Multi-step lookahead
+• Deterministic lookahead, also known as model predictive 
+control, rolling horizon procedure
+• Stochastic lookahead:
+– Two-stage (widely used in stochastic linear programming)
+– Multistage
+» Monte carlo tree search (MCTS) for discrete action 
+spaces
+» Multistage scenario trees (stochastic linear 
+programming) – typically not tractable.
+
+=== PAGE 484/743 ===
+Lookahead policies
+Lookahead models use five classes of 
+approximations:
+» Horizon truncation – Replacing a longer horizon problem 
+with a shorter horizon
+» Stage aggregation – Replacing multistage problems with 
+two-stage approximation.
+» Outcome aggregation/sampling – Simplifying the 
+exogenous information process
+» Discretization – Of time, states and decisions
+» Dimensionality reduction – We may ignore some variables 
+(such as forecasts) in the lookahead model that we capture 
+in the base model (these become latent variables in the 
+lookahead model).
+
+=== PAGE 485/743 ===
+These policies fall into four main groups:
+» Policy function approximations (CFAs) –
+parameterized functions that map state to action:
+• Asset selling policies
+• Adaptive marketing planning (gradient-based stochastic 
+optimization)
+» Cost function approximations (CFAs) – These are 
+parameterized optimization problems
+» Policies based on value function approximations 
+(VFAs) – Make a decision using an estimate of the 
+value of a downstream state.
+» Direct lookaheads (DLAs) – We optimize over a future 
+to determine what we should do right now.
+© 2018 W.B. Powell
+
+=== PAGE 486/743 ===
+Put four classes of policies on middle boards
+» Policy search on top board
+» Lookaheads on bottom board
+Draw lines from list on left to the four classes
+Notes:
+» Our reason for the four classes is purely computational.
+» We could just do policy search if we could search over 
+the ultimate family of functions
+• E.g. neural networks – problem is that it does not capture 
+structure.  Illustrate with shortest path problem.
+» We could just do lookahead, if we could just compute 
+that messy lookahead function.
+© 2018 W.B. Powell
+
+=== PAGE 487/743 ===
+Features of policies
+© 2018 W.B. Powell
+
+=== PAGE 488/743 ===
+Hybrid policies
+© 2018 W.B. Powell Slide 488
+
+=== PAGE 489/743 ===
+CFA with PFA
+Lookahead with PFA
+» Tree search with VFA terminal reward
+Lookahead with CFA
+» Shortest path with parameterized cost
+» Deterministic lookahead with parameterized constraints
+VFA with PFA
+© 2018 W.B. Powell
+
+=== PAGE 490/743 ===
+Fitted VFA with policy search
+» Fit a value function using sampled estimates of the value of being 
+in a state. Use this to fit a parametric model.
+» Then do policy search
+© 2018 W.B. Powell
+
+=== PAGE 491/743 ===
+Policy search vs. Lookahead
+© 2018 W.B. Powell Slide 491
+
+=== PAGE 492/743 ===
+Policy search class
+» Strengths
+• As a rule simpler than lookaheads – sometimes dramatically 
+simpler.  For this reason, these are popular in practice.
+• Able to capture insights and intuition
+» Weaknesses
+• Typically parametric, which has to be designed by a human.
+• Tuning:
+– Tuning in a model – this means you have to design a 
+realistic model.
+– Tuning in the real world – Slow, and you have to suffer 
+your errors.
+© 2018 W.B. Powell
+
+=== PAGE 493/743 ===
+Lookahead class
+» Strengths
+• Reduced or no tuning.
+• Direct lookaheads produce complex behaviors.  
+• This is what you do when all else fails, and all else often fails.
+» Weaknesses
+• Requires:
+– Solving a direct lookahead model (can be computationally 
+expensive).
+– … or approximating the lookahead model using a value 
+function (this can be difficult and computationally 
+challenging).
+• The lookahead model is… a model.  Just as tuning needs a 
+model, lookaheads need either an explicit model (the 
+lookahead) or a source of observations (e.g. for fitting value 
+functions).
+© 2018 W.B. Powell
+
+=== PAGE 494/743 ===
+Policy search class
+© 2018 W.B. Powell Slide 494
+
+=== PAGE 495/743 ===
+Policy search class
+Parameterized policies may be
+» Pure PFAs – Some parameterized policy that maps state 
+to action.
+» CFAs – Parameterized optimization models such as
+• Interval estimation
+• Upper confidence bounding
+• Parameterized lookaheads, as we did with our parameterized 
+policy for dynamic shortest paths 
+» As long as it is a parameterized policy గ ௧ , then 
+we have to search over using
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+© 2018 W.B. Powell
+
+=== PAGE 496/743 ===
+Notes:
+» All policy search policies (PFAs and CFAs) require 
+tuning parameters.
+» There are two broad strategies for tuning parameters:
+• Derivative-based – This draws on the adaptive market planning 
+work.
+• Derivative free – This draws on the diabetes example.
+» In other words, we have a sequential decision problem 
+(tuning parameters) to solve our sequential decision 
+problem.  
+© 2018 W.B. Powell
+
+=== PAGE 497/743 ===
+Policy function approximation
+Maximizing revenue
+»ܦ݌ൌߠ଴ െߠଵ௣
+»ܴ݌ൌܦ݌݌ൌߠ଴݌െߠଵ݌ଶ
+To maximize revenue:
+»
+ௗோሺ௣ሻ
+ௗ௣ ൌߠ଴ െ2ߠଵ݌ൌ0
+»݌∗ ൌ ఏబ
+ଶఏభ
+Now assume we have estimates ߠ̅௡ of 
+the parameters ߠ଴ and ߠଵ after n 
+observations. Tendency will be to 
+sample near the middle. To encourage 
+exploration, add a noise term
+»݌ߪൌ
+ఏబ
+ଶఏభ
+൅ߝߝ ~ܰሺ0,ߪଶሻ
+»ߪis a tunable parameter for the policy
+© 2018 W.B. Powell
+
+=== PAGE 498/743 ===
+Policy function approximation
+Asset selling
+» Sell on drops
+» Need to tune ௟௢௪
+© 2018 W.B. Powell
+
+=== PAGE 499/743 ===
+Cost function approximations
+Lookup table
+» We can organize potential catalysts into groups
+» Scientists using domain knowledge can estimate 
+correlations in experiments between similar catalysts.
+
+=== PAGE 500/743 ===
+500
+Cost function approximations
+Correlated beliefs: Testing one material teaches us about other 
+materials
+12 34 4 5
+
+=== PAGE 501/743 ===
+Cost function approximations
+Cost function approximations (CFA)
+» Upper confidence bounding
+» Interval estimation
+» Boltzmann exploration (“soft max”)
+• Choose x with probability:
+log(| )argmax
+ UCB n UCB n UCB xx n x nXS N
+ (| )argmaxIEn IE n IEn x xxXS
+
+
+0
+
+n
+xz
+'
+'
+()
+
+
+ 
+
+n
+x
+n
+x
+n
+x
+x
+eP
+e
+
+=== PAGE 502/743 ===
+502
+Cost function approximations
+Picking ூா means we are evaluating each choice 
+at the mean. 
+12 34 4 5
+
+=== PAGE 503/743 ===
+503
+Cost function approximations
+Picking ூா means we are evaluating each choice 
+at the 95th percentile. 
+12 34 4 5
+
+=== PAGE 504/743 ===
+Cost function approximations
+Optimizing the policy
+» We optimize ߠூா to maximize:
+where
+Notes:
+» This can handle any belief model, 
+including correlated beliefs, nonlinear 
+belief models.
+» All we require is that we be able to 
+simulate a policy.  
+ ( | ) arg max        ( , )nIEnIE nIEn n nn x xx xxxXS S
+
+  
+ 
+,max ( ) ,IE IE NFFxW
+
+
+  
+Regret
+
+=== PAGE 505/743 ===
+Schneider National
+
+=== PAGE 506/743 ===
+Slide 506
+Slide 506
+
+=== PAGE 507/743 ===
+Cost function approximations
+DemandsDrivers
+
+=== PAGE 508/743 ===
+Cost function approximations
+t t+1 t+2
+The assignment of drivers to loads evolves over time, with new loads 
+being called in, along with updates to the status of a driver.
+
+=== PAGE 509/743 ===
+Cost function approximations
+A purely myopic policy would solve this problem 
+using
+where
+What if a load it not assigned to any driver, and has been 
+delayed for a while?  This model ignores the fact that we 
+eventually have to assign someone to the load.
+1 If we assign driver  to load 
+0 Otherwise                              
+Cost of assigning driver  to load  at time 
+tdl
+tdl
+dlx
+cdlt
+
+
+
+minx tdl tdl
+dl
+cx
+
+=== PAGE 510/743 ===
+Cost function approximations
+We can minimize delayed loads by solving a 
+modified objective function:
+where
+We refer to our modified objective function as a cost 
+function approximation.
+How long load  has been delayed by time 
+Bonus for moving a delayed load
+tl lt
+ 
+
+
+minx tdl tl tdl
+dl
+cx
+
+
+=== PAGE 511/743 ===
+Cost function approximations
+We now have to tune our policy, which we define 
+as:
+We can now optimize    , another form of  policy search, 
+by solving
+(|)argmintxtdltltdl
+dl
+X Scx
+
+
+0
+min ( ) ( , ( | ))
+T
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+
+ 
+(, |)ttCSx
+
+
+
+=== PAGE 512/743 ===
+Evaluating policies
+© 2018 W.B. Powell Slide 512
+
+=== PAGE 513/743 ===
+Policy search class
+Finding the best policy
+» We need to maximize
+» We cannot compute the expectation, so we run simulations:
+Discharge
+Charge
+
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+Slide 513© 2018 W.B. Powell
+
+=== PAGE 514/743 ===
+There are two settings for doing policy search:
+» Offline
+• In a computer simulation
+• In a lab where we do not mind making mistakes
+• We look to optimize the performance of the final design after a 
+series of experiments
+» Online
+• This means in the field, where we care about how well we do 
+while we are learning.
+• We look to optimize performance along the way, which means 
+we are maximizing cumulative reward.
+» Caution: “offline” and “online” are terms used in the 
+machine learning community:
+• “offline” means batch learning
+• “online” means continuous updating
+© 2018 W.B. Powell
+
+=== PAGE 515/743 ===
+Offline (“final reward”) objective
+» The final reward process works as follows:
+• States, decisions and exogenous information evolve according 
+to
+ሺܵ଴,ݔ଴,ܹଵ,ܵଵ,ݔଵ,ܹଶ,…ܵ௡,ݔ௡,ܹ௡ାଵ,…ሻ
+• Decisions are made according to a policy ݔ௡ ൌܺగ ܵ௡ .
+• States are updated using
+ܵ௡ାଵ ൌܵெሺܵ௡,ݔ௡,ܹ௡ାଵሻ
+•After ܰ experiments, we call our final decision ݔగ,ே, since it 
+depends on our policy ߨ and the budget ܰ.
+• Once we have the final design, we then have to stop and test 
+the design using new observations that we call ܹ෡ .
+© 2018 W.B. Powell
+
+=== PAGE 516/743 ===
+The value of the policy
+» We can start by writing
+గ గ,ே
+» … but this is not very clear.  
+» There are up to three different sources of uncertainty:
+• The initial state ܵ଴, which might have a Bayesian prior about 
+the performance of the different diabetes drugs.
+• The observations ܹଵ,ܹଶ,…,ܹே
+• The observations made during the final testing ܹ෡ .
+» We can write the value of a policy more clearly as
+గ
+ௌబ ௐభ,ௐమ,…,ௐಿ|ௌబ ௐ෡ |ௌబ గ,ே
+» This is better, but we won’t really understand it until we 
+know how to compute it.
+© 2018 W.B. Powell
+
+=== PAGE 517/743 ===
+The value of the policy (cont’d)
+» To compute
+గ
+ௌబ ௐభ,ௐమ,…,ௐಿ|ௌబ ௐ෡ |ௌబ గ,ே
+» We have to simulate the expectations.  Let’s break 
+down each one:
+ௌబ : Imagine that ଴ includes a Bayesian prior such as 
+the belief about how a patient responds to a diabetes 
+medication.  Let ௫௫∈௑be the truth of the 
+performance of each drug .  Let’s just sample 
+samples of the vector to get 
+ଵ ଶ ௞ ௄ samples of what each of the 
+truths might be, and let’s let ଴ ௞ ଴ ௞ୀଵ ௄ be the prior 
+probabilities on these samples (perhaps 1/K).
+© 2018 W.B. Powell
+
+=== PAGE 518/743 ===
+The value of the policy (cont’d)
+» To compute
+గ
+ௌబ ௐభ,ௐమ,…,ௐಿ|ௌబ ௐ෡ |ௌబ గ,ே
+ௐభ,ௐమ,…,ௐಿ|ௌబ : Given ଴ means picking one of the 
+௞ ௫௞ ௫∈௑ as the true truth for each drug.  Now 
+let’s try drug ௡ after the nth trial, and then 
+observe
+௫௡ାଵ ௫௞ ௫௡ାଵ
+where ௫௡ାଵ is the noise in an observation.  
+»Let ଵ ଶ ே be a sequence of 
+realizations.  Again assume we have a series of samples 
+that we will call ଵ ଶ ሺℓሻ ሺ௅ሻ a sample 
+of all the observations (actually a sample of ).
+© 2018 W.B. Powell
+
+=== PAGE 519/743 ===
+The value of the policy (cont’d)
+» To compute
+గ
+ௌబ ௐభ,ௐమ,…,ௐಿ|ௌబ ௐ෡ |ௌబ గ,ே
+ௐ෡ |ௌబ : At this point we have our final design గ,ே
+which depends on the truth ௞ and the experimental 
+outcomes ଵ ଶ ௅. We write this as గ,ே .
+» Now we have to test it by observing a new outcome 
+Again assume we sample this, and observe 
+ଵ ଶ ௠,…, ெ outcomes.
+» Now simulate గ using
+గ ଵ
+௄
+ଵ
+௅
+ெ
+௠ୀଵ
+௅
+௟ୀଵ
+௄
+௞ୀଵ
+గ,ே ௠
+© 2018 W.B. Powell
+
+=== PAGE 520/743 ===
+Online (“cumulative reward”) objective
+» This is how we evaluated our diabetes policy.  Rather 
+than evaluating at the end, we evaluate as we proceed, 
+which makes the formula a bit simpler.
+» The expected performance of a policy would be written
+గ
+ௌబ ௐభ,ௐమ,…,ௐಿ|ௌబ గ ௡ ௫೙௡ାଵேିଵ ௡ୀ଴
+» Using samples to approximate the expectations is just 
+as we did for the offline case.  The only difference is 
+that we sum our performance, and we do not have to 
+separate the “learning” from the “evaluating.”
+» A more difficult issue is how we do learning in a field 
+situation.  This is active research!
+© 2018 W.B. Powell
+
+=== PAGE 521/743 ===
+Tuning environments
+» In a simulator
+• Requires building a mathematical model of the dynamic 
+process and, most important, the uncertainties.
+• Your policy will only be as good as your model of uncertainty.
+» In the real world
+• No longer need a stochastic model…
+• But it takes a day to simulate a day.  This can be very slow.
+•Examples:
+–FAA
+– Grid operators
+© 2018 W.B. Powell
+
+=== PAGE 522/743 ===
+Lookahead policies
+Value function approximations
+© 2018 W.B. Powell Slide 522
+
+=== PAGE 523/743 ===
+Designing policies
+Lookahead approximations – Approximate the impact of a 
+decision now on the future:
+» An optimal policy (based on looking ahead):
+2a) Approximating the value of being in a downstream state using 
+machine learning (“value function approximations”)
+  
+
+
+*
+11
+11
+( ) arg max ( , ) ( ) | ,
+( ) arg max ( , ) ( ) | ,
+arg max ( , ) ( )
+t
+t
+t
+tt x tt t t tt
+VFA
+tt x tt tt tt
+xx
+xtttt
+XS CSx V S Sx
+XS CSx VS Sx
+CS x V S
+
+
+
+
+
+
+
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+
+=== PAGE 524/743 ===
+© 2008 Warren B. Powell Slide 524
+Schneider National
+Slide 524© 2018 W.B. Powell
+
+=== PAGE 525/743 ===
+Slide 525
+ADP for trucking
+Our optimization problem at time t looks like:
+» We had to develop novel machine learning strategies to 
+estimate this function, since the attribute space was 
+very large.
+( ) max ( , )            x tt x ttt ta ta
+a
+VS CSx v R
+
+ 
+© 2018 W.B. Powell
+
+=== PAGE 526/743 ===
+Pre-decision state: we see the demands
+$300
+$150
+$350
+$450
+Nomadic trucker illustration
+ˆ(,)tt
+TXSDt  
+© 2018 W.B. Powell
+
+=== PAGE 527/743 ===
+We use initial value function approximations…
+0 ()0VCO
+0 ()0VMN
+$300
+$150
+$350
+$450
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+ˆ(,)tt
+TXSDt  
+© 2018 W.B. Powell
+
+=== PAGE 528/743 ===
+… and make our first choice:  
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+1x
+()1 x t NYS t  
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 529/743 ===
+Update the value of being in Texas.
+1( ) 450VTX
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+()1 x t NYS t  
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 530/743 ===
+Now move to the next state, sample new demands and make a new 
+decision
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+1( ) 450VTX
+Nomadic trucker illustration
+11
+ˆ(,)1 tt
+NYSDt   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 531/743 ===
+Update value of being in NY
+0 ( ) 600VNY
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+1( ) 450VTX
+Nomadic trucker illustration
+1 ()2 x t CAS t   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 532/743 ===
+Move to California.
+$150
+$400
+$200
+$350
+0 ()0VCA
+0 ()0VCO
+1( ) 450VTX
+Nomadic trucker illustration
+0 ( ) 600VNY
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 533/743 ===
+Make decision to return to TX and update value of being in CA
+$150
+$400
+$200
+$350
+0 ()800VCA
+0 ()0VCO
+1( ) 450VTX
+0 ( ) 500VNY
+Nomadic trucker illustration
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 534/743 ===
+Updating the value function:
+1
+2
+212
+Old value:
+     ( ) $450
+New estimate:
+ˆ      ( ) $800
+How do we merge old with new?
+ˆ      ( ) (1 ) ( ) ( ) ( )
+                   (0.90)$450+(0.10)$800
+                   $485
+VTX
+vTX
+VTX VTX vTX
+
+
+
+ 
+
+
+Nomadic trucker illustration
+© 2018 W.B. Powell
+
+=== PAGE 535/743 ===
+An updated value of being in TX
+1( ) 485VTX
+0 ()0VCO
+0 ( ) 600VNY
+$275
+$800
+$385
+$125
+Nomadic trucker illustration
+0 ()800VCA
+33
+ˆ(,)3 tt
+TXSDt   
+0 ()0VMN
+© 2018 W.B. Powell
+
+=== PAGE 536/743 ===
+Notes:
+» This is an example of forward approximate dynamic 
+programming.  
+» We can execute this in two ways:
+• A pure forward pass (which is what we just showed) – You 
+step forward in time, and as you do so, you obtain updated 
+estimates of the value of being in a state based on downstream 
+value function approximations.  This is called bootstrapping.
+• A two-pass method – Here, you simulate forward using the 
+value functions to define the policy, and then do a backward 
+pass to update value functions (if you are familiar with SDDP, 
+this is just what is done in SDDP).
+» We are using a lookup table value function 
+approximation (there are other options).
+© 2018 W.B. Powell
+
+=== PAGE 537/743 ===
+Approximate value iteration
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+,1,
+11 11 1 1ˆ()(1 ) ()nxn n xn n tt nt t ntVS V S v
+
+    
+ 
+1,ˆ min ( , ) ( (        ,)  )nnnMxn txtttt ttv CSx V S Sx
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Simulation
+Deterministic
+optimization
+Recursive
+statistics
+“on policy learning”
+nx
+Slide 537© 2018 W.B. Powell
+
+=== PAGE 538/743 ===
+1200000
+1300000
+1400000
+1500000
+1600000
+1700000
+1800000
+1900000
+0 100 200 300 400 500 600 700 800 900 1000
+Objective function
+Iterations
+Approximate dynamic programming
+With luck, your objective function improves
+Objective function
+Iterations Slide 538© 2018 W.B. Powell
+
+=== PAGE 539/743 ===
+Notes:
+» This method used a pure lookup table value function 
+approximation, which works if the number of “states” is 
+small.
+» Even here, we have avoided the issue of exploration.  
+You may need to visit a state (e.g. “Minnesota”) just to 
+learn about this.
+» The need to explore is reduced if you use a statistical 
+model of the value function that generalizes learning.  
+E.g. visiting Connecticut (a state in the northeastern 
+U.S.) teaches us something about other states in the 
+northeast.
+© 2018 W.B. Powell
+
+=== PAGE 540/743 ===
+Lookahead policies
+Direct lookaheads
+© 2018 W.B. Powell Slide 540
+
+=== PAGE 541/743 ===
+Lookahead policies:
+» Lookahead policies are based on some sort 
+approximation of the impact of a decision now on the 
+future.
+» Lookahead policies have two general characteristics:
+• They require little or no tuning.
+• They are almost always harder to compute than the PFA/CFA 
+policies, and are sometimes much harder.
+• … but tuning can be hard too.
+© 2018 W.B. Powell
+
+=== PAGE 542/743 ===
+Designing policies
+The ultimate lookahead policy is optimal
+» 2b) Instead, we have to solve an approximation called 
+the lookahead model:
+» A lookahead policy works by approximating the 
+lookahead model.
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+*
+''' ,1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+t
+tH
+tt x tt tt tttt tt ttt
+tt
+X SCSx CSXSSSx
+
+
+
+
+
+    
+© 2018 W.B. Powell
+
+=== PAGE 543/743 ===
+
+
+=== PAGE 544/743 ===
+Lookahead policies
+Planning your next chess move:
+» You put your finger on the piece while you think about 
+moves into the future.  This is a lookahead policy, 
+illustrated for a problem with discrete actions.
+
+=== PAGE 545/743 ===
+Lookahead policies
+Decision trees:
+
+=== PAGE 546/743 ===
+Lookahead policies
+Lookahead models use five classes of 
+approximations:
+» Horizon truncation – Replacing a longer horizon problem 
+with a shorter horizon
+» Stage aggregation – Replacing multistage problems with 
+two-stage approximation.
+» Outcome aggregation/sampling – Simplifying the 
+exogenous information process
+» Discretization – Of time, states and decisions
+» Dimensionality reduction – We may ignore some variables 
+(such as forecasts) in the lookahead model that we capture 
+in the base model (these become latent variables in the 
+lookahead model).
+© 2018 W.B. Powell
+
+=== PAGE 547/743 ===
+Lookahead policies
+Lookahead policies are the trickiest to model:
+» We create “tilde variables” for the lookahead model:
+» All variables are indexed by t (when the lookahead
+model is being generated) and t’ (the time within the 
+lookahead model).
+
+,'
+,'
+,,1 ,
+Approximated state variable (e.g coarse discretization)
+Decision we plan on implementing at time '  when we are
+          planning at time ,  ' , 1,...,
+, ,...,
+tt
+tt
+ttttt ttH
+S
+xt
+tt tt t H
+xxx x
+
+
+ 
+
+
+
+ 
+
+,'
+,'
+,'
+Approximation of information process
+Forecast of costs at time '  made at time 
+Forecast of right hand sides for time '  made at time 
+tt
+tt
+tt
+W
+ctt
+btt
+
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 548/743 ===
+Lookahead policies
+We can use this notation to create a policy based 
+on our lookahead model:
+» Simplest lookahead is deterministic.
+*
+''' ,1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+
+
+
+
+       tH t t t t tt tt tt t t t t tt X SCSx CSXSSSx
+Restricted/simplified set of policies
+Simplified/discretized set of state variables
+Simplified/discretized set of state variables
+Sampled set of realizations (or deterministic);
+Aggregated staging of decisions and information
+Limited horizon
+© 2018 W.B. Powell
+
+=== PAGE 549/743 ===
+Lookahead policies
+Deterministic lookahead
+Stochastic lookahead (with two-stage 
+approximation)
+''
+'1
+() argmax( , ) ( , )
+T
+LA D
+t t tt tt tt tt
+tt
+X SCSxCSx
+
+
+xtt , xt,t1,..., xt,tT
+''
+'1
+( ) arg max ( , ) ( ) ( ( ), ( ))
+t
+T
+LA S
+t t tt tt tt tt
+tt
+X S CS x p CS x
+
+
+
+
+
+
+
+xtt , xt,t1,..., xt,tT
+Scenario trees
+© 2018 W.B. Powell
+
+=== PAGE 550/743 ===
+Lookahead policies
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 551/743 ===
+Lookahead policies
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 552/743 ===
+Lookahead policies
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 553/743 ===
+Lookahead policies
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 554/743 ===
+Designing policies
+Types of lookahead approximations 
+» One-step lookahead – Widely used in pure learning 
+policies:
+• Bayes greedy/naïve Bayes
+• Thompson sampling
+• Value of information (knowledge gradient)
+» Multi-step lookahead
+• Deterministic lookahead, also known as model predictive 
+control, rolling horizon procedure
+• Stochastic lookahead:
+– Two-stage (widely used in stochastic linear programming)
+– Multistage
+» Monte carlo tree search (MCTS) for discrete action 
+spaces
+» Multistage scenario trees (stochastic linear 
+programming) – typically not tractable.
+© 2018 W.B. Powell
+
+=== PAGE 555/743 ===
+Choosing policies
+© 2018 W.B. Powell Slide 555
+
+=== PAGE 556/743 ===
+Modeling sequential decision problems
+First build your model
+» Objective function
+» Policy
+» Constraints at time t are built into the policy
+» Transition function captures behavior over time
+» Exogenous information (including initial state).
+0
+0
+max , ( ) |
+T
+t
+ttt
+t
+ECSXSS
+
+
+
+
+
+( )  = feasible regionttt txXS 
+
+ 11,,M ttttSSSxW
+012( , , ,..., )TSWW W
+:XS
+  
+© 2018 W.B. Powell Slide 556
+
+=== PAGE 557/743 ===
+Designing policies
+» Does the way of making decisions seem to have a natural 
+structure? Suggests PFA.
+• E.g. buy low, sell high
+• This can lead to a natural parameterization
+» For more complex problems (e.g. shortest paths) does there appear 
+to be an obvious parameterization that leads to more robust 
+decisions? Suggests CFA
+• Allowing extra time when planning a trip
+• Maintaining minimum inventories when allocating supplies for 
+emergencies
+» Does the value of being in a state in the future have an obvious 
+structure that can be exploited? Suggests VFA
+• The value of being at node
+» Is there information about the future that we need to use? Suggests 
+DLA
+• Forecasts of travel times, demands, prices
+© 2018 W.B. Powell
+
+=== PAGE 558/743 ===
+Issues in designing policies
+» Simplicity
+• Everyone likes a simpler function over a more complicated one.  It is 
+easier to understand and implement.
+• Simpler policies are more transparent.
+• Lower risk that you can get it to work “well enough.”
+» Computational complexity
+• Google limits policies to 50 milliseconds.
+• For a grid operator, the limit of 3 hours of CPU time solve a large 
+integer program limits their options for handling uncertainty.
+» Data requirements
+• A properly tuned policy may work well over time without requiring 
+all the data needed for a lookahead model.
+» Robustness
+• Avoiding the risk of failures is a major issue.
+» Performance
+• And of course, everyone wants a policy where they do better.
+© 2018 W.B. Powell
+
+=== PAGE 559/743 ===
+Stochastic 
+programming
+Markov 
+decision 
+processes
+Reinforcement 
+learning
+Optimal 
+control
+Model 
+predictive 
+control
+Robust 
+optimization
+Approximate 
+dynamic 
+programming
+Online 
+computation
+Simulation 
+optimization
+Stochastic 
+search
+Decision
+analysis
+Stochastic 
+control
+Simulation 
+optimization
+Dynamic
+Programming
+and
+control
+Optimal 
+learning
+Bandit
+problems
+© Warren Powell 2017
+
+=== PAGE 560/743 ===
+Multi-armed bandits
+/optimal learning
+Reinforcement
+learning/ADP
+Stochastic search
+Simulation
+optimization
+Stochastic 
+programming
+Optimal control
+Markov decision
+processes
+Lookahead policies 
+(DLAs)
+Stochastic 
+gradients
+© Warren Powell 2017
+Ranking and
+selection
+Policy search
+(PFAs)
+ Cost function
+approx. (CFAs)
+Value function 
+approx. (VFAs)
+
+=== PAGE 561/743 ===
+Week 5 – Monday
+Energy storage I
+© 2018 W.B. Powell Slide 561
+
+=== PAGE 562/743 ===
+Presentation on energy storage in Brazil
+© 2018 W.B. Powell Slide 562
+
+=== PAGE 563/743 ===
+The Brazilian Electricity Sector
+Energy mix, grid operation and challenges 
+for integrating intermittent sources to the 
+system
+
+=== PAGE 564/743 ===
+Brazilian Energy Mix
+
+=== PAGE 565/743 ===
+Brazilian Energy Mix
+Source: Adapted from ONS 
+(2018).
+Capacity (MW) per type –
+August/2018
+Capacity (MW) per type –
+August/2008
+13,118
+8.3%
+158,083
+100.0%
+2,007
+2.0%14,424
+14.5%
+99,191
+100.0%
+82,539
+83.2%
+107,161
+67.8%
+1,305
+0.8%
+34,509
+21.8%
+
+=== PAGE 566/743 ===
+Brazilian Energy Mix
+Source: Adapted from EPE (2018).
+9
+0
+
+=== PAGE 567/743 ===
+2014 Brazilian drought
+
+=== PAGE 568/743 ===
+Wind
+Therm
+o
+Hydro
+Interconnected National System
+Source: Adapted from 
+ONS (2018).
+Solar
+Northeast
+Midwest/Southeast
+North
+South
+Energy Imports
+Argentina
+Paraguay
+Uruguay
+Itaipu 60 Hz
+Hydro
+Therm
+oNuclear
+Solar
+Itaipu 50 Hz
+Hydro
+Therm
+oWind
+Wind
+Hydro
+Therm
+o
+Date and time: 
+10/04/18 at 14:24
+POWER IN MW
+
+=== PAGE 569/743 ===
+Wind
+Therm
+o
+Hydro
+Interconnected National System
+Source: Adapted from 
+ONS (2018).
+Solar
+Northeast
+Midwest/Southeast
+North
+South
+Energy Imports
+Argentina
+Paraguay
+Uruguay
+Itaipu 60 Hz
+Hydro
+Therm
+oNuclear
+Solar
+Itaipu 50 Hz
+Hydro
+Therm
+oWind
+Wind
+Hydro
+Therm
+o
+Date and time: 
+10/05/18 at 13:39
+POWER IN MW
+
+=== PAGE 570/743 ===
+Intermittent generation
+Source: Adapted from EPE (2018).
+Generation in Northeastern Subsystem
+
+=== PAGE 571/743 ===
+Current storage options
+Hydro with reservoirs
+Thermo fuel
+Source: Adapted from EPE (2018).
+Storage capacity / 
+demand (%)
+
+=== PAGE 572/743 ===
+Energy Storage Systems
+Energy storage systems can help mitigating wind
+intermittence
+Source: DOE (2010).
+
+=== PAGE 573/743 ===
+Narrative
+© 2018 W.B. Powell Slide 573
+
+=== PAGE 574/743 ===
+An energy storage problem
+Consider a basic energy storage problem:
+» We are going to show that with minor variations in the 
+characteristics of this problem, we can make each class 
+of policy work best.
+© 2018 W.B. Powell
+
+=== PAGE 575/743 ===
+There are many variations of “storage problems.”
+» Inventory planning at Amazon (or any retailer)
+» How much cash to keep in a mutual fund.
+» How much blood to keep in a blood bank.
+» How many vaccines to keep in inventory
+© 2018 W.B. Powell
+
+=== PAGE 576/743 ===
+Basic model
+© 2018 W.B. Powell Slide 576
+
+=== PAGE 577/743 ===
+An energy storage problem
+A model of our problem
+» State variables
+» Decision variables
+» Exogenous information
+» Transition function
+» Objective function
+© 2018 W.B. Powell
+
+=== PAGE 578/743 ===
+An energy storage problem
+State variables
+» We will present the full model, accumulating the 
+information we need in the state variable.
+» We will highlight information we need as we proceed. 
+This information will make up our state variable.
+E
+G
+B
+L
+© 2018 W.B. Powell
+
+=== PAGE 579/743 ===
+An energy storage problem
+Decision variables
+» Constraints;
+E
+G
+B
+L
+,,,,,EL EB GL GB BL ttttttxxxxxx
+© 2018 W.B. Powell
+
+=== PAGE 580/743 ===
+An energy storage problem
+Exogenous information
+E
+G
+B
+L
+
+''
+' '
+ˆ Change in energy from wind between 1 and 
+Noise in the price process between 1 and 
+Forecast of demand  provided by vendor at time 
+ Provided exogenously
+Differenc
+t
+p
+t
+D
+tt t
+DD
+ttttt
+D
+t
+Ett
+tt
+f Dt
+ff 
+
+
+
+
+
+ e between actual demand and forecast
+tW
+
+
+
+
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 581/743 ===
+An energy storage problem
+Transition function
+E
+G
+B
+L
+11
+10 1122 1
+11
+1
+ˆ
+ˆ
+Provided exogenously
+ttt
+p
+ttttt
+ttt
+L
+t
+battery battery
+ttt
+EEE
+pppp
+DDD
+f
+RRx
+
+ 
+
+
+
+
+
+  
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 582/743 ===
+An energy storage problem
+Objective function
+E
+G
+B
+L
+ (,) GB GL tt t t tCS x p x x
+10
+0
+min ( , ( ), ) |   
+T
+tt t t t
+t
+CSX S W S
+
+ 
+
+
+© 2018 W.B. Powell
+
+=== PAGE 583/743 ===
+An energy storage problem
+State variables
+» Cost function
+» Decision function
+Constraints:
+» Transition function
+Price of electricitytp 
+Needed if we use a lookahead policyL tf 
+10 1122 1
+p
+tttttpppp
+
+   
+12,,,(, , ),L ttttttttSRELpppf
+© 2018 W.B. Powell
+
+=== PAGE 584/743 ===
+Designing policies
+PFA for:
+a) Simple battery arbitrage
+b) More complex storage problem
+© 2018 W.B. Powell Slide 584
+
+=== PAGE 585/743 ===
+Policy function approximations
+Battery arbitrage – When to charge, when to 
+discharge, given volatile LMPs
+© 2018 W.B. Powell
+
+=== PAGE 586/743 ===
+0.00
+20.00
+40.00
+60.00
+80.00
+100.00
+120.00
+140.00
+1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55 57 59 61 63 65 67 69 71
+Grid operators require that batteries bid charge and 
+discharge prices, an hour in advance.
+We have to search for the best values for the policy 
+parameters 
+Discharge
+
+Charge
+
+Charge Dischargeand .
+
+Policy function approximations
+© 2018 W.B. Powell
+
+=== PAGE 587/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 588/743 ===
+Policy function approximations
+Our policy function might be the parametric 
+model (this is nonlinear in the parameters):
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+Energy in storage:
+Price of electricity:
+© 2018 W.B. Powell
+
+=== PAGE 589/743 ===
+Policy function approximations
+Finding the best policy
+» We need to maximize
+» We cannot compute the expectation, so we run simulations:
+Discharge
+Charge
+
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+© 2018 W.B. Powell Slide 589
+
+=== PAGE 590/743 ===
+Policy function approximations
+Performing policy search
+» Searching for the best values of is its own sequential 
+decision problem.
+» There are two settings for doing policy search:
+• Offline using a simulator
+– 1) Using real data – this would be a “data-driven” 
+simulator
+– 2) Using observations from a mathematical model (see 
+lecture for next week)
+• Online in the field
+– Need a policy that learns while earning
+– This is the setting of multiarmed bandit problems
+© 2018 W.B. Powell
+
+=== PAGE 591/743 ===
+Week 5 – Wednesday
+Energy storage II
+© 2018 W.B. Powell Slide 591
+
+=== PAGE 592/743 ===
+Policy search for PFAs
+Derivative-based stochastic search
+© 2018 W.B. Powell Slide 592
+
+=== PAGE 593/743 ===
+Cost function approximations
+Optimizing the policy
+» We optimize ߠூா to maximize:
+» Policy search matters:
+ ( | ) arg max        ( , )nIEnIE nIEn n nn x xx xxxXS S
+
+  
+ 
+,max ( ) ,IE IE NFFxW
+
+
+  
+Regret
+
+=== PAGE 594/743 ===
+Policy function approximations
+Derivative-based
+» Consider basic newsvendor problem
+» If we can compute the gradient
+» Then we can use a stochastic gradient algorithm
+© 2018 W.B. Powell
+
+=== PAGE 595/743 ===
+Policy function approximations
+Derivative-based
+» In our newsvendor problem, we are optimizing over .  
+Now, we are optimizing over .  We might write our 
+problem as
+గ ௐ గ ௧ గ ௧
+்
+௧ୀ଴
+where  ௧ାଵ ெ ௧ గ ௧ ௧ାଵ
+» In practice, we often cannot compute gradients.
+» Instead, try using numerical derivatives.
+© 2018 W.B. Powell
+
+=== PAGE 596/743 ===
+Derivative-based stochastic search
+Finite differences
+© 2017 Warren B. Powell
+
+=== PAGE 597/743 ===
+Derivative-based stochastic search
+Finite differences
+» We can just simulate the policy (even in a spreadsheet):
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+
+=== PAGE 598/743 ===
+Derivative-based stochastic search
+Finding the best policy
+» We need to maximize
+» We cannot compute the expectation, so we run simulations:
+Discharge
+Charge
+
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+
+=== PAGE 599/743 ===
+Simulating the numerical derivative
+© 2017 Warren B. Powell
+
+12
+11
+0
+Let  be a sample path of ( ), ( ),... with a sequence
+of states ( ) ( ( ), ( ( ) | ), ( )).
+Let
+     ( , ) ( ), ( ( ) | )
+Now compute the stochastic numerical derivative using
+ 
+M
+ttttt
+T
+ttt
+t
+WW
+SSSXSW
+FCSXS
+
+
+
+   
+
+
+
+
+(,)(,)   ( )
+We are writing this assuming that ( , ) and ( , ) 
+are both computed with the same sample path . This is best,
+but not required, and not always possible.  
+FFg
+FF
+
+
+ 
+
+
+
+ 
+
+
+
+
+=== PAGE 600/743 ===
+Derivative-based stochastic search
+Finite differences
+© 2017 Warren B. Powell
+Replace ݔ௡ with ߠ௡
+
+=== PAGE 601/743 ===
+Finite-difference estimate of derivative
+© 2018 W.B. Powell
+
+=== PAGE 602/743 ===
+602 602
+Stochastic gradient algorithm
+Steepest ascent for a deterministic problem
+1x
+2x
+1 ()nnnnf
+
+  
+
+=== PAGE 603/743 ===
+603 603
+Stochastic gradient algorithm
+How a stochastic gradient algorithm may behave
+1x
+2x
+11(, )nnnnnfW
+
+
+=== PAGE 604/743 ===
+Notes:
+» The profit function is not concave in .
+» Standard practice is to run stochastic gradients from 
+multiple starting points and pick the best final solution.
+» Slides that follow show different initial values of , and 
+then the final after running a stochastic gradient 
+algorithm.
+» We will return to these results later.
+© 2018 W.B. Powell
+
+=== PAGE 605/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 606/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 607/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 608/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 609/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 610/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 611/743 ===
+Improvement between final solution and initial starting 
+point
+© 2018 W.B. Powell
+
+=== PAGE 612/743 ===
+Policy search for PFAs
+Derivative-free stochastic search
+© 2018 W.B. Powell Slide 612
+
+=== PAGE 613/743 ===
+Derivative-free policies
+Derivative-free
+» Here, we are going to assume that we can only choose 
+among a set of finite alternatives
+» Since we no longer have a gradient, we need some 
+other rule, or policy, for choosing
+where
+•ܵ௡ is our “state of knowledge” 
+•ߠis a set of tunable parameters 
+» Throughout, this works just like our previous 
+algorithms where we were searching for the best .
+© 2016 W.B. Powell
+12( , ,..., )M
+
+
+( | )    is our "learning parameter"nnS
+
+
+
+=== PAGE 614/743 ===
+Note:
+» Everything in this section is the same as what we saw earlier for 
+the diabetes problem.
+» The difference is that instead of finding the best drug ݔ ,we are 
+looking for the best tunable parameter ߠ to optimize our policy 
+ܺగሺܵ௡|ߠሻ for finding the best drug.
+» So, we still need a policy for choosing the best drug, but in this 
+section, we are looking for the best policy to find the drug.
+» This means we are going to take all of our methods for finding ݔ ,
+and replace them with methods for finding ߠ.
+» We are going to be finding a policy Θగሺܵ௡|ߣሻ for finding ߠ௡.  This 
+policy will have its own learning parameter that we are going to 
+call ߣ( for learning… got it?).  
+» This means we need a policy Θగሺܵ௡|ߣሻ to learn the best parameter 
+ߠ that determines the performance of the policy ܺగሺܵ௡|ߠሻ.
+© 2018 W.B. Powell
+
+=== PAGE 615/743 ===
+Derivative-free policies
+The belief model:
+» Start by assuming that we generate a discrete set of 
+possible values of 
+» Assume we have some belief about our function (say, 
+lookup table).  Using a Bayesian model, we assume we 
+have a distribution of belief about 
+given by
+where ఏ ଴ is the precision in our estimate ఏ ଴ of the value 
+of .              
+12, ,..., M
+
+ 
+ 
+00(, ) ,FW N
+
+
+
+ 
+
+=== PAGE 616/743 ===
+Derivative-free policies
+Belief state for ranking and selection
+» S is our “state of knowledge”
+12 345
+5
+n
+
+5
+n
+
+ 
+2,
+555,nnSN
+
+ 15,...,nnnSSS
+Slide 616
+Different values of ߠ
+
+=== PAGE 617/743 ===
+Derivative-free policies
+Updating beliefs
+»After n experiments, our belief is ఏ ఏ ௡ ఏ ௡
+» Assume that based on this belief, we choose ௡
+to run for our next experiment (experiment n+1), and we 
+observe
+» We update our beliefs using
+» This is our transition function                                   for 
+our state of knowledge using a lookup table belief model.
+» We could use other (e.g. parametric) belief models.
+ ,nn x xxN
+
+
+11
+nn
+nnW
+
+
+
+1
+1
+1
+nn W n
+n
+nW
+nnW
+W
+ 
+
+
+
+ 
+
+
+
+
+
+
+ 
+
+11(,, )nMnnnSSSW
+
+
+=== PAGE 618/743 ===
+Derivative-free policies
+Notes:
+» With derivative-based optimization, we have tended to 
+use the language of algorithms:
+• Choosing a decent vector
+• Choosing a stepsize rule
+We then study the behavior of this “algorithm.”
+» With derivative-free optimization, we have to use a 
+belief model that captures what we know about a 
+problem, and a policy that guides us in how to make the 
+next decision.
+» In practice, we model both using the language of 
+finding the best “policy.”
+
+=== PAGE 619/743 ===
+Derivative-free policies
+Derivative-free policies
+» Some examples of policies are:
+• Interval estimation:
+• Upper confidence bounding
+• Thompson sampling:
+ ( , ) arg max      Std. dev. of IEnIE n IEn n nS
+
+ 
+
+    
+ˆˆ( ) arg max      ( , )TS n n n n nSN
+
+ 
+
+ 
+log( , ) arg max      No. of times  is tested.UCB n UCB n UCB n xn nSNN
+
+
+   
+
+=== PAGE 620/743 ===
+Derivative-free policies
+How do we find the best policy?
+» We use our objective function
+» However, this compact form is not very useful.  We 
+need to go back to the full form:
+» Now, we just simulate each policy, generating many 
+sample paths and taking an average.
+» The first formulation is the most compact, but you need 
+to understand that it translates to the nested 
+formulation.
+ 1,1 ,
+,,1
+0,..., | ,..., |max ( , ) ||,..., |NNN N
+NN N
+WW WW W F WWWS
+
+
+
+
+  
+ 
+,
+0max ( , ) |NFWS
+
+
+
+
+=== PAGE 621/743 ===
+Tests of a derivative-free policy search procedure
+» Work of Michael Li ‘20
+© 2018 W.B. Powell
+
+=== PAGE 622/743 ===
+
+
+=== PAGE 623/743 ===
+
+
+=== PAGE 624/743 ===
+
+
+=== PAGE 625/743 ===
+
+
+=== PAGE 626/743 ===
+
+
+=== PAGE 627/743 ===
+
+
+=== PAGE 628/743 ===
+
+
+=== PAGE 629/743 ===
+
+
+=== PAGE 630/743 ===
+
+
+=== PAGE 631/743 ===
+
+
+=== PAGE 632/743 ===
+
+
+=== PAGE 633/743 ===
+
+
+=== PAGE 634/743 ===
+
+
+=== PAGE 635/743 ===
+
+
+=== PAGE 636/743 ===
+
+
+=== PAGE 637/743 ===
+
+
+=== PAGE 638/743 ===
+Closing notes:
+» Making decisions over time, under uncertainty, is the 
+universal problem.  Absolutely guaranteed you will 
+have to do this in a professional setting.
+» “Policy search” policies are the simplest, so they are the 
+ones that you are going to most likely encounter in 
+practice (or which you might make up on your own).
+» The price of simplicity is tunable parameters.  
+Sometimes it takes a little time to recognize them, but 
+they are there.
+» Tuning is hard.
+© 2018 W.B. Powell
+
+=== PAGE 639/743 ===
+Designing policies
+CFA (illustrative)
+© 2018 W.B. Powell Slide 639
+
+=== PAGE 640/743 ===
+A type of CFA
+» Myopic policy:
+గ ௧ ௫ ௧ ௧
+» Parameterized myopic:
+గ ௧ ௫ ௧ ௧ ௙ ௙ ௧ ௧௙∈ி
+where we might have
+௙ ௙ ௧ ௧ ଵ ௧ ଶ ௧ ଶ ଷ ௧ ସ ௧ ଶ ହ ௧ ௧
+௙∈ி
+» We then have to tune by solving
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+© 2018 W.B. Powell
+
+=== PAGE 641/743 ===
+Notes
+» The policy does not attempt to do any form of explicit 
+lookahead.  We will do this later.
+Derivative-free stochastic search
+» Use same search methods as with basic PFA.  The 
+presence of the “arg max” within the policy does not 
+affect how you perform policy search.  
+© 2018 W.B. Powell
+
+=== PAGE 642/743 ===
+Optimizing storage
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Myopic policyPercent of optimal
+© 2018 W.B. Powell
+
+=== PAGE 643/743 ===
+Optimizing storage
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Myopic policy
+LSAPI
+Percent of optimal
+© 2018 W.B. Powell
+
+=== PAGE 644/743 ===
+Optimizing storage
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Myopic policy
+LSAPI
+LSAPI-Proj
+Percent of optimal
+© 2018 W.B. Powell
+
+=== PAGE 645/743 ===
+Policy search
+For benchmark datasets, see:  http:www.castlelab.princeton.edu/datasets.htm
+Policy search.Percent of optimal
+© 2018 W.B. Powell
+
+=== PAGE 646/743 ===
+Designing policies
+Review from last week
+© 2018 W.B. Powell Slide 646
+
+=== PAGE 647/743 ===
+An energy storage problem
+Consider a basic energy storage problem:
+» We are going to show that with minor variations in the 
+characteristics of this problem, we can make each class 
+of policy work best.
+© 2018 W.B. Powell
+
+=== PAGE 648/743 ===
+Policy function approximations
+Battery arbitrage – When to charge, when to 
+discharge, given volatile LMPs
+© 2018 W.B. Powell
+
+=== PAGE 649/743 ===
+0.00
+20.00
+40.00
+60.00
+80.00
+100.00
+120.00
+140.00
+1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55 57 59 61 63 65 67 69 71
+Grid operators require that batteries bid charge and 
+discharge prices, an hour in advance.
+We have to search for the best values for the policy 
+parameters 
+Discharge
+
+Charge
+
+Charge Dischargeand .
+
+Policy function approximations
+© 2018 W.B. Powell
+
+=== PAGE 650/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 651/743 ===
+Policy function approximations
+Our policy function might be the parametric 
+model (this is nonlinear in the parameters):
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+Energy in storage:
+Price of electricity:
+© 2018 W.B. Powell
+
+=== PAGE 652/743 ===
+Policy function approximations
+Finding the best policy
+» We need to maximize
+» We cannot compute the expectation, so we run simulations:
+Discharge
+Charge
+
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+© 2018 W.B. Powell Slide 652
+
+=== PAGE 653/743 ===
+Derivative-free policies
+Derivative-free policies
+» Some examples of policies are:
+• Interval estimation:
+• Upper confidence bounding
+• Thompson sampling:
+ ( , ) arg max      Std. dev. of IEnIE n IEn n nS
+
+ 
+
+    
+ˆˆ( ) arg max      ( , )TS n n n n nSN
+
+ 
+
+ 
+log( , ) arg max      No. of times  is tested.UCB n UCB n UCB n xn nSNN
+
+
+   
+
+=== PAGE 654/743 ===
+A type of CFA
+» Myopic policy:
+గ ௧ ௫ ௧ ௧
+» Parameterized myopic:
+గ ௧ ௫ ௧ ௧ ௙ ௙ ௧ ௧௙∈ி
+where we might have
+௙ ௙ ௧ ௧ ଵ ௧ ଶ ௧ ଶ ଷ ௧ ସ ௧ ଶ ହ ௧ ௧
+௙∈ி
+» We then have to tune by solving
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+© 2018 W.B. Powell
+
+=== PAGE 655/743 ===
+Designing policies
+VFA-backward MDP
+© 2018 W.B. Powell Slide 655
+
+=== PAGE 656/743 ===
+A storage problem
+Bellman’s optimality equation
+  11() min (,) ( (,, )| ttx tt tttttVS CS x VS S xW S
+X 
+wind
+t
+grid
+t
+load
+t
+battery
+t
+E
+P
+D
+R
+
+
+
+
+
+
+wind battery
+t
+wind load
+t
+grid battery
+t
+grid load
+t
+battery load
+t
+x
+x
+x
+x
+x
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+1
+1
+1
+ˆ
+ˆ
+ˆ
+wind
+t
+grid
+t
+load
+t
+E
+P
+D
+
+
+
+ 
+ 
+ 
+ 
+  
+© 2018 W.B. Powell
+
+=== PAGE 657/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 658/743 ===
+Optimizing a one-dimensional problem
+Backward dynamic programming in one dimension
+11 1
+max
+Step 0:  Initialize ( ) 0 for 0,1,...,100
+Step 1:  Step backward , 1, 2,...
+     Step 2: Loop over 0,1,...,100
+          Step 3: Loop over all decisions ( )
+              
+TT T
+t
+ttt
+VR R
+tTT T
+R
+RRxR
+ 
+
+
+
+
+100
+max
+1
+0
+ Step 4: Take the expectation over exogenous information:
+                     Compute ( , ) ( , ) (min , ) ( )
+               End step 4;
+          End Step 3;
+          Find 
+W
+tt tt t t
+w
+t
+QR x CR x V R R x w P w
+V
+
+
+ 
+*
+* ()max (,)
+          Store ( ) arg max ( , ).  (This is our policy)
+     End Step 2;
+End Step 1;
+t
+t
+txtt
+tt x tt
+RQRx
+XR QRx
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 659/743 ===
+Optimizing a multi-dimensional problem
+
+11Step 0:  Initialize ( ) 0 for all states.
+Step 1:  Step backward , 1, 2,...
+     Step 2: Loop over = , , ,   (four loops)
+          Step 3: Loop over all decisions  (all dimensions)
+  
+TT
+ttttt
+t
+VS
+tTT T
+SRDpE
+x
+
+
+
+111231
+ˆˆˆ             Step 4: Take the expectation over each random dimension , ,
+               Compute ( , ) ( , )
+                                             , , ( , , ) ( ,
+ttt
+tt tt
+MW
+tttt
+DpE
+QS x CS x
+VSSxW www Pww
+
+
+123
+*
+100 100 100
+23
+000
+*
+,)
+               End step 4;
+          End Step 3;
+          Find ( ) max ( , )
+          Store ( ) arg max ( , ).  (This is our policy)
+     End Step 2;
+End Step
+t
+t
+ww w
+tt x tt
+tt x tt
+w
+VS QSx
+XS QSx
+
+
+
+
+
+ 1;
+Dynamic programming in multiple dimensions
+© 2018 W.B. Powell
+
+=== PAGE 660/743 ===
+Dynamic programming
+Notes:
+» There are potentially three “curses of dimensionality” 
+when using backward dynamic programming:
+• The state variable – We need to enumerate all states.  If the 
+state variable is a vector with more than two dimensions, the 
+state space gets very big, very quickly.
+• The random information – We have to sum over all possible 
+realizations of the random variable.  If this has more than two 
+dimensions, this gets very big, very quickly.
+• The decisions – Again, decisions may be vectors (our energy 
+example has five dimensions).  Same problem as the other two.
+» Some problems fit this framework, but not very.  
+However, when we can use this framework, we obtain 
+something quite rare: an optimal policy.
+© 2018 W.B. Powell
+
+=== PAGE 661/743 ===
+Dynamic programming
+Strategies for computing/approximating value 
+functions:
+» Backward dynamic programming
+• Exact using lookup tables
+• Backward approximate dynamic programming:
+– Linear regression
+– Low rank approximations
+» Forward approximate dynamic programming
+• Pure forward pass (online or offline)
+• Double pass – Forward simulation with backward learning
+© 2018 W.B. Powell
+
+=== PAGE 662/743 ===
+Week 6 – Monday
+Energy storage III
+© 2018 W.B. Powell Slide 662
+
+=== PAGE 663/743 ===
+Designing policies
+VFA-backward ADP
+© 2018 W.B. Powell Slide 663
+
+=== PAGE 664/743 ===
+Backward ADP
+Classical backward dynamic programming
+» Uses lookup table representations of value functions
+» Assumes the one-step transition matrix can be 
+computed (which is also lookup table).
+» “Dynamic programming” does not suffer from the curse 
+of dimensionality (as we show below), but lookup 
+tables do.
+» There are three curses of dimensionality, but often it is 
+the state variable that causes the most problems.
+» Before we jump to forward ADP, consider doing 
+backward ADP.
+© 2018 W.B. Powell
+
+=== PAGE 665/743 ===
+Backward ADP
+Backward approximate dynamic programming
+» Basic idea is to step backward in time, just as we do 
+with classical backward dynamic programming.
+» Instead of looping over all the states, loop over a 
+random sample (much smaller than all states).
+» Now, use the sample of values and states to produce an 
+approximate value function:
+௧ ௧ ௧ ௧ଵ ଵ ௧ ௧ଶ ଶ ௧ ௧ଷ ଷ ௧ …
+» Features ௙ ௧ might be
+• Energy in storage ܴ௧, price ݌௧, energy from wind ܧ௧,…
+• Square of any of the above
+• Any cross products
+• Any other transformations you think might capture the 
+behavior.
+© 2018 W.B. Powell
+
+=== PAGE 666/743 ===
+Backward ADP
+Optimizing a multi-dimensional problem
+
+11Step 0:  Initialize ( ) 0 for all states.
+Step 1:  Step backward , 1, 2,...
+ˆ     Step 2: Loop over a random sample of states = , , ,   (one loop)
+          Step 3: Loop over all decisi
+TT
+ttttt
+VS
+tTT T
+sRDpE
+
+
+
+1
+ons  (all dimensions)
+ˆˆˆ               Step 4: Take the expectation over each random dimension , ,
+ˆˆ               Compute ( , ) ( , )
+ˆ                                             
+t
+ttt
+tt tt
+M
+t
+x
+DpE
+Qs x Cs x
+VS
+
+
+123
+100 100 100
+1123 123
+000
+,, (, , ) (, , )
+               End step 4;
+          End Step 3;
+ˆˆ ˆ          Find ( ) max ( , )
+     End Step 2;
+ˆˆ     Use sampled ( ) '  to find an app
+t
+W
+tt t
+ww w
+tt x tt
+tt
+s xW www P www
+vs Qsx
+vs s
+
+
+
+
+
+roximate ( ).
+End Step 1;
+tVs
+© 2018 W.B. Powell
+ܸത௧ାଵ ܵ௧ାଵ|ߠ௧ାଵ ൌߠ௧ାଵ,ଵ߶ଵ ܵ௧ାଵ ൅ߠ௧ାଵ,ଶ߶ଶ ܵ௧ାଵ ൅ߠ௧ାଵ,ଷ߶ଷ ܵ௧ାଵ ൅…
+
+=== PAGE 667/743 ===
+Notes:
+» You can replace the triple sum over the three random 
+variables with a random sample.
+»Let ଵ ଶ ௞ ௄ where ௞ is a random 
+sample of the random variables ଵ ଶ ଷ
+where
+•ݓଵ ൌܦ෡,
+•ݓଶ ൌ݌̂,
+•ݓଷ ൌܧ෠
+» Now approximate the value of the state-action pair 
+using
+•ܳݏ̂௧,ݔ௧ ൌܥݏ ̂௧,ݔ௧ ൅
+ଵ
+௄ ∑ ܸത௧ାଵሺܵ௧ାଵ ൌܵெሺݏ̂௧,ݔ௧,ݓ௞௄ ௞ୀଵ ሻሻ
+» You will need to test different values of to find the 
+smallest value that produces a high quality policy.
+© 2018 W.B. Powell
+
+=== PAGE 668/743 ===
+© 2018 W.B. Powell
+
+=== PAGE 669/743 ===
+Notes:
+» We have been using backward ADP for the past few 
+years with surprisingly good results – around 95 
+percent of the optimal policy computed using classical 
+backward MDP.
+» Backward ADP can be quite fast.  In one application, it 
+reduced CPU times from a month for classical 
+backward MDP, to 20 minutes, with a solution only 4-5 
+percent below optimal.
+» We have no theory to support these results.
+© 2018 W.B. Powell
+
+=== PAGE 670/743 ===
+Designing policies
+VFA-forward ADP exploiting convexity
+© 2018 W.B. Powell Slide 670
+
+=== PAGE 671/743 ===
+Exploiting concavity
+» For a single storage device, we can optimize the decision to 
+store/charge/discharge by fixing the VFA, simulating forward in 
+time, and then asking what we would do with a marginal increment 
+of energy in storage.
+© 2018 W.B. Powell
+
+=== PAGE 672/743 ===
+Exploiting concavity
+Derivatives are used to estimate a piecewise linear 
+approximation, where we maintain concavity at each step.
+()ttVR
+tR
+Slide 672
+Function
+Slopes
+
+=== PAGE 673/743 ===
+Exploiting concavity
+Maintaining monotonicity in the slopes
+()ttVR
+tR
+Slide 673
+Slopes
+ൈ Sampled slope
+Updated estimate
+
+=== PAGE 674/743 ===
+Exploiting concavity
+Maintaining monotonicity in the slopes.
+» If there is a montonicity violation, keep smoothing the observation to the 
+left (or right as necessary) until monotonicity is restored.
+()ttVR
+tR
+Slide 674
+Slopes
+ൈ Sampled slope
+Updated estimate
+ൈ
+
+=== PAGE 675/743 ===
+Exploiting concavity
+Derivatives are used to estimate a piecewise linear 
+approximation, where we maintain concavity at each step.
+()ttVR
+tR
+Slide 675
+
+=== PAGE 676/743 ===
+Forward ADP exploiting concavity
+» If our only state variable is energy in the battery, we 
+can exploit this when computing the value function 
+approximation.
+» Results are consistently near optimal:
+© 2018 W.B. Powell
+250 iterations 1500 iterations
+
+=== PAGE 677/743 ===
+Benchmarking of ADP
+» Backward ADP is first four lines:
+• Lookup = lookup table approximation for VFA
+• Linear = linear model
+• .01 or .10 refers to the discretization
+• Backward MDP (which produced optimal policy) took over 10 
+hours to compute.
+© 2018 W.B. Powell
+
+=== PAGE 678/743 ===
+Slides that follow illustrate exploiting concavity 
+on a network of storage devices for the grid.
+We will revisit this method later in the course to 
+show that we can use this method to solve high-
+dimensional problems.
+For now, we are just showing off.
+© 2018 W.B. Powell
+
+=== PAGE 679/743 ===
+Slide 679
+Grid level storage
+ Imagine 25 large storage devices spread around the PJM grid:
+Slide 679
+
+=== PAGE 680/743 ===
+Slide 680
+Grid level storage
+ Imagine 25 large storage devices spread around the PJM grid:
+Slide 680
+
+=== PAGE 681/743 ===
+Slide 681
+Value function approximations
+Slide 681
+
+=== PAGE 682/743 ===
+Slide 682
+Value function approximations
+Monday
+
+Time :05
+ :10
+ :15
+ :20
+Slide 682
+
+=== PAGE 683/743 ===
+Slide 683
+Value function approximations
+Monday
+
+Time :05
+ :10
+ :15
+ :20
+Slide 683
+
+=== PAGE 684/743 ===
+Slide 684
+Value function approximations
+Monday
+
+Time :05
+ :10
+ :15
+ :20
+Slide 684
+
+=== PAGE 685/743 ===
+Exploiting concavity
+Derivatives are used to estimate a piecewise linear 
+approximation
+()ttVR
+tR
+Slide 685
+
+=== PAGE 686/743 ===
+1200000
+1300000
+1400000
+1500000
+1600000
+1700000
+1800000
+1900000
+0 100 200 300 400 500 600 700 800 900 1000
+Objective function
+Iterations
+Approximate dynamic programming
+With luck, your objective function improves
+Objective function
+Iterations Slide 686
+
+=== PAGE 687/743 ===
+Grid level storage
+Congested grid:
+» Green and blue circles indicate energy storage
+
+=== PAGE 688/743 ===
+SMART-Solar
+Congested grid:
+» Green and blue circles indicate energy storage
+
+=== PAGE 689/743 ===
+Notes:
+» There are many “resource allocation problems” where 
+the state variable is a quantity ௧ giving the quantity of 
+resources (energy in storage, water in a reservoir, 
+money held in cash in a mutual fund).
+» We can exploit convexity (concavity if maximizing) to 
+get very accurate approximations of value functions.
+» This logic scales to high dimensions, where ௧ ௧௜
+where ௧௜ is the number of resources of “type” , where 
+might be:
+• Location of resources (warehouse, battery, …)
+• Blood type
+• Type of asset money is invested in.
+© 2018 W.B. Powell
+
+=== PAGE 690/743 ===
+Designing policies
+VFA-forward ADP
+© 2018 W.B. Powell Slide 690
+
+=== PAGE 691/743 ===
+Approximate value iteration
+Step 1: Start with a pre-decision state 
+Step 2: Solve the deterministic optimization using
+an approximate value function:
+to obtain     . 
+Step 3: Update the value function approximation
+Step 4: Obtain Monte Carlo sample of               and
+compute the next pre-decision state:
+Step 5: Return to step 1. 
+,1,
+11 11 1 1ˆ()(1 ) ()nxn n xn n tt nt t ntVS V S v
+
+    
+ 
+1,ˆ min ( , ) ( (        ,)  )nnnMxn txtttt ttv CSx V S Sx
+n
+tS
+()n tW
+
+11(,, ())nMnn n ttttSSSxW
+
+Simulation
+Deterministic
+optimization
+Recursive
+statistics
+nx
+Slide 691© 2018 W.B. Powell
+
+=== PAGE 692/743 ===
+Approximate policy iteration
+Forward ADP using general statistical models 
+(ignores problem structure)
+Approximation methods
+» SVR - Support vector regression with Gaussian radial 
+basis kernel
+» LBF – Weighted linear combination of polynomial basis 
+functions
+» GPR – Gaussian process regression with Gaussian RBF
+» LPR – Kernel smoothing with second-order local 
+polynomial fit
+» DC-R – Dirichlet clouds – Local parametric regression.
+» TRE – Regression trees with constant local fit.
+© 2018 W.B. Powell
+
+=== PAGE 693/743 ===
+Notes:
+» None of these statistical models explicitly captures 
+structure such as convexity/concavity.
+» We ran thousands of iterations to test all of these 
+machine learning methods to approximate the value 
+function.
+» The results were then compared against an optimal 
+policy using value functions computed using classical 
+MDP.
+© 2018 W.B. Powell
+
+=== PAGE 694/743 ===
+Energy storage applications
+SVR - Support vector regression
+GPR - Gaussian process regression
+LPR – kernel smoothing 
+DC-R – local parametric regression 
+100
+80
+60
+40
+20
+0
+© 2018 W.B. Powell
+Percent of optimal
+
+=== PAGE 695/743 ===
+A tale of two distributions
+»The sampling distribution, which governs the 
+likelihood that we sample a state.
+»The learning distribution, which is the distribution of 
+states we would visit given the current policy
+Approximate policy iteration
+State  S
+()Vs
+1()Vs
+2 ()Vs
+Slide 695© 2018 W.B. Powell
+
+=== PAGE 696/743 ===
+Forward ADP
+The story changes when we exploit structure…
+» The value function is concave in the resource variable.
+» But we have no structural properties with respect to the 
+other dimensions of the state variable.
+© 2018 W.B. Powell
+
+=== PAGE 697/743 ===
+Designing policies
+Direct lookahead
+© 2018 W.B. Powell Slide 697
+
+=== PAGE 698/743 ===
+Parametric cost function approximation
+An energy storage problem:
+The state of our system is given by:
+ܵ௧ ൌ ܴ௧,ܧ௧,ܲ௧,ܦ௧,݂௧ ா
+where
+ܴ௧ ൌEnergy in storage
+ܧ௧ ௐ ൌEnergy available from wind
+ܲ௧ ൌGrid price
+ܦ௧ ൌDemand
+݂௧ ா ൌ ݂௧௧ᇲ ா ,ݐᇱ ൒,ݐ =Forecasts
+© 2018 W.B. Powell
+
+=== PAGE 699/743 ===
+Parametric cost function approximation
+Forecasts evolve over time as new information arrives:
+Actual
+Rolling forecasts, 
+updated each 
+hour.
+
+
+
+Forecast made at 
+midnight:
+© 2018 W.B. Powell
+
+=== PAGE 700/743 ===
+Parametric cost function approximation
+Benchmark policy – Deterministic lookahead
+''''
+'' '
+max
+'' '
+'' '
+arg
+''
+arg
+''
+wd rd gd D
+tt tt tt tt
+rd rg
+tt tt tt
+wr gr
+tt tt tt
+wr wd E
+tt tt tt
+wr gr ch e
+tt tt
+rd rg disch e
+tt tt
+xxxf
+xxR
+x xR R
+xx f
+xx
+xx
+b
+g
+g
+++£
++£
++£ -
++£
++£
++£
+
+
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 701/743 ===
+Lookahead policies
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 702/743 ===
+Lookahead policies
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 703/743 ===
+Lookahead policies
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 704/743 ===
+Lookahead policies
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2018 W.B. Powell
+
+=== PAGE 705/743 ===
+Hybrid policies
+Simulating the policy:
+»Let be a simulation of our policy following 
+sample path 
+where
+௧ାଵ ெ ௧ ௧ గ ௧ ௧ାଵ
+
+0
+() (), (())
+T
+ttt
+t
+FCSXS
+
+
+
+ 
+© 2018 W.B. Powell
+
+=== PAGE 706/743 ===
+Designing policies
+Hybrid – parameterized lookahead
+(CFA/DLA)
+© 2018 W.B. Powell Slide 706
+
+=== PAGE 707/743 ===
+Parametric cost function approximation
+Parametric cost function approximations
+» Replace the constraint 
+with:
+» Lookup table modified forecasts (one adjustment term for 
+each time in the future):
+» Exponential function for adjustments (just two parameters)
+» Constant adjustment (one parameter)
+'tt
+  
+''''
+wr wd E
+tt tt t t ttxx f
+ 
+'
+wr
+ttx '
+wd
+ttx
+2(' )
+''1 '
+ttwr wd E
+tt tt ttxx e f
+
+
+
+
+'' '
+wr wd E
+tt tt ttxx f
+
+© 2018 W.B. Powell
+
+=== PAGE 708/743 ===
+Hybrid policies
+Optimizing the CFA:
+» Let              be a simulation of our policy given by
+» We then compute the gradient with respect to 
+» The parameter     is found using a classical stochastic 
+gradient algorithm:
+We tested several stepsize formulas and found that ADAGRAD 
+worked best:
+(, ) (, )FF
+
+
+(, )F
+
+
+
+0
+(, ) ( ), ( ( )| )
+T
+ttt
+t
+FCSXS
+
+
+
+
+ 
+
+
+11(, )nn nn n F
+ 
+()
+2
+1
+'0
+  ( , )
+t
+ntxtt
+tt
+GFxW
+G
+ha
+e
++
+=
+==
++ å
+© 2018 W.B. Powell
+
+=== PAGE 709/743 ===
+Simulating the numerical derivative
+© 2017 Warren B. Powell
+
+12
+11
+0
+Let  be a sample path of ( ), ( ),... with a sequence
+of states ( ) ( ( ), ( ( ) | ), ( )).
+Let
+     ( , ) ( ), ( ( ) | )
+Now compute the stochastic numerical derivative using
+ 
+M
+ttttt
+T
+ttt
+t
+WW
+SSSXSW
+FCSXS
+
+
+
+   
+
+
+
+
+(,)(,)   ( )
+We are writing this assuming that ( , ) and ( , ) 
+are both computed with the same sample path . This is best,
+but not required, and not always possible.  
+FFg
+FF
+
+
+ 
+
+
+
+ 
+
+
+
+
+=== PAGE 710/743 ===
+2(' )
+''1 '
+ttwr wd E
+tt tt ttxx e f
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 711/743 ===
+Perfect forecasts:
+» When the forecast is perfect, the optimal coefficients ߠൌ1.
+» Below we fix all ݏߠ ൌ 1, but then vary each ߠ௜ one at a time.
+© 2018 W.B. Powell
+
+=== PAGE 712/743 ===
+Notes
+» In the slides that follow, we optimized the , fixed 
+each ௜ to the optimized point we found, and then 
+varied each ௜, one at a time.
+» The results were somewhat unexpected…
+© 2018 W.B. Powell
+
+=== PAGE 713/743 ===
+One-dimensional contour plots – perfect forecast
+௜ for i=1,…, 8 hours into the future.
+
+=== PAGE 714/743 ===
+One-dimensional contour plots-uncertain forecast
+௜ for i=1,…, 8 hours into the future.
+
+=== PAGE 715/743 ===
+One-dimensional contour plots-uncertain forecast
+௜ for i=9,…, 15 hours into the future
+
+=== PAGE 716/743 ===
+
+
+=== PAGE 717/743 ===
+
+
+=== PAGE 718/743 ===
+
+
+=== PAGE 719/743 ===
+
+
+=== PAGE 720/743 ===
+
+
+=== PAGE 721/743 ===
+
+
+=== PAGE 722/743 ===
+
+
+=== PAGE 723/743 ===
+
+
+=== PAGE 724/743 ===
+Any policy may work best
+© 2018 W.B. Powell Slide 724
+
+=== PAGE 725/743 ===
+An energy storage problem
+Consider a basic energy storage problem:
+» We are going to show that with minor variations in the 
+characteristics of this problem, we can make each class 
+of policy work best.
+© 2018 W.B. Powell
+
+=== PAGE 726/743 ===
+An energy storage problem
+We can create distinct flavors of this problem:
+» Problem class 1 – Best for PFAs
+• Highly stochastic (heavy tailed) electricity prices
+• Stationary data
+» Problem class 2 – Best for CFAs
+• Stochastic prices and wind (but not heavy tailed)
+• Stationary data
+» Problem class 3 - Best for VFAs
+• Stochastic wind and prices (but not too random)
+• Time varying loads, but inaccurate wind forecasts
+» Problem class 4 – Best for deterministic lookaheads
+• Relatively low noise problem with accurate forecasts
+» Problem class 5 – A hybrid policy worked best here
+• Stochastic prices and wind, nonstationary data, noisy forecasts.
+© 2018 W.B. Powell
+
+=== PAGE 727/743 ===
+An energy storage problem
+The policies
+» The PFA:
+• Charge battery when price is below p1
+• Discharge when price is above p2
+»The CFA
+• Optimize over a horizon H; maintain upper and lower bounds (u, l) 
+for every time period except the first (note that this is a hybrid with a 
+lookahead). 
+»The VFA
+• Piecewise linear, concave value function in terms of energy, indexed 
+by time.
+» The lookahead (deterministic)
+• Optimize over a horizon H (only tunable parameter) using forecasts of 
+demand, prices and wind energy
+» The lookahead CFA
+• Use a lookahead policy (deterministic), but with a tunable parameter 
+that improves robustness.
+© 2018 W.B. Powell
+
+=== PAGE 728/743 ===
+PFA:
+CFA:
+© 2018 W.B. Powell
+
+=== PAGE 729/743 ===
+VFA:
+© 2018 W.B. Powell
+
+=== PAGE 730/743 ===
+DLA:
+© 2018 W.B. Powell
+
+=== PAGE 731/743 ===
+Hybrid DLA-CFA
+» Use the DLA with two new constraints:
+» These are designed to avoid allowing the storage to hit 
+upper and lower bounds so that it can respond to 
+sudden bursts or gaps in the energy from wind.
+© 2018 W.B. Powell
+
+=== PAGE 732/743 ===
+An energy storage problem
+Each policy is best on certain problems
+» Results are percent of posterior optimal solution
+» … any policy might be best depending on the data.
+Joint research with Prof. Stephan Meisel, University of Muenster, Germany.
+© 2018 W.B. Powell
+
+=== PAGE 733/743 ===
+An energy storage problem
+From the paper:
+© 2018 W.B. Powell
+
+=== PAGE 734/743 ===
+Extension
+Active learning
+© 2018 W.B. Powell Slide 734
+
+=== PAGE 735/743 ===
+An energy storage problem
+Types of learning:
+» No learning ( ᇱ are known)
+» Passive learning (learn from price data)
+» Active learning (“bandit problems”) – What we learn 
+depends on the decisions ௧ ீ஻
+10 1122 1
+p
+tttttpppp
+
+   
+10 1122 1
+p
+ttttttttpppp
+
+   
+10 11223 1
+GB p
+ttttttttttppppx
+
+   
+© 2018 W.B. Powell
+
+=== PAGE 736/743 ===
+An energy storage problem
+Transition function
+E
+G
+B
+L
+11
+10 1122 1 1
+1,1 1
+1
+ˆ
+()
+ttt
+p Tp
+tttttttt ttt
+DD
+tttt
+battery battery
+ttt
+EEE
+pppp p
+Df
+RRx
+
+  
+
+
+
+
+
+   
+
+
+1
+2
+t
+tt
+t
+p
+pp
+p
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 737/743 ===
+Learning in stochastic optimization
+Updating the demand parameter
+»Let ௧ାଵ be the new price and let
+» We update our estimate ௧ using our recursive least 
+squares equations:
+11
+1
+1
+tt ttt
+t
+Bpqq eg ++ + =-
+()
+11
+1
+1
+1
+( | ) ,     
+1 ()
+1( )
+price
+ttttt
+T
+tt tttt
+t
+T
+tttt
+Fp p
+BB BppB
+pBp
+eq
+g
+g
+++
++
++
++
+=-
+=-
+=+
+01122(|)()price T tttttttttttFp p p p p
+    
+© 2018 W.B. Powell
+
+=== PAGE 738/743 ===
+An energy storage problem
+Types of learning:
+» No learning ( ᇱ are known)
+» Passive learning (learn from price data)
+» Active learning (“bandit problems”) – What we learn 
+depends on the decisions ௧ ீ஻
+10 1122 1
+p
+tttttpppp
+
+   
+10 1122 1
+p
+ttttttttpppp
+
+   
+10 11223 1
+GB p
+ttttttttttppppx
+
+   
+Buy/sell decisions
+© 2018 W.B. Powell
+
+=== PAGE 739/743 ===
+Revenue management
+Earning vs. learning
+» You earn the most 
+with prices near the 
+middle.
+» You learn the most 
+with extreme prices.
+» Challenge is to strike 
+a balance.
+© 2018 W.B. Powell
+
+=== PAGE 740/743 ===
+Notes
+» We started with a pure stochastic optimization problem with no 
+learning.
+» The previous slide (optimizing prices) is a pure learning problem.
+» We can also have a mixed problem.
+» With the last model, our decisions to charge/discharge energy 
+from/to the grid affects our learning of ߠ̅௧ଷ.
+» The model (e.g. state variables) are the same.
+» We would expect the choice of best policy (or the best parameters 
+for a parameterized policy) would change when there is active 
+learning, but how much depends on the relative value of 
+information.
+© 2018 W.B. Powell
+
+=== PAGE 741/743 ===
+Extension
+Learning
+© 2018 W.B. Powell Slide 741
+
+=== PAGE 742/743 ===
+Week 6 – Wednesday
+Midterm
+© 2018 W.B. Powell Slide 742
+
+=== PAGE 743/743 ===
+© 2018 W.B. Powell Slide 743

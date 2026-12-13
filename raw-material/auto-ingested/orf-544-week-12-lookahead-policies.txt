@@ -1,0 +1,3861 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/05/ORF-544-Week-12-Lookahead-policies.pdf
+
+=== PAGE 1/219 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/219 ===
+Week 12 
+Direct lookahead
+© 2019 W.B. Powell
+
+=== PAGE 3/219 ===
+Direct lookahead
+Modeling lookahead policies
+» Lookahead policies solve a lookahead model, which is an 
+approximation of the future.
+» It is important to understand the difference between the:
+• Base model – this is the model we are trying to solve by finding 
+the best policy.  This is usually some form of simulator.
+• The lookahead model, which is our approximation of the future 
+to help us make better decisions now.
+» The base model is typically a simulator, or it might be the 
+real world.
+© 2019 W.B. Powell
+
+=== PAGE 4/219 ===
+Direct lookahead
+An optimal policy:
+» The base model:
+» The optimal lookahead policy:
+» If you can solve this exactly, you do not need any 
+tunable parameters!
+0
+0
+max , ( | ) |
+T
+ttt
+t
+ECSXS S
+
+
+
+
+  
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+© 2019 W.B. Powell
+üïïïïïýïïïïïþ Base model
+
+=== PAGE 5/219 ===
+Direct lookahead
+The ultimate lookahead policy is optimal
+» 2b) Instead, we have to solve an approximation called 
+the lookahead model:
+» A lookahead policy works by approximating the 
+lookahead model.
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+''' ,1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+t
+tH
+DLA
+tt x tt tttttttt tt
+tt
+XS CSx CSXSS Sx
+
+
+
+
+
+    
+© 2019 W.B. Powell
+
+=== PAGE 6/219 ===
+Direct lookahead
+Direct lookahead policies
+» With rare exception, direct lookahead policies are 
+trying to solve approximate lookahead models, where 
+we might write the policy as
+» The challenge is creating a tractable set of 
+approximations of the lookahead model.
+''' ,1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+t
+tH
+DLA
+tt x tt tttttttt ttt
+tt
+X SCSx CSXSSSx
+
+
+
+
+
+    
+© 2019 W.B. Powell
+
+=== PAGE 7/219 ===
+The ultimate lookahead policy is optimal
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+Direct lookahead
+© 2019 W.B. Powell
+
+=== PAGE 8/219 ===
+Direct lookahead
+The lookahead policy
+» This can be any of the four classes of policies, but 
+optimality is less important, and simplicity is more 
+important.
+Some options:
+» Parameterized policy
+• E.g. “order up to”, or “sell when price goes above some point”
+• VFA-based policy – We could solve a lookahead DP (exact or 
+with ADP)
+• Deterministic lookahead
+• Stochastic lookahead
+– Monte Carlo tree search
+© 2019 W.B. Powell
+
+=== PAGE 9/219 ===
+Direct lookahead
+We can use this notation to create a policy based 
+on our lookahead model:
+» Simplest lookahead is deterministic.
+*
+''' ,1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+
+
+
+
+       tH t t t t tt tt tt t t t t tt X SCSx CSXSSSx
+Restricted/simplified set of policies
+Simplified/discretized set of state variables
+Simplified/discretized set of state variables
+Sampled set of realizations (or deterministic);
+Aggregated staging of decisions and information
+Limited horizon
+© 2019 W.B. Powell
+
+=== PAGE 10/219 ===
+Direct lookahead
+Planning your next chess move:
+» You put your finger on the piece while you think about 
+moves into the future.  This is a lookahead policy, 
+illustrated for a problem with discrete actions.
+© 2019 W.B. Powell
+
+=== PAGE 11/219 ===
+Direct lookahead
+Decision trees:
+© 2019 W.B. Powell
+
+=== PAGE 12/219 ===
+Direct lookahead
+Lookahead models use five classes of 
+approximations:
+» Horizon truncation – Replacing a longer horizon problem 
+with a shorter horizon
+» Stage aggregation – Replacing multistage problems with 
+two-stage approximation.
+» Outcome aggregation/sampling – Simplifying the 
+exogenous information process
+» Discretization – Of time, states and decisions
+» Dimensionality reduction – We may ignore some variables 
+(such as forecasts) in the lookahead model that we capture 
+in the base model (these become latent variables in the 
+lookahead model).
+© 2019 W.B. Powell
+
+=== PAGE 13/219 ===
+Direct lookahead
+Lookahead policies are the trickiest to model:
+» We create “tilde variables” for the lookahead model:
+» All variables are indexed by t (when the lookahead
+model is being generated) and t’ (the time within the 
+lookahead model).
+
+,'
+,'
+,,1 ,
+Approximated state variable (e.g coarse discretization)
+Decision we plan on implementing at time '  when we are
+          planning at time ,  ' , 1,...,
+, ,...,
+tt
+tt
+ttttt ttH
+S
+xt
+tt tt t H
+xxx x
+
+
+ 
+
+
+
+ 
+
+,'
+,'
+,'
+Approximation of information process
+Forecast of costs at time '  made at time 
+Forecast of right hand sides for time '  made at time 
+tt
+tt
+tt
+W
+ctt
+btt
+
+
+
+
+
+© 2019 W.B. Powell
+
+=== PAGE 14/219 ===
+Direct lookahead policies
+Deterministic approximations
+“Model predictive control”
+Rolling horizon procedure
+Receding horizon procedure
+© 2019 W.B. Powell
+
+=== PAGE 15/219 ===
+Deterministic lookahead
+Deterministic lookahead policies
+» When we eliminate uncertainty, our lookahead model 
+looks like:
+» Now we just have to pick an optimal action in the 
+future (think of a shortest path problem).
+,1 ,
+,1 ,
+,..., ' ' , 1
+'1
+, ,..., ' '
+'1
+( ) arg max ( , ) max ( , ) | | ,
+arg max ( , ) ( , )
+tttttH
+ttt ttH
+tH
+DLA
+tt x tt xx tttttt ttt
+tt
+tH
+xx x t t tt tt
+tt
+X SCSx CSxSSx
+CS x CS x
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+ 
+© 2019 W.B. Powell
+
+=== PAGE 16/219 ===
+© 2019 W.B. Powell
+
+=== PAGE 17/219 ===
+17
+ We can handle vector-valued decisions by solving 
+linear (or integer) programs over a horizon.
+Deterministic lookahead
+© 2019 W.B. Powell
+
+=== PAGE 18/219 ===
+ We optimize into the future, but then ignore the 
+decisions that would not be implemented until later.
+Deterministic lookahead
+© 2019 W.B. Powell
+
+=== PAGE 19/219 ===
+ Assume that this is the full model (over T time 
+periods)
+Deterministic lookahead
+T
+© 2019 W.B. Powell
+
+=== PAGE 20/219 ===
+ But we solve a smaller lookahead model (from t to t+H)
+Deterministic lookahead
+0 0+H
+© 2019 W.B. Powell
+
+=== PAGE 21/219 ===
+ Following a lookahead policy
+Deterministic lookahead
+1 1+H
+© 2019 W.B. Powell
+
+=== PAGE 22/219 ===
+ … which rolls forward in time.
+Deterministic lookahead
+2 2+H
+© 2019 W.B. Powell
+
+=== PAGE 23/219 ===
+ … which rolls forward in time.
+Deterministic lookahead
+3 3+H
+© 2019 W.B. Powell
+
+=== PAGE 24/219 ===
+ … which rolls forward in time.
+Deterministic lookahead
+t t+H
+© 2019 W.B. Powell
+
+=== PAGE 25/219 ===
+Deterministic lookahead
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2019 W.B. Powell
+
+=== PAGE 26/219 ===
+Deterministic lookahead
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2019 W.B. Powell
+
+=== PAGE 27/219 ===
+Deterministic lookahead
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2019 W.B. Powell
+
+=== PAGE 28/219 ===
+Deterministic lookahead
+Lookahead policies peek into the future
+» Optimize over deterministic lookahead model
+The real process
+.  .  .  .
+The lookahead model
+t 1t  2t 3t
+© 2019 W.B. Powell
+
+=== PAGE 29/219 ===
+Deterministic lookahead
+Notes
+» It is common in a deterministic lookahead to introduced 
+a tunable parameter, as we did with our energy storage 
+problem.
+» In effect, we are compensating for the simplicity of our 
+lookahead with a tunable parameter.
+© 2019 W.B. Powell
+
+=== PAGE 30/219 ===
+Direct lookahead
+Energy planning problem
+© 2019 W.B. Powell
+
+=== PAGE 31/219 ===
+Parameterized deterministic lookahead
+Recall from the CFA lecture:
+» We can do a lookahead, but parameterize it to handle 
+uncertainty.
+» In the energy storage problem, we multiplied the 
+forecasts times a coefficient to accommodate 
+uncertainty….
+© 2019 W.B. Powell
+
+=== PAGE 32/219 ===
+Parameterized deterministic lookahead
+An energy storage problem:
+© 2019 W.B. Powell
+
+=== PAGE 33/219 ===
+Parameterized deterministic lookahead
+Benchmark policy – Deterministic lookahead
+''''
+'''
+'' '
+max
+'' '
+'' '
+arg
+''
+arg
+''
+wd rd gd D
+tt tt tt tt
+gd gr G
+tt tt tt
+rd rg
+tt tt tt
+wr gr
+tt tt tt
+wr wd E
+tt tt tt
+wr gr ch e
+tt tt
+rd rg disch e
+tt tt
+xxxf
+xxf
+xxR
+x xR R
+xx f
+xx
+xx
+b
+g
+g
+++£
++£
++£
++£ -
++£
++£
++£
+
+
+
+
+
+
+
+© 2019 W.B. Powell
+''''
+wr wd E
+tt tt t t ttxx f
+ 
+
+=== PAGE 34/219 ===
+Parameterized deterministic lookahead
+Parametric cost function approximations
+» Now we need to find the best parameterization:
+» We evaluate the policy via simulation:
+
+0
+(, ) ( ), ( ( )| )
+T
+ttt
+t
+FCSXS
+
+
+
+
+ 
+
+0
+min , ( | )
+T
+ttt
+t
+CSX S
+
+
+
+
+
+© 2019 W.B. Powell
+
+=== PAGE 35/219 ===
+Parameterized deterministic lookahead
+Designing the policy
+» The structure of the policy
+• Should the coefficients 𝜃 be indexed by:
+–Time 𝑡, as in 𝜃௧𝑓௧௧ᇱ ௐ
+– Or number of time periods in the future 𝜃௧ᇲି௧𝑓௧௧ᇱ ௐ.
+• Should we have additive terms?
+• This is the art of parametric modeling.
+» Tuning the parameters
+• We can use any of the algorithms in chapters 5 (derivative-based) or 
+7 (derivative-free).
+• This is the science of parametric modeling.
+© 2019 W.B. Powell
+
+=== PAGE 36/219 ===
+Direct lookahead
+Dynamic shortest path problem
+Deterministic lookahead
+© 2019 W.B. Powell
+
+=== PAGE 37/219 ===
+Dynamic shortest paths
+The problem
+» Finding the best path through a stochastic dynamic 
+network.  
+The policy
+» We can try to solve a stochastic lookahead model 
+(perhaps using approximate dynamic programming).
+» We can solve a deterministic lookahead model using 
+point estimates of travel times that are updated from 
+time to time.
+» We can solve a parameterized lookahead model, where 
+we use the -percentile of the travel time on each link.
+© 2019 W.B. Powell
+
+=== PAGE 38/219 ===
+Dynamic shortest paths
+Flavors of stochastic networks
+» Arc costs are known after we make a decision – This is 
+a deterministic shortest path problem that we can solve 
+as a linear program or a classical deterministic shortest 
+path problem.
+» Arc costs are known before we make a decision – Now 
+we would have to use approximate dynamic 
+programming to solve the lookahead model.  This then  
+has to be re-optimized as the mean arc costs are 
+updated.
+© 2019 W.B. Powell
+
+=== PAGE 39/219 ===
+Dynamic shortest paths
+A stochastic network, costs revealed as we arrive to a 
+node:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+© 2019 W.B. Powell
+
+=== PAGE 40/219 ===
+Dynamic shortest paths
+Modeling:
+» Objective function
+• Cost per period
+                   C S୲,X୲ గ 𝑆௧ ൌሺ𝑋௧ గ 𝑆௧ ሻ்𝑐̂௧
+ൌ෍𝑥௧,௜೟ ೙,௝ గ
+௝
+𝑐̂௧௜௝
+ൌ Costs incurred at time t.
+• Total costs:
+min
+గ
+𝔼 ∑ CሺS୲,X୲ గ 𝑆௧ ሻ் ௧ୀ଴
+» This is the base model.
+© 2019 W.B. Powell
+
+=== PAGE 41/219 ===
+Dynamic shortest paths
+A policy based on a lookahead model
+» At each time 𝑡 we are going to optimize over an estimate of the 
+network that we are going to call the lookahead model.
+» Notation: all variables in the lookahead model have tilde’s, and 
+two time indices.
+• First time index, 𝑡, is the time at which we are making a decision.  
+This determines the information content of all parameters (e.g. costs) 
+and decisions.
+• A second time index, 𝑡′, is the time within the lookahead model.
+» Decisions
+•𝑥෤௧௜௝ ൌ1if we plan on traversing link 𝑖, 𝑗 in the lookahead model.
+•𝑐̃௧௜௝ ൌ Estimated cost at time 𝑡 of traversing link ሺ𝑖, 𝑗ሻ in the 
+lookahead model.
+© 2019 W.B. Powell
+
+=== PAGE 42/219 ===
+Dynamic shortest paths
+Imagine that the lookahead is just a black box:
+» Solve the optimization problem
+» subject to
+» This is a deterministic shortest path problem that we 
+could solve using Bellman’s equation, but for now we 
+will just view it as a black box optimization problem.
+( ) arg min    
+i
+nn
+tt tijtij
+iNjN
+XS cxp
++Î Î
+= åå
+,
+,
+,,
+1   Flow out of current node where we are located
+1    Flow into destination node 
+ 0  for all other nodes. 
+n
+tij j
+ir
+i
+ij jk
+ik
+x
+xr
+xx
+=
+=
+-=
+å
+å
+åå
+
+
+
+© 2019 W.B. Powell
+
+=== PAGE 43/219 ===
+Dynamic shortest paths
+© 2019 W.B. Powell
+
+=== PAGE 44/219 ===
+Dynamic shortest paths
+© 2019 W.B. Powell
+
+=== PAGE 45/219 ===
+Dynamic shortest paths
+A static, deterministic network
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12.6
+8.4
+9.2 3.6
+8.1
+17.4
+15.9
+16.5 20.2
+13.5
+8.9
+12.7
+15.9
+2.34.5
+7.3
+9.6
+5.7
+© 2019 W.B. Powell
+
+=== PAGE 46/219 ===
+t
+t + 1
+t + 2
+t + 3
+© 2019 W.B. Powell
+A time-dependent, deterministic network
+Dynamic shortest paths
+
+=== PAGE 47/219 ===
+The base model
+The lookahead model
+t 1t 2t 3t
+.  .  .  .
+© 2019 W.B. Powell
+A time-dependent, deterministic lookahead network
+'tt
+'1tt
+'2tt
+'3tt
+'4tt
+Dynamic shortest paths
+
+=== PAGE 48/219 ===
+The base model
+t 1t 2t 3t
+.  .  .  .
+© 2019 W.B. Powell
+A time-dependent, deterministic lookahead network
+The lookahead model'tt
+'1tt
+'2tt
+'3tt
+'4tt
+Dynamic shortest paths
+
+=== PAGE 49/219 ===
+The base model
+t 1t 2t 3t
+.  .  .  .
+© 2019 W.B. Powell
+A time-dependent, deterministic lookahead network
+The lookahead model'tt
+'1tt
+'2tt
+'3tt
+'4tt
+Dynamic shortest paths
+
+=== PAGE 50/219 ===
+Dynamic shortest paths
+Simulating a lookahead policy
+,,
+0,
+,', 1,', 2,',
+We would like to compute
+ˆ     ( )
+but this is intractable.
+Let  be a sample realization of costs 
+ˆˆ ˆ     ( ), ( ), ( ),...
+Now simulate the policy
+     
+T
+tij t tij
+tij
+t t ij t t ij t t ij
+FXSc
+cc c
+pp
+w
+ww w
+=
+++
+= åå
+,,
+0,
+1
+ˆ ˆ() (()) ()
+Finally, get the average performance
+1 ˆ     ( )
+T
+nnn
+tij t tij
+tij
+N
+n
+n
+FXSc
+FFN
+pp
+pp
+www
+w
+=
+=
+=
+=
+åå
+å
+Talk through how this 
+works.
+© 2019 W.B. Powell
+
+=== PAGE 51/219 ===
+Dynamic shortest paths
+Discuss:
+» The lookahead model uses forecasted costs ௧௜௝.  These 
+are estimates made at time .
+» The policy is simulated using sampled costs ௧௜௝.
+» Both are updated with time and from one iteration to 
+another.
+© 2019 W.B. Powell
+
+=== PAGE 52/219 ===
+Direct lookahead
+Dynamic shortest path problem
+Parameterized deterministic lookahead
+© 2019 W.B. Powell
+
+=== PAGE 53/219 ===
+Dynamic shortest paths
+Notes:
+» The deterministic lookahead is still a policy for a 
+stochastic problem.
+» Can we make it better?
+Idea:
+» Instead of using the expected cost, what about using a 
+percentile.
+» Use pdf of ௜௝ to find percentile (e.g. ).  Let 
+௜௝
+௣ The percentile of ௜௝
+» Which means ௜௝ ௜௝ ௣
+© 2019 W.B. Powell
+
+=== PAGE 54/219 ===
+Parameterized deterministic lookahead
+The percentile policy.
+» Solve the linear program (shortest path problem):
+» subject to
+» This is a deterministic shortest path problem that we 
+could solve using Bellman’s equation, but for now we 
+will just view it as a black box optimization problem.
+( | ) arg min ( )     (Vector with 1 if decision is to take ( , ))
+i
+np
+t t tij tij tij
+iNjN
+XS c x x ijp qq
++Î Î
+==åå
+,, 1   Flow out of current node where we are located
+1    Flow into destination node 
+ 0  for all other nodes. 
+n
+tti j j
+tir
+i
+tij tjk
+ik
+x
+xr
+xx
+=
+=
+-=
+å
+å
+åå
+
+
+
+© 2019 W.B. Powell
+
+=== PAGE 55/219 ===
+Parameterized deterministic lookahead
+Simulating a lookahead policy
+,', 1,', 2,',
+,',
+0,
+Let  be a sample realization of costs 
+ˆˆ ˆ(), (), (),...
+Now simulate the policy
+ˆ ˆ() () (()|)
+Finally, get the average performance
+1 ˆ() (
+t t ij t t ij t t ij
+T
+nn
+tt ij t t
+tij
+n
+cc c
+FcXS
+FFN
+pp
+pp
+w
+ww w
+wwwq
+qw
+++
+=
+=
+=
+åå
+1
+)
+N
+n=
+å
+© 2019 W.B. Powell
+
+=== PAGE 56/219 ===
+Parameterized deterministic lookahead
+Policy tuning
+» Cost vs. lateness (risk)
+© 2019 W.B. Powell
+
+=== PAGE 57/219 ===
+Direct lookahead
+Monte Carlo tree search
+© 2019 W.B. Powell
+
+=== PAGE 58/219 ===
+Decision         Outcome     Decision      Outcome      Decision
+© 2019 W.B. Powell
+
+=== PAGE 59/219 ===
+Monte Carlo tree search
+Monte Carlo tree search:
+© 2019 W.B. Powell
+C. Browne, E. Powley, D. Whitehouse, S. Lucas, P. I. Cowling, P. Rohlfshagen, S. Tavener, D. Perez,  S. Samothrakis and S. 
+Colton, “A survey of Monte Carlo tree search methods,” IEEE Transactions on Computational Intelligence and AI in Games, 
+vol. 4, no. 1, pp. 1–49, March 2012.
+
+=== PAGE 60/219 ===
+Monte Carlo tree search
+Monte Carlo tree search
+» Explores some nodes more than others.
+© 2019 W.B. Powell
+
+=== PAGE 61/219 ===
+Monte Carlo tree search
+Elements of MCTS:
+» Selection – Choose decision and random outcome:
+• Decision – Use “upper confidence bounding fore trees”, UCT, 
+to decide which action to take
+– Requires enumerating all actions.
+– Depends on having estimate of the value of the 
+downstream state.
+• Sampling the outcome
+– Use Monte Carlo simulation to sample our way to the next 
+pre-decision state.
+© 2019 W.B. Powell
+
+=== PAGE 62/219 ===
+11
+log ( )ˆarg max ( , ) ( ) (,) t txttt t NsxCsxVsNs x
+
+
+
+
+Choosing an action:
+» Downstream value             
+is obtained by simulating 
+some policy (not too 
+complicated) to “peek” into 
+the future.
+ 
+Downstream 
+value
+ts
+1ts 
+tx
+11
+ˆ ()ttVs
+No. times
+visited node      ts
+No. times tested
+action      from  tsx11 ˆ ()ttVs 
+Monte Carlo tree search
+© 2019 W.B. Powell
+
+=== PAGE 63/219 ===
+Monte Carlo tree search
+Elements of MCTS:
+» Expansion
+• If action taken goes to a state we have already generated, then 
+update the value of being in the state we are searching from.
+• If action takes us to a new state, then we add the post-decision 
+node, and sample our way to the next pre-decision node.
+• Use our rollout policy to get an initial estimate of the value of 
+being in a state.
+» Simulation
+• We assume we have access to some default policy that we can 
+use to simulate our way forward to get an estimate of the value 
+of being in a state.
+• This is known under different names, but we use the term 
+“rollout policy” first introduced by Bertsekas.
+• Rollout policy is typically suboptimal, but it is possible to 
+produce an optimistic estimate by optimizing over a sampled 
+future.
+© 2019 W.B. Powell
+
+=== PAGE 64/219 ===
+Monte Carlo tree search
+Elements of MCTS:
+» Backpropagation
+• After using our rollout policy to step forward, we then do a 
+backward traversal (“backpropagation”) to update all upstream 
+value functions.
+• Use standard smoothing to update values.
+© 2019 W.B. Powell
+
+=== PAGE 65/219 ===
+Monte Carlo tree search
+Notes:
+» Even with discrete actions, decision trees explode in size extremely 
+quickly.
+» Monte Carlo tree search is a method for generating the most 
+promising parts of the trees.
+» The key is the availability of a simple rollout policy that does a 
+“good” job of approximating an optimal policy.
+» The UCB policy guarantees asymptotic optimality because it ensures 
+that each action will be tested infinitely often:
+» … but MCTS does not work well with large sets of actions.
+11
+log ( )ˆarg max ( , ) ( ) (,) t txttt t NsxCsxVsNs x
+
+
+
+If we do not try 𝑥…
+… this keeps growing.
+© 2019 W.B. Powell
+
+=== PAGE 66/219 ===
+Monte Carlo tree search
+Notes:
+» MCTS is immune to large state spaces.  This means that it can 
+easily handle the very large belief state.
+» MCTS is sensitive to large numbers of decisions.
+» You can use action-sampling strategies to handle large action 
+sets…
+» … or try “sampled lookahead” policies (sample the future, and 
+solve a larger optimization problem).  
+» Since it is exploring a substantial part of the tree, calculations need 
+to be quite fast, which means that Bayesian updating within the 
+search may be too expensive.
+© 2019 W.B. Powell
+
+=== PAGE 67/219 ===
+© 2019 W.B. Powell
+
+=== PAGE 68/219 ===
+© 2019 W.B. Powell
+
+=== PAGE 69/219 ===
+© 2019 W.B. Powell
+
+=== PAGE 70/219 ===
+© 2019 W.B. Powell
+
+=== PAGE 71/219 ===
+Monte Carlo tree search
+Case application – emergency storm 
+response
+© 2019 W.B. Powell
+
+=== PAGE 72/219 ===
+Case study: MCTS for storm response
+Hurricane Sandy
+» Once in 100 years?
+» Rare convergence of events
+» But, meteorologists did an 
+amazing job of forecasting 
+the storm.
+The power grid
+» Loss of power creates 
+cascading failures (lack of 
+fuel, inability to pump water)
+» How to plan?
+» How to react?
+© 2019 W.B. Powell
+
+=== PAGE 73/219 ===
+Known customers in outage
+
+
+
+Unknown outages
+Outage calls
+(known)
+Network outages
+(unknown)
+Storm 
+© 2019 W.B. Powell
+
+=== PAGE 74/219 ===
+XX
+X
+X
+X
+callcall
+X
+call
+call
+call
+call
+call
+© 2019 W.B. Powell
+Case study: MCTS for storm response
+
+=== PAGE 75/219 ===
+XX
+X
+X
+X
+X
+callcall
+call
+call
+call
+call
+call
+0.26 0.38 0.78 0.6 0.6
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+Probability that outage
+has occurred here:
+© 2019 W.B. Powell
+
+=== PAGE 76/219 ===
+XX
+X
+X
+X
+X
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.032
+0.048
+0.05
+6 0.056
+0.08
+0.0604
+0.06040.0604 0.0604
+0.51 0.51
+0.51 0.51 0
+0.62 0.62
+00.990.08
+0.08
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+callcall
+call
+call
+call
+call
+call
+Probability that outage
+has occurred here:
+© 2019 W.B. Powell
+
+=== PAGE 77/219 ===
+XX
+X
+X
+X
+X
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+00.0
+Case study: MCTS for storm response
+callcall
+call
+call
+call
+call
+call
+Probability that outage
+has occurred here:
+© 2019 W.B. Powell
+
+=== PAGE 78/219 ===
+Exploiting the information from phone calls
+» We have to blend the following….
+• What we knew before the phone calls came in – this is called 
+the prior belief. 
+• The outage calls – this is called information.
+» …to produce the updated estimates of outage – this is 
+called the posterior.
+To compute this we have to use Bayes theorem:
+Prob[lights-out calls | segment  is out]Prob[  is out]Prob[segment  is out|lights-out calls] Prob[lights-out calls] lll 
+The prior
+The information
+The posterior
+The phone call distribution
+The conditional outage distribution
+© 2019 W.B. Powell
+Case study: MCTS for storm response
+
+=== PAGE 79/219 ===
+State variables:
+» Physical state
+• Location/status of the truck
+• Known state of the grid (from visiting segments)
+» Other information
+• Might be phone calls, weather forecast
+» Belief state
+• Probabilities of outages on each unobserved link.
+» State variable is high-dimensional, and continuous, but 
+MCTS is not sensitive to the complexity of the state 
+space.  It is sensitive to the action space.
+© 2019 W.B. Powell
+Case study: MCTS for storm response
+
+=== PAGE 80/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.26 0.38 0.78 0.6 0.6
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 81/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.26 0.38 0.78 0.6 0.6
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 82/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.715 0.715
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 83/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.715 0.715
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 84/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 85/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 86/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.032
+0.048
+0.05
+6 0.056
+0.08
+0.0604
+0.06040.0604 0.0604
+0.51 0.51
+0.51 0.51 0
+0.62 0.62
+00.990.08
+0.08
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 87/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.032
+0.048
+0.05
+6 0.056
+0.08
+0.0604
+0.06040.0604 0.0604
+0.51 0.51
+0.51 0.51 0
+0.62 0.62
+00.990.08
+0.08
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 88/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0603
+0.06030.0603 0.0603
+0.52 0.52
+0.52 0 0
+0.63 0.63
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 89/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0603
+0.06030.0603 0.0603
+0.52 0.52
+0.52 0 0
+0.63 0.63
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 90/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0603
+0.06030.0603 0.0603
+0.59 0
+0.59 0
+0 0.7
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 91/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0603
+0.06030.0603 0.0603
+0.59 0
+0.59 0
+0 0.7
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 92/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 93/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+00.0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 94/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0.57
+0.5
+0
+00
+00
+0
+0.570.57
+00.0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 95/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0.57
+0.5
+0
+00
+00
+0
+0.570.57
+00.0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 96/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0
+0
+0
+00
+00
+0
+0.670.67
+00.0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 97/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0
+0
+0
+00
+00
+0
+0.670.67
+00.0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 98/219 ===
+XX
+X
+X
+X
+X
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+cal
+l
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0
+0
+0
+00
+00
+0
+00
+00.0
+Case study: MCTS for storm response
+© 2019 W.B. Powell
+
+=== PAGE 99/219 ===
+36150
+55110
+Industry heuristic
+Lookahead policy
+Performance metrics
+» Total outage minutes
+© 2019 W.B. Powell
+Case study: MCTS for storm response
+
+=== PAGE 100/219 ===
+MCTS vs. posterior optimal benchmark
+
+
+Prob. a customer calls in if 
+lights are out.
+Posterior optimal
+Posterior optimal
+MCTS budget (nodes in tree)
+© 2019 W.B. Powell
+Case study: MCTS for storm response
+
+=== PAGE 101/219 ===
+Direct lookahead
+Stochastic programming with vector-
+valued decisions
+© 2019 W.B. Powell
+
+=== PAGE 102/219 ===
+Stochastic programming
+Setting:
+» Amazon needs to allocate inventory to its fulfillment 
+centers.
+» It then observes the demand for product.
+» It then has to decide from which fulfillment center to 
+use to fill an order.
+We can approach this as a:
+» Two-stage decision problem
+• Decision, information, decision, stop.
+» A “multistage” decision problem.
+• Decision, information, decision, information, decision, …
+• We saw earlier how these decision trees really explode.
+© 2019 W.B. Powell
+
+=== PAGE 103/219 ===
+Decision         Outcome     Decision      Outcome      Decision
+A decision tree “decision – information – decision – information”
+© 2019 W.B. Powell
+
+=== PAGE 104/219 ===
+Stochastic programming
+Stochastic programming methodology:
+» Future information is represented in a form known as a 
+scenario tree, which is a sampled version of what might
+happen.
+» Here we just model
+Information, information, information, …
+» The decisions are handled separately.  But even with 
+this approach, the information process still explodes 
+very quickly:
+© 2019 W.B. Powell
+
+=== PAGE 105/219 ===
+Stochastic programming
+Stochastic lookahead
+» Here, we approximate the information model by using a 
+Monte Carlo sample to create a scenario tree: 
+1am          2am          3am         4am         5am   …..
+Change in wind speed
+Change in wind speed
+Change in wind speed
+© 2019 W.B. Powell
+
+=== PAGE 106/219 ===
+Multistage stochastic program
+» We are going to model the nesting of decisions 𝑥௧ and new 
+information 𝑊௧ାଵ:
+» Remember that 𝑥௧ is a vector.
+» Don’t worry, no-one can solve this directly, so the challenge is 
+designing something that we can solve.
+» There is one special case that can be solved with an asymptotically 
+optimal algorithm, approximate dynamic programming with 
+Benders cuts, called stochastic dual dynamic programming
+(SDDP). 
+© 2019 W.B. Powell
+(){}( ){}( ){}0111222 3300 11 22 3 33 2 1 0min min min min ... ...|||xX W x X W x X W x Xcx cx cx cx S S SÎÎÎ Î
+æ ö÷ç ++++ ÷ç ÷è ø 
+
+=== PAGE 107/219 ===
+Stochastic programming
+Information evolves using sequential branching:
+© 2019 W.B. Powell
+t 't
+'tth 
+
+
+
+
+
+
+
+
+
+'()ttthH
+1
+
+2
+
+4
+
+3
+
+5
+
+
+'() ttt thH
+
+=== PAGE 108/219 ===
+Stochastic programming
+We can then simulate this lookahead policy over 
+time:
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 109/219 ===
+.  .  .  .
+t 1t  2t 3t
+Stochastic programming
+We can then simulate this lookahead policy over 
+time:
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 110/219 ===
+.  .  .  .
+t 1t  2t 3t
+Stochastic programming
+We can then simulate this lookahead policy over 
+time:
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 111/219 ===
+.  .  .  .
+t 1t  2t 3t
+Stochastic programming
+We can then simulate this lookahead policy over 
+time:
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 112/219 ===
+Stochastic programming
+Notes:
+» In most applications of stochastic programming, 
+decision ௧ is a vector (and may even have to be 
+integer).
+» Solving even one instance of a multistage stochastic 
+lookahead model is rarely tractable.
+© 2019 W.B. Powell
+
+=== PAGE 113/219 ===
+Direct lookahead
+Two-stage stochastic programming
+© 2019 W.B. Powell
+
+=== PAGE 114/219 ===
+Classical approximation strategy:  Two-stage 
+stochastic programming
+» Collapse all the states (decision-information) for 
+periods into a single stage:
+• Assume we see 𝑊௧ାଶ,𝑊௧ାଷ,…,𝑊௧ାு.  Let 𝜔 be a sample 
+realization of 𝑊௧ାଶ,𝑊௧ାଷ,…,𝑊௧ାு, and create a sample Ω෡௧.
+• Then make decisions 𝑥෤௧,௧ାଵሺ𝜔ሻ, 𝑥෤௧,௧ାଶሺ𝜔ሻ, … , 𝑥෤௧,௧ାுሺ𝜔ሻ
+» This produces the two-stage stochastic optimization 
+problem:
+௫೟,ሺ௫෤೟,೟శభ ఠ,…,௫෤೟,೟శಹ ఠ,,ఠ∈ஐ೟ሻ ௧ ௧ ௧௧ᇲ ௧௧ᇱ
+௧ାு
+௧ᇲୀ௧ାଵఠ∈ஐ೟
+Direct lookahead
+© 2019 W.B. Powell
+
+=== PAGE 115/219 ===
+Stochastic programming
+Actual vs. forecasted energy from wind
+This is our forecast      of the wind power at 
+time t’, made at time t.
+'ttf
+This is the actual energy from wind, showing
+the deviations from forecast.
+Current timet  ' Some point in the futuret 
+© 2019 W.B. Powell
+
+=== PAGE 116/219 ===
+Stochastic programming
+Creating wind scenarios (Scenario #1)
+© 2019 W.B. Powell
+
+=== PAGE 117/219 ===
+Stochastic programming
+Creating wind scenarios (Scenario #3)
+© 2019 W.B. Powell
+
+=== PAGE 118/219 ===
+Stochastic programming
+Creating wind scenarios (Scenario #4)
+© 2019 W.B. Powell
+
+=== PAGE 119/219 ===
+Stochastic programming
+Creating wind scenarios (Scenario #5)
+© 2019 W.B. Powell
+
+=== PAGE 120/219 ===
+Stochastic programming
+Creating wind scenarios (Scenario #2)
+© 2019 W.B. Powell
+
+=== PAGE 121/219 ===
+Stochastic programming
+1) Schedule
+steam
+tx
+2) See wind:
+3) Schedule turbines
+© 2019 W.B. Powell
+üïïïïïïïïïïïïïýïïïïïïïïïïïïïþ tW
+12( ), ( ),.... ( )tt tHxx xww w++ +
+1w
+2w
+3w
+4w
+5w
+
+=== PAGE 122/219 ===
+Classical approximation strategy:  Two-stage 
+stochastic programming
+» Take a look at the two-stage stochastic program
+min
+௫೟,ሺ௫෤೟,೟శభ ఠ,…,௫෤೟,೟శಹ ఠ ,,ఠ∈ஐ೟ሻ
+𝑐௧𝑥௧ ൅෍ ෍ 𝑐̃௧௧ᇲ ሺ𝜔ሻ𝑥෤௧௧ᇱሺ𝜔ሻ
+௧ାு
+௧ᇲୀ௧ାଵఠ∈ஐ೟
+» We are choosing a single (vector) ௧ for the decision to 
+be made now, along with a family of vectors ௧,௧ାଵ
+representing decisions to be made in the future.
+» Note that the decision ௧௧ᇱ given “scenario” is 
+allowed to see the entire future.  This is dismissed as a 
+reasonable approximation, as long as ௧ is not allowed 
+to see the future.
+Direct lookahead
+© 2019 W.B. Powell
+
+=== PAGE 123/219 ===
+Stochastic programming
+We can then simulate this lookahead policy over 
+time:
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 124/219 ===
+Stochastic programming
+We can then simulate this lookahead policy over 
+time:
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 125/219 ===
+Stochastic programming
+We can then simulate this lookahead policy over 
+time:
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 126/219 ===
+Stochastic programming
+Notes:
+» In practice, it is quite rare to simulate a lookahead
+policy based on scenario trees. 
+» Solving even one instance of a stochastic lookahead
+problem can be extremely difficult:
+௫೟,ሺ௫෪೟,೟శభ ఠ,…,௫෤೟,೟శಹ ఠ,ఠ∈ஐ೟ሻ ௧ ௧ ௧௧ᇲ ௧௧ᇱ
+௧ାு
+௧ᇲୀ௧ାଵఠ∈ஐ೟
+» A number of authors (in stochastic programming) 
+confuse the lookahead model with the “problem” being 
+solved (we call this the base model).  Even when we 
+can solve the two-stage stochastic program, it is not an 
+optimal policy because of all the approximations.
+© 2019 W.B. Powell
+
+=== PAGE 127/219 ===
+Direct lookahead
+DP lookahead
+© 2019 W.B. Powell
+
+=== PAGE 128/219 ===
+Stochastic lookahead
+Probabilistic lookahead
+» We can also solve the lookahead model using convex value 
+function approximations (“dynamic programming”)
+» We can try to solve this as a single “deterministic” 
+optimization problem.  This is a direct lookahead policy.
+© 2019 W.B. Powell
+
+=== PAGE 129/219 ===
+Lookahead policies
+Probabilistic lookahead
+» We can also solve the lookahead model using convex value 
+function approximations (“dynamic programming”)
+© 2019 W.B. Powell
+
+=== PAGE 130/219 ===
+Lookahead policies
+Probabilistic lookahead
+» We can also solve the lookahead model using convex value 
+function approximations (“dynamic programming”)
+© 2019 W.B. Powell
+
+=== PAGE 131/219 ===
+Lookahead policies
+Probabilistic lookahead
+» We can also solve the lookahead model using convex value 
+function approximations (“dynamic programming”)
+© 2019 W.B. Powell
+
+=== PAGE 132/219 ===
+Lookahead policies
+Probabilistic lookahead
+» We can also solve the lookahead model using convex value 
+function approximations (“dynamic programming”)
+© 2019 W.B. Powell
+
+=== PAGE 133/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 134/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 135/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 136/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 137/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 138/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 139/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 140/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 141/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 142/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+The real process
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+© 2019 W.B. Powell
+
+=== PAGE 143/219 ===
+Direct lookahead
+Multistage stochastic programming
+a) This material is really hard.
+b) You are never going to use it.
+© 2019 W.B. Powell
+
+=== PAGE 144/219 ===
+Two-stage stochastic programming
+© 2019 W.B. Powell
+
+=== PAGE 145/219 ===
+Two-stage stochastic programming
+Notes
+» This strategy replaces the second-stage expectation 
+with a sampled approximation
+» Discuss two ways of representing first stage decision:
+• One decision – Means that the second stage problems are all 
+linked.
+• One decision per scenario (outcome) – Implies that the first 
+stage decision is allowed to see the future.  We then introduce 
+“nonanticipativity constraint”:
+» Distinguish between:
+• A two-stage stochastic programming problem
+• A two-stage stochastic program as an approximate lookahead
+for a fully sequential problem
+© 2019 W.B. Powell
+
+=== PAGE 146/219 ===
+Modeling as a stochastic program
+An alternative strategy is to use the vocabulary of 
+“stochastic programming.”
+where
+» This is the canonical form of stochastic programming, 
+which might also be written over multiple periods:
+0000 0 1min ( , )xXcx Qx
+  
+110 1 () () 1 1( , ()) min ()()xXQx c x
+
+
+
+00
+1
+min ( ) ( ) ( )
+T
+tt
+t
+cx p c x
+
+
+
+ 
+
+© 2019 W.B. Powell
+
+=== PAGE 147/219 ===
+Modeling as a stochastic program
+An alternative strategy is to use the vocabulary of 
+“stochastic programming.”
+where
+» This is the canonical form of stochastic programming, 
+which might also be written over multiple periods:
+1min ( , ) ttxX tt t tcx Q x
+ 
+111()()11(, ()) min () () tttt x X t tQx c x
+
+
+
+
+''
+'1
+min ( ) ( ) ( )
+tt
+tH
+tt t tt tt
+tt
+cx p c x
+
+
+
+
+  
+ 
+© 2019 W.B. Powell
+
+=== PAGE 148/219 ===
+Lookahead policies
+Lookahead policies are the trickiest to model:
+» We create “tilde variables” for the lookahead model:
+» This notation helps avoid confusion between the base 
+model and the lookahead model.
+
+,'
+,'
+,,1 ,
+Approximated state variable (e.g coarse discretization)
+Decision we plan on implementing at time '  when we are
+          planning at time ,  ' , 1,...,
+, ,...,
+tt
+tt
+ttttt ttH
+S
+xt
+tt tt t H
+xxx x
+
+
+ 
+
+
+
+ 
+
+,'
+,'
+,'
+Approximation of information process
+Forecast of costs at time '  made at time 
+Forecast of right hand sides for time '  made at time 
+tt
+tt
+tt
+W
+ctt
+btt
+
+
+
+
+
+© 2019 W.B. Powell
+
+=== PAGE 149/219 ===
+Two-stage stochastic programming
+Energy systems application
+© 2019 W.B. Powell
+
+=== PAGE 150/219 ===
+Multistage-stage stochastic programming
+© 2019 W.B. Powell
+
+=== PAGE 151/219 ===
+Multistage-stage stochastic programming
+Physical process
+© 2019 W.B. Powell
+
+=== PAGE 152/219 ===
+Multistage-stage stochastic programming
+The scenario tree models the evolution of 
+information
+» Wind speed, prices, rainfall, …
+© 2019 W.B. Powell
+t
+
+=== PAGE 153/219 ===
+Multistage-stage stochastic programming
+Information process
+© 2019 W.B. Powell
+
+=== PAGE 154/219 ===
+Multistage-stage stochastic programming
+The information process:
+» The sampled process 
+© 2019 W.B. Powell
+t
+t
+
+=== PAGE 155/219 ===
+Multistage-stage stochastic programming
+The information process:
+© 2019 W.B. Powell
+t 't
+'tth 
+
+
+
+
+
+
+
+
+
+'()ttthH
+1
+
+2
+
+4
+
+3
+
+5
+
+
+'() ttt thH
+
+=== PAGE 156/219 ===
+Multistage-stage stochastic programming
+The state variable
+» Resource state, and information state, in the lookahead
+model
+© 2019 W.B. Powell
+
+=== PAGE 157/219 ===
+Multistage-stage stochastic programming
+Classical formulation:
+State/policy formulation
+© 2019 W.B. Powell
+
+=== PAGE 158/219 ===
+Multistage-stage stochastic programming
+Stochastic programming with scenario trees
+» Associate each node with an information state 
+» Expectation over sampled events out of an information node:
+» LP at node       indexes all variables (costs, decisions, constraints) 
+with 
+© 2019 W.B. Powell
+'ttI
+'ttI
+'ttI
+
+=== PAGE 159/219 ===
+Multistage-stage stochastic programming
+Stochastic programming with scenario trees
+» There is a linear program at each information node      :
+» Resource variables are linked through a large set of linear equations:
+» This creates one very large linear program.  Not surprising that almost 
+no-one actually formulates these.
+© 2019 W.B. Powell
+
+=== PAGE 160/219 ===
+Multistage lookahead models
+From multistage lookahead …
+1am          2am          3am         4am         5am   …..
+Change in wind speed
+Change in wind speed
+Change in wind speed
+© 2019 W.B. Powell
+
+=== PAGE 161/219 ===
+Multistage lookahead models
+We can then simulate this lookahead policy over 
+time:
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 162/219 ===
+.  .  .  .
+t 1t  2t 3t
+Multistage lookahead models
+We can then simulate this lookahead policy over 
+time:
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 163/219 ===
+.  .  .  .
+t 1t  2t 3t
+Multistage lookahead models
+We can then simulate this lookahead policy over 
+time:
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 164/219 ===
+.  .  .  .
+t 1t  2t 3t
+Multistage lookahead models
+We can then simulate this lookahead policy over 
+time:
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 165/219 ===
+Stochastic lookahead policies
+Some common misconceptions about stochastic 
+programming (for sequential problems):
+» Solving a “stochastic program” is hard, but getting an 
+optimal solution does not produce an optimal policy.
+» Bounds on the quality of the solution to a stochastic 
+program is not a bound on the quality of the policy.
+» We only care about the quality of the policy, which can 
+only be evaluated using a stochastic base model.  
+© 2019 W.B. Powell
+
+=== PAGE 166/219 ===
+Direct lookahead
+Scenario trees with two-stage 
+approximation
+© 2019 W.B. Powell
+
+=== PAGE 167/219 ===
+Time
+Generation
+Time
+Generation
+Time
+Generation
+Time
+Generation
+Time
+Generation
+Time
+Generation
+Time
+Generation
+Time
+Generation Tim
+Generation
+The unit commitment problem (for PJM)
+Planning tomorrow’s schedule
+© 2019 W.B. Powell
+
+=== PAGE 168/219 ===
+Stochastic programming
+Strategies for generating scenarios
+» 1) Pull sample paths from history
+• Avoids modeling assumptions
+• Will not look like the branching tree
+» 2) Build a mathematical model
+• Draw on the tools from uncertainty modeling (e.g. chapter 10) 
+to create a mathematical model of the process.
+• Then, simulate the branching process of a scenario tree.
+© 2019 W.B. Powell
+
+=== PAGE 169/219 ===
+Multistage lookahead models
+From multistage lookahead …
+1am          2am          3am         4am         5am   …..
+Change in wind speed
+Change in wind speed
+Change in wind speed
+© 2019 W.B. Powell
+
+=== PAGE 170/219 ===
+Lookahead policies
+Deterministic lookahead
+Stochastic lookahead (with two-stage 
+approximation)
+Xt LAD (St )  arg minC( Stt , xtt ) 
+ t 'tC( Stt ' , xtt ' )
+t 't1
+T
+
+xtt , xt,t1,..., xt,tT
+'
+''
+'1
+() argmin( , ) () ( (), ())
+t
+T
+LA S t t
+t t tt tt tt tt
+tt
+X S CS x p CS x
+
+
+
+
+
+
+
+xtt , xt,t1,..., xt,tT
+Scenario trees
+© 2019 W.B. Powell
+
+=== PAGE 171/219 ===
+Modeling stochastic wind
+Actual vs. forecasted energy from wind
+This is our forecast      of the wind power at 
+time t’, made at time t.
+'ttf
+This is the actual energy from wind, showing
+the deviations from forecast.
+Current timet  ' Some point in the futuret 
+© 2019 W.B. Powell
+
+=== PAGE 172/219 ===
+Modeling stochastic wind
+Creating wind scenarios (Scenario #1)
+© 2019 W.B. Powell
+
+=== PAGE 173/219 ===
+Modeling stochastic wind
+Creating wind scenarios (Scenario #3)
+© 2019 W.B. Powell
+
+=== PAGE 174/219 ===
+Stochastic lookahead policies
+Creating wind scenarios (Scenario #4)
+© 2019 W.B. Powell
+
+=== PAGE 175/219 ===
+Stochastic lookahead policies
+Creating wind scenarios (Scenario #5)
+© 2019 W.B. Powell
+
+=== PAGE 176/219 ===
+Modeling stochastic wind
+Creating wind scenarios (Scenario #2)
+© 2019 W.B. Powell
+
+=== PAGE 177/219 ===
+Two-stage lookahead models
+… to a two-stage approximation
+0
+1) Schedule
+steam
+x
+2) See wind:
+3) Schedule turbines
+© 2019 W.B. Powell
+
+=== PAGE 178/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 179/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 180/219 ===
+Lookahead policies
+We can then simulate this lookahead policy over 
+time:
+.  .  .  .
+t 1t  2t 3t
+The lookahead model
+The base model
+© 2019 W.B. Powell
+
+=== PAGE 181/219 ===
+Lookahead policies
+Notes:
+» Two-stage approximations of the unit commitment problem have 
+been pursued by a number of national labs in the U.S.
+• Sandia, Argonne, Livermore, National Renewable Energy Laboratory
+» Deterministic unit commitment problems are hard; two-stage 
+stochastic models, even with a small number of scenarios, are 
+much harder.
+» The two-stage approximation introduces serious errors.  Our 
+biggest problem is not the uncertainty in wind forecasting 
+tomorrow, it is forecasting wind an hour from now.  This is 
+ignored in a two-stage model.
+» The stochastic programming community does not understand the 
+concept that the two-stage lookahead is a policy, to solve a base 
+model (which at best they think of as a simulator).  Relatively few 
+teams build simulators to test two-stage policies.  
+© 2019 W.B. Powell
+
+=== PAGE 182/219 ===
+Direct lookahead
+Case study: Stochastic unit commitment
+© 2019 W.B. Powell
+
+=== PAGE 183/219 ===
+Stochastic unit commitment
+March 18, 2019
+© 2019 W.B. Powell
+
+=== PAGE 184/219 ===
+Stochastic unit commitment
+March 18, 2019
+© 2019 W.B. Powell
+
+=== PAGE 185/219 ===
+Stochastic unit commitment
+When solving the unit commitment problem, 
+people often ask:
+» Should we use a deterministic model?
+• … which is what we are doing now.
+» Or should we adopt a stochastic model?
+This is the wrong question!
+© 2019 W.B. Powell
+
+=== PAGE 186/219 ===
+Stochastic unit commitment
+Observations:
+» The real world is stochastic, always has been.
+» Grid operators already have to manage different types 
+of uncertainty:
+• Will a generator fail?
+• Will a transmission line fail?
+• What will the temperature be?
+• How much will people increase air conditioning if the 
+temperature or humidity increases unexpectedly?
+» Grid operators have been dealing with uncertainty all 
+the time, using different strategies to account for 
+uncertainty.
+© 2019 W.B. Powell
+
+=== PAGE 187/219 ===
+Stochastic unit commitment
+There are two models we need to recognize:
+» The “base model” – This might be:
+• A computer simulator, or
+• The real world.
+» The “lookahead model” 
+• This is the model we solve when we are peeking into the 
+future.
+» Notes:
+• The base model is always stochastic.
+• Lookahead models are usually designed to handle the 
+uncertainty in the base model/real world.  Strategies:
+– Stochastic lookahead:
+» Scenario trees
+» Stochastic dynamic programming (e.g. SDDP)
+– Parametric cost function approximation
+» Parametrically modified deterministic lookahead
+© 2019 W.B. Powell
+
+=== PAGE 188/219 ===
+Stochastic unit commitment
+Strategies for handling uncertainties:
+» We can build a “stochastic” lookahead model.
+» We can build a robust “parametric cost function 
+approximation” which is a modified deterministic 
+model, designed to handle uncertainty.
+• These modifications are designed based on an intuitive 
+understanding of how decisions should change to handle 
+uncertainty.
+• This is what industry does, but without a formal model, 
+or formal methodology for designing and setting these 
+parameters.
+© 2019 W.B. Powell
+
+=== PAGE 189/219 ===
+Stochastic unit commitment
+Notes:
+» Multistage scenario trees produce extremely large 
+problems.
+» Benders cuts are likely to introduce significant errors.
+Alternative:
+» Use two-stage approximation.
+© 2019 W.B. Powell
+
+=== PAGE 190/219 ===
+Stochastic unit commitment
+Notes:
+» Standard practice for the “stochastic unit commitment 
+problem” (in the U.S.) is to use this “two-stage” 
+formulation:
+• Make steam generation decisions today
+• Model the entire sample path of what might happen tomorrow
+• Optimize gas generators tomorrow as if you can see the entire 
+future.
+» Problem – The big uncertainty is not the day-ahead 
+forecast, but the hour-ahead forecast.
+• If we get the day-ahead forecast wrong, we can use gas 
+turbines to handle the error.
+• If we get the hour-ahead forecast wrong, all we can do is to 
+ramp generators that are already on.
+© 2019 W.B. Powell
+
+=== PAGE 191/219 ===
+Stochastic unit commitment
+Notes:
+» In the next slides, we are going to demonstrate the 
+problems when the energy from wind dips quickly.
+» A problem is that short-term forecasting is hard.  
+Meteorologists do not know the state of the atmosphere 
+right now, so forecasting an hour from now is hard.
+» Industry standard practice for short-term forecasting is 
+to use persistence forecasting, which means they 
+assume that               .
+» If we know that the wind is going to dip, we can turn on 
+extra gas turbines now (these are planned an hour in the 
+future). 
+1ttWW 
+© 2019 W.B. Powell
+
+=== PAGE 192/219 ===
+Stochastic unit commitment
+Actual wind
+Hour 
+ahead
+forecast
+How forecasting uncertainty causes outages.
+© 2019 W.B. Powell
+
+=== PAGE 193/219 ===
+Stochastic unit commitment
+What happens if we have a 
+perfect forecast?
+© 2019 W.B. Powell
+
+=== PAGE 194/219 ===
+Stochastic unit commitment
+Eliminate outage by scheduling 
+more steam in the day-ahead 
+market at 10am
+© 2019 W.B. Powell
+
+=== PAGE 195/219 ===
+Stochastic unit commitment
+Using random samples, we will not reflect the 
+reality that these sudden drops can happen any time. 
+But if we just use a 
+random sample, it is 
+very likely that we will 
+not simulate these 
+drops for many times 
+of the day.
+This means that if 
+these drops happen at 
+these times of day, we 
+are not protected.
+© 2019 W.B. Powell
+
+=== PAGE 196/219 ===
+Stochastic unit commitment
+We can construct drops at every time of day…
+0
+1) Schedule
+steam
+x
+2) See wind:
+3) Schedule turbines
+We can construct a 
+series of scenarios so 
+that these extreme 
+drops happen at every 
+time of day.
+This will make sure 
+that we schedule 
+reserve at every time 
+of day.
+© 2019 W.B. Powell
+
+=== PAGE 197/219 ===
+Stochastic unit commitment
+Notes:
+» We can construct a set of scenarios that reflects that 
+sudden drops can happen at any time of day.
+» We will need a lot of scenarios to communicate that 
+these drops where we need extra reserve can happen at 
+any time….
+» … or we could simply require that we schedule reserves 
+for all times of the day!
+© 2019 W.B. Powell
+
+=== PAGE 198/219 ===
+A deterministic lookahead model
+» We use a point forecast of the future
+» These decisions need to made with different horizons
+• Steam generation is made day-ahead
+• Gas turbines can be planned an hour ahead or less
+Stochastic unit commitment
+Steam generation Gas turbines
+' '1,...,24
+' ' 1,...,24
+48
+''
+'
+()
+   min ( , )
+tt t
+tt t
+t
+tt ttx tt
+y
+Cx y
+
+
+
+
+
+© 2019 W.B. Powell
+
+=== PAGE 199/219 ===
+A deterministic lookahead policy
+» No ISO would ever use a policy like this – it is too 
+vulnerable to variability.
+Stochastic unit commitment
+' '1,...,24
+''1,...,24
+48
+''
+'
+()
+     ( )=arg min ( , )
+tt t
+tt t
+t
+tttttx tt
+y
+X SCxy
+
+
+
+
+
+
+© 2019 W.B. Powell
+
+=== PAGE 200/219 ===
+' '1,...,24
+' ' 1,...,24
+48
+''
+'
+()
+     ( | )=arg min ( , )
+tt t
+tt t
+t
+tttttx tt
+y
+X SCxy
+
+
+
+
+
+
+
+A robust cost function approximation
+» We add in up and down fast ramping reserves
+» This is a (parametric) cost function approximation, 
+parameterized by the ramping parameters      .
+» Now we can be sure that we will have ramping reserves 
+at every time of day.
+Stochastic unit commitment
+max
+,' ,' '
+max
+,' ,' '
++          Up-ramping reserve
++        Down-ramping reserve
+up
+tt tt tt
+down
+tt tt tt
+xxL
+xx L
+ 
+
+
+
+© 2019 W.B. Powell
+
+=== PAGE 201/219 ===
+We then have to tune the parameters of this policy 
+in our stochastic base model.
+» The challenge now is to adaptively estimate the 
+ramping constraints                         .
+» This is policy search – it can be done in a simulator, or 
+online using real-world observations.  
+Stochastic unit commitment
+
+0
+min , ( | )
+T
+t
+tt
+t
+ECSXS
+
+
+
+
+  
+,up down
+ 
+ ,up down
+
+Stochastic 
+base 
+model
+Robust CFA policy
+© 2019 W.B. Powell
+
+=== PAGE 202/219 ===
+Stochastic unit commitment
+0 
+20000 
+40000 
+60000 
+80000 
+100000 
+120000 
+140000 
+1 
+36 
+71 
+106 
+141 
+176 
+211 
+246 
+281 
+316 
+351 
+386 
+421 
+456 
+491 
+526 
+561 
+596 
+631 
+666 
+701 
+736 
+771 
+806 
+841 
+876 
+911 
+946 
+981 
+1016 
+1051 
+1086 
+1121 
+1156 
+1191 
+1226 
+1261 
+1296 
+1331 
+1366 
+1401 
+1436 
+1471 
+1506 
+1541 
+1576 
+1611 
+1646 
+1681 
+1716 
+1751 
+1786 
+1821 
+1856 
+1891 
+1926 
+1961 
+1996 
+MW 
+5‐min Time Intervals 
+SMART‐ISO ‐ Unconstrained Grid ‐ 22‐28 Jul 2010 
+Wind Buildout 4 ‐ No ramping reserves 
+Actual Demand (Exc) 
+Simulated (Used) Wind 
+Simulated Storage Power 
+Simulated Fast Power 
+Simulated Slow Power 
+© 2019 W.B. Powell
+
+=== PAGE 203/219 ===
+Stochastic unit commitment
+0 
+20000 
+40000 
+60000 
+80000 
+100000 
+120000 
+140000 
+1 
+36 
+71 
+106 
+141 
+176 
+211 
+246 
+281 
+316 
+351 
+386 
+421 
+456 
+491 
+526 
+561 
+596 
+631 
+666 
+701 
+736 
+771 
+806 
+841 
+876 
+911 
+946 
+981 
+1016 
+1051 
+1086 
+1121 
+1156 
+1191 
+1226 
+1261 
+1296 
+1331 
+1366 
+1401 
+1436 
+1471 
+1506 
+1541 
+1576 
+1611 
+1646 
+1681 
+1716 
+1751 
+1786 
+1821 
+1856 
+1891 
+1926 
+1961 
+1996 
+MW 
+5‐min Time Intervals 
+SMART‐ISO ‐ Unconstrained Grid ‐ 22‐28 Jul 2010 
+Wind Buildout 4 ‐ No ramping reserves 
+Actual Demand (Exc) 
+Simulated (Used) Wind 
+Simulated Storage Power 
+Simulated Fast Power 
+Simulated Slow Power 
+0 
+20000 
+40000 
+60000 
+80000 
+100000 
+120000 
+140000 
+1 
+36 
+71 
+106 
+141 
+176 
+211 
+246 
+281 
+316 
+351 
+386 
+421 
+456 
+491 
+526 
+561 
+596 
+631 
+666 
+701 
+736 
+771 
+806 
+841 
+876 
+911 
+946 
+981 
+1016 
+1051 
+1086 
+1121 
+1156 
+1191 
+1226 
+1261 
+1296 
+1331 
+1366 
+1401 
+1436 
+1471 
+1506 
+1541 
+1576 
+1611 
+1646 
+1681 
+1716 
+1751 
+1786 
+1821 
+1856 
+1891 
+1926 
+1961 
+1996 
+MW 
+5‐min Time Intervals 
+SMART‐ISO ‐ Unconstrained Grid ‐ 22‐28 Jul 2010 
+Wind Buildout 4 ‐ Ramping reserves 9GW 
+Actual Demand (Exc) 
+Simulated (Used) Wind 
+Simulated Storage Power 
+Simulated Fast Power 
+Simulated Slow Power 
+Less steam
+Uniform increase in gas 
+© 2019 W.B. Powell
+
+=== PAGE 204/219 ===
+Stochastic unit commitment
+Notes:
+» This is an example of a parametric cost function 
+approximation.
+» We have modified our deterministic lookahead so we 
+produce the behaviors that we need to make our 
+solution robust.
+» We know that to handle uncertainty we need to 
+schedule reserve…
+» … so rather than solving a complex stochastic 
+lookahead model, we modify our deterministic 
+lookahead model to force it to schedule reserve.
+» Now we just have to figure out how much reserve to 
+schedule!
+© 2019 W.B. Powell
+
+=== PAGE 205/219 ===
+Stochastic unit commitment
+Stochastic lookahead model
+» Uses approximation of the information process in the 
+lookahead model
+Parametric distribution (pdf) Nonparametric distribution (cdf)
+
+
+2
+21()
+2
+x
+fx e
+ 
+
+
+()f x ()F x
+© 2019 W.B. Powell
+
+=== PAGE 206/219 ===
+Stochastic unit commitment
+Parametric vs. nonparametric
+» Robust CFAs are parametric
+» Scenario trees are nonparametric
+True function
+Nonparametric fit
+Parametric fit
+Observations
+Price of product
+Total revenue
+© 2019 W.B. Powell
+
+=== PAGE 207/219 ===
+Stochastic unit commitment
+Notes:
+» Our parametric cost function approximation is just like 
+any parametric model.
+» It is able to capture structure, as long as we know the 
+structure exists.
+» For example, we could see that we needed extra reserve 
+whenever there was a sudden drop in the wind.
+» In a sampled model, we only scheduled reserve when 
+drops happened, but in a large enough sample, this 
+could happen at any time.
+» With a parametric model, we simply force reserves at 
+all points in time.  But this only works because we can 
+identify the structure of a robust policy.
+© 2019 W.B. Powell
+
+=== PAGE 208/219 ===
+Choosing the best policy
+Some sample problems
+© 2019 W.B. Powell
+
+=== PAGE 209/219 ===
+Optimizing energy storage
+Take advantage of price variations 
+© 2019 W.B. Powell
+
+=== PAGE 210/219 ===
+Schneider National
+
+=== PAGE 211/219 ===
+Blood management
+Managing blood inventories
+© 2019 W.B. Powell
+
+=== PAGE 212/219 ===
+© 2019 W.B. Powell
+
+=== PAGE 213/219 ===
+Choosing a policy
+ Robust cost function 
+approximation
+ Lookahead policy
+ Policy function 
+approximation
+ Policy based on value 
+function approximation
+© 2019 W.B. Powell
+
+=== PAGE 214/219 ===
+Choosing a policy
+Which policy to use?
+» PFAs are best for low-
+dimensional problems 
+where the structure of the 
+policy is apparent from the 
+problem.
+» CFAs work for high-
+dimensional problems, 
+where we can get desired 
+behavior by manipulating 
+the cost function.
+() argmintxtdlltdl
+dl
+Xcx
+
+
+© 2019 W.B. Powell
+
+=== PAGE 215/219 ===
+Choosing a policy
+Which policy to use?
+» VFAs work best when the 
+lookahead model is easy to 
+approximate
+» Lookahead models should 
+be used only when all else 
+fails (which is often)
+© 2019 W.B. Powell
+
+=== PAGE 216/219 ===
+Modeling sequential decision problems
+First build your model
+» Objective function
+» Policy
+» Constraints at time t
+» Transition function
+» Exogenous information
+
+0
+min , ( )
+T
+t
+ttt
+t
+ECSXS
+
+
+
+
+
+()ttt txXS
+
+ 11,,M ttttSSSxW
+12( , ,..., )TWW W
+:XS
+  
+Then design your policies:
+» PFA? Exploit obvious 
+problem structure.
+» CFA? Can you tune a 
+deterministic approximation 
+to make it work better?
+» VFA? Can you approximate 
+the value of being in a 
+downstream state?
+» Lookahead?  Do you have a 
+forecast?  What is the nature 
+of the uncertainty? 
+» Hybrid?
+© 2019 W.B. Powell
+
+=== PAGE 217/219 ===
+Stochastic 
+programming
+Markov 
+decision 
+processes
+Reinforcement 
+learning
+Optimal 
+control
+Model 
+predictive 
+control
+Robust 
+optimization
+Approximate 
+dynamic 
+programming
+Online 
+computation
+Simulation 
+optimization
+Stochastic 
+search
+Decision
+analysis
+Stochastic 
+control
+Simulation 
+optimization
+Dynamic
+Programming
+and
+control
+Optimal 
+learning
+Bandit
+problems
+© 2019 Warren B. Powell
+
+=== PAGE 218/219 ===
+Multi-armed bandits
+/optimal learning
+Reinforcement
+learning/ADP
+Stochastic search
+Simulation
+optimization
+Stochastic 
+programming
+Optimal control
+Markov decision
+processes
+Lookahead policies 
+(DLAs)
+Derivative-based
+© Warren Powell 2019
+Derivative-free
+Policy search
+(PFAs)
+ Cost function
+approx. (CFAs)
+Value function 
+approx. (VFAs)
+© 2019 Warren B. Powell
+
+=== PAGE 219/219 ===
+Theory
+Applications
+Computation
+Modeling
+© 2019 W.B. Powell

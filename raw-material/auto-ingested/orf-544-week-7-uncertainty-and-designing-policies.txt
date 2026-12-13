@@ -1,0 +1,1351 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/03/ORF-544-Week-7-Uncertainty-and-designing-policies.pdf
+
+=== PAGE 1/90 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/90 ===
+Week 7
+Uncertainty modeling
+PFAs and policy search
+© 2019 Warren B. Powell
+
+=== PAGE 3/90 ===
+Uncertainty modeling
+© 2019 Warren B. Powell
+Types of uncertainty
+
+=== PAGE 4/90 ===
+Types of uncertainty
+There are two information processes that drive the 
+system:
+» Decisions    – This is the endogenously controllable 
+information process.
+» Exogenous information - This comes from the initial 
+state      , and the exogenous information process      .  
+To figure out how to make good decisions, you 
+need:
+» The system model
+» The initial state      and the exogenous information 
+process 
+» The cost/contribution function 
+© 2019 Warren B. Powell
+11(,, )M ttttSSSxW
+tx
+0S tW
+0S
+tW
+1(,, )tt tCS xW
+
+=== PAGE 5/90 ===
+Types of uncertainty
+The initial state     .  This contains:
+» All deterministic parameters needed by the system.  
+This is static data, so it is not modeled as part of the 
+dynamic state      .
+» “State of knowledge” – probabilistic information about 
+uncertain parameters.  This information is always 
+represented as a probability distribution of some form:
+• Normally distributed uncertain parameters – This might be:
+– Estimated age of a power transformer
+– Estimated growth rate of a stock
+– The blood sugar of a patient
+• Discrete distributions – Examples include
+– Whether a patient has an infection
+– Probabilities of a discretized distribution of demand
+© 2019 Warren B. Powell
+0S
+tS
+
+=== PAGE 6/90 ===
+Types of uncertainty
+The exogenous information process       which 
+might include:
+» Passive information – This is information that arrives 
+regardless of any actions we may take. Examples:
+• Purely exogenous – Information that is not influenced by the 
+state of the system or any actions we take.  Examples:
+– Rainfall, traffic 
+– Traffic congestion
+– Stock prices (if we are a small player)
+• Exogenous distributions are influenced by states and/or 
+actions.
+» Active information – This is information we choose to 
+collect
+• Running a laboratory experiment
+• Purchasing a report
+© 2019 Warren B. Powell
+tW
+
+=== PAGE 7/90 ===
+Types of uncertainty
+Observational uncertainty – Errors in our 
+observations of the state of the system:
+» What is the CO2 content of the atmosphere?
+» How many people are infected with a disease?
+» What is the state of cancer cells in a patient?
+» How many people are employed?
+» Where is a vehicle on a network?
+© 2019 Warren B. Powell
+
+=== PAGE 8/90 ===
+Types of uncertainty
+Exogenous uncertainty – Uncertainty in the arrival 
+of new information to the system:
+» New demands for products
+» Changes in prices
+» The outcome of an experiment
+» The results of a medical test (MRI, blood sample)
+» Uncertainty can arise on different time scales
+© 2019 Warren B. Powell
+ttttW
+
+
+Base signal (forecasted)
+High frequency noise
+Low frequency noise (“scenarios”)
+
+=== PAGE 9/90 ===
+Types of uncertainty
+Prognostic uncertainty – Uncertainty in the 
+forecast of a future event.
+» Forecasting demands
+» Forecasting the weather
+» Forecasting travel times
+» Anticipating the performance of a drug on a patient.
+» We think of prognostic uncertainty as the uncertainty in 
+a forecast ௧௧ᇱ ௐ of ௧ᇱ given what we know at time .
+» The exogenous observation of ௧ can be thought of as 
+an observation of a change in the forecast ௧,௧ାଵ ௐ to  
+௧ାଵ,௧ାଵ
+ௐ .
+© 2019 Warren B. Powell
+
+=== PAGE 10/90 ===
+Types of uncertainty
+Inferential (or diagnostic) uncertainty –
+Uncertainty in the estimate of a parameter.
+» Uncertainty in parameters estimated from observational 
+data
+» Statistical uncertainty in a model fit from data.
+» Uncertainty in what disease a patient may be suffering 
+from.
+» Uncertainty in the state of a transformer (used in the 
+power grid), or a piston (buried in an engine).
+© 2019 Warren B. Powell
+
+=== PAGE 11/90 ===
+Types of uncertainty
+Experimental noise – This is the variability that 
+arises when running repeated experiments (either 
+in a lab or in the field)
+» Testing the impact of a new flu drug.
+» Testing the effect of a new material on battery lifetimes
+» Evaluating the effectiveness of a new drug in laboratory 
+experiments.
+» Variability in the time required to traverse a path in a 
+transportation network.
+© 2019 Warren B. Powell
+
+=== PAGE 12/90 ===
+Types of uncertainty
+Model uncertainty – This is uncertainty about the 
+“model” itself.  
+» While “model uncertainty” is widely recognized, there 
+is some ambiguity about what is meant by a “model.”  
+This can be
+• The transition function, which captures the evolution of the 
+state variable over time.
+• The mathematical model of the uncertainty
+• The cost/contribution function
+» Model uncertainty can come in two forms:
+• Parameters characterizing the model
+• Uncertainty about the structure of the model:
+– Linear approximation of a nonlinear model
+– Different sets of equations describing the climate.
+© 2019 Warren B. Powell
+
+=== PAGE 13/90 ===
+Types of uncertainty
+Transitional uncertainty – We have a model of how a 
+(presumably) deterministic system evolves, but there is still 
+noise.
+» Modeling the location of an aircraft moving at a certain speed from a 
+known location.
+» Predicting the time of arrival of a car at a downstream node
+» We can write this as
+» The controls community will write this as
+» This is for problems where the transition function is known (e.g. from 
+physics) but where there is exogenous inputs.
+© 2019 Warren B. Powell
+11(,)M ttttSSSx
+
+1 (,)ttttxfxuw 
+
+=== PAGE 14/90 ===
+Types of uncertainty
+Control uncertainty
+» You ask for 𝑥௧ but you get 𝑥௧ ൅𝜀௧
+» You order 10 items, but only get 8 due to a stockout.
+» You try to drive at 70 mph, but there is variability due to your 
+inability to hold a speed perfectly, along with the effect of traffic.
+» Uber sends an invitation to a driver to take a rider, but the driver 
+may decline.
+» Uber would like 50 drivers on duty, but can only influence their 
+behavior through surge pricing.
+» Wiley sets a wholesale price of $80, but Amazon sells at some 
+random price above that (limits Wiley’s ability to set prices).
+» You order plastic balls with a diameter of 10mm, but get balls with 
+a diameter of 12mm (or some variance around 10mm).
+© 2019 Warren B. Powell
+
+=== PAGE 15/90 ===
+Types of uncertainty
+Algorithmic uncertainty
+» Run the same algorithm twice, and you may get 
+different answers (depends on the algorithm and the 
+nature of the compute environment).
+» PJM modeling
+• Models day ahead, hour ahead and real-time.
+• Introduces truncation errors.
+© 2019 Warren B. Powell
+
+=== PAGE 16/90 ===
+Types of uncertainty
+Goal uncertainty
+» We are not sure of how a truck dispatcher will trade off 
+between the cost of getting a driver to a load, picking 
+up the load on time, and getting a driver home.
+» Air Liquide has to purchase large amounts of electricity 
+from the grid.  These prices are very volatile.  How 
+should they balance average costs and the risk of being 
+exposed to very high prices?
+© 2019 Warren B. Powell
+
+=== PAGE 17/90 ===
+Types of uncertainty
+Thoughts
+» Modeling uncertainty has not received the attention it 
+deserves in stochastic optimization.  
+» This is part of a community known as “uncertainty 
+quantification.”
+» Stochastic modeling in an optimization setting 
+introduces new twists:
+• How to generate sampled models where each sample 
+contributes to the quality of the solution.
+• Are we properly handling tails and correlations.
+© 2019 Warren B. Powell
+
+=== PAGE 18/90 ===
+Uncertainty modeling
+© 2019 Warren B. Powell
+Types of distributions
+
+=== PAGE 19/90 ===
+Types of distributions
+Modeling the flow of exogenous information:
+» We need to generate sample paths of the sequence
+ଵ ଶ ௧
+» Data driven - Using sample sequences from history
+•Examples
+– Price paths
+– Wind speeds
+• Issues
+– Limited number of sample paths available from history
+– Data reflects history; the future may be different
+» Mathematical models
+• Requires creating mathematical models of stochastic processes
+• Challenges are to replicate:
+– Errors/volatility at a point in time
+– Correlations over time
+– Correlations over space and other attributes
+© 2019 Warren B. Powell
+
+=== PAGE 20/90 ===
+Types of distributions
+Types of distributions
+» Probability distributions come in different forms:
+• Classical “thin tailed” distributions –
+– Exponential family
+» Normal, exponential, gamma
+» Uniform
+– Discrete variants
+• Heavy-tailed distributions
+– Cauchy distribution (may have infinite variance)
+– “Jump diffusion” – Sum of low-variance normally 
+distributed error, plus a high-variance error that occurs 
+with low probability
+• Spikes
+•Bursts
+• Rare events
+© 2019 Warren B. Powell
+
+=== PAGE 21/90 ===
+Types of distributions
+Fitting distributions
+» Empirical distributions
+• Use historical data to fit pdf or cdf.
+• Use this with NORTA transformation.
+© 2019 Warren B. Powell
+(Click to bring up spreadsheet)
+
+=== PAGE 22/90 ===
+Types of distributions
+Fitting distributions
+» Moment matching
+• E.g. use mean and variance from data to match the mean and 
+variance of a distribution.
+• Beta distribution:
+• Mean: 
+•Variance
+• Use these formulas to find 𝛼 and 𝛽
+© 2019 Warren B. Powell
+11()( | ,) (1 )()()f xxxababab ab --G+=-GG
+[]EX a ab= +
+( )
+2[] (1) Var X ab ab ab = +++
+
+=== PAGE 23/90 ===
+Types of distributions
+Simulating random variables using Monte Carlo simulation
+© 2019 Warren B. Powell
+
+=== PAGE 24/90 ===
+Types of distributions
+Simulating random variables using Monte Carlo simulation
+© 2019 Warren B. Powell
+
+=== PAGE 25/90 ===
+Types of distributions
+Correlated random variables
+© 2019 Warren B. Powell
+
+=== PAGE 26/90 ===
+Types of distributions
+Generating correlated random variables
+© 2019 Warren B. Powell
+
+=== PAGE 27/90 ===
+Time series modeling
+© 2018 W.B. Powell Slide 27
+
+=== PAGE 28/90 ===
+Time series modeling
+© 2018 W.B. Powell
+
+=== PAGE 29/90 ===
+Time series modeling
+© 2018 W.B. Powell
+
+=== PAGE 30/90 ===
+Time series modeling
+Mean reverting models
+» Basic mean reverting model (Ornstein-Uhlenbeck
+process)
+௧ାଵ ௧ ௧ ௧ ௧ାଵ
+» where 
+௧ାଵ ௧ ௧ାଵ
+is the rate of mean reversion.  Note that if ௧ ௧, then 
+௧ାଵ will trend lower (and vice versa).  This is what is 
+meant by “mean reversion”
+© 2018 W.B. Powell
+
+=== PAGE 31/90 ===
+Time series modeling
+Mean reverting with jump diffusion
+௧ାଵ ௧ ௧ ௧ ௧ାଵ ௧ାଵ ௧ାଵ
+௃
+»where
+» To estimate , pass through data 2-3 times, discarding 
+data that is more than ఌ from the mean.  Then is the 
+fraction of data we have discarded. 
+» Fit so that 
+ଵ
+ఒ variance of the discarded data.
+© 2018 W.B. Powell
+2(0, )
+1 . .       
+0.. 1
+t
+t
+Jx
+t
+N
+wpJ wp
+e
+e
+l
+es
+h
+h
+el-
+ìïï= íï -ïî
+
+
+
+=== PAGE 32/90 ===
+NORTA
+Normal to anything
+© 2018 W.B. Powell Slide 32
+
+=== PAGE 33/90 ===
+Normal to anything
+1 year
+ Wind power from all PJM wind farms
+Jan     Feb     March    April    May    June    July    Aug    Sept      Oct    Nov     Dec 
+© 2017 Warren B. Powell Slide 33
+
+=== PAGE 34/90 ===
+Normal to anything
+Transforming distributions
+» There are many problems where the distribution may be 
+hard to fit.  It can be useful to transform observations 
+into normally distributed random variables, model these 
+transformed variables, and then transform them back.
+»Let U be a random variable that is uniformly distributed 
+over [0,1], and let X be an arbitrary random variable 
+with cumulative distribution ௑ . 
+Let ௑ ିଵ be the inverse of the cumulative 
+distribution.  It is possible to show that
+•𝐹௑ 𝑋~𝑈and 𝐹௑ ିଵ 𝑈~𝑋
+© 2019 Warren B. Powell
+
+=== PAGE 35/90 ===
+Normal to anything
+Some data can be very heavy tailed
+» Snapshot of electricity prices for New Jersey:
+© 2019 Warren B. Powell
+
+=== PAGE 36/90 ===
+Normal to anything
+An empirical distribution
+© 2018 W.B. Powell
+(Click to bring up spreadsheet)
+
+=== PAGE 37/90 ===
+Normal to anything
+Transforming distributions
+» Observed errors are transformed to normally distributed 
+errors using quantile mapping:
+» Very useful for representing unusual distributions (e.g. 
+heavy tailed, bimodal, …)
+Historical cumulative distn
+Observed forecast error
+Standard normal distn
+1.0
+0.0
+1.0
+0.0
+Standard normal deviate Z
+© 2019 Warren B. Powell
+
+=== PAGE 38/90 ===
+Error 
+distribution
+Modeling errors
+Observed
+Simulated
+Normal to anything
+© 2018 W.B. Powell Slide 38
+
+=== PAGE 39/90 ===
+Uncertainty modeling
+© 2019 Warren B. Powell
+Case study: Modeling forecast errors for wind
+
+=== PAGE 40/90 ===
+Wind in the U.S.
+© 2019 Warren B. Powell
+
+=== PAGE 41/90 ===
+Energy from wind
+1 year
+ Wind power from all PJM wind farms
+Jan     Feb     March    April    May    June    July    Aug    Sept      Oct    Nov     Dec 
+© 2019 Warren B. Powell
+
+=== PAGE 42/90 ===
+© 2019 Warren B. Powell
+Energy from wind
+30 days
+ Wind power from all PJM wind farms
+
+=== PAGE 43/90 ===
+Energy from wind
+Illustration of forecasted wind power and actual
+» The forecast (black line) is deterministic (at time t, when the forecast 
+was made).  The actuals are stochastic.
+This is our forecast      of the wind power at 
+time t’, made at time t.
+'ttf
+This is the actual energy from wind, showing
+the deviations from forecast.
+© 2019 Warren B. Powell
+
+=== PAGE 44/90 ===
+Energy from wind
+Two types of uncertainty arise in forecasting:
+» At time t, we have forecasts for different times into the 
+future:
+• The forecast is an imperfect estimate of the actual load at time t’:
+» As new information arrives, the forecasts themselves 
+change from time t to t+1:
+'ttf 
+1, ' , ' 1, '
+f
+tt tt ttff
+ This change in the forecast is “stochastic” at time t.
+',''
+L
+ttttLf
+ The actual load at time t’ is “stochastic” 
+at time t.
+© 2019 Warren B. Powell
+
+=== PAGE 45/90 ===
+Forecasting wind
+Rolling 24-hour forecast of PJM wind farms
+Actual
+© 2019 Warren B. Powell
+
+=== PAGE 46/90 ===
+Onshore & offshore wind farms
+We were given access to data on the wind power 
+generated by onshore wind farms within PJM
+Proposal: Use onshore data to calibrate a stochastic model of 
+forecasting errors.  Then use this model to create a simulated 
+“actual” for offshore.
+© 2019 Warren B. Powell
+
+=== PAGE 47/90 ===
+Distribution of forecast errors
+» Uses adjusted spatial correlations to improve fit.
+Simulating onshore wind
+Observed
+Simulated
+Error in forecasted wind speed
+© 2019 Warren B. Powell
+
+=== PAGE 48/90 ===
+Simulating onshore wind
+Cumulative histogram of the # of consecutive time intervals the 
+observed/simulated time series is above the forecasted one 
+(chosen farm only):
+Time actual is above forecast
+Observed
+Simulated
+© 2019 Warren B. Powell
+
+=== PAGE 49/90 ===
+Simulating onshore wind
+Cumulative histogram of the # of consecutive time intervals the 
+observed/simulated time series is below the forecasted one 
+(chosen farm only):
+Time actual is below forecast
+Observed
+Simulated
+© 2019 Warren B. Powell
+
+=== PAGE 50/90 ===
+Simulating onshore wind
+Challenges
+» We would like to replicate:
+• Error distribution
+• Upcrossing distribution
+• Downcrossing distribution
+» We would like to replicate performance at two levels:
+• Each wind farm
+• All wind farms when aggregated together 
+What has not worked:
+» ARMA, ARIMA, GARCH, even when using quantile
+transformation to handle non-normality of wind errors
+• Times series models struggle to capture the longer-term 
+behavior
+© 2019 Warren B. Powell
+
+=== PAGE 51/90 ===
+Simulating onshore wind
+What seems to be working:
+» We use a hybrid Markov chain model with two stage 
+variables:
+• The crossing state     :
+A/B means above or below
+S/M/L means a short, medium or long crossing distribution
+• The wind speed      given the crossing state:
+| (S/M/L) If we are in an "above the forecast" state | S/M/L
+| (S/M/L) If we are in a "below the forecast" state | S/M/L 
+C
+t
+AS B  
+1( | ) is estimated from historical data.CC ttSS
+C
+tS
+tW
+11
+Wind speed at time .
+Wind speed aggregated into 5 ranges.
+( | ,)Density of  given  and 
+t
+g
+t
+gC g C
+ttt t t t
+Wt
+W
+WWS W W S
+
+
+
+© 2019 Warren B. Powell
+
+=== PAGE 52/90 ===
+ARIMA Data Transformation
+Data transformation
+» Observed errors are transformed to normally distributed 
+errors using quantile mapping:
+Historical cumulative distn
+Observed forecast error
+Standard normal distn
+1.0
+0.0
+1.0
+0.0
+Standard normal deviate Z
+© 2019 Warren B. Powell
+
+=== PAGE 53/90 ===
+Simulating onshore wind
+Conditional cumulative distribution of wind error
+» Conditioned on the aggregated wind state 
+ g
+tW
+Highest value of g tW
+-1.0                 -0.5                   0.0                 0.5                   1.0
+Change in wind speed
+Cumulative probability
+Decreasing 
+wind speeds
+© 2019 Warren B. Powell
+
+=== PAGE 54/90 ===
+Error 
+distribution
+Modeling a single, aggregated time series
+Observed
+Simulated
+Observed
+Simulated
+Observed
+Simulated
+Upcrossing distribution Downcrossing distribution
+Simulating onshore wind
+© 2019 Warren B. Powell
+
+=== PAGE 55/90 ===
+WRF simulations for offshore wind
+January                            April                               
+July                              October                             
+© 2019 Warren B. Powell
+
+=== PAGE 56/90 ===
+Simulating offshore wind
+Offshore wind – Buildout level 5 – ARMA error model
+Forecasted wind
+© 2019 Warren B. Powell
+
+=== PAGE 57/90 ===
+Designing policies
+© 2019 Warren B. Powell
+
+=== PAGE 58/90 ===
+Designing policies
+We have to start by describing what we mean by a 
+policy.
+» Definition:
+A policy is a mapping from a state to an action.  
+… any mapping.
+© 2019 Warren B. Powell
+
+=== PAGE 59/90 ===
+Designing policies
+“Policies” and the English language
+Behavior Habit Procedure
+Belief Laws/bylaws Process
+Bias Manner Protocols
+Commandment Method Recipe
+Conduct Mode Ritual
+Convention Mores Rule
+Culture Patterns Style
+Customs Plans Technique
+Dogma Policies Tenet
+Etiquette Practice Tradition
+Fashion Prejudice Way of life
+Formula Principle
+© 2019 Warren B. Powell
+
+=== PAGE 60/90 ===
+Designing policies
+Two fundamental strategies:
+1) Policy search – Search over a class of functions for 
+making decisions to optimize some metric.
+2) Lookahead approximations – Approximate the impact 
+of a decision now on the future. 
+0(, )
+0
+max , ( | ) |ff
+T
+tttfF
+t
+ECSXS S
+
+
+ 
+
+  
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+© 2019 Warren B. Powell
+
+=== PAGE 61/90 ===
+Designing policies
+Policy search:
+1a) Policy function approximations (PFAs)
+• Lookup tables 
+– “when in this state, take this action”
+• Parametric functions
+– Order-up-to policies: if inventory is less than s, order up to S.
+– Affine policies -
+– Neural networks
+• Locally/semi/non parametric
+– Requires optimizing over local regions
+1b) Cost function approximations (CFAs)
+• Optimizing a deterministic model modified to handle uncertainty 
+(buffer stocks, schedule slack)
+()( | )arg max ( , | ) tt
+CFA
+tttxXS CSx
+
+
+
+
+ X
+( | )PFA ttxX S
+
+( | )()PFA tt fft
+fF
+xX S S
+
+
+
+© 2019 Warren B. Powell
+
+=== PAGE 62/90 ===
+Designing policies
+Lookahead approximations – Approximate the impact of a 
+decision now on the future:
+» An optimal policy (based on looking ahead):
+2a) Approximating the value of being in a downstream state using 
+machine learning (“value function approximations”)
+  
+
+
+*
+11
+11
+( ) arg max ( , ) ( ) | ,
+( ) arg max ( , ) ( ) | ,
+arg max ( , ) ( )
+t
+t
+t
+tt x tt t t tt
+VFA
+tt x tt tt tt
+xx
+xtttt
+XS CSx V S Sx
+XS CSx VS Sx
+CS x V S
+
+
+
+
+
+
+
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+© 2019 Warren B. Powell
+
+=== PAGE 63/90 ===
+The ultimate lookahead policy is optimal
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+Designing policies
+© 2019 Warren B. Powell
+
+=== PAGE 64/90 ===
+Designing policies
+The ultimate lookahead policy is optimal
+» 2b) Instead, we have to solve an approximation called 
+the lookahead model:
+» A lookahead policy works by approximating the 
+lookahead model.
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+*
+''' ,1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+t
+tH
+tt x tt tt tttt tt ttt
+tt
+X SCSx CSXSSSx
+
+
+
+
+
+    
+© 2019 Warren B. Powell
+
+=== PAGE 65/90 ===
+Designing policies
+Types of lookahead approximations 
+» One-step lookahead – Widely used in pure learning 
+policies:
+• Point estimate (easiest)
+• Bayes greedy/naïve Bayes (harder)
+• Thompson sampling
+• Value of information (knowledge gradient)
+( ) arg max ( , )Greedy n xX SFxW= 
+()argmax (,)Bayes n xX SFxW= 
+ˆˆ( ) arg max   where ( , )TS n n n x xxxxXS Nmmmb= 
+ˆˆ( ) arg max   where ( , )KG n n n x xxxxXS Nmmmb= 
+© 2019 Warren B. Powell
+
+=== PAGE 66/90 ===
+Designing policies
+Creating a lookahead model
+» We still need a policy ௧ గ ௧௧ᇲ in our lookahead
+model.  Assume we use a linear decision rule:
+» Our lookahead policy might then be
+» But this means that we have to optimize ௧ ௧ for each 
+time period, and given the state ௧ that we are in!
+© 2019 Warren B. Powell
+
+=== PAGE 67/90 ===
+Designing policies
+Creating a lookahead model
+» A more practical idea is to replace
+» with
+» Now we have to tune as we would any tunable 
+parameter.
+© 2019 Warren B. Powell
+
+=== PAGE 68/90 ===
+Designing policies
+Types of lookahead approximations 
+» Multi-step lookahead
+• Deterministic lookahead, also known as model predictive 
+control, rolling horizon procedure
+• Stochastic lookahead:
+– Two-stage (widely used in stochastic linear programming)
+– Multistage
+» Monte carlo tree search (MCTS) for discrete action 
+spaces
+» Multistage scenario trees (stochastic linear 
+programming) – typically not tractable.
+• We cover these at the end of the course.
+© 2019 Warren B. Powell
+
+=== PAGE 69/90 ===
+1) Policy function approximations (PFAs)
+» Lookup tables, rules, parametric/nonparametric functions
+2) Cost function approximation (CFAs)
+»
+3) Policies based on value function approximations (VFAs)
+»
+4) Direct lookahead policies (DLAs)
+» Deterministic lookahead/rolling horizon proc./model predictive control
+» Chance constrained programming
+» Stochastic lookahead /stochastic prog/Monte Carlo tree search
+» “Robust optimization”
+Four (meta)classes of policies
+()(|)argmax (,|) tt
+CFA
+tttxXS CSx
+
+
+
+
+ X
+  () argmax (,) (,) t
+VFA x x
+tt x ttttttX S CSx V S Sx
+''
+'1
+( ) arg max ( , ) ( ) ( ( ), ( ))
+t
+T
+LA S
+t t tt tt tt tt
+tt
+XS CSx p CS x
+
+
+
+
+
+
+
+xtt , xt,t1,..., xt,tT
+,
+''(),..., '1 ( ) arg max min ( , ) ( ( ), ( )) ttt t t H
+T
+LA RO
+t t tt tt tt ttwWxx tt X SCSxCSwxw
+
+
+ 
+ 
+[()]1ttPAx fW
+
+Policy search
+,
+'',..., '1 () argmax ( , ) ( , ) 
+
+
+  tt t t H
+T
+LA D
+t t tt tt tt ttxx tt X SCSxCSx
+Lookahead approximations
+© 2019 Warren B. Powell
+
+=== PAGE 70/90 ===
+1) Policy function approximations (PFAs)
+» Lookup tables, rules, parametric/nonparametric functions
+2) Cost function approximation (CFAs)
+»
+3) Policies based on value function approximations (VFAs)
+»
+4) Direct lookahead policies (DLAs)
+» Deterministic lookahead/rolling horizon proc./model predictive control
+» Chance constrained programming
+» Stochastic lookahead /stochastic prog/Monte Carlo tree search
+» “Robust optimization”
+Four (meta)classes of policies
+()(|)argmax (,|) tt
+CFA
+tttxXS CSx
+
+
+
+
+ X
+,
+'',..., '1 () argmax ( , ) ( , ) 
+
+
+  tt t t H
+T
+LA D
+t t tt tt tt ttxx tt X SCSxCSx
+  () argmax (,) (,) t
+VFA x x
+tt x ttttttX S CSx V S Sx
+''
+'1
+( ) arg max ( , ) ( ) ( ( ), ( ))
+t
+T
+LA S
+t t tt tt tt tt
+tt
+XS CSx p CS x
+
+
+
+
+
+
+
+xtt , xt,t1,..., xt,tT
+,
+''(),..., '1 ( ) arg max min ( , ) ( ( ), ( )) ttt t t H
+T
+LA RO
+t t tt tt tt ttwWxx tt X SCSxCSwxw
+
+
+ 
+ 
+[()]1ttPAx fW
+
+Function approx.
+© 2019 Warren B. Powell
+
+=== PAGE 71/90 ===
+1) Policy function approximations (PFAs)
+» Lookup tables, rules, parametric/nonparametric functions
+2) Cost function approximation (CFAs)
+»
+3) Policies based on value function approximations (VFAs)
+»
+4) Direct lookahead policies (DLAs)
+» Deterministic lookahead/rolling horizon proc./model predictive control
+» Chance constrained programming
+» Stochastic lookahead /stochastic prog/Monte Carlo tree search
+» “Robust optimization”
+Four (meta)classes of policies
+()(|)argmax (,|) tt
+CFA
+tttxXS CSx
+
+
+
+
+ X
+,
+'',..., '1 () argmax ( , ) ( , ) 
+
+
+  tt t t H
+T
+LA D
+t t tt tt tt ttxx tt X SCSxCSx
+  () argmax (,) (,) t
+VFA x x
+tt x ttttttX S CSx V S Sx
+''
+'1
+( ) arg max ( , ) ( ) ( ( ), ( ))
+t
+T
+LA S
+t t tt tt tt tt
+tt
+XS CSx p CS x
+
+
+
+
+
+
+
+xtt , xt,t1,..., xt,tT
+,
+''(),..., '1 ( ) arg max min ( , ) ( ( ), ( )) ttt t t H
+T
+LA RO
+t t tt tt tt ttwWxx tt X SCSxCSwxw
+
+
+ 
+ 
+[()]1ttPAx fW
+
+Imbedded optimization
+© 2019 Warren B. Powell
+
+=== PAGE 72/90 ===
+1) Policy function approximations (PFAs)
+» Lookup tables, rules, parametric functions
+2) Cost function approximation (CFAs)
+»
+3) Policies based on value function approximations (VFAs)
+»
+4) Direct lookahead policies (DLAs)
+» Deterministic lookahead/rolling horizon proc./model predictive control
+» Chance constrained programming
+» Stochastic lookahead /stochastic prog/Monte Carlo tree search
+» “Robust optimization”
+Four (meta)classes of policies
+()(|)argmax (,|) tt
+CFA
+tttxXS CSx
+
+
+
+
+ X
+,
+'',..., '1 () argmax ( , ) ( , ) 
+
+
+  tt t t H
+T
+LA D
+t t tt tt tt ttxx tt X SCSxCSx
+  () argmax (,) (,) t
+VFA x x
+tt x ttttttX S CSx V S Sx
+''
+'1
+( ) arg max ( , ) ( ) ( ( ), ( ))
+t
+T
+LA S
+t t tt tt tt tt
+tt
+XS CSx p CS x
+
+
+
+
+
+
+
+xtt , xt,t1,..., xt,tT
+,
+''(),..., '1 ( ) arg max min ( , ) ( ( ), ( )) ttt t t H
+T
+LA RO
+t t tt tt tt ttwWxx tt X SCSxCSwxw
+
+
+ 
+ 
+[()]1ttPAx fW
+
+© 2019 Warren B. Powell
+
+=== PAGE 73/90 ===
+Designing policies
+Finding the best policy
+» We have to first articulate our classes of policies
+» So minimizing over            means:
+» We then have to pick an objective such as
+or
+ 
+1
+1
+00
+max , ( | )    or   ( | ),
+TN
+nn
+tt
+tn
+CS X S FX S W
+
+
+
+
+
+
+
+ ,,,
+Parameters that characterize each family.f
+f PFAs CFAs VFAs DLAs
+
+ 
+
+
+ , ff
+  
+
+ 
+,max ,    or   ( , )N TTCS X FX W
+
+ 
+© 2019 Warren B. Powell
+
+=== PAGE 74/90 ===
+Designing policies
+Evaluating a policy
+» We simulate a policy N times and take an average:
+»
+» There are some technical issues we deal with later:
+• How large should N be?
+• How do we deal with the fact that this is at best a statistically 
+noisy measurement?
+– Need to compute confidence intervals
+• How do we search over different policies?
+– Stochastic search (or “optimal learning”)
+1
+1 () N n
+n
+FFN
+
+
+
+ 
+12
+12
+12
+If we simulate policies  and ,  we would like to conclude
+that  is better than  if
+      FF
+
+
+
+
+
+© 2019 Warren B. Powell
+
+=== PAGE 75/90 ===
+There are two ways to evaluate a policy:
+Designing policies
+» Computer simulation
+• We use a computer 
+model to simulate a 
+policy.
+• Provides controlled 
+testing environment.
+• Requires living with 
+model assumptions.
+• Can quickly compare 
+different policies.
+» Real world
+• We observe the 
+performance of a policy 
+in the field.
+• Have to live with what 
+the real world offers.
+• No control over test 
+environment.
+• Policy evaluations are 
+quite slow.
+
+=== PAGE 76/90 ===
+Four classes of policies
+© 2019 Warren B. Powell
+Energy storage example
+
+=== PAGE 77/90 ===
+An energy storage problem
+Designing policies
+» We can illustrate this problem with each of the four 
+classes of policies
+E
+G
+B
+L
+© 2018 W.B. Powell
+
+=== PAGE 78/90 ===
+An energy storage problem
+Policy function approximation
+© 2019 Warren B. Powell
+
+=== PAGE 79/90 ===
+An energy storage problem
+Cost function approximation
+» Notes:
+• This is a very simple “cost function correction term” with a 
+scalar parameter 𝜃
+© 2019 Warren B. Powell
+
+=== PAGE 80/90 ===
+An energy storage problem
+Value function approximation
+» We will describe methods for estimating ௧ ௫ ௧ ௫ later 
+in the course.
+© 2019 Warren B. Powell
+
+=== PAGE 81/90 ===
+An energy storage problem
+Direct lookahead
+» This is a classic rolling horizon procedure.
+© 2019 Warren B. Powell
+
+=== PAGE 82/90 ===
+An energy storage problem
+We can create distinct flavors of this problem:
+» Problem class 1 – Best for PFAs
+• Highly stochastic (heavy tailed) electricity prices
+• Stationary data
+» Problem class 2 – Best for CFAs
+• Stochastic prices and wind (but not heavy tailed)
+• Stationary data
+» Problem class 3 - Best for VFAs
+• Stochastic wind and prices (but not too random)
+• Time varying loads, but inaccurate wind forecasts
+» Problem class 4 – Best for deterministic lookaheads
+• Relatively low noise problem with accurate forecasts
+» Problem class 5 – A hybrid policy worked best here
+• Stochastic prices and wind, nonstationary data, noisy forecasts.
+
+=== PAGE 83/90 ===
+An energy storage problem
+The policies
+» The PFA:
+• Charge battery when price is below p1
+• Discharge when price is above p2
+»The CFA
+• Optimize over a horizon H; maintain upper and lower bounds (u, l) 
+for every time period except the first (note that this is a hybrid with a 
+lookahead). 
+»The VFA
+• Piecewise linear, concave value function in terms of energy, indexed 
+by time.
+» The lookahead (deterministic)
+• Optimize over a horizon H (only tunable parameter) using forecasts of 
+demand, prices and wind energy
+» The lookahead CFA
+• Use a lookahead policy (deterministic), but with a tunable parameter 
+that improves robustness.
+
+=== PAGE 84/90 ===
+An energy storage problem
+Each policy is best on certain problems
+» Results are percent of posterior optimal solution
+» … any policy might be best depending on the data.
+Joint research with Prof. Stephan Meisel, University of Muenster, Germany.
+
+=== PAGE 85/90 ===
+An energy storage problem
+The next step – the Universal Policy
+© 2019 Warren B. Powell
+
+=== PAGE 86/90 ===
+Evaluating policies
+© 2019 Warren B. Powell
+
+=== PAGE 87/90 ===
+Evaluating policies
+© 2019 Warren B. Powell
+
+=== PAGE 88/90 ===
+Evaluating policies
+© 2019 Warren B. Powell
+
+=== PAGE 89/90 ===
+Evaluating policies
+© 2019 Warren B. Powell
+
+=== PAGE 90/90 ===
+Evaluating policies
+© 2019 Warren B. Powell

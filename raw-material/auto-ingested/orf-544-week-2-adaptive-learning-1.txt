@@ -1,0 +1,1565 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/02/ORF-544-Week-2-Adaptive-learning-1.pdf
+
+=== PAGE 1/145 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/145 ===
+Week 2
+Chapter 3: Recursive learning
+© 2019 Warren Powell Slide 2
+
+=== PAGE 3/145 ===
+Overview 
+Types of learning problems
+Types of approximation strategies
+© 2019 Warren Powell Slide 3
+
+=== PAGE 4/145 ===
+Learning problems
+Classes of learning problems in stochastic 
+optimization
+1) Approximating the objective
+.
+2) Designing a policy గ .
+3) A value function approximation 
+௧ ௧ ௧ ௧ .
+4) Designing a cost function approximation:
+• The objective function 𝐶̅గ 𝑆௧,𝑥௧|𝜃 .
+• The constraints 𝑋గሺ𝑆௧|𝜃ሻ 
+5) Approximating the transition function
+ெ ௧ ௧ ௧ାଵ ெ ௧ ௧ ௧ାଵ
+© 2019 Warren Powell
+
+=== PAGE 5/145 ===
+Approximation strategies
+Approximation strategies
+» Lookup tables
+• Independent beliefs 
+• Correlated beliefs 
+» Linear parametric models
+• Linear models 
+• Sparse-linear
+• Tree regression
+» Nonlinear parametric models
+• Logistic regression
+• Neural networks 
+» Nonparametric models
+• Gaussian process regression
+• Kernel regression
+• Support vector machines
+• Deep neural networks 
+© 2019 Warren Powell
+
+=== PAGE 6/145 ===
+Approximating strategies
+Lookup tables
+» Independent beliefs
+» Correlated beliefs
+• A few dozen observations can 
+teach us about thousands of 
+points.
+» Hierarchical models
+• Create beliefs at different levels of 
+aggregation and then use weighted 
+combinations
+ 1( , )   ,...,n xMFxW x x x
+ 
+© 2019 Warren Powell
+
+=== PAGE 7/145 ===
+Approximating strategies
+Parametric models
+» Linear models
+• Might include sparse-additive, 
+where many parameters are zero.
+» Nonlinear models
+• (Shallow) Neural networks
+|()ff
+fF
+Fx x
+
+
+ 
+
+011
+011
+()...
+()...| 1
+x
+x
+eFx e
+
+
+
+  
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+tS tx
+© 2019 Warren Powell
+
+=== PAGE 8/145 ===
+Approximating strategies
+Nonparametric models
+» Kernel regression
+• Weighted average of neighboring 
+points
+• Limited to low dimensional 
+problems
+» Locally linear methods
+• Dirichlet process mixtures
+• Radial basis functions
+» Splines
+» Support vector machines
+» Deep neural networks
+© 2019 Warren Powell
+
+=== PAGE 9/145 ===
+Approximating strategies
+Parametric vs. nonparametric
+» Working definition of nonparametric:
+• Given an infinitely large dataset, a nonparametric model can 
+provide a perfect fit.
+» “Parametric” models are inherently low dimensional.
+• Might have hundreds of parameters, perhaps more.
+• Includes “small” neural networks.
+» “Nonparametric” models are inherently high 
+dimensional.
+• Deep neural networks may have tens of thousands of 
+parameters.  In principle can fit anything given a large enough 
+dataset.
+© 2019 Warren Powell
+
+=== PAGE 10/145 ===
+Approximating strategies
+Parametric vs. sampled distributions
+» A sampled representation of a distribution is a form of 
+nonparametric model
+Parametric distribution (pdf) Nonparametric distribution (cdf)
+
+
+2
+21()
+2
+x
+fx e
+ 
+
+
+()f x ()F x
+
+=== PAGE 11/145 ===
+Approximating strategies
+Parametric vs. nonparametric
+» Robust CFAs are parametric
+» Scenario trees are nonparametric
+True function
+Nonparametric fit
+Parametric fit
+Observations
+Price of product
+Total revenue
+
+=== PAGE 12/145 ===
+Approximating strategies
+Notes:
+» World of “big data” encourages use of high-dimensional 
+architectures:
+• Kernel regression
+• Locally linear models
+• Support vector machines
+• Deep neural networks
+» Modern uses of neural networks (e.g. image recognition) depend 
+on massive datasets (e.g. millions of records).
+» In stochastic optimization, we are often estimating functions 
+iteratively, starting with little or no data and growing.
+» There are many applications where we are limited to dozens of 
+iterations, although we will have settings where we may run an 
+algorithm hundreds or even thousands of iterations.  
+© 2019 Warren Powell
+
+=== PAGE 13/145 ===
+Approximating strategies
+What we are going to focus on:
+» Lookup tables
+• Frequentist vs. Bayesian
+• Independent beliefs
+• Correlated beliefs
+• Hierarchical representations (time permitting)
+» Parametric models
+• Linear in the parameters
+• Nonlinear in the parameters
+» Sampled models
+• This can be thought of as a nonparametric distribution.
+» Recursive estimation
+• Classical machine learning is batch
+• Our algorithms will always require adaptive learning (known 
+as “online machine learning” in the computer science 
+community).
+© 2019 Warren Powell
+
+=== PAGE 14/145 ===
+Learning with lookup tables
+Bayesian vs. frequentist
+Independent beliefs
+Correlated beliefs
+© 2019 Warren Powell Slide 14
+
+=== PAGE 15/145 ===
+Learning with lookup tables
+Notation:
+»𝑥∈𝑋ൌሼ𝑥ଵ,𝑥ଶ,…,𝑥ெሽ ሺassume 𝑀 is “not too large”ሻ
+»𝜇௫ – truth (random variable)
+»𝜇̅௫௡ – estimate of 𝜇௫ after n experiments have been run
+»𝑊௫௡ାଵ – results of n+1st experiment at 𝑥ൌ𝑥௡
+Examples:
+»𝑥is a drug for diabetes, 𝑊௫௡ାଵ is the reduction in blood sugar
+»𝑥is a lineup for a basketball team, 𝑊௫௡ାଵ is the points scored 
+minus points against during the game.
+»𝑥is a price, 𝑊௫௡ାଵ is the revenue 
+»𝑥is the bid for an add on google, 𝑊௫௡ାଵ is the number of clicks
+»𝑥is buy and sell prices for charging/discharging a battery using 
+electricity from the grid, 𝑊௫௡ାଵ is net profit for a day.
+»𝑥is a movie to display on Netflix, 𝑊௫௡ାଵ is whether or not a user 
+chooses the movie.
+
+=== PAGE 16/145 ===
+Learning with lookup tables
+The information and decision process
+଴ ଴ ଵ ଵ ଵ ଶ
+Where:
+௡ Belief about the value of , 
+ଵ ெ . 
+଴ Initial belief
+௡ Decision made using information from first 
+experiments.
+଴ Initial decision based on information in .
+௡ Observation from experiment,
+
+=== PAGE 17/145 ===
+Learning with lookup tables
+The information process:
+» We make the decision      using the results of experiment n, and 
+then run experiment n+1, from which we obtain a noisy 
+observation         . 
+» We use the convention that any variable index by n contains the 
+information from  
+nx
+1
+n
+n
+xW 
+1,..., nWW
+
+=== PAGE 18/145 ===
+Learning with lookup tables
+Frequentist view
+» Estimates are based purely on experimental 
+observations.
+» Does not require any prior knowledge; similarly, it is 
+not able to use any prior knowledge that might be 
+available.
+
+=== PAGE 19/145 ===
+Learning with lookup tables
+
+=== PAGE 20/145 ===
+Learning with lookup tables
+Recursive formulas
+n W^n mean variance mean variance
+1 74 74.00 74.00
+2 66 70.00 32.00 70.00 32.00
+3 70 70.00 16.00 70.00 16.00
+4 49 64.75 120.92 64.75 120.92
+5 76 67.00 116.00 67.00 116.00
+6 79 69.00 116.80 69.00 116.80
+7 47 65.86 166.48 65.86 166.48
+8 52 64.13 166.70 64.13 166.70
+9 53 62.89 159.61 62.89 159.61
+10 64 63.00 142.00 63.00 142.00
+batch recursive
+
+=== PAGE 21/145 ===
+Learning with lookup tables
+Bayesian view
+» The Bayesian view treats the true value of  ௫
+ௐ as a random variable with some assumed 
+distribution.
+» We start with a prior distribution of belief about 
+unknown parameters, even before we have collected 
+any data.
+» Useful when we have prior knowledge about a 
+problem:
+• We may know something about how a patient might respond to 
+a drug because of experience with other patients.
+• We have an idea how the market will respond to the price of a 
+book because we see how it responded to other similar books.
+
+=== PAGE 22/145 ===
+Learning with lookup tables
+Belief state
+•𝐵஻௔௬௘௦,௡ ൌሺ𝜇̅௡,𝛽௡ሻ
+» Sometimes use 𝑆௡ – The notation 𝑆௡ will eventually be used for 
+more general states, but 𝐵௡ is always the belief state.  Many 
+authors use the term “belief state.” We use belief state and 
+knowledge state interchangeably.
+Conjugacy
+» Conjugacy means the posterior distribution is in the same family 
+as the prior distribution.
+» Normal prior plus normal observation produces normal posterior.  
+So, “normal-normal” is called a conjugate family.
+
+=== PAGE 23/145 ===
+Learning with lookup tables
+Conditional expectations
+» We often have to take expectations given what we know at time 𝑛. 
+There are several ways to write this.  Consider the estimate 𝜇̅௫௡ of 
+the value of a choice 𝑥 after we have made 𝑛 observations.
+» We use the convention that by indexing the estimate by 𝑛 that it 
+has seen the observations 𝑊ଵ,𝑊ଶ,…,𝑊௡.
+» The following are equivalent:
+𝔼௡𝜇̅௫௡ ൌ𝔼ሾ𝜇̅௫௡ 𝑊ଵ,…,𝑊௡ ൌ𝔼ሾ𝜇̅௫௡ 𝑆௡ 
+» This applies to variances, which are a form of expectation.  Recall 
+that we can write 𝑉𝑎𝑟 𝑋ൌ𝔼𝑋െ𝔼 𝑋
+ଶ
+.  Similarly we can 
+write
+𝑉𝑎𝑟௡𝜇̅௫௡ାଵ ൌ𝑉𝑎𝑟ሾ𝜇̅௫௡ାଵ 𝑊ଵ,…,𝑊௡ ൌ 𝑉𝑎𝑟ሾ𝜇̅௫௡ାଵ 𝑆௡ 
+»So what is 𝑉𝑎𝑟௡𝜇̅௫௡?
+
+=== PAGE 24/145 ===
+Learning with lookup tables
+Bayesian updating – independent beliefs
+» Setup:
+• Assume that our belief about μ୶ is normally distributed with initial 
+distribution (the “prior”):
+•μ୶ ∼N μത୶଴,σ୶ ଶ,଴
+• Now assume we choose to run experiment xൌx଴ (chosen based on 
+what we know at time 0) and observe W୶ଵ.
+• Assume that W୶ଵ is a noisy observation of a function f x:
+W୶ଵ ൌf x൅ε୬ାଵ
+where we might assume ε୬ ∼Nሺ0,σ୛ ଶ ).
+» We can show that if the prior belief about μ୶ is normally 
+distributed, and we then make a noisy observation that is normally 
+distributed, then the posterior distribution of belief is also normally 
+distributed.
+
+=== PAGE 25/145 ===
+Learning with lookup tables
+Bayesian updating – independent beliefs
+» It is helpful to introduce the idea of the precision.  This is just the 
+inverse of the variance.
+» The precision of our observation noise is
+𝛽ௐ ൌ 1 𝜎ௐ ଶ
+»Let 𝜎ത௫ ଶ,௡ be our estimate of the variance of 𝜇௫ after 𝑛 experiments.  
+The precision of our belief about 𝜇 after 𝑛 experiments is
+𝛽௫௡ ൌ 1 𝜎ത௫ ଶ,௡
+» The updating equations for 𝜇̅௫௡ and 𝛽௫௡ are given by
+𝜇̅௫௡ାଵ ൌ ఉೣ೙ఓഥೣ೙ାఉೈ௪ ఉೣ೙ାఉೈ .  
+𝛽௡ାଵ ൌ𝛽௡ ൅𝛽ௐ.
+
+=== PAGE 26/145 ===
+Learning with lookup tables
+Notes:
+» In theory, this only applies if our belief about 𝜇௫ is normally 
+distributed, and observation errors are normally distributed.
+» In practice, we almost always use the normal-normal model, 
+because of the central limit theorem.
+» The reason is that averages are approximately normal.  That is, an 
+estimate
+𝜇̅௡ ൌ 1 𝑁 ෍𝑊௡
+ே
+௡ୀଵ
+is a random variable that is approximately normally distributed.
+» This convergence is very fast! An average will be approximately 
+normal for samples as small as 5-10.
+» To illustrate, if we flip a coin 50 times and total the number of 
+heads (=1) and tails (=0), we will get a number that is normally 
+distributed with mean 50𝑝, and a variance 50𝑝ሺ1 െ 𝑝ሻ where 𝑝ൌ
+.5.  If we do this 51 times, the total is still normally distributed.
+
+=== PAGE 27/145 ===
+Learning with lookup tables
+Illustration
+Measurement
+Variance 133.3333
+Precision 0.0075
+n W^n mean variance precision
+Prior 50.00 900.00 0.001111
+1 51 50.87 116.13 0.008611
+2 54 52.33 62.07 0.016111
+3 70 57.94 42.35 0.023611
+4 62 58.92 32.14 0.031111
+5 50 57.19 25.90 0.038611
+6 79 60.73 21.69 0.046111
+7 56 60.07 18.65 0.053611
+8 77 62.15 16.36 0.061111
+9 68 62.79 14.57 0.068611
+10 76 64.09 13.14 0.076111
+Bayesian updating
+
+=== PAGE 28/145 ===
+Learning with lookup tables
+The predictive variance:
+
+=== PAGE 29/145 ===
+Bayesian updating
+
+=== PAGE 30/145 ===
+Derivation of posterior distribution
+for normal-normal model
+Optional – not covered in lecture
+Slide 30
+
+=== PAGE 31/145 ===
+Derivation of posterior
+Note:
+» We are going to derive the very simple Bayesian 
+updating formulas for the mean and the precision.
+» The formulas are simple, but the derivation is a bit 
+messy, and you may feel as if you have landed in the 
+middle of an ORF 309 problem set.
+» This is the only time that we will do a derivation like 
+this in class.
+» It will be repeated on one problem set.
+» It will not be on the midterm.
+» 
+
+=== PAGE 32/145 ===
+Derivation of posterior
+
+=== PAGE 33/145 ===
+Easy
+Hard
+Derivation of posterior
+
+=== PAGE 34/145 ===
+Derivation of posterior
+
+=== PAGE 35/145 ===
+Derivation of posterior
+∝𝑒𝑥𝑝 െ1 2 𝛽ௐ 𝑤െ𝑢 ଶ ൅𝛽ଶ 𝑢െ𝑢଴ଶ
+∝𝑒𝑥𝑝 െ1 2 𝛽ௐ𝑤ଶ െ2𝛽ௐ𝑤𝑢 ൅ 𝛽ௐ𝑢ଶ ൅𝛽଴𝑢ଶ െ2𝛽଴𝑢𝑢଴ ൅𝛽଴ 𝑢଴ଶ
+∝𝑒𝑥𝑝 െ1 2 𝛽ௐ ൅𝛽଴ 𝑢ଶ െ2 𝛽ௐ𝑤൅𝛽଴𝑢଴ 𝑢൅ …ሺ𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡ሻ
+∝𝑒𝑥𝑝 െ1 2 𝛽ௐ ൅𝛽଴ 𝑢ଶ െ2 𝛽ௐ𝑤൅𝛽଴𝑢଴ ሺ𝛽ௐ ൅𝛽଴ሻ 𝑢൅ 𝛽ௐ𝑤൅𝛽଴𝑢଴ 𝛽ௐ ൅𝛽଴ ଶ
+∝𝑒𝑥𝑝 െ1 2 𝛽ௐ ൅𝛽଴ 𝑢െ𝑢ଵଶ
+Where:   𝑢ଵ ൌ ఉೈ௪ାఉబ௨బ
+ఉೈାఉబ .  Now let 𝛽ଵ ൌ𝛽଴ ൅𝛽ௐ.
+
+=== PAGE 36/145 ===
+Derivation of posterior
+Where:   𝑢ଵ ൌ ఉೈ௪ାఉబ௨బ
+ఉೈାఉబ .  Now let 𝛽ଵ ൌ𝛽଴ ൅𝛽ௐ.  This gives
+∝𝑒𝑥𝑝 െ1 2 𝛽ௐ ൅𝛽଴ 𝑢െ𝑢ଵଶ
+∝𝑒𝑥𝑝 െ1 2 𝛽ଵ 𝑢െ𝑢ଵଶ
+This looks just like a normal distribution:
+1
+2𝜋𝜎
+𝑒𝑥𝑝 െ1 2 𝑥െ𝜇 ଶ 𝜎ଶ
+Now convert to precisions
+𝛽
+2𝜋 𝑒𝑥𝑝 െ1 2 𝛽 𝑥െ𝜇 ଶ
+This gives us our normalizing constant, so our posterior distribution is
+𝑔 𝑢𝑤 ൌ 𝛽ଵ
+2𝜋 𝑒𝑥𝑝 െ1 2 𝛽ଵ 𝑤െ𝑢 ଶ
+… which is the density for a normal distribution.
+
+=== PAGE 37/145 ===
+Derivation of posterior
+Notes:
+» The “normal-normal” updating equations tend to be 
+used most of the time regardless of the underlying 
+distributions of the random variables, for two reasons:
+» 1) The distribution of an average is approximately 
+normal due to the central limit theorem.  In fact, the 
+normal is a good approximation of an average when 
+you have samples as small as 5 to 10 observations.
+» 2) If you have a normal prior (see (1) above) and you 
+then observe some random outcome (this could even be 
+0 or 1) is normal (see (1) above).
+» One exception is when you are observing 
+success/failure (0/1) outcomes, and the number of 
+observations is small.  In this case, we would use a 
+beta Bernoulli distribution (we will do this later)
+
+=== PAGE 38/145 ===
+Lookup tables
+Correlated beliefs
+© 2019 Warren Powell Slide 38
+
+=== PAGE 39/145 ===
+Lookup tables – correlated beliefs
+Bayesian updating – correlated beliefs
+© 2019 Warren Powell
+
+=== PAGE 40/145 ===
+Lookup tables – correlated beliefs
+Bayesian updating – correlated beliefs
+© 2019 Warren Powell
+
+=== PAGE 41/145 ===
+Lookup tables – correlated beliefs
+Bayesian updating – correlated beliefs
+© 2019 Warren Powell
+
+=== PAGE 42/145 ===
+Lookup tables – correlated beliefs
+Bayesian updating – correlated beliefs
+© 2019 Warren Powell
+
+=== PAGE 43/145 ===
+Lookup tables – correlated beliefs
+Bayesian updating – correlated beliefs
+© 2019 Warren Powell
+
+=== PAGE 44/145 ===
+Lookup tables – correlated beliefs
+Estimating continuous surfaces
+» Assume ଵ ௄ is a continuous vector, and 
+is a continuous function.  Let be the random 
+variable describing our belief about 
+» It is reasonable to assume that our belief about 
+and ᇱ is correlated as a function of the distance 
+ᇱ ௞ ௞ ᇱ ଶ௄ ௞ୀଵ .
+»Let ௫ ௫ᇱ be the covariance between our beliefs 
+about ௫ and ௫ᇱ.  It is reasonable to assume that
+௫ ௫ᇲ ଶ ఉ| ௫ି௫ᇲ |
+» If 
+© 2019 Warren Powell
+
+=== PAGE 45/145 ===
+Lookup tables – correlated beliefs
+
+=== PAGE 46/145 ===
+46
+ Learning a two-dimensional surface
+»We
+Lookup tables – correlated beliefs
+
+=== PAGE 47/145 ===
+47
+Lookup tables – correlated beliefs
+ Learning a two-dimensional surface
+»We
+
+=== PAGE 48/145 ===
+48
+Lookup tables – correlated beliefs
+ Learning a two-dimensional surface
+»We
+
+=== PAGE 49/145 ===
+49
+Lookup tables – correlated beliefs
+ Learning a two-dimensional surface
+»We
+
+=== PAGE 50/145 ===
+50
+Lookup tables – correlated beliefs
+ Learning a two-dimensional surface
+»We
+
+=== PAGE 51/145 ===
+51
+Lookup tables – correlated beliefs
+ Learning a two-dimensional surface
+»We
+
+=== PAGE 52/145 ===
+52
+Lookup tables – correlated beliefs
+ Learning a two-dimensional surface
+»We
+
+=== PAGE 53/145 ===
+53
+Lookup tables – correlated beliefs
+ Learning a two-dimensional surface
+»We
+
+=== PAGE 54/145 ===
+Lookup tables – correlated beliefs
+Notes:
+» Correlated beliefs is a powerful way of estimating 
+continuous surfaces with a relatively small number of 
+observations.
+» These updates require the use of a “distance function” 
+that measures the distance between two points on the 
+surface.  Care needs to be used if you have more than 
+about 5 dimensions.
+» This logic can  be used for categorical data:
+• Consumer choices based on age, location, gender, …
+• Performance of different materials that share characteristics.
+• Behavior of a drug as a function of patient characteristics.
+© 2019 Warren Powell
+
+=== PAGE 55/145 ===
+Lookup tables
+Derivation of posterior for normal-normal 
+model. We will not cover this in lecture.
+© 2019 Warren Powell Slide 55
+
+=== PAGE 56/145 ===
+
+
+=== PAGE 57/145 ===
+Easy
+Hard
+
+=== PAGE 58/145 ===
+
+
+=== PAGE 59/145 ===
+Do the algebra….
+» Replace variances with precisions.
+» Expand 2.48, obtaining six terms.
+» Collect terms involving ଶ – this will produce ଵ .  Note 
+that ଶ is “u squared” while ௡ and ௡ for n=0, 1, …, 
+represent estimates at time n.
+» Collect terms involving “-2” – this will produce the term 
+ଵ ଵ
+» Remaining terms are not a function of , so you can just 
+add whatever constant is needed to fill out the rest of the 
+quadratic.  The constant goes in the proportionality 
+constant.
+
+=== PAGE 60/145 ===
+
+
+=== PAGE 61/145 ===
+Bayesian updating for sampled models
+Notes:
+» The “normal-normal” updating equations tend to be 
+used most of the time regardless of the underlying 
+distributions of the random variables, for two reasons:
+• 1) The distribution of an average is approximately normal due 
+to the central limit theorem.  In fact, the normal is a good 
+approximation of an average when you have samples as small 
+as 5 to 10 observations.
+• 2) If you have a normal prior (see (1) above) and you then 
+observe some random outcome (this could even be 0 or 1) is 
+normal (see (1) above).
+» One exception is when you are observing 
+success/failure (0/1) outcomes, and the number of 
+observations is small.  In this case, we would use a 
+beta-Bernoulli distribution (we will do this later).
+
+=== PAGE 62/145 ===
+Lookup tables
+Hierarchical learning
+(I will just skim this in lecture)
+© 2019 Warren Powell Slide 62
+
+=== PAGE 63/145 ===
+Pre-decision state: we see the demands
+$300
+$150
+$350
+$450
+Approximate dynamic programming
+ˆ(,)tt
+TXSDt  
+© 2019 Warren Powell
+
+=== PAGE 64/145 ===
+We use initial value function approximations…
+0 ()0VCO
+0 ()0VMN
+$300
+$150
+$350
+$450
+0 ()0VCA
+0 ()0VNY
+Approximate dynamic programming
+ˆ(,)tt
+TXSDt  
+© 2019 Warren Powell
+
+=== PAGE 65/145 ===
+… and make our first choice:  
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Approximate dynamic programming
+1x
+()1 x t NYS t  
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 66/145 ===
+Update the value of being in Texas.
+1( ) 450VTX
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Approximate dynamic programming
+()1 x t NYS t  
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 67/145 ===
+Now move to the next state, sample new demands and make a new 
+decision
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+1( ) 450VTX
+Approximate dynamic programming
+11
+ˆ(,)1 tt
+NYSDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 68/145 ===
+Update value of being in NY
+0 ( ) 600VNY
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+1( ) 450VTX
+Approximate dynamic programming
+1 ()2 x t CAS t   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 69/145 ===
+Move to California.
+$150
+$400
+$200
+$350
+0 ()0VCA
+0 ()0VCO
+1( ) 450VTX
+Approximate dynamic programming
+0 ( ) 600VNY
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 70/145 ===
+Make decision to return to TX and update value of being in CA
+$150
+$400
+$200
+$350
+0 ()800VCA
+0 ()0VCO
+1( ) 450VTX
+0 ( ) 500VNY
+Approximate dynamic programming
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 71/145 ===
+Updating the value function:
+1
+2
+212
+Old value:
+     ( ) $450
+New estimate:
+ˆ      ( ) $800
+How do we merge old with new?
+ˆ      ( ) (1 ) ( ) ( ) ( )
+                   (0.90)$450+(0.10)$800
+                   $485
+VTX
+vTX
+VTX VTX vTX
+
+
+
+ 
+
+
+Approximate dynamic programming
+© 2019 Warren Powell
+
+=== PAGE 72/145 ===
+An updated value of being in TX
+1( ) 485VTX
+0 ()0VCO
+0 ( ) 600VNY
+$275
+$800
+$385
+$125
+Approximate dynamic programming
+0 ()800VCA
+33
+ˆ(,)3 tt
+TXSDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 73/145 ===
+Resource attribute:
+"State" that the trucker is currently ina
+decision d
+da
+Approximate dynamic programming
+© 2019 Warren Powell Slide 73
+
+=== PAGE 74/145 ===
+Approximate dynamic programming
+decision d’
+'da
+© 2019 Warren Powell Slide 74
+
+=== PAGE 75/145 ===
+'()?dva
+'
+'()?dva
+Approximate dynamic programming
+© 2019 Warren Powell Slide 75
+
+=== PAGE 76/145 ===
+1
+2
+n
+a
+a
+a
+
+
+
+
+
+
+
+1
+2
+n
+a
+a
+a
+ 
+ 
+ 
+ 
+ 
+ 
+
+1
+2
+n
+a
+a
+a
+
+
+
+
+
+
+
+1
+2
+n
+a
+a
+a
+ 
+ 
+ 
+ 
+ 
+ 
+
+Approximate dynamic programming
+© 2019 Warren Powell
+
+=== PAGE 77/145 ===
+1(, )Cad 2(, )Cad
+'
+1()Va
+'
+2()Va
+Approximate dynamic programming
+© 2019 Warren Powell Slide 77
+
+=== PAGE 78/145 ===
+NE region
+PA
+TX
+?PAv 
+NEv
+PANEvv
+Approximate dynamic programming
+© 2019 Warren Powell Slide 78
+
+=== PAGE 79/145 ===
+Hierarchical aggregation
+Discuss:
+» Curse of dimensionality for lookup tables
+» Hierarchical aggregation:
+• Ignoring attributes
+• Aggregating attributes
+Examples:
+» Drugs and drug classes
+» Spatial
+» Temporal
+© 2019 Warren Powell
+
+=== PAGE 80/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 81/145 ===
+1
+2
+n
+a
+a
+a
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+11
+1100 11 22
+11 12
+12
+13
+aa a
+aawV a wV wV aa a    
+Hierarchical aggregation
+© 2019 Warren Powell Slide 81
+
+=== PAGE 82/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 83/145 ===
+Hierarchical aggregation
+State dependent weight:
+© 2019 Warren Powell
+
+=== PAGE 84/145 ===
+Hierarchical aggregation
+Computing bias and variance
+© 2019 Warren Powell
+
+=== PAGE 85/145 ===
+Hierarchical aggregation
+Computing bias and variance:
+© 2019 Warren Powell
+
+=== PAGE 86/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 87/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 88/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 89/145 ===
+Hierarchical aggregation
+
+=== PAGE 90/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 91/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 92/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 93/145 ===
+Hierarchical aggregation
+© 2019 Warren Powell
+
+=== PAGE 94/145 ===
+The curse of dimensionality
+© 2019 Warren Powell Slide 94
+
+=== PAGE 95/145 ===
+The curse of dimensionality
+The curse of dimensionality
+» This is often confused with any vector-valued learning problem 
+(esp. in the context of dynamic programming).
+»It only arises when using lookup table representations of functions:
+© 2019 Warren Powell
+Dimensions
+1 2 3
+
+=== PAGE 96/145 ===
+The curse of dimensionality
+“Solving” the curse of 
+dimensionality is like inventing a 
+perpetual motion machine
+» The curse of dimensionality is a 
+true curse.  It cannot be “solved” 
+without structure
+• Convexity, linearity, monotonicity, 
+…
+» Claims to approximate functions 
+without structure should be treated 
+like perpetual motion machines.
+
+=== PAGE 97/145 ===
+The curse of dimensionality
+
+=== PAGE 98/145 ===
+Parametric models
+Linear models
+© 2019 Warren Powell Slide 98
+
+=== PAGE 99/145 ===
+Linear models
+Examples:
+» Independent variables, covariates, basis functions
+© 2019 Warren Powell
+
+=== PAGE 100/145 ===
+Linear models
+© 2019 Warren Powell
+
+=== PAGE 101/145 ===
+Linear models
+© 2019 Warren Powell
+
+=== PAGE 102/145 ===
+Linear models
+Sparse models
+» Assume we approximate a function using a linear model
+𝐹ത 𝑆𝜃 ൌ෍𝜃௙𝜙௙ሺ𝑆ሻ
+௙∈ி
+» Now consider what happens when the set of features 𝐹 is large.  
+» Imagine we have a dataset consisting of 𝑓௡,𝑆௡ ௡ୀଵ ே where 𝑓௡ is 
+the observed response given information in 𝑆௡. We can fit our 
+model using 
+min
+ఏ
+෍ሺ𝑓௡ െ
+ே
+௡ୀଵ
+𝐹ത 𝑆௡ 𝜃
+ଶ
+» We may have too many features, but it is easily the case that we 
+may have nonzero values of 𝜃௜, even though there is no 
+explanatory value.
+© 2019 Warren Powell
+
+=== PAGE 103/145 ===
+Linear models
+Sparse models
+» We can control how many elements of the vector 𝜃 are nonzero by 
+including a regularization factor:
+min
+ఏ
+෍ሺ𝑓௡ െ
+ே
+௡ୀଵ
+𝐹ത 𝑆௡ 𝜃
+ଶ
+൅𝜆෍|𝜃௜|
+ூ
+௜ୀଵ
+» We have to test different values of 𝜆, get the corresponding vector 
+𝜃ሺ𝜆ሻ, and then see how well this fits the data.
+» Standard procedure is to fit on 80 percent of the data, test on 20 
+percent, and then rotate through the dataset five times so that each 
+fifth of the data is used for testing at one point.
+» Search over different values of  𝜆 to find the value of 𝜆 that 
+produces the smallest error on the testing data.
+» This is called cross validation.
+© 2019 Warren Powell
+
+=== PAGE 104/145 ===
+Linear models
+Recursive least squares-Stationary data
+© 2019 Warren Powell
+
+=== PAGE 105/145 ===
+Parametric models
+Nonlinear models
+© 2019 Warren Powell Slide 105
+
+=== PAGE 106/145 ===
+Nonlinear parametric models
+© 2019 Warren Powell
+
+=== PAGE 107/145 ===
+Nonlinear parametric models
+Notes:
+» Maximum likelihood estimation for nonlinear models is 
+highly nonlinear and nonconvex. 
+» These are often considered to be some of the hardest 
+classes of nonlinear programming problems.
+» We will introduce algorithms for this next week.  
+© 2019 Warren Powell
+
+=== PAGE 108/145 ===
+Nonlinear parametric models
+© 2019 Warren Powell
+
+=== PAGE 109/145 ===
+Sampled belief models
+A sampled belief model
+1
+
+2
+
+3
+
+4
+
+Concentration/temperature
+Response        
+12
+12
+()
+0 ()(| ) 1
+ii
+i
+x
+ii x
+eRx e
+
+
+
+ 
+012,,iiii
+
+
+Thickness proportional to n kp
+© 2019 Warren Powell
+
+=== PAGE 110/145 ===
+Sampled belief models
+Possible experimental outcomes
+nx x
+1
+
+2
+
+3
+
+4
+
+
+
+
+Possible
+responses
+Concentration/temperature
+Response        
+Thickness proportional to n kp
+© 2019 Warren Powell
+
+=== PAGE 111/145 ===
+Sampled belief models
+Running an experiment – here we see the actual 
+realization
+1
+
+2
+
+3
+
+4
+
+Actual response
+Concentration/temperature
+Response        
+nx x
+Thickness proportional to n kp
+© 2019 Warren Powell
+
+=== PAGE 112/145 ===
+Sampled belief models
+Updated posterior reflects proximity to each curve
+nnx p
+1
+
+2
+
+3
+
+4
+
+Concentration/temperature
+Response        
+Thickness proportional to n kp
+© 2019 Warren Powell
+
+=== PAGE 113/145 ===
+Sampled belief models
+Notes:
+» Working with a sampled belief model can be 
+exceptionally easy and flexible.
+» We can apply rules to make sure we are creating valid 
+sampled estimates.
+• E.g. we might want to ensure that some coefficients are 
+positive.
+» The challenge is that if is high-dimensional, a small 
+sample (e.g. 100) may not contain any samples that are 
+close to the true optimal solution.
+» There are strategies that involve periodically re-
+generating new samples that can overcome this.
+© 2019 Warren Powell
+
+=== PAGE 114/145 ===
+Neural networks
+(only covered briefly in lecture) 
+© 2019 Warren Powell Slide 114
+
+=== PAGE 115/145 ===
+Neural networks
+Start by illustrating with linear model
+© 2019 Warren Powell
+
+=== PAGE 116/145 ===
+© 2019 Warren Powell
+
+=== PAGE 117/145 ===
+Neural networks
+© 2019 Warren Powell
+
+=== PAGE 118/145 ===
+Neural networks
+© 2019 Warren Powell
+
+=== PAGE 119/145 ===
+Neural networks
+© 2019 Warren Powell
+
+=== PAGE 120/145 ===
+Neural networks
+Notes:
+» Neural networks are very high-dimensional 
+architectures
+» When used with classical batch learning, they require 
+very large datasets.
+» There are settings where we can use iterative learning 
+(e.g. for value functions and policies), but these may 
+require many millions of iterations (e.g. for deep neural 
+networks).
+» Shallow neural networks have been popular for many 
+years for deterministic engineering control problems.
+» Risk of overfitting stochastic problems is high.
+© 2019 Warren Powell
+
+=== PAGE 121/145 ===
+Case study with neural networks
+© 2019 Warren Powell Slide 121
+
+=== PAGE 122/145 ===
+Neural network case study
+© 2016 W. B. Powell
+
+=== PAGE 123/145 ===
+Neural network case study
+Basic idea
+» Hotels have a range of room layouts as well as 
+reservation plans, all with their own rates.  But one is 
+known as the “BAR” rate (best available rate).
+» We assume that the hotel has worked out a reasonable 
+solution of how the different room rate plans should be 
+priced relative to the BAR rate.
+» The “practical policy” is to create a lookup table policy 
+that maps the “state” (what we know) to an adjustment 
+of the BAR rate.
+• State variable requires using expert judgment to identify 
+important factors 
+• State variables require combining numerical and qualitative 
+factors (such as competition).  
+© 2016 W. B. Powell
+
+=== PAGE 124/145 ===
+Neural network case study
+Zak’s rules
+» Developed by award-winning Revenue Manager Zak 
+Ali from YieldPlanet
+» Lookup table approach to price-setting
+» Derived from 6 binary factors and time to stay date
+• Based on intuition and refined through observations
+• Not gradient-based: same effect regardless of small changes 
+within individual factors
+• Minimal look-back: Depends heavily on comparing data from 
+“this year” (TY) to “last year” (LY).
+© 2016 W. B. Powell
+
+=== PAGE 125/145 ===
+Neural network case study
+ABOBTY vs. ABOBLY
+» ABOB = Actual Business on the Books
+• Refers to the number of reservations made for the stay date
+» Compare to the equivalent date last year at the same 
+number of days prior to arrival
+APRICETY vs. APRICELY
+» APRICE = Actual Price
+» Takes into account the current BAR (Best Available 
+Rate), determined from business booked and 
+forecasting relative to budget
+© 2016 W. B. Powell
+
+=== PAGE 126/145 ===
+Neural network case study
+Average Weekly Pickup TY vs. LY
+» The average rate that business is booked for stay date
+• Use data from the previous 7 days
+FTY vs. FLY
+» Forecast this year is total final occupancy forecasted in 
+terms of number of rooms booked for stay date
+• Based on (more quantitatively derived) forecasting estimates 
+calculated by dividing customers into segments
+• Done by separate forecasting team
+» Forecast last year is final realized occupancy
+© 2016 W. B. Powell
+
+=== PAGE 127/145 ===
+Neural network case study
+COMPPRICE vs. MYPRICE
+» COMPPRICE = Prices of competition
+» How do we determine competitors?
+• Difficult question to answer
+• Geography, Star Rating, Similar Price Range?
+• Historically been based on qualitative/anecdotal evidence
+Is Price Elastic?
+» Elasticity: % Change in Quantity / % Change in Price
+» In practice, harder to determine
+• Use price range of competition for comparable room type/rate 
+plan combination
+• Competition not always available (or could be irrelevant due to 
+special convention or sold out status)
+© 2016 W. B. Powell
+
+=== PAGE 128/145 ===
+Neural network case study
+Pricing spreadsheet
+» First six columns determine “state”
+» Last column is recommended price above/below “BAR” rate
+© 2016 W. B. Powell
+
+=== PAGE 129/145 ===
+Neural network case study
+Example
+» Assume we are 5 days away from stay date
+» Use numbers to compute state
+• If ABOBTY > ABOBLY then 
+• If APRICETY > APRICELY then 
+• Pickup TY < Pickup LY then 
+• FTY > FLY then 
+• COMPRICE > MYPRICE then 
+• Unit demand is elastic [>1] then 
+Sample data
+1 1,  else = - 1tS 
+2 1,  else = - 1tS 
+3 1,  else = - 1tS 
+4 1,  else = - 1tS 
+5 1,  else = - 1tS 
+6 1,  else = - 1tS 
+123456( , , , , , ) "state" at time tttttttS SSSSSS t
+© 2016 W. B. Powell
+
+=== PAGE 130/145 ===
+ () 1 ()BAR ZAK ttP Sp pS
+
+
+ 
+Neural network case study
+The lookup table policy for Zak’s rules:
+© 2016 W. B. Powell
+tS  
+
+=== PAGE 131/145 ===
+Neural network case study
+Zak’s rules:
+» Use binary factors and number of days prior to arrival 
+(0-3, 4-7, 8-14, etc.) to determine percentage 
+increase/decrease in price
+» Price changes become more dramatic closer to stay date
+• -20% to 20% range in lookup table corresponding to 0-3 days 
+prior to arrival
+• -8% to 8% range on decision tree corresponding to 71-90 days 
+prior to arrival
+» The numbers themselves are more based on intuition 
+rather than quantitative analysis
+• Percentages are typically integer increases/decreases, rather 
+than more precise numerical estimates
+© 2016 W. B. Powell
+
+=== PAGE 132/145 ===
+Neural network case study
+Neural network for pricing hotel rooms
+© 2019 Warren Powell
+
+=== PAGE 133/145 ===
+Neural network case study
+Notes:
+» This neural network, which is quite small, was fitted on 
+a dataset of state-action pairs constructed with the 
+expert “Zak.”
+» The graphs that follow show the behavior of the neural 
+network as a function of different inputs (e.g. price, 
+hotel type, ..)
+» The curves are not well behaved.  What is happening 
+here is that there is overfitting.  Even though this is a 
+small neural network, the number of parameters is still 
+large relative to the size of the dataset.
+© 2019 Warren Powell
+
+=== PAGE 134/145 ===
+Neural network case study
+
+=== PAGE 135/145 ===
+Nonparametric models
+© 2019 Warren Powell Slide 135
+
+=== PAGE 136/145 ===
+Nonparametric methods
+Definition:
+» A nonparametric model has the property that as the 
+amount of data goes to infinity, modeling errors go to 
+zero.
+Illustrate:
+» K-nearest neighbor
+» Kernel regression
+© 2019 Warren Powell
+
+=== PAGE 137/145 ===
+Nonparametric methods
+© 2019 Warren Powell
+
+=== PAGE 138/145 ===
+Nonparametric methods
+© 2019 Warren Powell
+
+=== PAGE 139/145 ===
+Nonparametric methods
+Kernels
+© 2019 Warren Powell
+
+=== PAGE 140/145 ===
+Nonparametric methods
+Parametric vs. nonparametric
+» Robust CFAs are parametric
+» Scenario trees are nonparametric
+True function
+Nonparametric fit
+Parametric fit
+Observations
+Price of product
+Total revenue
+© 2019 Warren Powell
+
+=== PAGE 141/145 ===
+Nonparametric methods
+Lookup table belief models (Frazier)
+» Independent beliefs
+» Correlated beliefs
+Linear, parametric belief models (Frazier)
+Nonparametric models
+» Hierarchical aggregation (Mes)
+» Kernel regression (Barut)
+Local parametric models
+» Dirichlet clouds with RBF (Jamshidi)
+» KG derivation (Harvey Cheng)
+Generalized linear models
+» KG derivation (Si Chen)
+12345
+© 2019 Warren Powell
+
+=== PAGE 142/145 ===
+Nonparametric methods
+Dirichlet process mixtures of generalized 
+linear regression models (Hannah, Blei and 
+WBP, 2011).
+» Very general, but very slow.
+» Cannot be implemented recursively.
+Dirichlet clouds using radial basis functions 
+(Jamshidi and WBP, 2012)
+» Local parametric approximations.
+» Produces variable order approximation that 
+adapts to the function.
+© 2019 Warren Powell
+
+=== PAGE 143/145 ===
+Nonparametric methods
+© 2019 Warren Powell
+
+=== PAGE 144/145 ===
+Nonparametric methods
+Discussion:
+» Local smoothing methods struggle with curse of 
+dimensionality.  In high dimensions, no two data points 
+are ever “close.”
+» Nonparametric representations are very high-
+dimensional, which makes it hard to “store” a model. 
+© 2019 Warren Powell
+
+=== PAGE 145/145 ===
+Nonparametric methods
+More advanced methods
+» Deep neural networks
+• Before, we described neural networks as a nonlinear 
+parametric model.  
+• Deep neural networks, which have the property of being able 
+to approximate any function, are classified as nonparametric.
+• These have proven to be very powerful on image processing 
+and voice recognition, but not in stochastic optimization.
+» Support vector machines (classification)
+» Support vector regression (continuous)
+• We have had surprising but limited success with SVM, but 
+considerably more empirical research is needed.
+© 2019 Warren Powell

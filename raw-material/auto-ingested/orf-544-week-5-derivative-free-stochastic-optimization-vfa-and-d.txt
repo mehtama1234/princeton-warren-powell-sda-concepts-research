@@ -1,0 +1,1836 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/03/ORF-544-Week-5-Derivative-free-stochastic-optimization-VFA-and-DLA.pdf
+
+=== PAGE 1/123 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/123 ===
+Week 5
+Chapter 7: Derivative-free stochastic search II
+Value function approximation policies
+Direct lookahead policies
+© 2019 Warren Powell Slide 2
+
+=== PAGE 3/123 ===
+Designing policies
+© 2019 Warren Powell Slide 3
+
+=== PAGE 4/123 ===
+Designing policies
+Two fundamental strategies:
+1) Policy search – Search over a class of functions for 
+making decisions to optimize some metric.
+2) Lookahead approximations – Approximate the impact 
+of a decision now on the future. 
+0(, )
+0
+max , ( | ) |ff
+T
+tttfF
+t
+ECSXS S
+
+
+ 
+
+  
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+
+=== PAGE 5/123 ===
+Designing policies
+Policy search:
+1a) Policy function approximations (PFAs)
+• Lookup tables 
+– “when in this state, take this action”
+• Parametric functions
+– Order-up-to policies: if inventory is less than s, order up to S.
+– Affine policies -
+– Neural networks
+• Locally/semi/non parametric
+– Requires optimizing over local regions
+1b) Cost function approximations (CFAs)
+• Optimizing a deterministic model modified to handle uncertainty 
+(buffer stocks, schedule slack)
+()( | )arg max ( , | ) tt
+CFA
+tttxXS CSx
+
+
+
+
+ X
+( | )PFA ttxX S
+
+( | )()PFA tt fft
+fF
+xX S S
+
+
+
+
+=== PAGE 6/123 ===
+The ultimate lookahead policy is optimal
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+Designing policies
+
+=== PAGE 7/123 ===
+Designing policies
+Lookahead approximations – Approximate the impact of a 
+decision now on the future:
+» An optimal policy (based on looking ahead):
+2a) Approximating the value of being in a downstream state using 
+machine learning (“value function approximations”)
+  
+
+
+*
+11
+11
+( ) arg max ( , ) ( ) | ,
+( ) arg max ( , ) ( ) | ,
+arg max ( , ) ( )
+t
+t
+t
+tt x tt t t tt
+VFA
+tt x tt tt tt
+xx
+xtttt
+XS CSx V S Sx
+XS CSx VS Sx
+CS x V S
+
+
+
+
+
+
+
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+
+=== PAGE 8/123 ===
+Designing policies
+The ultimate lookahead policy is optimal
+» 2b) Instead, we have to solve an approximation called 
+the lookahead model:
+» A lookahead policy works by approximating the 
+lookahead model.
+*
+''' 1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+
+ 
+
+   t T tt x tt t t t t tt tt X SCSx CSXSSSx
+*
+''' ,1
+'1
+( ) arg max ( , ) max ( , ( )) | | ,
+t
+tH
+tt x tt tt tttt tt tt
+tt
+X SCSx CSXSSSx
+
+
+
+
+
+    
+
+=== PAGE 9/123 ===
+Designing policies
+Types of lookahead approximations 
+» One-step lookahead – Widely used in pure learning 
+policies:
+• Bayes greedy/naïve Bayes
+• Expected improvement
+• Value of information (knowledge gradient)
+» Multi-step lookahead
+• Deterministic lookahead, also known as model predictive 
+control, rolling horizon procedure
+• Stochastic lookahead:
+– Two-stage (widely used in stochastic linear programming)
+– Multistage
+» Monte carlo tree search (MCTS) for discrete action 
+spaces
+» Multistage scenario trees (stochastic linear 
+programming) – typically not tractable.
+
+=== PAGE 10/123 ===
+1) Policy function approximations (PFAs)
+» Lookup tables, rules, parametric/nonparametric functions
+2) Cost function approximation (CFAs)
+»
+3) Policies based on value function approximations (VFAs)
+»
+4) Direct lookahead policies (DLAs)
+» Deterministic lookahead/rolling horizon proc./model predictive control
+» Chance constrained programming
+» Stochastic lookahead /stochastic prog/Monte Carlo tree search
+» “Robust optimization”
+Four (meta)classes of policies
+()(|)argmax (,|) tt
+CFA
+tttxXS CSx
+
+
+
+
+ X
+  () argmax (,) (,) t
+VFA x x
+tt x ttttttX S CSx V S Sx
+''
+'1
+( ) arg max ( , ) ( ) ( ( ), ( ))
+t
+T
+LA S
+t t tt tt tt tt
+tt
+XS CSx p CS x
+
+
+
+
+
+
+
+xtt , xt,t1,..., xt,tT
+,
+''(),..., '1 ( ) arg max min ( , ) ( ( ), ( )) ttt t t H
+T
+LA RO
+t t tt tt tt ttwWxx tt X SCSxCSwxw
+
+
+ 
+ 
+[()]1ttPAx fW
+
+Policy search
+,
+'',..., '1 () argmax ( , ) ( , ) 
+
+
+  tt t t H
+T
+LA D
+t t tt tt tt ttxx tt X SCSxCSx
+Lookahead approximations
+
+=== PAGE 11/123 ===
+Lookahead policies:
+Value function approximations
+© 2019 Warren Powell Slide 11
+
+=== PAGE 12/123 ===
+Multiarmed bandit problems
+Multi-armed bandit problems
+» We do not know the expected 
+winnings from each slot machine 
+(“arm”).
+» We need to find a policy              for 
+playing machine x that maximizes:
+where
+()nX S
+
+1
+1
+0
+max n
+N
+n
+x
+n
+W
+
+
+
+
+
+1
+State of knowledge 
+()
+"winnings"
+
+
+
+
+
+n
+nn
+n
+S
+xXS
+W
+© 2019 Warren Powell
+
+=== PAGE 13/123 ===
+Derivative free stochastic search
+© 2019 Warren Powell
+
+=== PAGE 14/123 ===
+Multiarmed bandit problems
+Bandit problems
+© 2019 Warren Powell
+
+=== PAGE 15/123 ===
+Multiarmed bandit problems
+© 2019 Warren Powell
+
+=== PAGE 16/123 ===
+Multiarmed bandit problems
+Bellman’s equation
+» A graph
+» Bellman equation (state = node)
+© 2019 Warren Powell
+
+=== PAGE 17/123 ===
+Bellman’s equation
+» A belief state
+» Bellman equation (state = node)
+» Can only solve this in very special cases (and not with normally 
+distributed beliefs).  5 alternatives -> 10-dimensional continuous state.
+Multiarmed bandit problems
+© 2019 Warren Powell
+
+=== PAGE 18/123 ===
+Multiarmed bandit problems
+Bellman’s equation for online and offline learning
+» A belief state
+» Online learning
+» Offline learning
+© 2019 Warren Powell
+
+=== PAGE 19/123 ===
+Gittins indices
+© 2019 Warren Powell Slide 19
+
+=== PAGE 20/123 ===
+Gittins indices
+Historical notes:
+» 1970 – Degroot gives Bellman 
+equation for optimal learning 
+(but cannot be computed).
+» 1974 – Gittins publishes a 
+decomposition method that 
+breaks the “curse of 
+dimensionality,” requiring that 
+we solve a DP for one “arm” at 
+a time.
+» 1985 – Lai and Robbins 
+introduce upper confidence 
+bounding which takes off in the 
+computer science community.
+© 2019 Warren Powell
+
+=== PAGE 21/123 ===
+Gittins indices
+
+=== PAGE 22/123 ===
+Gittins indices
+
+=== PAGE 23/123 ===
+Gittins indices
+
+=== PAGE 24/123 ===
+Gittins indices
+Beta distribution
+
+=== PAGE 25/123 ===
+Gittins indices
+Beta distributions
+
+=== PAGE 26/123 ===
+Gittins indices
+
+=== PAGE 27/123 ===
+Gittins indices
+
+=== PAGE 28/123 ===
+Gittins indices
+General theory of Gittins indices
+© 2019 Warren Powell
+
+=== PAGE 29/123 ===
+Gittins indices
+© 2019 Warren Powell
+
+=== PAGE 30/123 ===
+Gittins indices
+Gittins indices
+» The main result (for normally distributed rewards):
+» While these are computable, they are hard to compute.
+» Even if we could, Gittins indices are not optimal in practical 
+applications.
+» Has not attracted any attention from industry.
+© 2019 Warren Powell
+
+=== PAGE 31/123 ===
+Gittins indices
+Approximations for Gittins indices:
+© 2019 Warren Powell
+
+=== PAGE 32/123 ===
+Gittins indices
+Gittins indices for 
+normal-normal model
+(1/ , ) is increasing in Gk
+
+
+(1 / , ) is decreasing in Gk k
+
+© 2019 Warren Powell
+
+=== PAGE 33/123 ===
+Lookahead policies:
+One-period lookahead
+© 2019 Warren Powell Slide 33
+The knowledge gradient
+
+=== PAGE 34/123 ===
+The knowledge gradient
+Direct lookahead policies:
+» One-step lookaheads
+• Knowledge gradient
+• Expected improvement
+» Limited multistep lookahead
+• Repeated lookahead for a single choice
+» Full multistep lookahead
+• Full tree search (multiple decisions and outcomes each time 
+period)
+© 2019 Warren Powell
+
+=== PAGE 35/123 ===
+The knowledge gradient
+Expensive experiments
+
+=== PAGE 36/123 ===
+The knowledge gradient
+
+=== PAGE 37/123 ===
+
+
+=== PAGE 38/123 ===
+
+
+=== PAGE 39/123 ===
+The knowledge gradient
+The knowledge gradient is a one-period lookahead
+that maximizes the value of information:
+ 
+,1max(, ())max(,)KGn n n xy yE FyB x FyB
+ 
+© 2019 Warren Powell
+
+=== PAGE 40/123 ===
+The knowledge gradient
+The knowledge gradient is a one-period lookahead
+that maximizes the value of information:
+ 
+,1max(, ())max(,)KGn n n xy yE FyB x FyB
+ 
+Current belief state
+© 2019 Warren Powell
+
+=== PAGE 41/123 ===
+The knowledge gradient
+The knowledge gradient is a one-period lookahead
+that maximizes the value of information:
+ 
+,1max(, ())max(,)KGn n n xy yE FyB x FyB
+ 
+Choosing the best design 
+given what we know now.
+© 2019 Warren Powell
+
+=== PAGE 42/123 ===
+Proposed experiment
+The knowledge gradient
+The knowledge gradient is a one-period lookahead
+that maximizes the value of information:
+ 
+,1max(, ())max(,)KGn n n xy yE FyB x FyB
+ 
+© 2019 Warren Powell
+
+=== PAGE 43/123 ===
+The knowledge gradient
+The knowledge gradient is a one-period lookahead
+that maximizes the value of information:
+ 
+,1max(, ())max(,)KGn n n xy yE FyB x FyB
+ 
+Updated parameter 
+estimates after running 
+experiment with density x.
+© 2019 Warren Powell
+
+=== PAGE 44/123 ===
+The knowledge gradient
+The knowledge gradient is a one-period lookahead
+that maximizes the value of information:
+ 
+,1max(, ())max(,)KGn n n xy yE FyB x FyB
+ 
+Finding the new design with 
+our new knowledge (but 
+without knowing the 
+outcome of the experiment)
+© 2019 Warren Powell
+
+=== PAGE 45/123 ===
+The knowledge gradient
+The knowledge gradient is a one-period lookahead
+that maximizes the value of information:
+ 
+,1max(, ())max(,)KGn n n xy yE FyB x FyB
+ 
+Averaging over the 
+possible outcomes of 
+the experiment (and our 
+different beliefs about 
+parameters)
+© 2019 Warren Powell
+
+=== PAGE 46/123 ===
+The knowledge gradient
+Knowledge gradient
+» Discuss 𝜇̅௫ᇱ௡ାଵሺ𝑥ሻ as the estimated updated belief if we run experiment 𝑥 .
+» Think of this estimate as peeking into the future.
+» We did this before in the decision tree.  In fact, we did not just look one 
+step ahead – we looked two steps (in our baseball example). 
+» Think about how we might estimate the expectations using simulation:
+» Review how means are updated given estimates in 𝑆௡ (which contains 𝜇̅௫௡) 
+and the observation 𝑊௫ ௟|௞ for a truth 𝜇௫௞ and noise 𝜖௟
+» Remember that 𝜇௫௞ is a possible true value of 𝜇, not the estimate. We have 
+an estimate, but the random outcome W comes from the truth.
+ 
+,1
+|'' ''max ( )| maxKGn n n n x Wxx xxxS
+
+
+
+,1|
+'' ''
+11
+11max ( | , ) max KL KG n n n l k k l n x xx x x xx
+kl
+xS WKL
+
+
+
+
+
+=== PAGE 47/123 ===
+The knowledge gradient
+Knowledge gradient policy
+» We want to measure the weighted area under the curve 
+for option 5 that is over the value for option 4.  
+12 345
+
+=== PAGE 48/123 ===
+Knowledge gradient
+Value of information
+0
+0 Improvement if updated 
+𝜇̅ହ ௡ାଵ ൒𝜇̅ସ ௡ାଵ
+The knowledge gradient is the expected improvement if we observe 
+alternative 5.  We have to capture how much better alternative 5 
+ends up looking relative to the current best, alternative 4.  Here, “0” 
+means “no better than alternative 4”.
+Alternative 5:
+Alternative 4:
+Probability that 𝜇̅ହ ௡ାଵ ൏
+𝜇̅ସ ௡ାଵ
+
+=== PAGE 49/123 ===
+Conditional expectation of standard normal random 
+variable
+»Let 𝑍∼𝑁ሺ0,1ሻ.  We want 𝔼ሼ𝑍|𝑍 ൒ 𝑧ሽ.
+© 2019 Warren Powell
+[ | } ( ) ( ) ( )        
+( ) Cumulative standard normal distribution
+ ( ) Standard normal density
+ZZ z fz z z z
+z
+z
+
+
+ 
+
+
+
+0 z
+
+=== PAGE 50/123 ===
+50 50
+The knowledge gradient
+Derivation
+»Notation
+» We update the precision using
+» In terms of the variance, this is the same as
+2
+1
+Precision (inverse variance) of our estimate  of the value of .
+Precision of the measurement noise ( 1/ )
+Measurement of  in iteration 1 (unknown at )
+n n
+x x
+W
+W
+n
+x
+x
+wxnn
+
+
+
+
+1   nnW xx
+ 
+     
+1112, 1 2, 2
+2,
+2, 1
+2, 21/
+nn
+xxW
+n
+n x
+x n
+xW
+
+
+
+
+
+
+
+ 
+
+=== PAGE 51/123 ===
+51 51
+The knowledge gradient
+Derivation
+» The change in variance can be found to be
+» Next compute the normalized influence:
+»Let
+» Knowledge gradient is computed using  
+2, 1
+2, 2, 1
+2,
+22,
+|
+1/
+
+
+ 
+
+
+
+
+ 
+ nnnn xxx
+nn
+xx
+n
+x
+n
+Wx
+Var S
+( ) ( ) ( )       ( ) Cumulative standard normal distribution
+                                         ( ) Standard normal density
+f
+
+
+
+
+   
+
+ 
+KG n n
+x xxf
+
+
+ 
+
+=== PAGE 52/123 ===
+The knowledge gradient
+The normal distribution
+Computing the cdf
+» Matlab – normcdf(x,mu,sigma)
+» Excel – normdist(x,mu,sigma,prob)  z = standard normal
+
+=== PAGE 53/123 ===
+53 53
+The knowledge gradient
+Knowledge gradient
+12 345
+''max
+Normalized distance to best (or second best)
+
+
+
+
+
+
+nn
+n xxxx
+x n
+x
+n
+x
+
+x
+5
+KG
+
+
+=== PAGE 54/123 ===
+The knowledge gradient
+KG calculations
+» To link to spreadsheet, click here.
+Sigma^n Decision & $\mu^n$ & $\beta^n$ & $\beta^{n+1}$ & $\sigmatilde$ & $max_x' x'$ & $\zeta$ & $f(z)$ & $\nu^{KG)_x$
+5.00 1 & 3.0 & 0.0400 & 1.0400 & 4.9029 & 5 & -0.4079 & 0.2277 & 1.1165
+8.00 2 & 4.0 & 0.0156 & 1.0156 & 7.9382 & 5 & -0.1260 & 0.3391 & 2.6920
+8.00 3 & 5.0 & 0.0156 & 1.0156 & 7.9382 & 4.5 & -0.0630 & 0.3682 & 2.9232
+9.00 4 & 4.5 & 0.0123 & 1.0123 & 8.9450 & 5 & -0.0559 & 0.3716 & 3.3241
+10.00 5 & 3.5 & 0.0100 & 1.0100 & 9.9504 & 5 & -0.1507 & 0.3281 & 3.2646
+
+=== PAGE 55/123 ===
+The knowledge gradient
+Properties
+Slide 55
+
+=== PAGE 56/123 ===
+56 56
+Properties of the knowledge gradient
+
+=== PAGE 57/123 ===
+57 57
+Properties of the knowledge gradient
+
+=== PAGE 58/123 ===
+Properties of the knowledge gradient
+Compare two policies:
+» Interval estimation
+ூா ௡ ூா ௫ ௫௡ ூா ௫௡
+» Knowledge gradient
+௄ீ ௡ ௫ ௫ ௄ீ,௡
+where (remember that 𝑥 is the experiment we are thinking of 
+doing)
+𝜈௫ ௄ீ,௡ ൌ𝔼max ௫ᇱ 𝜇̅௫ᇲ ௡ାଵ 𝑥െmax ௫ᇱ 𝜇̅௫ᇱ௡
+» Both policies balance the value of doing well now, and 
+the value of information in the future
+
+=== PAGE 59/123 ===
+Properties of the knowledge gradient
+
+=== PAGE 60/123 ===
+Properties of the knowledge gradient
+
+=== PAGE 61/123 ===
+Properties of the knowledge gradient
+
+=== PAGE 62/123 ===
+Properties of the knowledge gradient
+Notes:
+» The KG likes decisions that appear to be good.
+» It also likes experiments that are uncertain.
+» It will not pick choices where you are sure it is bad.
+» It will never pick a choice where there is no 
+uncertainty, because there is nothing to learn.
+» It likes choices that have a chance of being the best.
+» Refer to decision tree for hitter (next slide): we choose 
+batter B because there is a chance that batter B might 
+be best.
+
+=== PAGE 63/123 ===
+Lookahead policies:
+S-curve effect and a limited multistep 
+lookahead
+© 2019 Warren Powell Slide 63
+
+=== PAGE 64/123 ===
+© 2019 Warren Powell
+
+=== PAGE 65/123 ===
+The S-curve effect
+© 2019 Warren Powell
+
+=== PAGE 66/123 ===
+The S-curve effect
+The marginal value of information
+» Imagine that we are choosing between an uncertain alternative we 
+can measure, and a certain one. Click here for spreadsheet.
+© 2019 Warren Powell
+
+=== PAGE 67/123 ===
+The S-curve effect
+The marginal value of information
+» Imagine that we are choosing between an uncertain alternative we 
+can measure, and a certain one. Click here for spreadsheet.
+© 2019 Warren Powell
+
+=== PAGE 68/123 ===
+The S-curve effect
+The KG(*) policy
+» Assume that we are going to make enough measurements to 
+maximize the average value of an alternative:
+© 2019 Warren Powell
+
+=== PAGE 69/123 ===
+The S-curve effect
+The KG(*) policy
+» The KG(*) policy is just like the KG policy with one twist…
+» Instead of updating the precision with
+𝛽௡ାଵ ൌ𝛽௡ ൅𝛽ௐ
+… we use instead
+𝛽௡ାଵ ൌ𝛽௡ ൅𝑛∗𝛽ௐ
+» What we are doing is pretending that the experiment is more 
+precise than it is.
+» As an alternative, we can introduce a tunable parameter 𝜏:
+              𝛽௡ାଵሺ𝜏ሻ ൌ 𝛽௡ ൅𝜏𝛽ௐ
+»Now let 𝜈௫ ௄ீ,௡ሺ𝜏ሻ be the knowledge gradient computed using 
+precision 𝜏𝛽ௐ instead of 𝛽ௐ.  Now we have a one-step lookahead
+policy, but with a parameter 𝜏 that now has to be tuned just as we 
+did with the earlier heuristic policies.
+» When the value of information is not concave, this can be quite 
+valuable.
+
+=== PAGE 70/123 ===
+The S-curve effect
+
+=== PAGE 71/123 ===
+The S-curve effect
+Comparison of policies on health application
+» Patients arrive at random with a set of characteristics a
+» Choice x is a medical decision
+» y = 1 if medical episode is a “success”, 0 otherwise.
+
+=== PAGE 72/123 ===
+The S-curve effect
+The paradox of too many choices
+» Situation:  You are the coach of a travel baseball team.  Would you 
+rather have 100 kids show up to try out, or 200?
+» You have a fixed amount of time to evaluate kids.  Imagine that as 
+you have more choices, you have to allocate your measurement 
+budget more thinly.
+» So                   where:
+• B = total number of measurements (budget)
+• M = number of alternatives
+x
+Bn M
+
+=== PAGE 73/123 ===
+Lookahead policies:
+Full tree search
+© 2019 Warren Powell Slide 73
+
+=== PAGE 74/123 ===
+Decision trees
+Looking further into the future
+» Ultimately, we can always make decisions by planning 
+for multiple periods into the future.
+» We first introduced this idea with our baseball example 
+in the second lecture…
+
+=== PAGE 75/123 ===
+Choose 
+hitter
+A
+B
+C
+Hit?
+1
+0
+1
+0
+1
+0
+Choose 
+hitter
+Hit?
+.360
+.640
+.333
+.667
+.318
+.682
+.366
+.333
+.318
+.356
+.333
+.318
+.360
+.500
+.318
+.360
+.250
+.318
+.360
+.333
+.348
+.360
+.333
+.304
+75
+
+=== PAGE 76/123 ===
+Decision trees
+From decision trees to dynamic programs.
+» Some people equate a decision tree with a dynamic 
+program.
+» This is not true.  The next two slides use a learning 
+problem with a beta-prior (similar to the hitting 
+example) where outcomes are success/failure.
+» These slides illustrate the fundamental difference 
+between decision trees and dynamic programs:
+• In a decision tree, the state variable is the history, which can 
+contain more information than is necessary.
+• In a dynamic program the state variable is only the information 
+that is needed.
+
+=== PAGE 77/123 ===
+Continue
+Stop
+Decision         Outcome         Decision        Outcome
+Continue1
+1
+2
+W
+wp
+
+
+Stop
+0
+0
+1
+1
+a
+b
+=
+=
+0
+0
+2
+1
+a
+b
+=
+=
+0
+0
+3
+1
+a
+b
+=
+=
+0
+0
+1
+2
+a
+b
+=
+=
+0
+0
+2
+2
+a
+b
+=
+=
+Continue
+Stop
+0
+0
+2
+2
+a
+b
+=
+=
+0
+0
+1
+3
+a
+b
+=
+=
+0
+1
+2
+W
+wp
+
+
+1
+2
+3
+W
+wp
+
+
+0
+1
+3
+W
+wp
+
+
+1
+1
+3
+W
+wp
+
+
+0
+2
+3
+W
+wp
+
+
+Continue
+Stop
+0
+0
+3
+2
+a
+b
+=
+=
+0
+0
+2
+3
+a
+b
+=
+=
+1
+2
+4
+W
+wp
+
+
+0
+2
+4
+W
+wp
+
+
+Continue
+Stop
+0
+0
+4
+1
+a
+b
+=
+=
+0
+0
+3
+2
+a
+b
+=
+=
+1
+3
+4
+W
+wp
+
+
+0
+1
+4
+W
+wp
+
+
+As a decision tree (the “state variable” is the history)
+77
+Decision trees
+
+=== PAGE 78/123 ===
+Continue
+Stop
+Continue1
+1
+2
+W
+wp
+
+
+Stop
+0
+0
+1
+1
+a
+b
+=
+=
+0
+0
+2
+1
+a
+b
+=
+=
+0
+0
+3
+1
+a
+b
+=
+=
+0
+0
+1
+2
+a
+b
+=
+=
+Continue
+Stop
+0
+0
+2
+2
+a
+b
+=
+=
+0
+0
+1
+3
+a
+b
+=
+=
+0
+1
+2
+W
+wp
+
+
+1
+2
+3
+W
+wp
+
+
+0
+1
+3
+W
+wp
+
+
+1
+1
+3
+W
+wp
+
+
+0
+2
+3
+W
+wp
+
+
+Continue
+Stop
+0
+0
+2
+3
+a
+b
+=
+=
+1
+2
+4
+W
+wp
+
+
+0
+2
+4
+W
+wp
+
+
+Continue
+Stop
+0
+0
+4
+1
+a
+b
+=
+=
+0
+0
+3
+2
+a
+b
+=
+=
+1
+3
+4
+W
+wp
+
+
+0
+1
+4
+W
+wp
+
+
+As a dynamic program (state variables use only necessary information)
+78
+Decision         Outcome         Decision        Outcome
+Decision trees
+
+=== PAGE 79/123 ===
+Decision trees
+From March 2, 2019:
+© 2019 Warren Powell
+
+=== PAGE 80/123 ===
+Decision trees
+The next series of slides illustrate the exponential 
+expansion when we use decision trees (the path 
+from the origin to each node is unique).
+
+=== PAGE 81/123 ===
+Decision         Outcome     Decision      Outcome      Decision
+
+=== PAGE 82/123 ===
+Decision         Outcome     Decision      Outcome      Decision
+
+=== PAGE 83/123 ===
+Decision         Outcome     Decision      Outcome      Decision
+
+=== PAGE 84/123 ===
+Decision         Outcome     Decision      Outcome      Decision
+
+=== PAGE 85/123 ===
+Offline vs. online objectives
+© 2019 Warren Powell Slide 85
+
+=== PAGE 86/123 ===
+Offline vs. online learning
+“Offline” optimization (maximizing final reward)
+» We can iteratively search for the best solution, but only 
+care about the final answer.
+» Asymptotic formulation:
+» Finite horizon formulation:
+• This will be our standard formulation, since this is what we do 
+in practice. 
+• The policy 𝑋గሺ𝑆௡ሻ might be a rule for making a decision (e.g. 
+choose 𝑥 that appears to be best), but we might call it an 
+algorithm.
+ 0max { ( , ) | }x FxW S
+,0max { ( , ) | }NFx W S
+
+ 
+© 2019 Warren Powell
+
+=== PAGE 87/123 ===
+Offline vs. online learning
+Evaluating an offline learning policy/algorithm:
+» Over time, I will encourage you to write expectations subscripted 
+by the random variable over which you are taking the expectation.  
+If W is the only random variable, we would then write:]
+» If we have uncertainty in the initial state, then we have to perform 
+iterative learning, and we then have to test how well the policy 
+works, we would have three levels of nesting:
+» Always be ready to replace any expectation with a sampled 
+approximation.  This means you have to know what random 
+variables you are sampling over.
+© 2019 Warren Powell
+,0max { (,)|}N W F xWS
+ 
+01 0 0
+,0
+ˆ,..., | |
+ˆmax { (,)|}N N SWWSWSF xWS
+  
+
+=== PAGE 88/123 ===
+Offline vs. online learning
+“Online” optimization (maximizing final reward)
+» If we have an online learning policy, then we have only 
+two sources of randomness:
+• The distribution of belief about the mean demand.
+• The randomness you experience while learning the 
+best order quantity.
+» We would write our nesting in the evaluation of a 
+learning policy as
+© 2019 Warren Powell
+012 0
+1
+1
+0, ,..., |
+0
+max ( ( ), ) |N
+N
+nn
+SWWWS
+n
+FX S W S
+
+
+
+
+
+ 
+ 
+
+
+
+=== PAGE 89/123 ===
+Offline vs. online learning
+Notes:
+» The machine learning community uses the term 
+“online” to refer to any sequential algorithm, while 
+“offline” refers to a batch algorithm.
+» In optimization, “offline” typically means in a 
+laboratory or simulator, while “online” means in the 
+field, where you have to experience results as they 
+happen.
+» To be clear, I will use “final reward” when we only 
+care about the quality of the final solution, rather than 
+how we get there.  “Cumulative reward” means we sum 
+the rewards as we progress.
+© 2019 Warren Powell
+
+=== PAGE 90/123 ===
+The knowledge gradient for online learning
+Slide 90
+
+=== PAGE 91/123 ===
+Knowledge gradient for online learning
+
+=== PAGE 92/123 ===
+Knowledge gradient for online learning
+
+=== PAGE 93/123 ===
+Knowledge gradient for online learning
+Discounted finite horizon
+Discounted infinite horizon
+Tunable versions:
+
+=== PAGE 94/123 ===
+Knowledge gradient for online learning
+Knowledge gradient policy
+» For finite-horizon on-line problems:
+» For infinite-horizon discounted problems:
+Compare to Gittins indices for bandit problems
+…interval estimation
+… and UCB
+,,()
+
+ KG OL n n KG n xx xNn
+,,
+1
+
+
+
+  KG OL n n KG n xxx
+(, )
+
+Gittins n xx Wn
+1 log4
+
+
+UCB n xx n
+x
+n
+N
+,
+
+
+IE n n n x xxz
+Value of information
+Value of information
+???
+???
+???
+94
+
+=== PAGE 95/123 ===
+Knowledge gradient for online learning
+On-line KG vs. Gittins for finite horizon problems
+On-line KG slightly 
+outperforms Gittins.
+On-line KG slightly 
+underperforms 
+Gittins
+Measurement budget
+95
+
+=== PAGE 96/123 ===
+Knowledge gradient for online learning
+Contrast:
+» Offline vs. online KG
+• Offline: 𝑋గ 𝑆௡ ൌ𝑎𝑟𝑔𝑚𝑎𝑥௫𝜈௫ ௄ீ,௡
+• Online:𝑋గ 𝑆௡ ൌ 𝑎𝑟𝑔𝑚𝑎𝑥௫ሺ𝜇̅௫௡ ൅ሺ𝑁 െ 𝑛ሻ𝜈௫ ௄ீ,௡ሻ
+» Tuning PFA policies for offline vs. online
+• Policies are the same – just tuned differently
+• E.g. Interval estimation: 
+𝑋గ 𝑆௡|𝜃 ൌ 𝑎𝑟𝑔𝑚𝑎𝑥௫ሺ𝜇̅௫௡ ൅𝜃𝜎ത௫௡ሻ
+• Optimize for offline:
+max
+ఏ
+𝔼_𝜇𝔼ௐభ,…,ௐಿ|ఓ𝔼ௐ෡ 𝐹ሺ𝑥గ,ே,𝑊෡ ሻ
+• Optimize for online:
+max
+ఏ
+𝔼ఓ 𝔼ௐభ,…,ௐಿ|ఓ ෍𝐹ሺ𝑋గ 𝑆௡ 𝜃,𝑊௡ାଵሻ
+ே
+௡ୀ଴
+© 2019 Warren Powell
+
+=== PAGE 97/123 ===
+Classifying policies
+© 2019 Warren Powell Slide 97
+
+=== PAGE 98/123 ===
+Policies
+Board setup:
+» Left side – list examples of different policies
+» Right side – The two ways of creating policies
+• Policy search – Top board
+• Lookahead policies – Bottom board
+» Middle board – List the four classes of policies
+• Top board – PFAs, and CFAs
+• Bottom board – VFAs and DLAs
+» Ask class to match policies with class
+© 2019 Warren Powell
+
+=== PAGE 99/123 ===
+Policies
+List of policies (left board)
+© 2019 Warren Powell
+
+=== PAGE 100/123 ===
+Policies
+List of policies (left board)
+© 2019 Warren Powell
+
+=== PAGE 101/123 ===
+101
+Learning policies
+Heuristic learning policies
+» Pure exploitation – Always make the choice that appears to be the 
+best.
+» Pure exploration – Make choices at random so that you are 
+always learning more.
+» Epsilon-greedy
+• Explore with probability     and exploit with probability
+• Epsilon-greedy exploration – explore with probability                . Goes 
+to zero as               , but not too quickly.
+Discuss
+» Convergence
+» Applying to large problems
+ 1
+
+/n cn
+ 
+n 
+© 2019 Warren Powell Slide 101
+
+=== PAGE 102/123 ===
+102
+Learning policies
+Heuristic measurement policies
+» Boltzmann exploration
+• Explore choice x with probability
+•
+» Upper confidence bounding
+» Thompson sampling
+» Interval estimation (or upper confidence bounding)
+• Choose x which maximizes
+'
+'
+()
+
+
+ 
+
+n
+x
+n
+x
+n
+x
+x
+eP
+e
+(| )argmax
+
+IE n IE n IE n x xxXS
+0
+
+n
+xz
+log(| )argmax
+ UCB n UCB n UCB xx n x nXS N
+1ˆˆ()arg max    where ( , )
+
+ TS n n n n n x xxxxXS N
+[0,1]U 
+© 2019 Warren Powell Slide 102
+
+=== PAGE 103/123 ===
+Creating belief models
+© 2019 Warren Powell Slide 103
+
+=== PAGE 104/123 ===
+Creating belief models
+Notes:
+» At the heart of any learning problem is the belief model
+» If experiments are expensive, you want to exploit 
+domain knowledge about the structure of the problem.
+© 2019 Warren Powell
+
+=== PAGE 105/123 ===
+The learning challenge
+Finding the best material
+12 34 4 5
+© 2019 Warren Powell
+
+=== PAGE 106/123 ===
+The learning challenge
+Finding the best material
+12 34 4 5
+© 2019 Warren Powell
+
+=== PAGE 107/123 ===
+The learning challenge
+Correlations
+» Simple belief model assumes independence
+» Similar material properties between catalysts
+» Scientists using domain knowledge can estimate 
+correlations in experiments between similar catalysts.
+© 2019 Warren Powell
+
+=== PAGE 108/123 ===
+The learning challenge
+Testing one material teaches us about other 
+materials
+12 34 4 5
+© 2019 Warren Powell
+
+=== PAGE 109/123 ===
+The learning challenge
+Testing one material teaches us about other 
+materials
+12 34 4 5
+© 2019 Warren Powell
+
+=== PAGE 110/123 ===
+The learning challenge
+Nonlinear, parametric belief model:
+» For example, the following model describes the length 
+of nanotubes in low temperatures:
+» We might enumerate a number of potential sets of 
+values for all the parameters (known as “discrete 
+priors”)
+© 2019 Warren Powell
+
+=== PAGE 111/123 ===
+The learning challenge
+We start by specifying our state of knowledge 
+(say, after n experiments):
+» Our state of knowledge may be a series of functions.
+111
+
+
+
+nK
+© 2019 Warren Powell
+
+=== PAGE 112/123 ===
+The learning challenge
+Set of possible truths:
+© 2019 Warren Powell
+
+=== PAGE 113/123 ===
+Building a belief model
+Temperature dependence on 
+chemical reaction rate k
+12
+1ln( ) ln( ) a
+B
+EkAkT
+x
+
+
+
+1
+
+2
+
+ln( )k
+ln( )k
+1
+2
+ln( )
+1
+a
+b
+A
+E
+k
+x T
+ 
+
+
+
+We might have beliefs 
+about different slopes…
+
+=== PAGE 114/123 ===
+Building a belief model
+Temperature dependence on 
+chemical reaction rate k 1
+2
+ln( )
+1
+a
+b
+A
+E
+k
+x T
+ 
+
+
+
+ln( )k
+ln( )k
+12
+1ln( ) ln( ) a
+B
+EkAkT
+x
+
+
+
+We might have beliefs 
+about different slopes… 
+… as well as different 
+intercepts.
+
+=== PAGE 115/123 ===
+Building a belief model
+Temperature dependence on 
+chemical reaction rate k
+12
+1ln( ) ln( ) a
+B
+EkAkT
+x
+
+
+
+0
+0 1
+0
+2
+22
+,0 112
+22
+12 2
+
+
+
+ 
+
+
+
+
+
+  
+ 
+We might have beliefs 
+about different slopes… 
+… as well as different 
+intercepts.
+But they are likely to be 
+correlated.
+
+=== PAGE 116/123 ===
+Building a belief model
+A prior can consist of a series of hand-drawn curves:
+Density
+Photo-induced current
+Possible relationships
+© 2019 Warren Powell
+
+=== PAGE 117/123 ===
+Building a belief model
+Classifying 
+temperature/concentration 
+regions
+» Different regions produce 
+different materials
+» Each combination of temperature 
+and concentration is a very 
+expensive experiment.
+» How do we minimize the number 
+of experiments to come up with a 
+good classification?
+© 2019 Warren Powell
+
+=== PAGE 118/123 ===
+DM
+US
+Hex
+NB La
+20                     30                     40                    50
+40
+30
+20
+10
+Temperature (C)
+Concentration
+Building a belief model
+Courtesy C Lam B Olsen
+Possible combinations we might run:
+© 2019 Warren Powell
+
+=== PAGE 119/123 ===
+DM
+US
+Hex
+NB La
+20                     30                     40                    50
+40
+30
+20
+10
+Temperature (C)
+Concentration
+Building a belief model
+Courtesy C. Lam, B. Olsen
+One possible clustering:
+© 2019 Warren Powell
+
+=== PAGE 120/123 ===
+DM
+US
+Hex
+NB La
+20                     30                     40                    50
+40
+30
+20
+10
+Temperature (C)
+Concentration
+Building a belief model
+Courtesy C. Lam, B. Olsen
+Other clusterings:
+© 2019 Warren Powell
+
+=== PAGE 121/123 ===
+DM
+US
+Hex
+NB La
+20                     30                     40                    50
+40
+30
+20
+10
+Temperature (C)
+Concentration
+Building a belief model
+Courtesy C. Lam, B. Olsen
+Other clusterings:
+© 2019 Warren Powell
+
+=== PAGE 122/123 ===
+DM
+US
+Hex
+NB La
+20                     30                     40                    50
+40
+30
+20
+10
+Temperature (C)
+Concentration
+Building a belief model
+Other clusterings:
+© 2019 Warren Powell
+
+=== PAGE 123/123 ===
+Tutorial article in preparation:

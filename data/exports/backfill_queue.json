@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-13T21:48:36+00:00",
+  "domain_id": "princeton-warren-powell-sda-concepts-research",
+  "source_type": "course",
+  "drive_subfolder": "princeton-warren-powell-sda-concepts-research",
+  "files_scanned": 17,
+  "new_files": 17,
+  "changed_files": 0,
+  "unchanged_files": 0,
+  "existing_mml_packets": 0,
+  "cluster_count": 1,
+  "wave_size": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "raw-material"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "raw-material",
+      "file_count": 17,
+      "new_or_changed": 17,
+      "total_kb": 1706.7,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material/auto-ingested/ghadimi-stochastic-optimization-for-nonconvex-problems-feb-25.txt",
+        "raw-material/auto-ingested/orf-411-2018-syllabus.txt",
+        "raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt",
+        "raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-second-half.txt",
+        "raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt"
+      ],
+      "all_files": [
+        "raw-material/auto-ingested/ghadimi-stochastic-optimization-for-nonconvex-problems-feb-25.txt",
+        "raw-material/auto-ingested/orf-411-2018-syllabus.txt",
+        "raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt",
+        "raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-second-half.txt",
+        "raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt",
+        "raw-material/auto-ingested/orf-544-week-10-approximate-dynamic-prograrmming-and-q-learning.txt",
+        "raw-material/auto-ingested/orf-544-week-11-approximate-dynamic-prograrmming-monotonicity-an.txt",
+        "raw-material/auto-ingested/orf-544-week-12-lookahead-policies.txt",
+        "raw-material/auto-ingested/orf-544-week-2-adaptive-learning-1.txt",
+        "raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt",
+        "raw-material/auto-ingested/orf-544-week-4-derivative-free-stochastic-optimization.txt",
+        "raw-material/auto-ingested/orf-544-week-5-derivative-free-stochastic-optimization-vfa-and-d.txt",
+        "raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt",
+        "raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt",
+        "raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt",
+        "raw-material/auto-ingested/orf-544-week-9-cfas-and-intro-to-mdp.txt",
+        "raw-material/auto-ingested/powell-optimallearningwileymarch112018.txt"
+      ]
+    }
+  ]
+}

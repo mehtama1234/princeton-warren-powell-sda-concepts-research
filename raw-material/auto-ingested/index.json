@@ -1,0 +1,138 @@
+[
+  {
+    "key": "Ghadimi-Stochastic-optimization-for-nonconvex-problems-Feb-25",
+    "url": "https://warrenpowell.org/assets/papers/2019/02/Ghadimi-Stochastic-optimization-for-nonconvex-problems-Feb-25.pdf",
+    "file": "raw-material/auto-ingested/ghadimi-stochastic-optimization-for-nonconvex-problems-feb-25.txt",
+    "sha256": "822082e0863f78ef367a1871c746811fbf8fca22abd52318a3e98310f3fbc3b8",
+    "pages": 15,
+    "chars": 7159
+  },
+  {
+    "key": "ORF-411-2018-syllabus",
+    "url": "https://warrenpowell.org/assets/papers/2023/04/ORF-411-2018-syllabus.pdf",
+    "file": "raw-material/auto-ingested/orf-411-2018-syllabus.txt",
+    "sha256": "3f61aa17a2374a06f950f1c469c2ce582d068f2109ab178b859e927e145b9a5d",
+    "pages": 4,
+    "chars": 5146
+  },
+  {
+    "key": "ORF-411-lecture-notes-Fall-2018-First-half",
+    "url": "https://warrenpowell.org/assets/papers/2019/03/ORF-411-lecture-notes-Fall-2018-First-half.pdf",
+    "file": "raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt",
+    "sha256": "0108a9df605262ac70ad160349a6332186c81ca1a9889694bf329773e2ea8e15",
+    "pages": 743,
+    "chars": 178507
+  },
+  {
+    "key": "ORF-411-lecture-notes-Fall-2018-Second-half",
+    "url": "https://warrenpowell.org/assets/papers/2019/03/ORF-411-lecture-notes-Fall-2018-Second-half.pdf",
+    "file": "raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-second-half.txt",
+    "sha256": "ae49dcc0d08a79f77a19cc8e221b4b139e160125fd3d05a1598a2e6c83c4d902",
+    "pages": 595,
+    "chars": 140934
+  },
+  {
+    "key": "ORF-544-Week-1-Introduction-and-overview",
+    "url": "https://warrenpowell.org/assets/papers/2019/02/ORF-544-Week-1-Introduction-and-overview.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt",
+    "sha256": "20e8d521a5a0cafcda64b48cbf9a9d6053dc37aa3962282cdbbda60998a7e66d",
+    "pages": 103,
+    "chars": 27152
+  },
+  {
+    "key": "ORF-544-Week-10-Approximate-dynamic-prograrmming-and-Q-learning",
+    "url": "https://warrenpowell.org/assets/papers/2019/05/ORF-544-Week-10-Approximate-dynamic-prograrmming-and-Q-learning.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-10-approximate-dynamic-prograrmming-and-q-learning.txt",
+    "sha256": "e46cf6a1e55e244ee767f21e9e94aa00267e7d7fafc204cb827f66c850eeb4c1",
+    "pages": 148,
+    "chars": 45758
+  },
+  {
+    "key": "ORF-544-Week-11-Approximate-dynamic-prograrmming-Monotonicity-and-convexity",
+    "url": "https://warrenpowell.org/assets/papers/2019/05/ORF-544-Week-11-Approximate-dynamic-prograrmming-Monotonicity-and-convexity.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-11-approximate-dynamic-prograrmming-monotonicity-an.txt",
+    "sha256": "5f5601774b6572332fdd5cd0067a584f4da8c1e74e7dcd43e26222635e2f9fc2",
+    "pages": 195,
+    "chars": 47281
+  },
+  {
+    "key": "ORF-544-Week-12-Lookahead-policies",
+    "url": "https://warrenpowell.org/assets/papers/2019/05/ORF-544-Week-12-Lookahead-policies.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-12-lookahead-policies.txt",
+    "sha256": "7ff3b7f0437f153880589fc908e9e59c6c36ae9e4e0af62f73e71380c92301fb",
+    "pages": 219,
+    "chars": 60863
+  },
+  {
+    "key": "ORF-544-Week-2-Adaptive-learning-1",
+    "url": "https://warrenpowell.org/assets/papers/2019/02/ORF-544-Week-2-Adaptive-learning-1.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-2-adaptive-learning-1.txt",
+    "sha256": "222b98527aa0db054fb0a662518392da4b213a799aac8c54b73df9b74b8978b0",
+    "pages": 145,
+    "chars": 35067
+  },
+  {
+    "key": "ORF-544-Week-3-Derivative-based-stochastic-optimization",
+    "url": "https://warrenpowell.org/assets/papers/2019/02/ORF-544-Week-3-Derivative-based-stochastic-optimization.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt",
+    "sha256": "beec5b421a1992d0a91a9c9f09fa29911888cae6273414de067fa619174abcfd",
+    "pages": 114,
+    "chars": 28708
+  },
+  {
+    "key": "ORF-544-Week-4-Derivative-free-stochastic-optimization",
+    "url": "https://warrenpowell.org/assets/papers/2019/03/ORF-544-Week-4-Derivative-free-stochastic-optimization.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-4-derivative-free-stochastic-optimization.txt",
+    "sha256": "cae4f77abc38c68f30dc13b24205ce8714dbf9798449ef17cd8d93cc3d2e5748",
+    "pages": 167,
+    "chars": 55644
+  },
+  {
+    "key": "ORF-544-Week-5-Derivative-free-stochastic-optimization-VFA-and-DLA",
+    "url": "https://warrenpowell.org/assets/papers/2019/03/ORF-544-Week-5-Derivative-free-stochastic-optimization-VFA-and-DLA.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-5-derivative-free-stochastic-optimization-vfa-and-d.txt",
+    "sha256": "c8c367cc9610022a89e87b64487ce8d5250aa80ca9411644420fa7993f196048",
+    "pages": 123,
+    "chars": 29370
+  },
+  {
+    "key": "ORF-544-Week-6-Modeling-The-unified-framework-1",
+    "url": "https://warrenpowell.org/assets/papers/2019/03/ORF-544-Week-6-Modeling-The-unified-framework-1.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt",
+    "sha256": "6595973da18456a1d13190dea0f2281fbbe9e30220259da12b0c2f4b1dd604b0",
+    "pages": 193,
+    "chars": 57111
+  },
+  {
+    "key": "ORF-544-Week-7-Uncertainty-and-designing-policies",
+    "url": "https://warrenpowell.org/assets/papers/2019/03/ORF-544-Week-7-Uncertainty-and-designing-policies.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt",
+    "sha256": "be4a508cec4650818d68fdd83c8b97ce7ef9aca194b4c154c238f8ef6b4b8425",
+    "pages": 90,
+    "chars": 30423
+  },
+  {
+    "key": "ORF-544-Week-8-PFAs-and-policy-search",
+    "url": "https://warrenpowell.org/assets/papers/2019/04/ORF-544-Week-8-PFAs-and-policy-search.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt",
+    "sha256": "f7b7dd76c241b67cec37768076edaf2d02941713154a7933c9f4b554d885e676",
+    "pages": 82,
+    "chars": 16402
+  },
+  {
+    "key": "ORF-544-Week-9-CFAs-and-intro-to-MDP",
+    "url": "https://warrenpowell.org/assets/papers/2019/04/ORF-544-Week-9-CFAs-and-intro-to-MDP.pdf",
+    "file": "raw-material/auto-ingested/orf-544-week-9-cfas-and-intro-to-mdp.txt",
+    "sha256": "0510fea80d95e33e19861d891db21f17b9d8a6e3d85b4a08bd65ed6c6d1b6e71",
+    "pages": 143,
+    "chars": 40810
+  },
+  {
+    "key": "Powell-OptimalLearningWileyMarch112018",
+    "url": "https://warrenpowell.org/assets/papers/2019/02/Powell-OptimalLearningWileyMarch112018.pdf",
+    "file": "raw-material/auto-ingested/powell-optimallearningwileymarch112018.txt",
+    "sha256": "1a976164d0536fab3861c9ccc88c78318ef9ae97b30ca0edd755d9cd6458bba6",
+    "pages": 398,
+    "chars": 865291
+  }
+]

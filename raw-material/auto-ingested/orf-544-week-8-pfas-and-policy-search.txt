@@ -1,0 +1,750 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/04/ORF-544-Week-8-PFAs-and-policy-search.pdf
+
+=== PAGE 1/82 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/82 ===
+Week 8 – Chapter 11 
+Policy function approximations
+Policy search
+© 2019 Warren B. Powell
+
+=== PAGE 3/82 ===
+Policy function approximations
+© 2019 Warren B. Powell
+
+=== PAGE 4/82 ===
+Policy function approximations
+Battery arbitrage – When to charge, when to 
+discharge, given volatile LMPs
+© 2019 Warren B. Powell
+
+=== PAGE 5/82 ===
+0.00
+20.00
+40.00
+60.00
+80.00
+100.00
+120.00
+140.00
+1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55 57 59 61 63 65 67 69 71
+Grid operators require that batteries bid charge and 
+discharge prices, an hour in advance.
+We have to search for the best values for the policy 
+parameters 
+Discharge
+
+Charge
+
+Charge Dischargeand .
+
+Policy function approximations
+© 2019 Warren B. Powell
+
+=== PAGE 6/82 ===
+Policy function approximations
+Our policy function might be the parametric 
+model (this is nonlinear in the parameters):
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+Energy in storage:
+Price of electricity:
+© 2019 Warren B. Powell
+
+=== PAGE 7/82 ===
+Numerical derivatives
+Finding the best policy
+» We need to maximize
+» We cannot compute the expectation, so we run simulations:
+Discharge
+Charge
+
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+© 2019 Warren Powell Slide 7
+
+=== PAGE 8/82 ===
+PFAs
+» Also called “linear decision rules”
+© 2019 Warren B. Powell
+
+=== PAGE 9/82 ===
+© 2019 Warren B. Powell
+
+=== PAGE 10/82 ===
+PFAs
+© 2019 Warren B. Powell
+
+=== PAGE 11/82 ===
+PFAs
+© 2019 Warren B. Powell
+
+=== PAGE 12/82 ===
+PFAs
+© 2019 Warren B. Powell
+
+=== PAGE 13/82 ===
+PFAs
+Neural networks as policies
+© 2019 Warren B. Powell
+1tS
+2tS
+3tS
+
+tIS
+()tXS
+
+
+=== PAGE 14/82 ===
+PFAs
+Neural networks as policies
+» Each link is characterized by a weight that is normally 
+called ௜௝, but which we will call ௜௝ for consistency 
+with our prior notation.
+» We can represent our neural network policy then as 
+ேே ௡ .
+» The weight vector may easily have hundreds or even 
+thousands of dimensions.  This is not a major problem 
+because we can compute derivatives of the policy.
+© 2019 Warren B. Powell
+
+=== PAGE 15/82 ===
+PFAs
+© 2019 Warren B. Powell
+
+=== PAGE 16/82 ===
+PFAs
+Constraints:
+© 2019 Warren B. Powell
+
+=== PAGE 17/82 ===
+Policy search
+© 2019 Warren B. Powell
+Derivative-based policy search
+
+=== PAGE 18/82 ===
+Derivative-based policy search
+The core problem of policy search is a classical 
+stochastic search problem:
+௫ ଴
+where “ ” is a policy, represents any form of learning 
+or testing randomness, and ଴ might capture any prior 
+distributions.
+» There will always be two solution approaches:
+• Derivative-based (Chapter 5)
+• Derivative-free (Chapter 7)
+» … but there are some details unique to policy search 
+arising from the sequential nature of these problems.
+© 2019 Warren B. Powell
+
+=== PAGE 19/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 20/82 ===
+Derivative-based policy search
+© 2019 Warren B. Powell
+
+=== PAGE 21/82 ===
+Derivative-based policy search
+© 2019 Warren B. Powell
+
+=== PAGE 22/82 ===
+Derivative-based policy search
+Finite differences
+» We wish to optimize the decision of when to charge or 
+discharge a battery
+© 2019 Warren B. Powell
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+
+=== PAGE 23/82 ===
+Derivative-based policy search
+Finding the best policy
+» We need to maximize
+» We cannot compute the expectation, so we run simulations:
+Discharge
+Charge
+
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+© 2019 Warren B. Powell
+
+=== PAGE 24/82 ===
+Derivative-based policy search
+Simulating finite difference
+© 2019 Warren B. Powell
+
+=== PAGE 25/82 ===
+Derivative-based policy search
+Finite differences
+© 2019 Warren B. Powell
+
+=== PAGE 26/82 ===
+Derivative-based policy search
+Finite differences
+© 2019 Warren B. Powell
+
+=== PAGE 27/82 ===
+Derivative-based policy search
+Finite differences
+© 2019 Warren B. Powell
+
+=== PAGE 28/82 ===
+Derivative-based policy search
+Simultaneous perturbation stochastic approximation
+»Let:
+•𝑥௡ be a p െ dimensional vector.
+•𝛿௡ be a scalar perturbation
+•𝑍௡ be a pെdimensional vector, with each element drawn from a normal (0,1) 
+distribution.
+» We can obtain a sampled estimate of the gradient 𝛻௫𝐹ሺ𝑥௡,𝑊௡ାଵሻ
+using two function evaluations: 𝐹 𝑥௡ ൅𝛿௡𝑍௡ and 𝐹 𝑥௡ ൅𝛿௡𝑍௡
+1
+1
+2
+()()
+2
+()()
+2(, )
+()()
+2
+nnn nnn
+nn
+nnn nnn
+nnnn
+x
+nnn nnn
+nn
+p
+F xZFxZ
+Z
+F xZFxZ
+ZFx W
+F xZFxZ
+Z
+dd
+d
+dd
+d
+dd
+d
++
+é ù+-+ê úê úê úê ú+-+ê úê ú=ê úê úê úê úê ú+-+ê úê úë û 
+
+=== PAGE 29/82 ===
+Policy search
+© 2019 Warren B. Powell
+One-dimensional search
+
+=== PAGE 30/82 ===
+Stepsizes for policy search
+Notes:
+» As we saw before (chapter 5) we trade the elegant 
+simplicity of stochastic gradients for the frustration of 
+designing stepsize rules.
+» The next few slides suggest that this application is 
+nonconvex, but unimodular.  
+© 2019 Warren B. Powell
+
+=== PAGE 31/82 ===
+Stepsizes for policy search
+One-dimensional contour plots-uncertain forecast
+௜ for i=1,…, 8 hours into the future.
+
+=== PAGE 32/82 ===
+Stepsizes for policy search
+One-dimensional contour plots-uncertain forecast
+௜ for i=9,…, 15 hours into the future
+
+=== PAGE 33/82 ===
+Stepsizes for policy search
+2-D contours for uncertain forecasts
+
+=== PAGE 34/82 ===
+Stepsizes for policy search
+Stepsizes
+» With deterministic problems, we 
+perform a one-dimensional search:
+min
+ఈ
+𝐹ሺ𝑥௡ ൅𝛼𝛻௫𝐹 𝑥௡ ሻ
+» With stochastic problems, we use a 
+stepsize rule (or policy) that may miss 
+the optimum completely.
+» Stepsize rules always have to be tuned, 
+and tuning depends on the starting 
+point.
+1 ()nnnnx xfx
+ 
+
+=== PAGE 35/82 ===
+Stepsizes for policy search
+Effect of starting points
+» Stepsizes tuned for region [0,1].
+Pct. Improvement over benchmark lookaheadStarting point
+
+=== PAGE 36/82 ===
+Stepsizes for policy search
+Tuning the parameters
+» Stepsizes tuned for region [0,2].
+𝜃௜ ൌ1 𝜃௜ ∈ ሾ0,1ሿ 𝜃௜ ∈ ሾ0.5,1.5ሿ 𝜃௜ ∈ ሾ1,2ሿ
+
+=== PAGE 37/82 ===
+Stepsizes for policy search
+Notes:
+» The two previous slides illustrate that tuning the 
+stepsize rules does depend on the starting point.
+» Since stepsize rules for stochastic optimization do not 
+perform a one-dimensional search, tuning is critical.
+» We have begun experimenting with the idea of using 
+the Fibonacci search, which is an optimal algorithm for 
+doing derivative-free search of deterministic, 
+unimodular functions.
+» We have adapted the Fibonacci search for stochastic 
+problems.
+© 2019 Warren B. Powell
+
+=== PAGE 38/82 ===
+Stepsizes for policy search
+Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13, …
+83                 5
+83                 5
+83                52
+Prior
+Posterior iter 1
+Posterior iter 2
+Exclude w. 
+prob. 𝑞௡ାଵ
+Exclude w. prob. 𝑞௡ Exclude w. prob.
+1-𝑞௡
+Exclude w. prob. 𝑞௡
+
+=== PAGE 39/82 ===
+Stepsizes for policy search
+Fibonacci search
+» Fibonacci search is an optimal 
+algorithms for finding the 
+maximum of a unimodular
+function.
+» This process requires that we be 
+able to evaluate the function 
+deterministically.
+» We assume Lipschitz continuity, as 
+well as knowledge of the error 
+distribution.  This allows us to 
+estimate the probability that the 
+optimum is toward the left or right.
+» We then repeat this multiple times, 
+and create a distribution about where 
+the optimum is.
+
+=== PAGE 40/82 ===
+Stepsizes for policy search
+Fibonacci search for 
+noisy functions
+» 34 Fibonacci numbers
+» Iterations: 1
+» Deterministic response
+» Always finds the correct 
+optimum.
+Function and observationsFrequency
+
+=== PAGE 41/82 ===
+Stepsizes for policy search
+Function and observationsFrequency           
+Fibonacci search for 
+noisy functions
+» 34 Fibonacci numbers
+» Iterations: 1
+» Medium noise
+
+=== PAGE 42/82 ===
+Stepsizes for policy search
+Function and observationsFrequency           
+Fibonacci search for 
+noisy functions
+» 34 Fibonacci numbers
+» Iterations: 1
+» High noise
+
+=== PAGE 43/82 ===
+Stepsizes for policy search
+Function and observationsFrequency           
+Fibonacci search for 
+noisy functions
+» 34 Fibonacci numbers
+» Iterations: 1
+» High noise
+
+=== PAGE 44/82 ===
+Function and observations
+Frequency           
+Fibonacci search for 
+noisy functions
+» 34 Fibonacci numbers
+» Iterations: 10
+» High noise
+» Clearly 10 iterations (340 
+function evaluations) are 
+not needed.
+
+=== PAGE 45/82 ===
+Stepsizes for policy search
+Function and observations
+Frequency           
+Fibonacci search for 
+noisy functions
+» 377 Fibonacci numbers
+» Iterations: 10
+» High noise
+
+=== PAGE 46/82 ===
+Stepsizes for policy search
+Function and observationsFrequency           
+Fibonacci search for 
+noisy functions
+» 377 Fibonacci numbers
+» Iterations: 10
+» High noise
+
+=== PAGE 47/82 ===
+Stepsizes for policy search
+Notes
+» Even with very high noise, it appears that Fibonacci 
+does a very reliable job of finding a near-optimal point.
+» The next step is to see how well this works in a 
+stochastic gradient algorithm.
+© 2019 Warren B. Powell
+
+=== PAGE 48/82 ===
+Policy gradient I
+© 2019 Warren Powell Slide 48
+Derivative-based:
+Categorical actions – Boltzmann policies
+
+=== PAGE 49/82 ===
+Policy search
+There are two classes of sequential decision problems that 
+have yielded two different approaches to doing gradient-
+based policy search:
+» Numerical actions – Here the action is a quantity, and the 
+downstream state is a function of this quantity.
+» Categorical actions – These problems are easily viewed as graphs 
+with possibly stochastic transitions.  We are not able to take a 
+derivative with respect to the action.
+© 2019 Warren B. Powell
+
+=== PAGE 50/82 ===
+Policy gradient search
+Discrete dynamic programs
+» Maximizing expected single period reward
+» Need to skim this – just highlight “policy gradient 
+theorem.”
+© 2019 Warren B. Powell
+
+=== PAGE 51/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 52/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 53/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 54/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 55/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 56/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 57/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 58/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 59/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 60/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 61/82 ===
+Policy gradient search
+© 2019 Warren B. Powell
+
+=== PAGE 62/82 ===
+Policy gradient search
+Notes:
+» The policy gradient search is typically illustrated in the 
+context of Boltzmann, which is characterized by a 
+scalar parameter.
+» This can be optimized using specialized search routines 
+for scalar problems.
+» It can also be tackled using the SPSA, where the model 
+is viewed as a black-box simulator.
+» Even policy gradient search involves the stepsize issue.
+© 2019 Warren B. Powell
+
+=== PAGE 63/82 ===
+Policy gradient II
+© 2019 Warren Powell Slide 63
+Derivative-based: Control problems
+
+=== PAGE 64/82 ===
+Policy gradient for control problems
+Control problems
+» We use “control problem” to describe problems where 
+the downstream state is a continuous function of the 
+decision, captured by the transition function:
+௧ାଵ ெ ௧ గ ௧ ௧ାଵ
+» We need to capture the effect of changing on ௧
+గ ௧ ௧ ௧ାଵ
+ெ ௧ ௧ ௧ାଵ
+© 2019 Warren B. Powell
+
+=== PAGE 65/82 ===
+Policy gradient for control problems
+© 2019 Warren B. Powell
+
+=== PAGE 66/82 ===
+Policy gradient for control problems
+Applying the chain rule:
+© 2019 Warren B. Powell
+
+=== PAGE 67/82 ===
+Policy gradient for control problems
+Notes:
+» Now we just have to take the derivative of the:
+• Cost/contribution function
+• Transition function
+• Policy
+» This approach is very popular using neural networks.  
+So popular that the derivatives can be computed using 
+libraries such as “Tensorflow.”
+» … but, we can also use numerical derivatives.
+© 2019 Warren B. Powell
+
+=== PAGE 68/82 ===
+Policy search
+© 2019 Warren B. Powell
+Derivative-free
+
+=== PAGE 69/82 ===
+Derivative-free policy search
+Derivative-free policy search
+» Apply everything we learned in chapter 7.
+» Policy search is typically performed in a simulator, in which case 
+we would use a “final reward” objective:
+max
+గ
+𝔼ሼ𝐹 xగ,ே,𝑊෡ 𝑆଴ ൌ𝔼ௌబ 𝔼ௐభ,…,ௐಿ|ௌబ 𝔼ௐ෡ |ௌబ 𝐹ሺ𝑥గ,ே,𝑊෡ ሻ
+» This is for state-independent problems, but what about state-
+dependent problems? Instead of learning the implementation 
+decision 𝑥గ,ே, we need to learn the implementation decision as a 
+function of the state 𝑆, which is a policy that we call the 
+implementation policy 𝑋గ೔೘೛ ሺ𝑆ሻ.  We are going to write this as 
+𝑋గ೔೘೛ ሺ𝑆|𝜃௜௠௣ሻ to express the likely dependence on tunable 
+parameters to be used in the implementation policy.
+» Just as we needed a “learning policy” 𝜋 to learn the 
+implementation decision 𝑥గ,ே, we need a learning policy 𝜋௟௥௡ in 
+the state-dependent case to learn the implementation policy 𝜋௜௠௣.
+© 2019 Warren B. Powell
+
+=== PAGE 70/82 ===
+Derivative-free policy search
+Derivative-free policy search
+» We are going to assume that we are simulating over time:
+ሺ𝑆଴,𝑥଴,𝑊ଵ,𝑆ଵ,…,𝑆௧,𝑥௧,𝑊௧ାଵ,…ሻ
+» Now we need to solve
+max
+గ೗ೝ೙
+𝔼ሼ𝐶 𝑆, Xగ೔೘೛ 𝑆|𝜃௜௠௣ ,𝑊෡ 𝑆
+» This involves three types of uncertainty:
+• Bayesian priors on uncertain parameters (if available), which we 
+capture in the initial state 𝑆଴.
+• Uncertainty in the process of learning when applying the learning 
+policy 𝜋௟௥௡ using the realizations of 𝑊ଵ,𝑊ଶ,…
+• Uncertainty in the process of evaluating the implementation policy 
+𝑋గ೔೘೛ ሺ𝑆௧|𝜃௜௠௣ሻ.
+© 2019 Warren B. Powell
+
+=== PAGE 71/82 ===
+Derivative-free policy search
+Derivative-free policy search
+» We have to evaluate
+max
+గ೗ೝ೙
+𝔼ሼ𝐶 𝑆, Xగ೔೘೛ 𝑆|𝜃௜௠௣ ,𝑊෡ 𝑆
+» We first expand the expectations:     
+max
+గ೗ೝ೙
+𝔼ௌబ 𝔼ௐభ,…,ௐ೅|ௌబ𝔼ೄబ గ೗ೝ೙ 𝔼ௌ|ௌబ గ೔೘೛ 𝔼ௐ෡ |ௌబ ሼ𝐶 𝑆, Xగ೔೘೛ 𝑆|𝜃௜௠௣ ,𝑊෡ 𝑆
+» Next we have to write this out in a form we can simulate.  
+The hardest part is the expectation over the state whose 
+distribution reflects the implementation policy.  We do 
+this by simulating the implementation policy:
+© 2019 Warren B. Powell
+
+=== PAGE 72/82 ===
+Derivative-free policy search
+Derivative-free policy search
+» To simulate
+»Let:
+𝜓 be a sample of any variables in a Bayesian prior in 𝑆଴.
+𝜔 be a sampled sequence 𝑊ଵ,𝑊ଶ,…,𝑊் (where we follow the 
+learning policy)
+𝜔ෝ be a sampled sequence 𝑊෡ଵ,𝑊෡ଶ,…,𝑊෡் (where we follow the 
+implementation policy)
+» Now replace each expectation with a sampled estimate.
+© 2019 Warren B. Powell
+
+=== PAGE 73/82 ===
+Derivative-free policy search
+Issues: 
+» Dimensionality of control vector
+• Scalar (specialized search algorithms)
+• Low dimensional (enumeration?)
+• High dimensional (use sampling) 
+» Creating belief models
+• Linear models
+• Locally linear
+• Correlated beliefs (Gaussian process regression)
+» Online (cumulative reward) vs. offline (terminal 
+reward)
+© 2019 Warren B. Powell
+
+=== PAGE 74/82 ===
+Policy search
+© 2019 Warren B. Powell
+Locally quadratic knowledge gradient
+
+=== PAGE 75/82 ===
+Knowledge gradient with local quadratic belief
+Locally quadratic knowledge gradient
+» Uses locally quadratic approximation around proximal point 𝑥̅.
+» Difference between true function and quadratic approx. is Lipschitz
+» Encourages learning away from proximal point, but not too far.
+𝑓 𝑥𝜃 ൌ𝜃଴ ൅𝜃ଵ 𝑥െ𝑥̅௣௥௢௫ ൅𝜃ଶ 𝑥െ𝑥̅௣௥௢௫ ଶ
+Estimate of optimal 
+solution
+Error between true function
+and quadratic approximation
+Truth
+Belief mode:
+yොൌfxθ ൅βxxത൅ε
+Structural uncertainty:
+β xxത∼Nሺ0,κxെxത ୮ሻ
+Gaussian noise:
+ε∼Nሺ0,σகଶሻ
+Quadratic 
+approximation
+𝑥̅௣௥௢௫
+
+=== PAGE 76/82 ===
+Assumes polynomial approx. is 
+globally accurate.
+Assumes polynomial approx. is 
+locally accurate.
+True optimum
+Estimated optimum
+Statement A: Approved for public release: distribution unlimited 76
+Knowledge gradient with local quadratic belief
+
+=== PAGE 77/82 ===
+Knowledge gradient with local quadratic belief
+
+=== PAGE 78/82 ===
+Knowledge gradient with local quadratic belief
+
+=== PAGE 79/82 ===
+Knowledge gradient with local quadratic belief
+
+=== PAGE 80/82 ===
+Knowledge gradient with local quadratic belief
+
+=== PAGE 81/82 ===
+Knowledge gradient with local quadratic belief
+
+=== PAGE 82/82 ===
+Knowledge gradient with local quadratic belief

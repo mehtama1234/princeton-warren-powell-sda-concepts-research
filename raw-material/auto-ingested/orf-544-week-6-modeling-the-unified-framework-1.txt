@@ -1,0 +1,3332 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/03/ORF-544-Week-6-Modeling-The-unified-framework-1.pdf
+
+=== PAGE 1/193 ===
+.
+ORF 544
+Stochastic Optimization and Learning
+Spring, 2019
+Warren Powell
+Princeton University
+http://www.castlelab.princeton.edu 
+© 2018 W.B. Powell
+
+=== PAGE 2/193 ===
+Week 6
+General sequential decision problems
+Universal modeling framework
+© 2019 Warren Powell Slide 2
+
+=== PAGE 3/193 ===
+Applications
+© 2019 Warren Powell Slide 3
+
+=== PAGE 4/193 ===
+Fleet management
+Fleet management problem
+» Optimize the assignment of drivers to loads over time.
+» Tremendous uncertainty in loads being called in
+© 2019 Warren Powell
+
+=== PAGE 5/193 ===
+Pre-decision state: we see the demands
+$300
+$150
+$350
+$450
+Nomadic trucker illustration
+ˆ(,)tt
+TXSDt  
+© 2019 Warren Powell
+
+=== PAGE 6/193 ===
+We use initial value function approximations…
+0 ()0VCO
+0 ()0VMN
+$300
+$150
+$350
+$450
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+ˆ(,)tt
+TXSDt  
+© 2019 Warren Powell
+
+=== PAGE 7/193 ===
+… and make our first choice:  
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+1x
+()1 x t NYS t  
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 8/193 ===
+Update the value of being in Texas.
+1( ) 450VTX
+$300
+$150
+$350
+$450
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+Nomadic trucker illustration
+()1 x t NYS t  
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 9/193 ===
+Now move to the next state, sample new demands and make a new 
+decision
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+0 ()0VNY
+1( ) 450VTX
+Nomadic trucker illustration
+11
+ˆ(,)1 tt
+NYSDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 10/193 ===
+Update value of being in NY
+0 ( ) 600VNY
+$600
+$400
+$180
+$125
+0 ()0VCO
+0 ()0VCA
+1( ) 450VTX
+Nomadic trucker illustration
+1 ()2 x t CAS t   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 11/193 ===
+Move to California.
+$150
+$400
+$200
+$350
+0 ()0VCA
+0 ()0VCO
+1( ) 450VTX
+Nomadic trucker illustration
+0 ( ) 600VNY
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 12/193 ===
+Make decision to return to TX and update value of being in CA
+$150
+$400
+$200
+$350
+0 ()800VCA
+0 ()0VCO
+1( ) 450VTX
+0 ( ) 500VNY
+Nomadic trucker illustration
+22
+ˆ(,)2 tt
+CASDt   
+0 ()0VMN
+© 2019 Warren Powell
+
+=== PAGE 13/193 ===
+Fleet management
+Uber
+» Provides real-time, on-demand 
+transportation.
+» Drivers are encouraged to enter or leave 
+the system using pricing signals and 
+informational guidance.
+Decisions:
+» How to price to get the right balance of 
+drivers relative to customers.
+» Assigning and routing drivers to 
+manage Uber-created congestion.
+» Real-time management of drivers.
+» Pricing (trips, new services, …)
+» Policies (rules for managing drivers, 
+customers, …)
+© 2019 Warren Powell
+
+=== PAGE 14/193 ===
+Known customers in outage
+
+
+
+Unknown outages
+Outage calls
+(known)
+Network outages
+(unknown)
+Storm 
+© 2019 Warren Powell
+
+=== PAGE 15/193 ===
+Problem Description - Emergency Storm Response
+XX
+X
+X
+X
+callcall
+X
+call
+call
+call
+call
+call
+© 2018 W.B. Powell
+
+=== PAGE 16/193 ===
+XX
+X
+X
+X
+X
+callcall
+call
+call
+call
+call
+call
+0.26 0.38 0.78 0.6 0.6
+0
+0
+0
+0.02
+0.03
+0.04
+0.04
+0.05
+0.064
+0.0640.064 0.064
+0.502 0.502
+0.502 0.502 0.502
+0.603 0.603
+0.670.670.05
+0.05
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Emergency storm response
+Probability that outage
+has occurred here:
+
+=== PAGE 17/193 ===
+XX
+X
+X
+X
+X
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.032
+0.048
+0.05
+6 0.056
+0.08
+0.0604
+0.06040.0604 0.0604
+0.51 0.51
+0.51 0.51 0
+0.62 0.62
+00.990.08
+0.08
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+Emergency storm response
+callcall
+call
+call
+call
+call
+call
+Probability that outage
+has occurred here:
+
+=== PAGE 18/193 ===
+XX
+X
+X
+X
+X
+0.0 0.0 0.0 0.0 0.0
+0
+0
+0
+0.0
+0.0
+0.0
+0.0
+0.06
+0.060.06 0.06
+0 0
+0 0
+0 0
+000.0
+0.0
+0.503
+0.5
+0.76
+0.5030.503
+0.540.54
+0.503
+0.5030.503
+00.0
+Emergency storm response
+callcall
+call
+call
+call
+call
+call
+Probability that outage
+has occurred here:
+
+=== PAGE 19/193 ===
+Monte Carlo tree search
+AlphaGo
+» State variables:
+• State of the board
+• Beliefs about opponent 
+strategies
+» Uses hybrid of policies:
+•MCTS
+• PFA
+•VFA
+© 2017 Warren B. Powell
+
+=== PAGE 20/193 ===
+Planning cash reserves
+How much money should we hold in cash given variable 
+market returns and interest rates to meet the needs of a 
+business?
+Bonds
+Stock prices
+© 2019 Warren Powell
+
+=== PAGE 21/193 ===
+Energy storage
+How much energy to store in a battery to handle the 
+volatility of wind and spot prices to meet demands?
+© 2019 Warren Powell
+
+=== PAGE 22/193 ===
+A note on notation
+© 2019 Warren Powell Slide 22
+
+=== PAGE 23/193 ===
+Notational style
+The challenge of communicating:
+» “The elevator lift is being fixed for the next day.  
+During that time we regret that you will be unbearable.” 
+- Sign in a Bucharest business.
+» “Please do not feed the animals.  If you have any 
+suitable food, give it to the guard on duty.” - Sign at a 
+Budapest zoo.
+» “You are invited to take advantage of the 
+chambermaid.” - A Japanese hotel.
+» In an Acapulco hotel: “The manager has personally 
+passed all the water served here.” 
+» From a tailor shop:  “Place orders early because in a big 
+rush we will execute customers in strict rotation.”
+
+=== PAGE 24/193 ===
+Notational style
+Principles of good mathematical notation:
+» Notation is a language - if the language is hard to learn, 
+others will have difficulty speaking it.
+» Minimize the number of variables you introduce (i.e. 
+keep your vocabulary small).
+» Make variables as mnemonic as possible.
+» Follow consistent, standard conventions.
+» Organize your variables into natural groupings:
+
+=== PAGE 25/193 ===
+Notational style
+Variables
+» A basic variable - lower case and script:
+» Use subscripts to identify elements of a vector:
+» Use superscripts to create different flavors of a 
+variable:
+x
+tij ti txx x
+
+cxxcxcxc
+ccccxxxx
+cx
+cx
+cx
+hhsspp
+hsphsp
+hh
+ss
+pp
+
+
+  costs Total
+:hold
+  :sell
+purchase
+:Costs:Decisions
+,,,,
+:
+
+=== PAGE 26/193 ===
+Notational style
+Variables
+» Never use variables with more than one letter:
+» Using multiple letter variables is popular in the 
+business community.  If you are presenting an equation 
+in a memo to a management audience, it is perfectly 
+reasonable to write:
+This is acceptable in this setting, because the variables 
+define themselves, and you are never going to 
+manipulate this equation.
+Purchasing cost (is it  times ?)
+Battery charge at time t
+PCPC
+BC t
+
+
+01 2tttFleet Const Const Tons Const speed
+
+=== PAGE 27/193 ===
+Notational style
+Sequencing subscripts:
+» When you have multiple subscripts:
+• Roughly sequence them in the order that you would place them 
+in a summation:
+• Always model discrete time periods as a subscript, because it is 
+an element of a vector over different time periods.
+Dollars invested in asset  in time period .
+()
+()
+ti
+ti ti
+ti
+ttii
+x it
+Cx cx
+xx
+
+
+
+
+
+
+=== PAGE 28/193 ===
+Notational style
+Arguments, superscripts and hats:
+» Use arguments only when there is a functional 
+dependence:
+» If we are estimating a variable iteratively, again use a 
+superscript to identify different versions of the variable:
+Use n for iterations.  If you need outer and inner 
+iterations, use n and m.
+( )   or  ( )F xax
+1 ()nnxFx 
+
+=== PAGE 29/193 ===
+Notational style
+Choice of letters:
+» Use hats and bars (etc) to indicate different 
+estimates/observations of the same variable:
+» Constants:
+• General rule: a, b, c, d and e
+» Physical parameters (ratios, speeds, …):
+• Use Greek letters:
+• Avoid unusual Greek letters, e.g. 
+  (hard to pronounce/remember)
+xx ˆ,
+
+=== PAGE 30/193 ===
+Notational style
+Time:
+» Always use t or its variants.
+• A flight going from city i to city j might start at time t and 
+arrive a time t’.
+• You might purchase an option at time t which can be exercised 
+at time t’.
+» Use      to indicate an interval of time, such as the time 
+required to complete an action. 
+»Let t = 0 represent “here and now.”
+
+
+=== PAGE 31/193 ===
+Notational style
+Modeling new information:
+» It helps to identify variables that represent new 
+information arriving in a time period.
+» Suggest using “hats” to indicate information that first 
+becomes known at time t :
+» Use “bars” for statistics calculated from exogenous 
+information:
+ˆ Customer demand for a product in time .
+ˆ Market price of a stock at time .
+ˆ A baseball player's batting average in year .
+t
+t
+t
+Dt
+pt
+bt
+
+
+
+'
+'1
+1
+1
+1 ˆ
+ˆ(1 )
+1 ˆ
+t
+tt
+t
+ttt
+N
+Nn
+n
+DDt
+ppp
+bbN
+
+
+
+
+
+
+ 
+
+
+
+
+=== PAGE 32/193 ===
+Notational style
+Sets:
+» Sets - Calligraphic (or script) capital letters
+• Subsets - suggest using:
+» Use sets for summations:
+• Sets are especially useful when there is not a natural indexing:
+• We can also write vectors:
+xa  
+ib   
+1
+      is better than:
+n
+ii
+ii
+xx
+
+
+
+Let  be a multiattribute vector, where:
+It is then easy to write:
+a
+a
+a
+a
+x
+
+
+
+
+
+   tttitixx x x 
+“Monotype Corsiva” in equation editor
+Calligraphic in Latex
+
+=== PAGE 33/193 ===
+Notational style
+Notational style
+» Functions:
+» Use lower case letters for individual functions; use upper case for 
+sums:
+Argument notation (preferred in engineering):
+()
+(, )
+Mapping notation (preferred in mathematics):
+:
+:
+Fx
+Fxy
+F
+F
+
+
+
+
+() ( )tt
+t
+Cx c x
+
+
+
+
+=== PAGE 34/193 ===
+Notational style
+Notational style
+» Matrices:
+• Square, capital letters:
+A, B
+» Multiplication of matrices and vectors:
+Use  when it is understood that we want an inner
+product.  The "transpose" is implicit.  There is no
+need to write:  
+T
+cx
+cx
+
+=== PAGE 35/193 ===
+Modeling “time”
+© 2019 Warren Powell Slide 35
+
+=== PAGE 36/193 ===
+Modeling “time”
+There are two fundamental ways for modeling the 
+timing of information and decisions
+» Counters – Here we count experiments, iterations, 
+arrivals of customers, …
+• We index counters in superscripts: 𝑆௡,𝑥௡,𝑊௡
+» Time – This is always in discrete units:
+• Seconds, minutes, hours, days, weeks, months, years
+• We index time in subscripts: 𝑆௧,𝑥௧,𝑊௧
+» Combinations
+• We may want to index the time 𝑡 within the 𝑛𝑡ℎ simulation:
+𝑆௧ ௡,𝑥௧ ௡,𝑊௧ ௡
+© 2019 Warren Powell
+
+=== PAGE 37/193 ===
+© 2012 W.B. Powell
+Modeling “time”
+We need a system for indexing time.  In particular, it is 
+important to know the mapping between discrete and 
+continuous time.
+1t  2t  3t  4t 
+0t  2t  3t  4t 
+1W 2W 3W 4WContinuous
+time
+Discrete
+time
+It is useful to think of information as arriving continuously over time. 
+Functions (states, decisions) are measured at a point in time.
+At time t, anything  𝒕ᇱ ൑𝒕 is known, anything  𝒕ᇱ ൐𝒕 is unknown.
+𝑆௧ 𝑥௧
+1t 
+
+=== PAGE 38/193 ===
+Time scales in energy
+Frequency regulation
+Power quality management
+Battery arbitrage
+Energy shifting
+Demand peak management - Many 
+utilities impose charges based on 
+peak usage over a month, quarter 
+or even a year. 
+Peak management for avoiding 
+capacity expansion
+Backup power for outages
+seconds
+minutes
+hours
+days-weeks
+weeks-months
+months-years
+
+=== PAGE 39/193 ===
+Modeling “time”
+Modeling multiple time scales:
+» Strategy 1: If we wish to model hour within day , 
+we can let time be represented by .
+» Strategy 2: Better strategy: Let index the finest 
+increment (e.g. hour), and then define:
+•Let 𝑑 𝑡ൌthe day in which hour 𝑡 falls.
+• Define sets that capture appropriate points in time (e.g. if we 
+want to make certain decisions at noon each day):
+•𝒯ௗ௔௜௟௬=Set of time periods that correspond to noon each day.  
+So, we can say “if 𝑡∈𝒯ௗ௔௜௟௬ then do…”
+© 2019 Warren Powell
+
+=== PAGE 40/193 ===
+Modeling sequential decision problems
+© 2019 Warren Powell Slide 40
+
+=== PAGE 41/193 ===
+Modeling
+We propose to model problems along five 
+fundamental dimensions:
+» State variables
+» Decision variables
+» Exogenous information
+» Transition function
+» Objective function
+» This framework draws heavily from Markov decision 
+processes and the control theory communities, but it is 
+not the standard form used anywhere.
+© 2019 Warren Powell
+
+=== PAGE 42/193 ===
+Modeling dynamic problems
+The system state:
+
+Controls community
+        "Information state"
+Operations research/MDP/Computer science
+        , , System state, where:
+             Resource state (physical state)
+                     Loca
+t
+tttt
+t
+x
+SRIB
+R
+
+
+
+tion/status of truck/train/plane
+                     Energy in storage
+             Information state
+                    Prices
+                    Weather
+            Belief state
+                 
+t
+t
+I
+B
+
+
+   Belief about traffic delays
+                    Belief about the status of equipment
+
+
+
+
+
+
+
+
+
+Bizarrely, only the controls community has a tradition of 
+actually defining state variables.  We return to state 
+variables later.© 2019 Warren Powell Slide 42
+
+=== PAGE 43/193 ===
+Modeling dynamic problems
+Decisions:
+Markov decision processes/Computer science
+     Discrete action
+Control theory
+     Low-dimensional continuous vector
+Operations research
+     Usually a discrete or continuous but high-dimensional
+t
+t
+t
+a
+u
+x
+
+
+
+             vector of decisions.
+
+
+
+
+
+
+
+
+
+At this point, we do not specify  to make a decision.
+Instead, we define the function ( ) (or ( ) or ( )),  
+where  specifies the type of policy. " " carries information
+about the type of functi
+how
+Xs As Us
+
+
+.on , and any tunable parameters ff
+
+© 2019 Warren Powell Slide 43
+
+=== PAGE 44/193 ===
+Problem classes
+Types of decisions
+»Binary
+» Finite
+» Continuous scalar
+» Continuous vector
+» Discrete vector
+» Categorical
+0,1xX
+1, 2,...,x XM
+ ,x Xab
+1( ,..., ),    Kkxx x x
+1( ,..., ),    Kkxx x x
+1( ,..., ),     is a category (e.g. red/green/blue)Iixa a a
+© 2019 Warren Powell
+
+=== PAGE 45/193 ===
+Modeling dynamic problems
+Exogenous information:
+
+
+
+
+
+
+
+
+
+
+New information that first became known at time 
+ˆˆ ˆˆ     = , , ,
+ˆ    Equipment failures, delays, new arrivals
+            New drivers being hired to the network
+ˆ    New customer demands
+t
+tttt
+t
+t
+Wt
+RDpE
+R
+D
+
+
+
+ˆ    Changes in prices
+ˆ     Information about the environment (temperature, ...) 
+t
+t
+p
+E
+
+
+Note: Any variable indexed by t is known at time t. This 
+convention, which is not standard in control theory, 
+dramatically simplifies the modeling of information.
+
+12Below, we let  represent a sequence of actual observations , ,....  
+ refers to a sample realization of the random variable .t t
+WW
+WW
+
+
+© 2019 Warren Powell Slide 45
+
+=== PAGE 46/193 ===
+Modeling dynamic problems
+The transition function
+
+
+
+
+
+
+
+
+
+11
+11
+11
+11
+(,  ,  )
+ˆ             Inventories
+ˆ                     Spot prices
+ˆ                 Market demands
+M
+tttt
+tttt
+tt t
+tt t
+SSSxW
+RRxR
+pp p
+DD D
+
+
+
+
+
+
+
+
+Also known as the:
+“System model”
+“State transition model”
+“Plant model”
+“Plant equation”
+“Transition law”
+“Transfer function”
+“Transformation function”
+“Law of motion”
+“Model”
+For many applications, these equations are unknown. This 
+is known as “model-free” dynamic programming. 
+© 2019 Warren Powell Slide 46
+
+=== PAGE 47/193 ===
+Modeling dynamic problems
+The objective function
+
+
+
+
+
+
+
+
+
+Dimensions of objective functions
+» Type of performance metric
+» Final cost vs. cumulative cost
+» Expectation or risk measures
+» Mathematical properties (convexity, 
+monotonicity, continuity, 
+unimodularity, …)
+» Time to compute (fractions of seconds 
+to minutes, to hours, to days or months)
+© 2019 Warren Powell Slide 47
+
+=== PAGE 48/193 ===
+Objective functions
+» Cumulative reward (“online learning”)
+• Policies have to work well over time.
+» Final reward (“offline learning”)
+• We only care about how well the final decision 𝑥గ,ே works.
+»Risk
+10
+0
+max , ( ), |
+T
+tt t t t
+t
+CSX SW S
+
+ 
+
+
+ 
+,
+0
+ˆmax ( , ) |NF xWS
+ 
+000 111 0max ( , ( )), ( , ( )),..., ( , ( )) |TTTCS X S CS X S CS X S S
+ 
+
+
+Elements of a dynamic model
+© 2019 Warren Powell
+
+=== PAGE 49/193 ===
+The complete model:
+» Objective function
+• Cumulative reward (“online learning”)
+• Final reward (“offline learning”)
+•Risk:
+» Transition function:
+» Exogenous information:
+10
+0
+max , ( ), |
+T
+tt t t t
+t
+CSX SW S
+
+ 
+
+  
+Elements of a dynamic model
+ 11,,M ttttSSSxW
+ 012, , ,..., TSWW W
+ 
+,
+0
+ˆmax ( , ) |NF xWS
+ 
+ 000 111 0max ( , ( )), ( , ( )),..., ( , ( )) |TTTCS X S CS X S CS X S S
+ 
+
+
+© 2019 Warren Powell
+
+=== PAGE 50/193 ===
+Elements of a dynamic model
+The modeling process
+» I conduct a conversation with a domain expert to fill in 
+the elements of a problem:
+State
+variables
+Decision
+variables
+New
+information
+Transition
+function
+Objective
+function
+What we need to know
+(and only what we need)
+What we control
+What we didn’t know
+when we made our decision
+How the state variables evolve
+Performance metrics
+© 2019 Warren Powell
+
+=== PAGE 51/193 ===
+State variables
+© 2019 Warren Powell Slide 51
+
+=== PAGE 52/193 ===
+The state variables
+What is a state variable?
+» Bellman’s classic text on dynamic programming (1957) 
+describes the state variable with:
+• “… we have a physical system characterized at any stage by a 
+small set of parameters, the state variables.”
+» The most popular book on dynamic programming 
+(Puterman, 2005, p.18) “defines” a state variable with 
+the following sentence:
+• “At each decision epoch, the system occupies a state.”
+» Wikipedia:
+• “State commonly refers to either the present condition of a 
+system or entity”  or….
+• A state variable is one of the set of variables that are used to 
+describe the mathematical ‘state’ of a dynamical system
+
+=== PAGE 53/193 ===
+The state variables
+What is a state variable?
+» Kirk (2004), an introduction to control theory, offers the 
+definition:
+• A state variable is a set of quantities                           which if  
+known at time            are determined for            by specifying the 
+inputs for the system for          .
+• … or “all the information you need to model the system from time 
+t onward.”  True, but vague (and only for deterministic problems.
+» Cassandras and Lafortune (2008):
+•The state of a system at time  is the information required at 
+such that the output [cost] y(t) for all  is uniquely determined 
+from this information and from                  .
+• Again, consistent with the statement “all the information you need 
+to model the system from time     onward,” but then why do they 
+later talk about “Markovian” and “non-Markovian” queueing
+systems?
+12( ), ( ),...x txt
+0tt 0tt
+0tt
+0t 0t
+0tt
+0(), ut t t
+0t
+
+=== PAGE 54/193 ===
+The state variables
+From Probability and Stochastics by Erhan Cinlar
+(2011):
+» Question: Why would you ever model a stochastic 
+process where you intentionally left needed information 
+out of the state variable?
+
+=== PAGE 55/193 ===
+The state variables
+There appear to be two ways of approaching a 
+state variable:
+» The mathematician’s view – The state variable is a 
+given, at which point the mathematician will 
+characterize its properties (“Markovian,” “history-
+dependent,” …)
+» The modeler’s view – The state variable needs to be 
+constructed from a raw description of the problem.  
+Information should not be excluded due to 
+computational tractability until after a solution strategy 
+has been designed.
+
+=== PAGE 56/193 ===
+The state variable
+Illustrating state variables
+» A deterministic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12.6
+8.4
+9.2 3.6
+8.1
+17.4
+15.9
+16.5 20.2
+13.5
+8.9
+12.7
+15.9
+2.34.5
+7.3
+9.6
+5.7
+?tS  ()6ttSN
+
+=== PAGE 57/193 ===
+The state variable
+Illustrating state variables
+» A stochastic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS 
+
+=== PAGE 58/193 ===
+The state variable
+Illustrating state variables
+» A stochastic graph
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS     ,,, 6, 12.7,8.9,13.5 ttttNjj SNc
+tR
+
+tI
+ 
+
+=== PAGE 59/193 ===
+The state variable
+Illustrating state variables
+» A stochastic graph with left turn penalties
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+3.6
+8.1
+13.5
+8.9
+12.6
+8.4
+9.2
+15.9
+?tS     ,, 1,,6,12,7,8.9,13.5,3 ttttNjtj SNc N
+tR
+
+tI
+
+12.7( .7)
+
+=== PAGE 60/193 ===
+The state variable
+Variant of problem in Puterman (2005):
+» Find best path from 1 to 11 that minimizes the second 
+highest arc cost along the path:
+» If the traveler is at node 9, what is her state?
+1 3
+2
+4
+6
+5
+7
+8
+8
+12
+12
+14
+8
+7
+3
+11 14
+11
+8
+9
+8
+10
+1
+12
+4
+5
+10
+15
+815
+?tS  ( , highest,second highest) (9,15,12)ttSN
+
+=== PAGE 61/193 ===
+Bellman’s equation for our learning problem
+» A belief state
+» State variable (belief state)
+•𝑆௡ ൌ 𝜇̅௫௡,𝛽௫௡ ୶∈௑
+» Bellman equation 
+The state variable
+© 2019 Warren Powell
+𝜇̅ହ ௡
+𝜎തହ ௡
+𝛽ହ ௡ ൌ 1 𝜎തହ ଶ,௡
+
+=== PAGE 62/193 ===
+The state variable
+Belief states
+» Lookup table – Frequentist or Bayesian
+• Independent beliefs - 𝑆௡ ൌ 𝜇̅௫௡,𝛽௫௡ ୶∈௑
+• Correlated beliefs 𝑆௡ ൌ 𝜇̅௡ ,Σ௡ 
+» Parametric with sampled beliefs 
+•𝑆௡ ൌ 𝑝௞ ௡ ௞ୀଵ ௄ where 𝑝௞ ௡ ൌ𝑃𝑟𝑜𝑏ሺ𝜃ൌ𝜃௞ሻ
+© 2019 Warren Powell
+
+=== PAGE 63/193 ===
+The state variable
+Illustrating state variables
+» A stochastic graph with generalized learning
+1
+2
+3
+4
+8
+9 11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS 
+10
+5
+6
+7
+
+=== PAGE 64/193 ===
+The state variable
+Illustrating state variables
+» A stochastic graph with generalized learning
+1
+2
+3
+4
+8
+9 11
+3.6
+8.1
+13.5
+8.9
+12.7
+12.6
+8.4
+9.2
+15.9
+?tS 
+10
+5
+6
+7
+  ,,, ,                  ttttNjj SNc
+tR
+
+tI
+  
+tB
+
+=== PAGE 65/193 ===
+The state variable
+Classes of state variables
+tR
+Resource/physical state
+tI
+Information state
+tB
+Belief state
+
+=== PAGE 66/193 ===
+The state variable
+Notes:
+» The distinction between ௧, ௧, and ௧ is imprecise.  
+After all, they are three types of information.
+» There are communities (e.g. operations research) that 
+have a tendency to interpret “physical state” as “the 
+state” (the graph example is a good illustration).
+» So, we can think of ௧ as just a special case of ௧.
+» The belief ௧ is the parameters of a probability 
+distribution about parameters we do not know perfectly.  
+But we can think of ௧ (and therefore ௧) as simply 
+point estimates of parameters we know perfectly.
+© 2019 Warren Powell
+
+=== PAGE 67/193 ===
+The state variable
+My definition of a state variable:
+» The first depends on a policy.  The second depends only on the 
+problem (and includes the constraints).
+» Using either definition, all properly modeled problems are 
+Markovian!
+
+=== PAGE 68/193 ===
+The state variable
+Email received March 15, 2019:
+© 2019 Warren Powell
+
+=== PAGE 69/193 ===
+The state variable
+Pre- and post-decision states
+» The “pre-decision” state variable:
+•
+• Same as a “decision node” in a decision tree. 
+» The “post-decision” state variable:
+•
+• Same as an “outcome node” in a decision tree.  Also known as 
+“end of period state” or “after state”.
+» The information and decision sequence
+•ሺ𝑆଴,𝑥଴,𝑆଴ ௫,𝑊ଵ,𝑆ଵ,𝑥ଵ,𝑆ଵ ௫,𝑊ଶ,𝑆ଶ,…𝑆௧,𝑥௧,𝑆௧ ௫,𝑊௧ାଵ,…ሻ
+The information required to make a decision t tSx
+The state of what we know immediately after we
+         make a decision.
+x
+tS 
+
+=== PAGE 70/193 ===
+The state variable
+Representations of the post-decision state:
+» Decision trees:
+» Q-learning:
+» Transition function with expectation:
+ 
+
+,
+,
+11
+,
+,
+xMx
+ttt
+MW x
+ttt
+SS Sx
+SS SW
+
+
+ ,                State-action pairx tttSSx
+,1 ,1 1, ,      Forecast of  at time .xM ttttttt tSSSxW W W t 
+tS
+x
+tS
+1tS
+
+=== PAGE 71/193 ===
+The state variable
+Resource states (single layer)
+௧=Amount of resource on hand at time .
+௧௜ Amount of resource of type on hand at time .
+௧௔ Resources with attribute vector available at 
+time .
+Two layer problems:
+» Supplies and demands (where demands can be held if 
+they are not served)
+» Uber drivers and riders
+» Pilots and aircraft
+» (we won’t be touching multi-layer problems in this 
+course).
+© 2019 Warren Powell
+
+=== PAGE 72/193 ===
+The post-decision state
+A scalar resource variable:
+» Our basic inventory equation (water, money, …)
+»where
+» Using pre- and post-decision states:
+ 11 ˆmax 0,ttttRRxD
+1
+Inventory on hand at time 
+Amount ordered
+ˆ Demand in next time period
+t
+t
+t
+R t
+x
+D 
+
+
+
+11
+                   Pre- to post-
+ˆmax     Post- to pre-
+x
+ttt
+x
+ttt
+RRx
+RRD
+
+
+
+=== PAGE 73/193 ===
+1i  
+Modeling resources
+2i
+3i  
+4i  
+State space = set of states (or regions) in the United States
+Single resource type, dynamic attribute
+»𝑅௧ ൌ 𝑅௧௜ ௜∈ூ
+
+=== PAGE 74/193 ===
+Modeling resources
+Single commodity flow problems (100-1000 rows)
+Time
+Locations
+
+=== PAGE 75/193 ===
+Modeling resources
+A single commodity:
+ Multiple commodities:
+
+=== PAGE 76/193 ===
+Modeling resources
+Multicommodity flow models
+Time
+Locations
+
+=== PAGE 77/193 ===
+Modeling resources
+A single commodity:
+A multiattribute resource:
+Multiple commodities:
+1
+2
+3
+4
+N
+a
+a
+aa a
+a
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+  
+
+
+=== PAGE 78/193 ===
+1
+2
+n
+a
+a
+a
+
+
+
+
+
+
+
+1
+2
+n
+a
+a
+a
+ 
+ 
+ 
+ 
+ 
+ 
+
+1
+2
+n
+a
+a
+a
+
+
+
+
+
+
+
+1
+2
+n
+a
+a
+a
+ 
+ 
+ 
+ 
+ 
+ 
+
+Modeling resources
+
+=== PAGE 79/193 ===
+Modeling resources
+The evolution of attributes:
+ 4,000
+Time
+Location
+Equip type
+Time to dest.
+ 
+ 
+ 
+ 
+  
+1,680,000
+a  Time
+Location
+
+
+Time
+Location
+Equip type
+
+
+
+
+40,000
+Time
+Location
+Equip type
+Time to dest.
+Repair status
+
+
+
+
+
+
+
+5,040,000
+Time
+Location
+Equip type
+Time to dest.
+Repair status
+Hrs of service
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+50,400,000
+
+=== PAGE 80/193 ===
+Modeling resources
+Multiattribute resource allocation problem
+Number of rows equals size of attribute space  
+62010 10
+1
+2
+3
+n
+ta
+ta
+ta
+ta
+R
+R
+R
+R
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== PAGE 81/193 ===
+The state variable
+Other information states ௧
+» The “information state” variable captures the state of 
+any other parameter that we can observe perfectly. 
+» Examples:
+• Weather (e..g temperature, humidity)
+• Prices
+• Economy
+• Traffic conditions
+• Forecasts
+» The “information state” is simply any information 
+about perfectly observable parameters that we do not 
+model as a resource state.
+© 2019 Warren Powell
+
+=== PAGE 82/193 ===
+The state variable
+Belief states:
+» Look up tables, Bayesian belief, 
+independent beliefs:
+௡ ௫௡ ௫௡ ௫∈௑
+» Correlated beliefs
+௡ ௡ ௡
+» Sampled beliefs, nonlinear model 
+௞
+௡
+௞
+௡
+௞ୀଵ
+௄
+௞
+௡
+௞
+© 2019 Warren Powell
+
+=== PAGE 83/193 ===
+The state variable
+Multi-layer problems
+» Two-layers
+• Supplies and demands – Note that this is only a two-layer 
+problem if both supplies and demands are held if they are not 
+used or served.
+• Uber drivers and customers – if we step forward in 15 minute 
+increments, and assume that customers not served in the first 
+time period are lost, then this is a one-layer problem.
+© 2019 Warren Powell
+
+=== PAGE 84/193 ===
+Fleet management
+Uber
+» Provides real-time, on-demand 
+transportation.
+» Drivers are encouraged to enter or leave 
+the system using pricing signals and 
+informational guidance.
+Decisions:
+» How to price to get the right balance of 
+drivers relative to customers.
+» Assigning and routing drivers to 
+manage Uber-created congestion.
+» Real-time management of drivers.
+» Pricing (trips, new services, …)
+» Policies (rules for managing drivers, 
+customers, …)
+© 2019 Warren Powell
+
+=== PAGE 85/193 ===
+Fleet management
+Closest car…. but it 
+moves car away from 
+busy downtown area
+and strands other car in 
+low density area. 
+Assigning car in less 
+dense area allows closer 
+car to handle potential 
+demands in more dense 
+areas.
+© 2019 Warren Powell
+
+=== PAGE 86/193 ===
+Fleet management
+RidersCars
+© 2019 Warren Powell
+
+=== PAGE 87/193 ===
+Fleet management
+t t+1 t+2
+© 2019 Warren Powell
+
+=== PAGE 88/193 ===
+Fleet management
+t t+1 t+2
+© 2019 Warren Powell
+
+=== PAGE 89/193 ===
+Fleet management
+t t+1 t+2
+The assignment of cars to riders evolves over time, with new riders 
+arriving, along with updates of cars available.
+© 2019 Warren Powell
+
+=== PAGE 90/193 ===
+The state variable
+Multi-layer problems
+» Three-layers - Application at Netjets. Assigning
+• Pilots
+• Aircraft
+•Customers
+» All three layers involved complex (multiattribute) 
+resources.
+© 2019 Warren Powell
+
+=== PAGE 91/193 ===
+© 2013 W.B.Powell 91
+
+=== PAGE 92/193 ===
+© Netjets
+
+=== PAGE 93/193 ===
+Pilots
+Aircraft
+Customers
+
+=== PAGE 94/193 ===
+State variables
+Notes:
+» There is tremendous confusion in the stochastic 
+optimization literature about state variables.
+» One of the worst misconceptions is that if the state 
+variable is multidimensional, then you have the “curse 
+of dimensionality.”
+» The curse of dimensionality only arises when you use 
+lookup table representations of functions that depend on 
+the state variable.  
+» Most of the examples above have extremely large (or 
+infinite) state spaces, but we will still be able to find 
+practical solutions to these problems.
+© 2019 Warren Powell
+
+=== PAGE 95/193 ===
+State variables
+© 2019 Warren Powell Slide 95
+Lagged information
+
+=== PAGE 96/193 ===
+The state variable
+Lagged problems
+» Resources
+•𝑅௧௧ᇱ ൌResources that will be available at time 𝑡ᇱ ൒𝑡given 
+what you know at time 𝑡.
+» Decisions
+•𝑥௧௧ᇱ ൌDecision made at time 𝑡 to do something at time 𝑡′:
+– Planning energy generation
+– Purchasing a futures contract in month 𝑡 for natural gas to 
+exercise in month 𝑡′.
+» Forecasts
+•𝑓௧௧ᇱ ௑ =Forecast of activity 𝑋௧ᇱ at time 𝑡′ given what we know at 
+time 𝑡.
+© 2019 Warren Powell
+
+=== PAGE 97/193 ===
+Future contracts for natural gas
+Air Liquide
+» Largest industrial gases 
+company with 64,000 
+employees.
+» Consumes 0.1 percent of 
+global electricity.
+Challenges
+» Faces a variety of 
+challenges to manage risk:
+» Spikes in natural gas prices, 
+electricity prices.
+» Pipeline outages due to 
+storms.
+© 2019 Warren Powell
+
+=== PAGE 98/193 ===
+Future contracts for natural gas
+Basics
+» Natural gas is a relatively clean, economical source of 
+energy with approximately half the CO2 footprint of 
+coal.
+» Widely used in the generation of electricity:
+• In steam generators
+• In combustion turbine generators, which can be turned on and 
+off relatively quickly in response to unexpected changes in 
+demands.
+» Over the last 10 years, a new manufacturing process 
+has made it possible to economically tap gas locked in 
+shale
+© 2016 W. B. Powell
+
+=== PAGE 99/193 ===
+Future contracts for natural gas
+Historical natural gas prices
+© 2016 W. B. Powell
+Beginning of major economic downturn
+Beginning of the shale gas era
+Projected gas prices
+
+=== PAGE 100/193 ===
+A myopic policy only looks at decisions we make 
+at time t.  It ignores decisions we might make at 
+times t+1, t+2, …
+zzzzz
+Future contracts for natural gas
+© 2016 W. B. Powell
+July
+2011
+August
+2011
+September
+2011
+t 1t  2t  3t 't
+June 
+2011
+Oct 2014 Nov 2014
+'1t 
+
+=== PAGE 101/193 ===
+We can also buy hedges for different points in 
+time in the future.
+zzzzz
+Future contracts for natural gas
+© 2016 W. B. Powell
+July
+2011
+August
+2011
+September
+2011
+t 1t  2t  3t 't
+June 
+2011
+Oct 2014 Nov 2014
+'1t 
+
+=== PAGE 102/193 ===
+A myopic policy only looks at decisions we make at time t.  
+A lookahead policy considers decisions we may make at 
+times t+1, t+2, …, t+H
+zzzzz
+Future contracts for natural gas
+© 2016 W. B. Powell
+July
+2011
+August
+2011
+September
+2011
+t 1t  2t  3t 't
+June 
+2011
+Oct 2014 Nov 2014
+'1t 
+,,1,,...tt ttxx
+1, 1 1, 2,,...tt ttxx 
+2, 2 2, 3,,...tt ttxx 
+
+=== PAGE 103/193 ===
+State variable for lagged problems:
+zzzzz
+The state variable
+t 1t  2t  3t 't '1t 
+,,1,,...tt ttxx
+1, 1 1, 2,,...tt ttxx 
+2, 2 2, 3,,...tt ttxx 
+𝑅௧௧ᇱ ൌContracts signed prior to time 𝑡 that become
+due at time 𝑡ᇱ ൒𝑡.
+State 𝑅௧ ൌ 𝑅௧௧ᇲ ௧ᇲஹ௧
+
+=== PAGE 104/193 ===
+An energy generation portfolio 
+© 2019 Warren Powell Slide 104
+
+=== PAGE 105/193 ===
+Stochastic unit commitment
+Day-ahead planning (slow – predominantly steam)
+Intermediate-term planning (fast – gas turbines)
+Real-time planning (economic dispatch)
+
+=== PAGE 106/193 ===
+Stochastic unit commitment
+The day-ahead unit commitment problem
+Midnight
+Noon
+Midnight Midnight Midnight
+Noon Noon Noon
+
+=== PAGE 107/193 ===
+Stochastic unit commitment
+Intermediate-term unit commitment problem
+1:15 pm 1:45 pm
+1:30
+2:15 pm
+1:00 pm 2:00 pm 3:00 pm
+2:30 pm
+
+=== PAGE 108/193 ===
+Stochastic unit commitment
+Intermediate-term unit commitment problem
+1:15 pm 1:45 pm
+1:30
+2:15 pm
+1:00 pm 2:00 pm 3:00 pm
+2:30 pm
+
+=== PAGE 109/193 ===
+Stochastic unit commitment
+Intermediate-term unit commitment problem
+Turbine 3
+Turbine 2
+3
+2
+
+Turbine 1
+1
+Notification time
+1:15 pm
+1:30
+2:00 pm 3:00 pm
+
+Ramping, but 
+no on/off 
+decisions.
+
+Commitment
+decisions
+
+=== PAGE 110/193 ===
+Stochastic unit commitment
+Real-time economic dispatch problem
+1pm 2pm
+1:05 1:10 1:15 1:20 1:25 1:30
+
+=== PAGE 111/193 ===
+Stochastic unit commitment
+Real-time economic dispatch problem
+1pm 2pm
+1:05 1:10 1:15 1:20 1:25 1:30
+Run economic dispatch to perform 
+5 minute ramping
+Run AC power flow model
+
+=== PAGE 112/193 ===
+Stochastic unit commitment
+Real-time economic dispatch problem
+1pm 2pm
+1:05 1:10 1:15 1:20 1:25 1:30
+Run economic dispatch to perform 
+5 minute ramping
+Run AC power flow model
+
+=== PAGE 113/193 ===
+Stochastic unit commitment
+Real-time economic dispatch problem
+1pm 2pm
+1:05 1:10 1:15 1:20 1:25 1:30
+Run economic dispatch to perform 
+5 minute ramping
+Run AC power flow model
+
+=== PAGE 114/193 ===
+© 2018 W.B. Powell
+
+=== PAGE 115/193 ===
+
+
+=== PAGE 116/193 ===
+
+
+=== PAGE 117/193 ===
+
+
+=== PAGE 118/193 ===
+Forecasting wind power
+Rolling 24-hour forecast of PJM wind farms
+Actual
+𝑡 𝑡′𝑓௧௧ᇱ ௪௜௡ௗ
+
+=== PAGE 119/193 ===
+Decision variables
+© 2019 Warren Powell Slide 119
+
+=== PAGE 120/193 ===
+Decision variables
+When modeling decision variables:
+» Model the decision variables
+» Model the constraints
+» Introduce the policy గ , and say that it will be 
+designed later.
+© 2019 Warren Powell
+
+=== PAGE 121/193 ===
+Decision variables
+There are three common notational systems for 
+decisions:
+» Computer science
+௧ Discrete action
+» Control theory
+௧ Low dimensional continuous vector
+» Operations research
+௧ Discrete or continuous, scalar or (typically) 
+vector valued decisions.
+
+=== PAGE 122/193 ===
+Decision variables
+Styles of decisions
+»Binary
+» Finite
+» Continuous scalar
+» Continuous vector
+» Discrete vector
+» Categorical
+0,1xX
+1, 2,...,x XM
+ ,x Xab
+1( ,..., ),    Kkxx x x
+1( ,..., ),    Kkxx x x
+1( ,..., ),     is a category (e.g. red/green/blue)Iixa a a
+
+=== PAGE 123/193 ===
+Decision variables
+Decisions for multiattribute resources
+»Let
+is a type of decision (buy, sell, move to a 
+location, treat with a drug, …)
+௧௔ௗ Number of times we act on a resource with 
+attribute using decision 
+» Constraints: 
+෍𝑥௧௔ௗ ൌ𝑅௧௔ௗ
+ௗ∈𝒟
+© 2019 Warren Powell
+
+=== PAGE 124/193 ===
+Decision variables
+How do we make decisions?
+» We use policies, which are rules for making decisions. 
+We will use notation such as:
+గ The policy for determining action .
+గ The policy for determining action .
+గ The policy for determining action .
+Here, is a label that determines the type of function.
+Notes
+» Model first, then solve.  Do not attempt to design the 
+policy while you are modeling the problem.
+» It is extremely important that making a decision at time 
+can only use information in the state ௧ at time .
+
+=== PAGE 125/193 ===
+Exogenous information
+© 2019 Warren Powell Slide 125
+
+=== PAGE 126/193 ===
+Exogenous information
+Notation:
+»𝑊௧ is information that first becomes available from outside the 
+system by time 𝑡 (or between 𝑡െ1and 𝑡).
+» We are going to need to model different sources of exogenous 
+information such as prices, temperature, equipment failures, and 
+markets.  We need to indicate the variables whose values come 
+from outside our system.  My notation is to put hats on exogenous 
+information.
+» We can represent exogenous information as the most recent value 
+of a random variable, such as the energy from wind:
+𝐸෠௧ାଵ ൌ energy from wind as of time 𝑡൅1.
+» … or we can write the exogenous information as the change in the 
+state variable:
+𝐸௧ାଵ ൌ𝐸௧ ൅𝐸෠௧ାଵ
+© 2019 Warren Powell
+
+=== PAGE 127/193 ===
+Exogenous information
+We need a system for indexing time.  In particular, it is 
+important to know the mapping between discrete and 
+continuous time.
+1t  2t  3t  4t 
+0t  1t  2t  3t  4t 
+1
+ˆD 2 ˆD 3 ˆD 4 ˆD
+00,Ry 11,Ry 22,Ry 33,Ry 44,Ry
+Continuous
+time
+Discrete
+time
+It is useful to think of information as arriving continuously over time. 
+Functions (states, decisions) are measured at a point in time.
+At time t, anything  𝒕ᇱ ൑𝒕 is known, anything  t’ > t  is unknown.
+
+=== PAGE 128/193 ===
+Exogenous information
+11
+Often, we need to model what will happen in the future to make a decision now.
+Let:
+       The customer demand in time period ( 1, ).
+The market price at time .
+The future looks like:
+      , ,
+t
+t
+Dtt
+pt
+Dp D
+
+
+
+
+22, ,..., ,
+We say that ,  is the  arriving at time .  It is sometimes useful to
+have a single variable to represent the new information arriving to the system at 
+time .  There is not
+tt
+tt
+pDp
+D p information t
+t
+t
+ standard notation for modeling information.  We let:
+The information arriving in time ( 1, ).
+ represents a realization of the information that arrives in time period .  
+tWtt
+Wt
+
+
+=== PAGE 129/193 ===
+Exogenous information
+Modeling sample paths:
+» We are often simulating our process, which means we 
+need to be able to represent a particular realization of 
+our random information.
+» We let
+A sample realization of ଵ ଶ ்.
+where  is the set of all realizations.
+» In theory, can be some infinite set of all possible 
+outcomes (esp. if ௧ is continuous), but in our work, 
+will always be a sample:
+ଵ ଶ ே
+© 2019 Warren Powell
+
+=== PAGE 130/193 ===
+Exogenous information
+
+
+For our example, we would write:
+,
+In the future, we do not know what might happen.  Assume that the only type of new information 
+ arriving is customer demands.  That is, W .
+Assume that there 
+ttt
+tt
+WDp
+D
+
+
+are only 10 possible sets of demands that might happen in the future:
+ D1 D2 D3 D4 D5 D6 D7 D8 D9
+1 1816131017 6 4 1516
+212717155 3 4148
+361879113447
+4 2 11 16 16 1 2 13 0 13
+5185061017832
+6 3 18 5 201316181110
+7 1214 4 1119 3 201918
+8 6 15 15 14 2 7 14 1 11
+9 19 10 5 19 13 14 16 11 17
+10 18 15 14 4 6 17 16 10 9
+It is absolutely standard notation to index these outcomes by  (don't ask why). The set
+of outcomes (the sample space) is referred to as   So an element  refers to a 
+particular set of potential 
+
+ 
+outcomes.
+
+=== PAGE 131/193 ===
+Exogenous information
+We would say that  is a random variable because we do not know the 
+demand   right now.  We might, for example, assume that  follows 
+some probability distribution  so that we can describe the ran
+t
+t t
+D
+DD
+ge of 
+possible outcomes.
+Sometimes we need to refer to a particular realization.  For this, we let:
+( )  A sample realization of the demand at time .
+( ) is not a random variable.  Let's say =6.  T
+t
+t
+Dt
+D
+
+
+
+hen, 
+   
+    (6)tD  6 3 18 5 201316181110 1D 2D 3D 4D
+
+=== PAGE 132/193 ===
+Exogenous information
+Notes:
+» You need to be careful when using the “omega” 
+notation.
+» The index refers to an entire sequence of information 
+events ଵ ଶ ்
+» If you make a decision ௧ , this means the decision 
+you make at time while following sample path , but 
+this is like telling the decision ௧ both the history and 
+the future (since this is all contained in the sample path 
+» We have to take additional steps to make sure that a 
+decision ௧ made while following sample path is not 
+allowed to peek into the future.
+© 2019 Warren Powell
+
+=== PAGE 133/193 ===
+Exogenous information
+From sample paths to histories:
+» A node in the scenario tree is equivalent to a history
+t 't
+'tth 
+
+
+
+
+
+
+
+
+
+''()tt tthH
+1
+
+2
+
+4
+
+3
+
+5
+
+
+=== PAGE 134/193 ===
+Exogenous information
+The complete exogenous information process consists of
+ሺ𝑆଴,𝑊ଵ,𝑊ଶ,…,𝑊௧,…ሻ 
+Notes:
+» The initial state 𝑆଴ is where we input:
+• Deterministic parameters
+– The loss from converting energy from AC to DC and back
+– The maximum speed of a vehicle
+• Initial values of dynamic parameters
+– Initial inventory or price
+• Initial beliefs about unknown parameters
+– Prior belief about demand as a function of price
+– Prior belief about how a patient responds to a drug
+» The dynamic information process 𝑊ଵ,𝑊ଶ,…,𝑊௧
+•𝑊௧ାଵ is any new information that becomes available after making 
+decision 𝑥௧
+•𝑊௧ାଵ may depend on 𝑆௧ and/or 𝑥௧.
+
+=== PAGE 135/193 ===
+Transition function
+© 2019 Warren Powell Slide 135
+
+=== PAGE 136/193 ===
+© 2016 W.B. Powell
+The transition function
+The transition function captures the evolution over 
+time:
+» The transition function goes by many names:
+• System model
+• Plant model
+• Plant equation
+•Law of motion
+• State equation
+• Transition law
+• Transfer function
+• “Model”
+ 11,,M ttttSSSxW
+
+=== PAGE 137/193 ===
+The transition function
+The transition function captures the evolution over time:
+» At time t:
+The controls community (where this was invented) writes 
+this as:
+where 𝑤௧ is random at time t. 
+ 11,,M ttttSSSxW
+1
+ is known (deterministic)
+ is a deterministic function of 
+ is random
+t
+tt
+t
+S
+xS
+W 
+ 1 ,,ttttxfxuw 
+
+=== PAGE 138/193 ===
+The transition function
+Physical resources:
+» An inventory problem
+௧ାଵ ௧ ௧ ௧ାଵ
+» General resource allocation problems
+•Let
+𝛿௔ᇲ 𝑎, 𝑑 ൌ ቐ1 𝐼𝑓 𝑑𝑒𝑐𝑖𝑠𝑖𝑜𝑛 𝑑 𝑡𝑢𝑟𝑛𝑠 𝑎 𝑟𝑒𝑠𝑜𝑢𝑟𝑐𝑒 𝑤𝑖𝑡ℎ 𝑎𝑡𝑡𝑟𝑖𝑏𝑢𝑡𝑒 𝑎 𝑡𝑜 𝑜𝑛𝑒 𝑤𝑖𝑡ℎ 𝑎𝑡𝑡𝑟𝑖𝑏𝑢𝑡𝑒 𝑎′
+0𝑂𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒
+𝑅௧ାଵ,௔ᇱ ൌ෍෍𝑥௧௔ௗ 
+ௗ∈஽
+𝛿௔ᇲ 𝑎, 𝑑
+௔∈஺
+© 2019 Warren Powell
+
+=== PAGE 139/193 ===
+The transition function
+Information processes
+» Exogenous information: Price process:
+௧ାଵ ଴ ௧ ଵ ௧ିଵ ଶ ௧ିଶ ௧ାଵ
+» Energy from wind: 
+௧ାଵ ௧ ௧ାଵ
+© 2019 Warren Powell
+
+=== PAGE 140/193 ===
+The transition function
+Updating belief models
+» Lookup table frequentist:
+» Lookup table Bayesian
+• Independent beliefs
+• Correlated beliefs:
+© 2019 Warren Powell
+
+=== PAGE 141/193 ===
+© 2016 W.B. Powell
+The transition function
+Two frameworks:
+» Model-based 
+• This is where we have a set of equations that describe the 
+transition.
+• In computer science, it refers to problems where the one-step 
+transition matrix is known.
+» Model-free
+• Here, we do not know the transition function.
+• Typical for complex problems (describing human behavior, the 
+economy, climate, a complex physical problem)
+• In this case, we simply observe the next state without knowing 
+how we got there.
+
+=== PAGE 142/193 ===
+Objective functions
+© 2019 Warren Powell Slide 142
+
+=== PAGE 143/193 ===
+Objective functions
+Performance metrics:
+» Rewards, profits, revenues, costs (business)
+» Gains, losses (engineering)
+» Strength, conductivity, diffusivity (materials science)
+» Tolerance, toxicity, effectiveness (health)
+» Speed, stability, reliability (engineering)
+» Risk, volatility (finance)
+» Utility (economics)
+» Errors (machine learning)
+» Time (to complete a task)
+© 2019 Warren Powell
+
+=== PAGE 144/193 ===
+Objective functions
+Styles of writing the performance metric:
+» State-independent problems
+» State-dependent problems:
+© 2019 Warren Powell
+
+=== PAGE 145/193 ===
+Objective functions
+Offline (final reward)
+» Asymptotic formulation:
+» Finite horizon formulation: 
+Online (cumulative reward)
+» We have to learn as we go
+max ( , )x FxW
+,max ( , )NFx W
+
+ 
+1
+1
+0
+max ( ( ), )
+N
+nn
+n
+FX S W
+
+
+
+
+
+
+üïïïïïýïïïïïþ “ranking and selection” or “stochastic search”
+
+=== PAGE 146/193 ===
+Objective functions
+Evaluating a policy:
+» State independent, final reward
+•Outer 𝔼ௌబ … is only used when 𝑆଴ contains a prior distribution of 
+belief over some unknown parameter.
+» State independent, cumulative reward (bandit problems):
+» State dependent, cumulative reward:
+© 2019 Warren Powell
+
+=== PAGE 147/193 ===
+Problem classes
+© 2019 Warren Powell Slide 147
+
+=== PAGE 148/193 ===
+Problem classes
+Sequencing of decisions and information
+» Decision, information 
+• Classical stochastic search: max௫ 𝔼𝐹ሺ𝑥, 𝑊ሻ
+• Finite time stoch. opt – final reward: maxగ 𝔼𝐹ሺ𝑥గ,ே,𝑊෡ ሻ
+» Information, decision, information
+• State dependent: max
+௫
+𝔼ሼ𝐹ሺ𝑥, 𝑊ሻ|𝑆଴ሽ. 
+• Contextual bandit: max
+௫
+𝔼ሼ𝐹ሺ𝑥, 𝑊ሻ|𝑆௧ ௖ሽ.  𝑆௧ ௖ is the “context” that may 
+change each time I have to solve the problem
+» Decision, information, decision
+• Two-stage stochastic programming
+m𝑎𝑥௫బ 𝑐଴𝑥଴ ൅𝔼ௐ𝐹ሺ𝑥ଵ 𝜔,𝑊ଵሺ𝜔ሻሻ
+where 𝐹 𝑥ଵሺ𝜔ሻ, 𝑊ଵሺ𝜔ሻ ൌ min௫భ 𝑐ଵ 𝜔𝑥ଵሺ𝜔ሻ
+» Decision, information, decision, information, …
+• Sequential dynamic programming, optimal control, …cumulative 
+reward:
+–maxగ 𝔼 ∑ 𝐶ሺ𝑆௧,𝑋గሺ𝑆௧ሻ|𝑆଴ ் ௧ୀ଴
+© 2019 Warren Powell
+
+=== PAGE 149/193 ===
+Problem classes
+The circle of stochastic optimization
+max ( , )x FxW
+,max ( , )NFX W
+
+ 
+1
+1
+0
+max ( ( ), )
+N
+nn
+n
+FX S W
+
+
+
+
+
+
+1
+0
+0
+max ( , ( )) |
+N
+ttt
+n
+CS X S S
+
+
+
+
+
+1
+0
+max ( , ( ))
+imp
+learn
+N
+tt t
+n
+CS X S
+
+
+
+
+
+1
+1
+0
+0
+max ( ( ), ) |
+N
+nn
+n
+F XSW S
+
+
+
+
+
+  
+001max ( , )xocx Qx W 
+
+=== PAGE 150/193 ===
+Problem classes
+State independent problems
+» The problem does not depend on the state of the system.
+» The only state variable is what we know (or believe) about 
+the unknown function                , called the belief state ௧, 
+so ௧ ௧.
+State dependent problems
+» Now the problem may depend on what we know at time t:
+» Now the state is ௧ ௧ ௧ ௧
+ max (,) min(,)x FxW p xW cx
+(, )FxW
+ 0max ( , , ) min( , ) txR tCSxW p xW cx 
+
+=== PAGE 151/193 ===
+Problem classes
+State-dependent problems
+» Why does it matter if a problem depends on dynamic information 
+or not?
+» For a state-independent problem, we are looking for a best 
+alternative 𝑥∗ that we call 𝑥గ,ே to represent the solution we found 
+using policy (algorithm) 𝜋 after 𝑁 experiments.
+» For a state-dependent problem, assume we can write our state as 
+𝑆௡ ൌሺ𝐼௡,𝐵௡ሻ where 𝐼௡ is information that the problem depends 
+on, while 𝐵௡ is our belief about the problem.
+» Now, instead of finding 𝑥గ,ே, we want to find 𝑥గ,ேሺ𝐼௡ሻ, which 
+means instead of finding a number (or vector of numbers), we are 
+looking to find a function 𝑥గ,ேሺ𝐼௡ሻ.
+» This is … harder.
+© 2019 Warren Powell
+
+=== PAGE 152/193 ===
+Problem classes
+Objective functions for:
+» State independent and state dependent problems.
+» Final reward and cumulative reward
+
+=== PAGE 153/193 ===
+Problem classes
+Problem class (1): గ గ,ே
+» This is our basic stochastic search problem with a finite 
+learning budget.
+» The “policy” may be a stochastic gradient algorithm, 
+or a learning policy for derivative-free problems, where 
+the policy would include the choice of stepsize rule.
+» Either way, we can view this as looking for the best 
+algorithm to solve this problem.
+© 2019 Warren Powell
+
+=== PAGE 154/193 ===
+Problem classes
+Problem class (2): గ ௡ ௡ାଵேିଵ ௡ୀ଴
+» This is the same as (1), but now we are optimizing the 
+cumulative reward where ௡ గ ௡
+» The derivative-free version is the original multiarmed
+bandit problem, but the policy could also be a 
+stochastic gradient algorithm with a particular stepsize.
+» Both (1) and (2) are familiar to us.
+© 2019 Warren Powell
+
+=== PAGE 155/193 ===
+Problem classes
+Problem class (3): గ ௧ గ ௧ ் ௧ୀ଴
+» This is the same as (2),  but now we are optimizing the state-
+dependent version.  
+» This is the form typically used to write down a classical dynamic 
+program (which we will see later).
+» In the state independent version, we want policies that will strike a 
+balance between learning and doing.  In state dependent problems, 
+the state variable typically does not include a belief state (so no 
+explicit learning), but clearly there has to be a learning component.
+» If there was a belief state, this would be a form of sequential, 
+contextual bandit problem.  As of this writing, there is virtually no 
+literature addressing this problem, even though this is how 
+dynamic programs are traditionally written.
+© 2019 Warren Powell
+
+=== PAGE 156/193 ===
+Problem classes
+Problem class (4): గ೗ೝ೙ గ೔೘೛
+» The way to think of this is to compare to (1), and recognize that the 
+policy 𝜋 in (1) is a policy to learn 𝑥గ,ே which is the decision that 
+we implement.
+» So, we view this as a problem to find the best learning policy 𝜋௟௥௡
+to find the best policy 𝜋௜௠௣ that will be implemented.
+» The hard part is – how do we take the expectation over the state 𝑆. 
+The distribution of 𝑆 will depend on the implementation policy.
+» We can approximate the distribution of 𝑆 by simulating the 
+implementation policy over 𝑇 time periods:
+» We will see later that the “learning policy” describes any adaptive 
+learning algorithm for solving dynamic programs.  As with (1), we 
+want a “good” algorithm, but finding an optimal learning algorithm 
+is aspirational. 
+© 2019 Warren Powell
+
+=== PAGE 157/193 ===
+Problem classes
+Simulating objective functions
+» It is important to know how to simulate objective 
+functions.
+
+=== PAGE 158/193 ===
+Problem classes
+Learning policies:
+Approximate dynamic programming
+Q-learning
+SDDP
+…
+Objective functions
+We will focus on these in the second half 
+of the course.
+
+=== PAGE 159/193 ===
+Problem classes
+“Online” (cumulative reward) dynamic programming is recognized as the 
+“dynamic programming problem,” but the entire literature on solving 
+dynamic programs describes class (4) problems. Class (3) appears to be an 
+open problem class.
+Objective functions
+
+=== PAGE 160/193 ===
+From machine learning to stochastic 
+optimization
+© 2019 Warren Powell Slide 160
+
+=== PAGE 161/193 ===
+Stochastic opt. and machine learning
+Optimization in machine learning
+» Fitting them model to data
+• Offline-batch
+• Online
+» The decision of what information to collect
+• Active learning – origins in the machine learning community
+• Multiarmed bandit problems – origins in the probability 
+community
+© 2019 Warren Powell
+
+=== PAGE 162/193 ===
+Canonical problems
+Statistical model fitting
+» Given dataset:
+» General optimization problem:
+» Popular strategy 
+• Linear models:
+• Neural networks
+• Etc. etc. etc. (many approaches from stat/ML)
+
+2
+,
+1
+min ( | )f
+N
+nn
+fF
+n
+yfx
+
+
+
+
+12(,,..., )
+Independent variables, explanatory variables, covariates, ...
+Dependent variable
+nnn n
+K
+n
+xxxx
+y
+
+
+
+(|) ()nn ff
+fF
+f xx
+
+
+ 
+
+=== PAGE 163/193 ===
+Stochastic opt. and machine learning
+Statistics/machine learning
+»Data
+» “Decision” (parameters)
+» Predicting:
+» Objective
+Stochastic optimization
+»Data
+» Decision
+» “Predicting”
+» Objective
+  or   or n tnx xx State   or  n tSS
+ or  n tx xfunction  and ffF
+
+
+2
+1
+1min ( | ) N nn
+n
+MSE y f xN
+
+
+
+
+,max ( , )NF XW
+
+ 
+max , ( )ttt
+t
+ECSXS
+
+
+  
+or:
+ny
+Decision   or  
+Value of state ( )
+n
+t
+t
+x x
+VS
+
+=== PAGE 164/193 ===
+Stochastic opt. and machine learning
+Statistics/machine learning
+» Classical batch learning
+» Online (recursive) statistics
+» Searching over functions
+» Matching data over time
+
+2
+1
+1min ( | ) N nn
+n
+yfxN
+
+
+
+
+
+2
+min ( | )Yfx
+
+
+
+2
+,
+min ( | )
+ff Yfx
+
+
+
+
+F
+
+Stochastic optimization
+» Sample average approximation
+» Stochastic search
+» Policy search
+» Matching posterior decisions
+max ( , )x FxW
+max , ( )ttt
+t
+ECSXS
+
+
+  
+
+2
+1,
+ˆmax ( ) ( | )
+f ttfF t EX XS
+
+
+
+  
+1
+1max ( , ) N n x
+n
+FxN
+
+
+(1)
+(2)
+(3)
+(4)  2 1, ˆmin ( | ) f ttf t yfx
+
+ F 
+
+=== PAGE 165/193 ===
+An energy storage example
+© 2019 Warren Powell Slide 165
+Energy arbitrage
+
+=== PAGE 166/193 ===
+An energy storage problem
+A model of our problem
+» State variables
+» Decision variables
+» Exogenous information
+» Transition function
+» Objective function
+© 2018 W.B. Powell
+
+=== PAGE 167/193 ===
+Policy function approximations
+Battery arbitrage – When to charge, when to 
+discharge, given volatile LMPs
+
+=== PAGE 168/193 ===
+Energy arbitrage
+State variables
+௧ Energy stored in the battery
+௧ Current grid price
+
+=== PAGE 169/193 ===
+Energy arbitrage
+Decision variables
+<
+௧ How much to sell ௧ or buy ( ௧
+to/from the grid.
+» Constraints:
+•𝑥௧ ൑𝑅௧
+•െ𝑥௧൑𝑅௠௔௫ െ𝑅௧
+» Policy:  గ ௧
+
+=== PAGE 170/193 ===
+Energy arbitrage
+Exogenous information
+௧ ௧ Change in the electricity price ௧ between 
+( ) and .
+
+=== PAGE 171/193 ===
+Energy arbitrage
+Transition function
+௧ାଵ ௧ ௧ାଵ
+௧ାଵ ௧ ௧
+
+=== PAGE 172/193 ===
+Energy arbitrage
+Objective function
+௧ ௧ ௧ ௧
+గ ௧ ௧
+்
+௧ୀ଴
+
+=== PAGE 173/193 ===
+0.00
+20.00
+40.00
+60.00
+80.00
+100.00
+120.00
+140.00
+1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55 57 59 61 63 65 67 69 71
+Buy low, sell high policy
+We have to search for the best values for the policy 
+parameters 
+Discharge
+
+Charge
+
+arg argand .Ch e Disch e
+
+Energy arbitrage
+
+=== PAGE 174/193 ===
+Energy arbitrage
+Our policy function might be the parametric 
+model (this is nonlinear in the parameters):
+charge
+charge discharge
+charge
+1if 
+(|) 0 if 
+1if 
+t
+tt
+t
+p
+XS p
+p
+
+
+
+
+
+
+
+
+=== PAGE 175/193 ===
+Energy arbitrage
+Finding the best policy
+» We need to maximize
+» We cannot compute the expectation, so we run simulations:
+Discharge
+Charge
+
+
+0
+max ( ) , ( | )
+T
+t
+ttt
+t
+FCSXS
+
+
+
+
+
+ 
+
+=== PAGE 176/193 ===
+Energy arbitrage
+© 2019 Warren Powell
+Click on sheet for spreadsheet
+
+=== PAGE 177/193 ===
+An energy storage example
+© 2019 Warren Powell Slide 177
+A storage system
+
+=== PAGE 178/193 ===
+An energy storage problem
+State variables
+» We will present the full model, accumulating the 
+information we need in the state variable.
+» We will highlight information we need as we proceed. 
+This information will make up our state variable.
+E
+G
+B
+L
+© 2018 W.B. Powell
+
+=== PAGE 179/193 ===
+An energy storage problem
+Decision variables
+» Constraints;
+E
+G
+B
+L
+,,,,,EL EB GL GB BL ttttttxxxxxx
+© 2018 W.B. Powell
+
+=== PAGE 180/193 ===
+An energy storage problem
+Exogenous information
+E
+G
+B
+L
+
+''
+' '
+ˆ Change in energy from wind between 1 and 
+Noise in the price process between 1 and 
+Forecast of demand  provided by vendor at time 
+ Provided exogenously
+Differenc
+t
+p
+t
+D
+tt t
+DD
+ttttt
+D
+t
+Ett
+tt
+f Dt
+ff 
+
+
+
+
+
+ e between actual demand and forecast
+tW
+
+
+
+
+
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 181/193 ===
+An energy storage problem
+Transition function
+E
+G
+B
+L
+11
+10 1122 1
+1,1 1
+1
+1
+ˆ
+ˆ
+Provided exogenously
+ttt
+p
+ttttt
+D
+ttt t
+D
+t
+battery battery
+ttt
+EEE
+pppp
+Df D
+f
+RRx
+
+ 
+
+
+
+
+
+
+  
+
+
+
+© 2018 W.B. Powell
+
+=== PAGE 182/193 ===
+An energy storage problem
+Objective function
+E
+G
+B
+L
+ (,) GB GL tt t t tCS x p x x
+0
+0
+min ( , ( )) |   
+T
+tt t t
+t
+CSX S S
+
+
+
+  
+© 2018 W.B. Powell
+
+=== PAGE 183/193 ===
+An energy storage problem
+State variables
+» Cost function
+» Decision function
+Constraints:
+» Transition function
+Price of electricitytp 
+Needed if we use a lookahead policyL tf 
+10 1122 1
+p
+tttttpppp
+
+   
+12,,,(, , ),L ttttttttSRELpppf
+© 2018 W.B. Powell
+
+=== PAGE 184/193 ===
+An energy storage example
+© 2019 Warren Powell Slide 184
+With passive learning
+
+=== PAGE 185/193 ===
+An energy storage problem
+Types of learning:
+» No learning ( ᇱ are known)
+» Passive learning (learn from price data)
+» Active learning (“bandit problems”)
+10 1122 1
+p
+tttttpppp
+
+   
+10 1122 1
+p
+ttttttttpppp
+
+   
+10 11223 1
+GB p
+ttttttttttppppx
+
+   This is an example of learning a transition function.
+
+=== PAGE 186/193 ===
+An energy storage problem
+Transition function
+E
+G
+B
+L
+11
+10 1122 1 1
+1,1 1
+1
+ˆ
+()
+ttt
+p Tp
+tttttttt ttt
+DD
+tttt
+battery battery
+ttt
+EEE
+pppp p
+Df
+RRx
+
+  
+
+
+
+
+
+   
+
+
+1
+2
+t
+tt
+t
+p
+pp
+p
+
+
+
+
+
+=== PAGE 187/193 ===
+Learning in stochastic optimization
+Updating the demand parameter 
+»Let ௧ାଵ be the new price and let
+» We update our estimate ௧ using our recursive least 
+squares equations:
+11
+1
+1
+tt ttt
+t
+Bpqq eg ++ + =-
+()
+11
+1
+1
+1
+( | ) ,     
+1 ()
+1( )
+price
+ttttt
+T
+tt tttt
+t
+T
+tttt
+Fp p
+BB BppB
+pBp
+eq
+g
+g
+++
++
++
++
+=-
+=-
+=+
+01122(|)()price T tttttttttttFp p p p p
+    
+
+=== PAGE 188/193 ===
+10 1122 1
+1,1 1
+11
+1
+1 ()
+p
+tttttttt
+DD
+tttt
+tt ttt
+t
+pppp
+Df
+Bx
+
+ 
+ 
+
+
+
+
+
+  
+
+
+An energy storage problem
+State variables
+» Cost function
+» Decision function
+Constraints:
+» Transition function
+Price of electricitytp 
+12, , ,( , , ), ,( , )D ttttttttttSELRpppf B
+
+
+    
+
+=== PAGE 189/193 ===
+An energy storage example
+© 2019 Warren Powell Slide 189
+With active learning
+
+=== PAGE 190/193 ===
+An energy storage problem
+Types of learning:
+» No learning ( ᇱ are known)
+» Passive learning (learn from price data)
+» Active learning (“bandit problems”)
+10 1122 1
+p
+tttttpppp
+
+   
+10 1122 1
+p
+ttttttttpppp
+
+   
+10 11223 1
+GB p
+ttttttttttppppx
+
+   
+Buy/sell decisions
+Our decisions influence the prices we observe, which helps 
+with learning.
+
+=== PAGE 191/193 ===
+An energy storage problem
+Notes:
+» When we introduce active learning, the state variable is 
+the same as with passive learning.
+» This becomes a very rich form of continuous bandit 
+problem.
+» What is likely to change is the policy.  Recall from 
+earlier when we were doing pricing while learning a 
+demand function that we designed policies that 
+encouraged broader exploration.
+» We are going to accomplish this by insisting that ௧ is a 
+function of the state ௧ rather than the sample path .
+© 2019 Warren Powell
+
+=== PAGE 192/193 ===
+What is next?
+© 2019 Warren Powell Slide 192
+
+=== PAGE 193/193 ===
+What is next?
+Now that we have our basic modeling framework, 
+we have two major challenges:
+» Modeling uncertainty
+» Designing policies 
+© 2019 Warren Powell

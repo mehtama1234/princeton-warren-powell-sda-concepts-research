@@ -1,0 +1,205 @@
+SOURCE_URL: https://warrenpowell.org/assets/papers/2019/02/Ghadimi-Stochastic-optimization-for-nonconvex-problems-Feb-25.pdf
+
+=== PAGE 1/15 ===
+Nonconvex Stochastic Optimization
+Saeed Ghadimi
+ORFE
+ORFE 544
+February 21, 2019
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 1 / 14
+
+=== PAGE 2/15 ===
+Motivation and background
+Problem of interest:
+min
+x∈X
+f (x).
+Assume that f : Rd → R is continuously diﬀerentiable and X ⊂ Rd is
+a closed convex set.
+Assume that exact information of f is not available. It can be given as
+f (x) = E[F (x,ξ)].
+Random vector ξ has distributions P supported on Ω ⊆ R¯d .
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 2 / 14
+
+=== PAGE 3/15 ===
+Motivation and background
+Why Nonconvex Stochastic Optimization?
+Machine learning: nonconvex loss function or regularization
+f (x) =
+∫
+Ω l(x,ξ)dP(ξ) + r (x)
+Text analytics
+A word to vector method to convert the text into numerical features
+Skip-Gram
+Continuous bag of words
+A support vector machine (SVM)/neural network model to learn from
+the features
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 3 / 14
+
+=== PAGE 4/15 ===
+Motivation and background
+Why Nonconvex Stochastic Optimization?
+Machine learning: nonconvex loss function or regularization
+f (x) =
+∫
+Ω l(x,ξ)dP(ξ) + r (x)
+Text analytics
+A word to vector method to convert the text into numerical features
+Skip-Gram
+Continuous bag of words
+A support vector machine (SVM)/neural network model to learn from
+the features
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 3 / 14
+
+=== PAGE 5/15 ===
+Motivation and background
+Why Nonconvex Stochastic Optimization?
+Machine learning
+Endogenous uncertainty
+f (x) =
+∫
+Ω(x) F (x,ξ)dPx (ξ).
+Nested stochastic optimization
+Zeroth-order stochastic optimization
+Hyperparameter tuning in machine learning
+Simulation-based optimization
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 4 / 14
+
+=== PAGE 6/15 ===
+Motivation and background
+Hyperparameter tuning in machine learning
+Google DeepMind has recently used to improve performance of the
+AlphaGo to beat human professionals.
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 5 / 14
+
+=== PAGE 7/15 ===
+Motivation and background
+Simulation-based optimization
+Noisy function evaluations are available through a simulation process.
+Each simulation can be very expensive.
+Many inventory-related problems in supply chains, ﬁnance, energy
+storage ﬁt into this setting.
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 6 / 14
+
+=== PAGE 8/15 ===
+Randomized Stochastic Gradient
+Basic setting for stochastic optimization:
+Objective function f is equipped with a stochastic ﬁrst-order oracle
+(SFO).
+Assumption
+Given any x ∈ X , the SFO outputs a stochastic gradient G (x,ξ) such
+that
+a) E[G (x,ξ)] = ∇f (x),
+b) E
+[
+‖G (x,ξ) −∇f (x)‖2] ≤σ2.
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 7 / 14
+
+=== PAGE 9/15 ===
+Randomized Stochastic Gradient
+Unconstrained problems:
+Algorithm 1 Randomized Stochastic Gradient(RSG) Method
+Input: Initial point x1, iteration limit N, stepsizes {γk }k≥1 and probability
+mass function (PMF) PR (·) supported on {1,..., N}.
+0. Generate a random integer R according to the PMF PR .
+1. For k = 1,..., R:
+Call the stochastic ﬁrst-order oracle for computing G (xk ,ξk ) and set
+xk+1 = xk −γk G (xk ,ξk ).
+Output xR .
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 8 / 14
+
+=== PAGE 10/15 ===
+Randomized Stochastic Gradient
+An ϵ-optimal point ¯x ∈ Rd : E[f (¯x) − f (x∗)] ≤ϵ.
+No rate of convergence can be provided to ﬁnd an ϵ-optimal point,
+when f is nonconvex.
+An ϵ-stationary point ¯x ∈ Rd : E[‖∇f (¯x)‖] ≤ϵ.
+Theorem
+a) An ϵ-stationary point of the problem (in expectation) can be found
+while the total number of calls to the SFO is bounded by O
+( 1
+ϵ4
+)
+.
+b) Recall that this bound is in the order of O
+( 1
+ϵ2
+)
+to ﬁnd an ϵ-optimal
+point of the problem, when f is convex.
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 9 / 14
+
+=== PAGE 11/15 ===
+Randomized Stochastic Gradient
+Algorithm 2 Two-phase RSG (2-RSG) Method
+Input: Initial point x1, iteration limit N, sample size T , and conﬁdence
+level Λ ∈ (0, 1).
+0. Set S = ⌈log 2/Λ⌉.
+1. Optimization phase:
+For s = 1,..., S
+Call the RSG method with input x1, iteration limit N, stepsizes
+{γk } and probability mass function PR same as in RSG method.
+Let ¯xs be the output of this procedure.
+2. Post-optimization phase:
+Choose a solution ¯x∗ from the candidate list {¯x1,..., ¯xS } such that
+‖g (¯x∗)‖ = mins=1,...,S ‖g (¯xs )‖, g (¯xs ) := 1 T ∑T k=1 G (¯xs ,ξk ).
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 10 / 14
+
+=== PAGE 12/15 ===
+Randomized Stochastic Gradient
+An (ϵ, Λ)-stationary point ¯x ∈ Rn : Prob{‖∇f (¯x)‖≤ϵ}≥ 1 − Λ for
+some Λ ∈ (0, 1).
+Theorem
+Under a light-tail assumption on the stochastic gradients, one can show
+that an (ϵ, Λ)-stationary point of the problem can be found while the total
+number of calls to the SFO in the 2-RSG method is bounded by
+O
+(
+log(1/Λ)
+ϵ4
+)
+.
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 11 / 14
+
+=== PAGE 13/15 ===
+Randomized Stochastic Gradient
+Constrained and composite problems:
+Problem of interest: minx∈X {φ(x) = f (x) + X (x)}.
+The regularization term X (·) is convex and possibly nonsmooth.
+Size of the gradient is no longer a good notion of stationary points.
+A new termination criterion ”gradient mapping” is employed.
+It plays the gradient role for constrained/nonsmooth problems.
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 12 / 14
+
+=== PAGE 14/15 ===
+Randomized Stochastic Gradient
+Constrained/composite problems:
+Algorithm 3 Randomized Stochastic Projected Gradient(RSPG) Method
+Input: Initial point x1 ∈ X , iteration limit N, stepsizes {γk }k≥1, the
+positive integer {mk }k≥1, and probability mass function (PMF) PR (·)
+supported on {1,..., N}.
+0. Generate a random integer R according to the PMF PR .
+1. For k = 1,..., R:
+Call the SFO mk times to obtain G (xk ,ξk,i ), i = 1,..., mk , set
+Gk = 1 mk ∑mk i=1 G (xk ,ξk,i ), and compute
+xk+1 = arg minu∈X
+{
+⟨Gk , u⟩ + 1 2γk ‖u,−xk ‖2 + X (u) } .
+Output xR .
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 13 / 14
+
+=== PAGE 15/15 ===
+Randomized Stochastic Gradient
+A two-phase variant of the RSPG method can be also designed.
+Sample complexities of the RSPG and 2-RSPG methods are similar to
+their counterparts for unconstrained problems.
+If the feasible set X is bounded, one can design another two-phase
+variant of the RSPG, called 2-RSPG-V method.
+The only diﬀerence between the 2-RSPG-V and 2-RSPG methods is
+that in the optimization phase of the former, the S runs are not
+independent. In particular, the output of each run is the starting
+point of the next run.
+While the sample complexity of both methods are the same, the
+practical performance of the 2-RSPG-V method seems to better than
+that of the 2-RSPG method.
+Saeed Ghadimi (ORFE) Nonconvex Stochastic Optimization February 21, 2019 14 / 14
