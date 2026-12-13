@@ -1,0 +1,97 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:06-value-function-approximations-and-adp",
+  "kind": "domain_synthesis",
+  "domain_id": "princeton-warren-powell-sda",
+  "title": "How can a dispatcher learn the future value of waiting or moving without checking every possible tomorrow?",
+  "question_and_purpose": "A ride-hail dispatcher must decide right now whether to send a driver to a distant rider or hold the driver in a busy downtown area. How can a system estimate the value of waiting or moving without checking every possible tomorrow?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "value",
+    "waiting",
+    "moving",
+    "pattern",
+    "score"
+  ],
+  "layer_1_plain_answer": "Instead of checking every possible tomorrow, the system learns a simple score for each landing spot right after a choice is made. That score estimates the future value of waiting or moving from that spot. When the score respects natural patterns—like more battery charge always being worth more—it learns fast, though too many variables still overwhelm lookup tables.",
+  "why_ladder": {
+    "what_changed": "Approximate Dynamic Programming replaces exact backward expectation over all future states with a value function approximation evaluated at the post-decision state, updated forward along simulated paths and often constrained to be monotonic.",
+    "why_it_helps": "Evaluating the approximation at the post-decision state eliminates the expectation over random outcomes inside the decision optimization, while monotonicity shares information across neighboring states instead of learning every cell from scratch.",
+    "why_that_matters": "Quantifies the future opportunity cost of waiting or moving (holding energy or positioning a vehicle) without paying exponential compute across states, outcomes, and actions.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A chess player scoring the board position right after her move, before seeing the opponent's reply, using a simple rule that having more pieces is worth more.",
+    "disproof_test": "If enforcing post-decision state evaluation and monotonicity fails to reduce runtime or sample error compared to unguided lookup-table Q-learning on a multi-period storage or dispatch problem, the structural VFA claim is falsified."
+  },
+  "familiar_situation": {
+    "example": "A delivery driver learns over many weeks that ending a morning shift near the highway hub scores higher for afternoon routes than ending in a dead-end suburb, even before seeing afternoon orders.",
+    "what_analogy_does_not_preserve": "A human driver remembers rough neighborhood vibes, whereas ADP stores an explicit mathematical value function over post-decision state coordinates and updates it with recursive stepsizes."
+  },
+  "concepts": [
+    {
+      "word": "value",
+      "meaning": "How much future benefit a current position is likely to bring."
+    },
+    {
+      "word": "waiting",
+      "meaning": "Holding onto a resource—like battery power or an idle car—for a better later use."
+    },
+    {
+      "word": "moving",
+      "meaning": "Committing a resource now, which changes where you stand for the next step."
+    },
+    {
+      "word": "pattern",
+      "meaning": "A reliable shape, such as more stored energy never being worse than less."
+    },
+    {
+      "word": "score",
+      "meaning": "A learned number attached to a position that stands in for future rewards."
+    }
+  ],
+  "relationships": [
+    "Exact backward planning explodes across states, random outcomes, and vector actions.",
+    "Scoring the position right after a move removes the random-outcome loop from the decision step.",
+    "Monotonic patterns let one observation update many neighboring scores at once."
+  ],
+  "mechanism": [
+    "Define the post-decision state immediately after choosing an action and before random events arrive.",
+    "Pick the action maximizing immediate reward plus the approximate score of the resulting post-decision state.",
+    "Observe the random outcome, step forward, and update the score using recursive smoothing (and enforce monotonicity if applicable)."
+  ],
+  "boundary": "Lookup-table Q-learning stalls above ~3 dimensions and suffers from max-operator upward bias under noisy rewards; even monotonic lookup tables hit a practical ceiling around 7 dimensions.",
+  "precise_terms": [
+    {
+      "term": "Value Function Approximation (VFA)",
+      "plain_anchor": "A learned score estimating the future value of being in a position"
+    },
+    {
+      "term": "Post-Decision State",
+      "plain_anchor": "The exact landing spot right after your move, before tomorrow's surprise arrives"
+    },
+    {
+      "term": "Max-Operator Bias",
+      "plain_anchor": "Overestimating the best score when picking the maximum of noisy guesses"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/06-value-function-approximations-and-adp.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not establish that model-free VFAs work well in high-dimensional non-stationary industrial settings with tight constraint guarantees.",
+    "source_sha256": "eef2f736bf58aee5623a6a49c2db474260811fb4f43fdeee267c691c46004c08"
+  },
+  "challenge": "A developer claims Q-learning can solve any sequential problem without a model. Check: run tabular Q-learning on a noisy zero-value game like roulette; max-operator bias drives estimated Q-values well above zero over thousands of iterations.",
+  "transfer": {
+    "scenario": "A hydro-dam operator must decide how much water to release today versus keep in the reservoir for next month's peak power prices, with uncertain rainfall each week.",
+    "question": "How does scoring the reservoir level right after today's release help the operator, and what happens if they use noisy Q-learning without structure?"
+  },
+  "rubric": {
+    "strong": "Scores the post-release reservoir level (post-decision state) and enforces that more stored water is worth at least as much as less (monotonicity); warns that unguided Q-learning needs huge samples and overestimates noisy peaks.",
+    "partial": "Says the operator should learn from past weeks without naming post-decision scoring or monotonicity.",
+    "misconception": "Claims the operator must simulate every possible rainfall sequence backward from the end of the year before releasing water today."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

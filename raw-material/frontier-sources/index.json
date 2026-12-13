@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "file": "raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md",
+      "sha256": "ca6634b64da3722b1ce70a70b6e43fa4caeab2921f28c456a4b28e2568f400a6",
+      "bytes": 1310
+    },
+    {
+      "file": "raw-material/frontier-sources/optimal-learning-and-knowledge-gradient.md",
+      "sha256": "b26110b8618e5c665b1ce48e4dbc7ed21b3d03c65619fd40ff81c50ad7f67a00",
+      "bytes": 1620
+    },
+    {
+      "file": "raw-material/frontier-sources/parametric-cost-function-approximations.md",
+      "sha256": "c4289a8808952393ad6228158039c7c84b20566320d284b9da2ff6adcd128712",
+      "bytes": 1586
+    },
+    {
+      "file": "raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md",
+      "sha256": "8ef713d07b492285c70a22febd74ca43ca61beee97ebb141abd8ecc8d9b563ec",
+      "bytes": 2023
+    }
+  ]
+}

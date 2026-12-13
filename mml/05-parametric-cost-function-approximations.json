@@ -1,0 +1,97 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:05-parametric-cost-function-approximations",
+  "kind": "domain_synthesis",
+  "domain_id": "princeton-warren-powell-sda",
+  "title": "Why do planners add fake costs or safety buffers to simple math models instead of modeling every future storm?",
+  "question_and_purpose": "A warehouse manager knows daily orders bounce up and down, yet her scheduling software only takes one average guess for tomorrow. Why does adding a tunable safety cushion to that simple schedule often beat building a giant tree of every possible future?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "cushion",
+    "guess",
+    "penalty",
+    "schedule",
+    "tune"
+  ],
+  "layer_1_plain_answer": "A simple schedule solves fast because it treats one guess as if it were certain. Adding a tunable safety cushion or delay penalty shifts that schedule away from risky edges without slowing the solver down. However, if the hidden surprises shift in a brand-new direction, a fixed cushion on the wrong number will miss the danger.",
+  "why_ladder": {
+    "what_changed": "Instead of building an exponential scenario tree or solving Bellman equations, a deterministic optimization model is kept intact and modified with a small vector of tunable parameters (buffer stock in constraints or delay penalties in the objective) that are tuned in an outer simulator.",
+    "why_it_helps": "The solver still executes a fast deterministic linear or mixed-integer program in high-dimensional action spaces, while the tuned parameters steer decisions away from fragile boundary solutions that fail when real demand or arrivals deviate from point forecasts.",
+    "why_that_matters": "Closes the gap between a simplified deterministic proxy model and true long-run stochastic costs without paying exponential compute.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Leaving fifteen minutes early for the airport: you still use a simple route map instead of calculating every possible traffic jam, because a small time buffer absorbs normal delays.",
+    "disproof_test": "If a deterministic optimization with tuned reserve buffers or objective penalties performs worse in out-of-sample simulation than the untuned deterministic baseline (or if optimal parameters fail to beat naive point-forecast planning across noise levels), the CFA parameterization fails."
+  },
+  "familiar_situation": {
+    "example": "A bakery uses a simple daily recipe plan based on average foot traffic, then adds a small extra batch of loaves and a higher priority score for unfilled pre-orders so afternoon walk-ins do not wipe out morning commitments.",
+    "what_analogy_does_not_preserve": "A baker adjusts extra loaves by gut feel on one product, whereas a parametric cost function approximation tunes mathematical multipliers across coupled multi-period constraints using a formal stochastic simulator."
+  },
+  "concepts": [
+    {
+      "word": "cushion",
+      "meaning": "Extra stock or slack built into a plan so sudden spikes do not cause a shortage."
+    },
+    {
+      "word": "guess",
+      "meaning": "A single predicted number used in place of many uncertain outcomes."
+    },
+    {
+      "word": "penalty",
+      "meaning": "An added score or charge that pushes a planner to avoid unwanted delays or risks."
+    },
+    {
+      "word": "schedule",
+      "meaning": "A concrete step-by-step plan of who does what and when."
+    },
+    {
+      "word": "tune",
+      "meaning": "Testing different parameter settings in a simulator to see which one works best over time."
+    }
+  ],
+  "relationships": [
+    "Point-forecast guesses cause deterministic schedules to run right up against capacity limits with zero margin.",
+    "Tunable cushions and penalties redirect the deterministic solver toward safer choices without changing solver speed.",
+    "Outer simulation tuning aligns the proxy objective with true stochastic performance."
+  ],
+  "mechanism": [
+    "Start with a fast deterministic optimization model using point forecasts.",
+    "Inject low-dimensional tunable parameters into constraint right-hand sides (buffers) or objective costs (penalties).",
+    "Run outer-loop simulation search (derivative-based or derivative-free) to find parameter values that minimize true long-run cost."
+  ],
+  "boundary": "CFAs cannot adapt to structural uncertainties that have no corresponding parameter in the deterministic model; placing the parameter in the wrong constraint or cost term leaves the proxy gap open.",
+  "precise_terms": [
+    {
+      "term": "Parametric Cost Function Approximation (CFA)",
+      "plain_anchor": "A fast deterministic schedule modified with tunable cushions or penalties"
+    },
+    {
+      "term": "Policy Search",
+      "plain_anchor": "Using a simulator to tune the cushion and penalty numbers"
+    },
+    {
+      "term": "Hybrid Lookahead-CFA",
+      "plain_anchor": "Adding tunable forecast multipliers or reserve targets inside a rolling-horizon schedule"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/05-parametric-cost-function-approximations.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not prove that any single CFA parameterization is globally optimal; performance depends on human skill in choosing where parameters enter the deterministic model.",
+    "source_sha256": "8136556a9fc1945b86f11b106393e83844bb7819e23e7f648359a009b838afae"
+  },
+  "challenge": "An engineer objects that adding fake costs corrupts the true accounting numbers. Check: compare out-of-sample real cost (not the modified proxy cost) in a stochastic simulator; tuned proxy costs consistently lower true realized shortages and total cost.",
+  "transfer": {
+    "scenario": "A city ambulance dispatcher uses a shortest-travel-time solver to assign units to current calls. During rush hour, assigning the closest ambulance to a low-priority call leaves a busy downtown district uncovered for the next ten minutes.",
+    "question": "How would you modify the simple shortest-time solver without building a giant future scenario tree, and when would that fix break down?"
+  },
+  "rubric": {
+    "strong": "Adds a tunable zone-coverage penalty or minimum-standby cushion for downtown in the deterministic assignment solver and tunes it in simulation; notes it breaks if demand shifts to a new neighborhood not covered by the parameter.",
+    "partial": "Suggests keeping extra ambulances downtown without explaining how to inject a tunable parameter into the solver or test it in simulation.",
+    "misconception": "Claims you must enumerate every future 911 call in a giant decision tree or abandon the fast assignment solver altogether."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

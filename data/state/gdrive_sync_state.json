@@ -1,0 +1,128 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "1ombTRnwr6FwAHoxILgpO-Dp77a2Vx11y",
+  "files": {
+    "01-problem-framing-and-expertise-filtering-clean-writeup.md": {
+      "id": "1jONKG-jVflbZ-jzVWXxixINcJf70l6Qtsu0ACxGJiSo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:52:53+00:00"
+    },
+    "01-problem-framing-and-expertise-filtering-notebooklm-source.md": {
+      "id": "1f66gwgNRW4hstr3kFFrO2ZnZ4mSxyZ0J9wrUZ5aBLAE",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:52:56+00:00"
+    },
+    "02-universal-modeling-framework-five-elements-clean-writeup.md": {
+      "id": "1NUtBddfucaIUxTN7skPj1d6DKv_OZWctXFTo4wJGMwc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:52:58+00:00"
+    },
+    "02-universal-modeling-framework-five-elements-notebooklm-source.md": {
+      "id": "1JHiv43ebOdrbFKmy7V4ImQdChoUEKQFZV60F1ugnBS0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:01+00:00"
+    },
+    "03-twelve-uncertainty-classes-and-exogenous-info-clean-writeup.md": {
+      "id": "1_lh2zqfcW-S7C31o6ytUkkAZ-RrFPwrO1mscXfQUw4c",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:04+00:00"
+    },
+    "03-twelve-uncertainty-classes-and-exogenous-info-notebooklm-source.md": {
+      "id": "1mrZsaKVLbaDoIQxOHqVUQdWU9975yB102UYydXXp2yQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:06+00:00"
+    },
+    "04-policy-function-approximations-and-policy-search-clean-writeup.md": {
+      "id": "1RDW-MAzV7AMiKbM1WZCK2dSamFydC7HprsMblQNT868",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:09+00:00"
+    },
+    "04-policy-function-approximations-and-policy-search-notebooklm-source.md": {
+      "id": "1pHa9pqVTfC8Li8LcBaL1VONeKDzYHfHSlfeBZFdXDpM",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:11+00:00"
+    },
+    "05-parametric-cost-function-approximations-clean-writeup.md": {
+      "id": "1FUu5fPK60omf3MyPaZU4Eh8YvMHZKeVRpweM0974VEE",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:14+00:00"
+    },
+    "05-parametric-cost-function-approximations-notebooklm-source.md": {
+      "id": "1WC9CpbPOGfbzMKP-Oz9yawZnXhsD3yV_fsh6ghHhy64",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:17+00:00"
+    },
+    "06-value-function-approximations-and-adp-clean-writeup.md": {
+      "id": "1FHVCXVgVUuf4z6WdpGJKJisTvydFlfwON6bsaLTGvK8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:19+00:00"
+    },
+    "06-value-function-approximations-and-adp-notebooklm-source.md": {
+      "id": "17ZugGj1whXtWOYzbgXSpDK66mQeCtnFXLY-0dpSlEKs",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:22+00:00"
+    },
+    "07-direct-lookahead-and-rolling-forecasts-clean-writeup.md": {
+      "id": "1rrgwQONBlK441HgjmCO4-nOeuHY2ohFp2D_uun7thBQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:25+00:00"
+    },
+    "07-direct-lookahead-and-rolling-forecasts-notebooklm-source.md": {
+      "id": "13lxOM5SlKsU9cSLd6idaHrredZK7TQESqaY9yB7SWXM",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:27+00:00"
+    },
+    "08-optimal-learning-and-knowledge-gradient-clean-writeup.md": {
+      "id": "1-lXhMCCMfC8yLVFQOpo6jvhcJzdogtuSVhCFWOgHRhc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:30+00:00"
+    },
+    "08-optimal-learning-and-knowledge-gradient-notebooklm-source.md": {
+      "id": "168mN_9dFupcybsymo5wI1CcY4X2GzKX0X1mUH9SRpF4",
+      "as_gdoc": true,
+      "updated_at": "2026-12-13T21:53:33+00:00"
+    },
+    "01-problem-framing-and-expertise-filtering-podcast-prompt.txt": {
+      "id": "1ehQl2CcN1IFIRjxKzZV6iea63Mk14deW",
+      "as_gdoc": false,
+      "updated_at": "2026-12-13T21:53:34+00:00"
+    },
+    "02-universal-modeling-framework-five-elements-podcast-prompt.txt": {
+      "id": "1bnQT6ifrg8LP4-WgDRlNr-eRfClmOWoM",
+      "as_gdoc": false,
+      "updated_at": "2026-12-13T21:53:34+00:00"
+    },
+    "03-twelve-uncertainty-classes-and-exogenous-info-podcast-prompt.txt": {
+      "id": "1y_xOjKUcUhp5zbqGAU-64jH3iMG7_vTk",
+      "as_gdoc": false,
+      "updated_at": "2026-12-13T21:53:35+00:00"
+    },
+    "04-policy-function-approximations-and-policy-search-podcast-prompt.txt": {
+      "id": "1HBe-nDo54cHvvVXDVCs3hywvmJ0VK3WQ",
+      "as_gdoc": false,
+      "updated_at": "2026-12-13T21:53:36+00:00"
+    },
+    "05-parametric-cost-function-approximations-podcast-prompt.txt": {
+      "id": "14WsF9S6koN6EZC_4xa7XZwkkAoKWc104",
+      "as_gdoc": false,
+      "updated_at": "2026-12-13T21:53:36+00:00"
+    },
+    "06-value-function-approximations-and-adp-podcast-prompt.txt": {
+      "id": "195wNe29hjeiYBezVWCznn71u3OXP14CD",
+      "as_gdoc": false,
+      "updated_at": "2026-12-13T21:53:37+00:00"
+    },
+    "07-direct-lookahead-and-rolling-forecasts-podcast-prompt.txt": {
+      "id": "1b74ERTEmQGVsT4a8QFK4FQmObg4xUpLa",
+      "as_gdoc": false,
+      "updated_at": "2026-12-13T21:53:38+00:00"
+    },
+    "08-optimal-learning-and-knowledge-gradient-podcast-prompt.txt": {
+      "id": "1FgDwMdjTaIdMug8wFIWJ31AxQfQyagNE",
+      "as_gdoc": false,
+      "updated_at": "2026-12-13T21:53:38+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/1ombTRnwr6FwAHoxILgpO-Dp77a2Vx11y",
+  "updated_at": "2026-12-13T21:53:38+00:00"
+}

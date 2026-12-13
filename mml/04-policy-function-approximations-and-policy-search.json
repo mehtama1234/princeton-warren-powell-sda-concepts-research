@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:04-policy-function-approximations-and-policy-search",
+  "kind": "domain_synthesis",
+  "domain_id": "princeton-warren-powell-sda",
+  "title": "Why do simple cutoff rules beat heavy planners on fast decisions?",
+  "question_and_purpose": "A grid battery must decide in milliseconds whether to buy or sell power, so why does a simple price cutoff rule beat a giant future planner?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "cutoff",
+    "nudge",
+    "trial",
+    "delay",
+    "rule"
+  ],
+  "layer_1_plain_answer": "A cutoff rule reads today's price and acts right away without solving a big math puzzle on the spot. You tune the cutoff offline through repeated trial runs that nudge the numbers up or down after seeing the delayed score. If you had plenty of time and many tangled limits to juggle at once, then a full planner would beat a simple rule.",
+  "why_ladder": {
+    "what_changed": "Using Policy Function Approximations (direct state-to-action rules such as buy/sell price thresholds) tuned offline via simulation-based finite differences or SPSA instead of solving an embedded optimization at every step.",
+    "why_it_helps": "Direct lookup or threshold evaluation executes in microseconds at runtime while offline policy search absorbs the delayed episode feedback through common random numbers and two-point SPSA perturbations.",
+    "why_that_matters": "Bypasses runtime solver latency and handles delayed, noisy episode payoffs when tuning low-dimensional control rules.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "A home thermostat does not solve a 24-hour weather equation every second; it just turns heat on below 68 degrees and off above 70.",
+    "disproof_test": "Compare a tuned threshold PFA against a multi-variable optimization solver on a fast low-dimensional battery arbitrage task; if the PFA cannot match runtime speed or if SPSA with tuned stepsizes fails to improve the cutoff over random guessing, the mechanism fails."
+  },
+  "familiar_situation": {
+    "example": "Adjusting a shower faucet: you do not calculate pipe fluid dynamics; you nudge the handle warmer or colder after feeling the delayed water temperature.",
+    "what_analogy_does_not_preserve": "A shower has one dial and immediate feedback within seconds, whereas multi-parameter PFAs face noisy multi-day episode scores and starting-point sensitivity."
+  },
+  "concepts": [
+    {
+      "word": "cutoff",
+      "meaning": "A trigger number, such as buying power below 30 dollars and selling above 70 dollars."
+    },
+    {
+      "word": "nudge",
+      "meaning": "A small test change to a rule's numbers to see if the score goes up or down."
+    },
+    {
+      "word": "trial",
+      "meaning": "One full simulated run used to score how well a rule performs."
+    },
+    {
+      "word": "delay",
+      "meaning": "Waiting until the end of a full day or episode to see if early choices paid off."
+    },
+    {
+      "word": "rule",
+      "meaning": "A direct mapping from what you see now to the action you take."
+    }
+  ],
+  "relationships": [
+    "Offline simulation trials absorb delayed episode feedback so the online cutoff rule runs instantly.",
+    "Simultaneous random nudges (SPSA) estimate a gradient in two trials even when many parameters are tuned together."
+  ],
+  "mechanism": [
+    "Choose a direct parametric PFA X^pi(S_t | theta) such as a charge/discharge threshold rule.",
+    "Simulate full episodes using common random numbers or two-point SPSA perturbations to estimate the gradient of total payoff.",
+    "Update theta using a tuned stepsize schedule and validate starting-point stability before deploying the fast rule."
+  ],
+  "boundary": "When decisions are high-dimensional vectors coupled by tight time-varying constraints (such as airline fleet routing), a simple PFA breaks down and requires an embedded optimizer (CFA or DLA).",
+  "precise_terms": [
+    {
+      "term": "Policy Function Approximation (PFA)",
+      "plain_anchor": "a direct state-to-action rule with no embedded optimization solver"
+    },
+    {
+      "term": "Simultaneous Perturbation Stochastic Approximation (SPSA)",
+      "plain_anchor": "nudging all rule parameters together in two opposite trials to estimate the slope"
+    },
+    {
+      "term": "Common Random Numbers (CRN)",
+      "plain_anchor": "testing two nearby cutoffs against the exact same sequence of random prices"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/04-policy-function-approximations-and-policy-search.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Simulation-based policy search improves local parameters, but on nonconvex noisy surfaces it does not guarantee finding the global optimum without good starting points and stepsize tuning.",
+    "source_sha256": "d5a9b85854b95d93eaf903eb998ca2724dfc25e72d22654e0c7c1324f601759a"
+  },
+  "challenge": "An operations researcher says: 'Why use SPSA when finite differences give an exact gradient for each parameter?' Check how many parameters exist and how noisy the simulation is; perturbing each dimension separately takes 2p runs per step, whereas SPSA needs only 2 runs regardless of p.",
+  "transfer": {
+    "scenario": "An edge controller on a wind turbine must adjust blade pitch in 5 milliseconds using a 12-parameter rule, and engineers want to tune those 12 numbers using a noisy weather simulator.",
+    "question": "Why should they use SPSA offline and a direct rule online instead of running a full horizon planner on the turbine chip?"
+  },
+  "rubric": {
+    "strong": "Explains that the direct rule meets the 5-millisecond runtime limit while offline SPSA estimates the 12-parameter gradient in just 2 simulator runs per step despite delayed noisy feedback.",
+    "partial": "Says the direct rule is faster at runtime without explaining how SPSA handles the 12-parameter noisy offline search.",
+    "misconception": "Claims the turbine chip should run a full stochastic lookahead solver every 5 milliseconds to avoid tuning cutoffs."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

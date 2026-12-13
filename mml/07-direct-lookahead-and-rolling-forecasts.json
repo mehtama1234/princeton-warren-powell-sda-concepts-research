@@ -1,0 +1,97 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:07-direct-lookahead-and-rolling-forecasts",
+  "kind": "domain_synthesis",
+  "domain_id": "princeton-warren-powell-sda",
+  "title": "Why do rolling schedules keep re-planning every hour instead of trusting one long forecast to the end?",
+  "question_and_purpose": "A microgrid controller plans battery charging for the next 24 hours, executes only the first hour, and then throws away the rest of the plan to re-solve from scratch an hour later. Why do operators keep re-planning instead of trusting one long schedule?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "window",
+    "limits",
+    "forecast",
+    "adjust",
+    "cutoff"
+  ],
+  "layer_1_plain_answer": "A forecast cannot predict every surprise, so a long plan quickly drifts off course. By planning over a short moving window and only taking the first step, the controller can adjust as fresh weather and price news arrive while respecting hard physical limits. However, if the window cutoff ignores what happens right after the horizon ends, the plan may drain the battery dry.",
+  "why_ladder": {
+    "what_changed": "Direct Lookahead Approximations solve a simplified, finite-horizon lookahead model (via horizon truncation, stage/outcome aggregation, or MCTS rollouts) at each step, implement only the immediate decision, and re-solve on a rolling horizon as new information arrives.",
+    "why_it_helps": "Solving an explicit multi-period model enforces coupled physical and operational boundary constraints across time, while rolling re-planning incorporates fresh observations without needing a full-horizon stochastic tree.",
+    "why_that_matters": "Prevents violating hard physical boundaries (battery capacity, grid limits, crew schedules) while keeping lookahead computation tractable over a truncated window.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Driving at night with headlights: you plan your steering using the road lit up ahead, keep updating as new curves appear, and leave enough braking room at the edge of the beam.",
+    "disproof_test": "If a rolling-horizon lookahead with horizon truncation and point forecasts incurs fewer boundary violations and lower cost than both an open-loop static plan and a reserve-adjusted lookahead under forecast errors, the point-forecast warning is falsified."
+  },
+  "familiar_situation": {
+    "example": "A road-trip GPS maps the whole drive, but only tells you the next turn and recalculates the route whenever live traffic slows down ahead.",
+    "what_analogy_does_not_preserve": "A GPS recalculates a single shortest path without storing energy or hitting capacity limits across hours, whereas a rolling lookahead solver must guard coupled physical boundaries like battery state of charge at the horizon cutoff."
+  },
+  "concepts": [
+    {
+      "word": "window",
+      "meaning": "A limited stretch of future hours considered when making today's choice."
+    },
+    {
+      "word": "limits",
+      "meaning": "Hard physical or safety boundaries that a plan is never allowed to cross."
+    },
+    {
+      "word": "forecast",
+      "meaning": "A best estimate of upcoming demand, weather, or prices."
+    },
+    {
+      "word": "adjust",
+      "meaning": "Updating the plan as soon as real events differ from earlier estimates."
+    },
+    {
+      "word": "cutoff",
+      "meaning": "The end of the planning window where the lookahead stops modeling the future."
+    }
+  ],
+  "relationships": [
+    "Planning over a moving window enforces physical limits across multiple steps without solving to the end of time.",
+    "Executing only the first step lets the system adjust when real outcomes beat or miss the forecast.",
+    "A naive cutoff at the end of the window tempts the solver to empty reserves right before the horizon ends."
+  ],
+  "mechanism": [
+    "Construct a simplified lookahead model over a finite window using current forecasts.",
+    "Solve for the sequence of planned actions that respects all physical limits across the window.",
+    "Implement only the first action, observe real outcomes, shift the window forward, and re-solve."
+  ],
+  "boundary": "Deterministic lookaheads using point forecasts under-provision reserves near boundaries unless paired with safety buffers or terminal value corrections; MCTS handles huge belief states but breaks down when action sets are large.",
+  "precise_terms": [
+    {
+      "term": "Direct Lookahead Approximation (DLA)",
+      "plain_anchor": "Solving a simplified model of a future window and taking only the first step"
+    },
+    {
+      "term": "Horizon Truncation",
+      "plain_anchor": "Cutting off the planning window after a fixed number of hours"
+    },
+    {
+      "term": "Monte Carlo Tree Search (MCTS)",
+      "plain_anchor": "Sampling promising branches of a discrete future tree using fast default rollouts"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/07-direct-lookahead-and-rolling-forecasts.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Does not establish that deterministic rolling lookahead is optimal when forecast uncertainty is asymmetric or extreme tail events dominate.",
+    "source_sha256": "4356bb96f7bc4f73f6a27bcd5b843cc51005a3173fb90eaf028ae6ff32c0c481"
+  },
+  "challenge": "A planner asks why not just solve one big 30-day schedule at the start of the month. Check: simulate 30 days with forecast errors; an open-loop 30-day plan hits empty-tank or unmet-demand boundaries, while rolling re-planning recovers immediately.",
+  "transfer": {
+    "scenario": "A hospital schedules surgical nurses for the next 12 hours using expected ER arrivals, and re-solves every 2 hours as actual patients walk in.",
+    "question": "Why does the hospital only lock in the next 2 hours of shifts, and what mistake happens if the 12-hour window ends with zero penalty for leaving nurses exhausted?"
+  },
+  "rubric": {
+    "strong": "Explains that locking only the immediate step lets the schedule adjust to real ER arrivals, and warns that a hard 12-hour cutoff without terminal fatigue/reserve rules will overwork nurses at hour 12.",
+    "partial": "Says re-planning every 2 hours helps react to surprises, but misses the horizon-cutoff boundary problem.",
+    "misconception": "Claims a 12-hour rolling window is pointless because it ignores hours 13 to 24 completely, or assumes one static 12-hour plan is just as good."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

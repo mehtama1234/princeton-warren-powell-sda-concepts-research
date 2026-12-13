@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:02-universal-modeling-framework-five-elements",
+  "kind": "domain_synthesis",
+  "domain_id": "princeton-warren-powell-sda",
+  "title": "Why do fifteen different decision fields actually share five simple building blocks?",
+  "question_and_purpose": "A battery operator, a delivery dispatcher, and a medical researcher use completely different math terms, so how can one small checklist describe all three?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "snapshot",
+    "move",
+    "news",
+    "step",
+    "score"
+  ],
+  "layer_1_plain_answer": "Every ongoing decision problem boils down to five pieces: your current snapshot, your allowed move, the fresh news that arrives next, the step that updates the snapshot, and the final score. Different fields just rename these same five pieces. If a decision happens only once with no follow-up step, then you do not need the update piece.",
+  "why_ladder": {
+    "what_changed": "Separating the problem model (five universal elements: state S_t, decision x_t, exogenous info W_{t+1}, transition S^M, and objective) from the solution policy X^pi(S_t | theta).",
+    "why_it_helps": "Factoring state S_t into physical resources R_t, information I_t, and beliefs B_t while enforcing explicit feasibility bounds x_t in X_t(S_t) keeps physical limits, forecasts, and learning in one consistent boundary contract.",
+    "why_that_matters": "Prevents teams from violating hard boundary constraints or dropping belief and forecast metadata when switching between rules, planners, and learning algorithms.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "In any board game, you look at the board (snapshot), play a card within the rules (move), draw a random card (news), move your piece (step), and count your points (score).",
+    "disproof_test": "Find a sequential decision problem under uncertainty that cannot be written using (S_t, x_t, W_{t+1}, S^M, objective) or show a production failure where explicit state and feasibility boundaries were satisfied yet impossible actions still occurred."
+  },
+  "familiar_situation": {
+    "example": "Cooking dinner from a fridge: your snapshot is what ingredients and timers are active, your move is turning a burner up or down, fresh news is a guest arriving early, the step is how food cooks over the next minute, and the score is a warm meal on time.",
+    "what_analogy_does_not_preserve": "In a kitchen you can improvise outside a fixed recipe, whereas industrial software requires exact mathematical bounds on every allowed move."
+  },
+  "concepts": [
+    {
+      "word": "snapshot",
+      "meaning": "Everything you need to know right now—physical items, prices, and your best guesses—to make a move."
+    },
+    {
+      "word": "move",
+      "meaning": "The action you choose within the allowed limits."
+    },
+    {
+      "word": "news",
+      "meaning": "Outside events that happen between now and the next turn."
+    },
+    {
+      "word": "step",
+      "meaning": "The exact rule that updates your snapshot after your move and the news."
+    },
+    {
+      "word": "score",
+      "meaning": "The total reward or cost added up across all turns."
+    }
+  ],
+  "relationships": [
+    "Splitting the snapshot into physical items, outside facts, and uncertain beliefs keeps physical limits and learning updates cleanly separated.",
+    "Keeping the five-piece problem model separate from the decision rule lets teams test different policies against the exact same boundary constraints."
+  ],
+  "mechanism": [
+    "Define the state S_t = (R_t, I_t, B_t) containing only the physical, informational, and belief quantities needed at time t.",
+    "Specify feasible decisions x_t = X^pi(S_t | theta) inside explicit constraint boundaries X_t(S_t).",
+    "Write the transition S_{t+1} = S^M(S_t, x_t, W_{t+1}) and evaluate expected cumulative contribution over the horizon."
+  ],
+  "boundary": "If a problem is static and single-stage with no state evolution across time, the transition function S^M collapses and the five-element loop reduces to single-period optimization.",
+  "precise_terms": [
+    {
+      "term": "State variable S_t = (R_t, I_t, B_t)",
+      "plain_anchor": "the current snapshot split into physical resources, known facts, and uncertain beliefs"
+    },
+    {
+      "term": "Feasible region X_t(S_t)",
+      "plain_anchor": "the hard boundary rules on what moves are allowed from the current snapshot"
+    },
+    {
+      "term": "Policy X^pi(S_t | theta)",
+      "plain_anchor": "any rule or planner that turns the current snapshot into an allowed move"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/02-universal-modeling-framework-five-elements.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Unifying the five elements guarantees a clean problem specification, but it does not identify which of the four policy classes will solve a given instance fastest.",
+    "source_sha256": "36c5c76e7c803804581cafed212b4274d4e399842531ab7924f8eeb43075a2d3"
+  },
+  "challenge": "A reinforcement learning engineer says: 'Our neural network already takes raw pixels as state, so why split S_t into R_t, I_t, and B_t?' Check whether hard physical limits (like battery capacity) or parameter beliefs are enforced; without explicit state structure and bounds, raw policies emit infeasible actions.",
+  "transfer": {
+    "scenario": "A cloud team builds an autoscaler that reads current CPU load (R_t) and request price (I_t), but never tracks its belief (B_t) about whether a sudden traffic spike is a brief burst or a sustained outage.",
+    "question": "Which of the five elements is incomplete, and how will the autoscaler misbehave during a burst?"
+  },
+  "rubric": {
+    "strong": "Identifies the missing belief state B_t inside the snapshot S_t and explains that without updating its belief over burst duration, the policy over-provisions or under-provisions servers.",
+    "partial": "Notices that the autoscaler reacts poorly to spikes without naming the missing belief component in the state.",
+    "misconception": "Thinks adding more historical CPU logs to the policy removes the need to distinguish physical state from belief state."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

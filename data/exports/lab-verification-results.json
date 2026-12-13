@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-13T21:52:42+00:00",
+  "lab_count": 8,
+  "labs": [
+    {
+      "lab_id": "lab01_problem_framing_and_expertise_filtering",
+      "topic": "Problem Framing & Expertise Filtering",
+      "fundamental_limit": "information",
+      "metrics": {
+        "episodes": 200,
+        "static_lp_mean_profit": 541.77,
+        "adaptive_framed_mean_profit": 629.01,
+        "profit_gain": 87.25,
+        "static_shortage_units": 1574,
+        "adaptive_shortage_units": 848
+      },
+      "takeaway": "Framing what is known before each decision (current stock R_t) vs. what arrives afterward (demand W_{t+1}) avoids the shortages and lost profit of a static solver."
+    },
+    {
+      "lab_id": "lab02_universal_modeling_framework_five_elements",
+      "topic": "Universal Modeling Framework: Five Elements",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "episodes": 150,
+        "incomplete_heuristic_reward": 224.46,
+        "umf_five_element_reward": 471.44,
+        "incomplete_boundary_violations": 1602,
+        "umf_boundary_violations": 0
+      },
+      "takeaway": "Explicitly separating S_t = (R_t, I_t, B_t) and enforcing X_t(S_t) eliminates feasibility boundary violations while adapting decisions via belief transitions."
+    },
+    {
+      "lab_id": "lab03_twelve_uncertainty_classes_and_exogenous_info",
+      "topic": "Twelve Uncertainty Classes & Exogenous Information",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "steps": 500,
+        "static_replay_predicted_profit": 898.12,
+        "closed_loop_live_profit": 368.01,
+        "replay_optimism_bias": 530.11,
+        "bias_pct_of_live": 144.0
+      },
+      "takeaway": "Static historical replay lacks sample support for decision-dependent demand, control/fulfillment errors, and rare tail shocks, severely overstating live profit."
+    },
+    {
+      "lab_id": "lab04_policy_function_approximations_and_policy_search",
+      "topic": "Policy Function Approximations (PFAs) & Policy Search",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "spsa_iterations": 60,
+        "initial_theta_charge": 45.0,
+        "initial_theta_discharge": 55.0,
+        "tuned_theta_charge": 40.78,
+        "tuned_theta_discharge": 54.97,
+        "initial_mean_profit": 360.52,
+        "tuned_mean_profit": 361.89,
+        "profit_improvement": 1.37
+      },
+      "takeaway": "Offline SPSA with common random numbers learns better battery arbitrage cutoffs from delayed episode payoffs using only 2 simulator calls per step."
+    },
+    {
+      "lab_id": "lab05_parametric_cost_function_approximations",
+      "topic": "Parametric Cost Function Approximations (CFAs)",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "naive_theta": 0.0,
+        "naive_avg_cost": 744.526,
+        "naive_shortage_rate": 0.494,
+        "tuned_theta": 3.0,
+        "cfa_avg_cost": 662.605,
+        "cfa_shortage_rate": 0.1565,
+        "cost_reduction_pct": 11.0
+      },
+      "takeaway": "Tuning a 1D reserve buffer theta=3.0 inside a deterministic procurement model cuts average episode cost by 11.0% and drops shortage rate from 0.494 to 0.1565."
+    },
+    {
+      "lab_id": "lab06_value_function_approximations_and_adp",
+      "topic": "Value Function Approximations (VFAs) & Approximate Dynamic Programming",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "myopic_avg_profit": 50.117,
+        "monotonic_adp_avg_profit": 92.667,
+        "adp_profit_gain": 42.55,
+        "roulette_max_q_bias_true_zero": 3.4333
+      },
+      "takeaway": "Post-decision monotonic ADP learns the value of holding energy (+42.55 profit/episode over myopic), while unguided Q-learning on a zero-mean game exhibits +3.4333 max-operator bias."
+    },
+    {
+      "lab_id": "lab07_direct_lookahead_and_rolling_forecasts",
+      "topic": "Direct Lookahead Approximations (DLAs) & Rolling Forecasts",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "open_loop_avg_cost": 2184.72,
+        "open_loop_boundary_misses": 7.263,
+        "rolling_naive_avg_cost": 1887.56,
+        "rolling_naive_boundary_misses": 2.7,
+        "rolling_reserve_avg_cost": 1876.12,
+        "rolling_reserve_boundary_misses": 2.85
+      },
+      "takeaway": "Rolling re-planning cuts feeder boundary misses from 7.263 (open-loop, cost 2184.72) to 2.7 (cost 1887.56), and adding a horizon-cutoff reserve lowers average cost further to 1876.12 (misses 2.85)."
+    },
+    {
+      "lab_id": "lab08_optimal_learning_and_knowledge_gradient",
+      "topic": "Optimal Learning & The Knowledge Gradient (KG)",
+      "fundamental_limit": "information",
+      "metrics": {
+        "kg_p_correct": 0.61,
+        "kg_opp_cost": 0.3935,
+        "greedy_p_correct": 0.375,
+        "greedy_opp_cost": 0.9853,
+        "uniform_p_correct": 0.525,
+        "uniform_opp_cost": 0.6365
+      },
+      "takeaway": "With zero tunable parameters and a tight 12-test budget over 8 options, Knowledge Gradient achieves 0.61 correct selection (opportunity cost 0.3935) vs. 0.525 uniform and 0.375 greedy."
+    }
+  ]
+}
