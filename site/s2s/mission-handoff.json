@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-princeton-warren-powell-sda-concepts-research-s2s",
+    "source_repo": "princeton-warren-powell-sda-concepts-research",
+    "source_path": "signal-desk.json",
+    "source_sha256": "7e1e7b0be56a8efe5eb692a8064e05453340123e8bea07eda76e9532b1d3fa44",
+    "target_product": "citedesk",
+    "fundamental_limit": "information",
+    "objective": "Four interlocking products built on one shared evidence-pinned kernel for princeton-warren-powell-sda-concepts-research.",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "6b39ee181ecbe048035706af0e1b8c846fdef50cc9fc34f2e2c9596f2c938606"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6ImluZm9ybWF0aW9uIiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1wcmluY2V0b24td2FycmVuLXBvd2VsbC1zZGEtY29uY2VwdHMtcmVzZWFyY2gtczJzIiwib2JqZWN0aXZlIjoiRm91ciBpbnRlcmxvY2tpbmcgcHJvZHVjdHMgYnVpbHQgb24gb25lIHNoYXJlZCBldmlkZW5jZS1waW5uZWQga2VybmVsIGZvciBwcmluY2V0b24td2FycmVuLXBvd2VsbC1zZGEtY29uY2VwdHMtcmVzZWFyY2guIiwicGF5bG9hZF9zaGEyNTYiOiI2YjM5ZWUxODFlY2JlMDQ4MDM1NzA2YWYwZTFiOGM4NDZmZGVmNTBjYzlmYzM0ZjJlMmM5NTk2ZjJjOTM4NjA2Iiwic2NoZW1hX3ZlcnNpb24iOiJtaXNzaW9uLXNwZWMtaGFuZG9mZi52MSIsInNvdXJjZV9wYXRoIjoic2lnbmFsLWRlc2suanNvbiIsInNvdXJjZV9yZXBvIjoicHJpbmNldG9uLXdhcnJlbi1wb3dlbGwtc2RhLWNvbmNlcHRzLXJlc2VhcmNoIiwic291cmNlX3NoYTI1NiI6IjdlMWU3YjBiZTU2YThlZmU1ZWI2OTJhODA2NGUwNTQ1MzM0MDEyM2U4YmVhMDdlZGE3NmU5NTMyYjFkM2ZhNDQiLCJ0YXJnZXRfcHJvZHVjdCI6ImNpdGVkZXNrIn0=",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}
