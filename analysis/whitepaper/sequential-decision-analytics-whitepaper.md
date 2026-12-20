@@ -1,90 +1,92 @@
-# Sequential Decision Analytics from First Principles: Unifying 15 Fields Under Five Elements and Four Rule Classes
+# Sequential Decision Analytics from First Principles: Five Universal Parts and Four Rule Classes
 
-**Signal-Desk Research Report** | **Source Anchor:** Warren Powell's 5 Courses (`warrenpowell.org`: Framing, SDAM/ORF 411, RLSO/ORF 544, Optimal Learning, MATO) | **Verification:** 12 deterministic Zero-GPU labs (`data/exports/lab-verification-results.json`)
+**Signal-Desk Research Report** | **Source Anchor:** Warren Powell's 5 Courses (`warrenpowell.org`: Framing, SDAM/ORF 411, RLSO/ORF 544, Optimal Learning, MATO) | **Verification:** 12 deterministic Python tests (`data/exports/lab-verification-results.json`)
 
 ---
 
 ## Summary
 
-Real-world decisions under uncertainty—from dispatching grid batteries and ambulances to allocating expiring O-negative blood and running lab tests—often fail before any code runs. They fail when an analyst picks a favorite math solver first, before mapping what is known, what is controlled, and what surprises arrive later.
+What is a step-by-step decision problem? Imagine running a store, a grid battery, or a hospital blood bank. Each day you make a choice, such as how much stock to order or how much power to store. Next, outside events you do not control happen, such as customer demand or weather. Then you see what is left tomorrow, count your profit or cost, and repeat the cycle.
 
-Warren Powell's **Universal Modeling Framework (UMF)** shows that more than fifteen research fields (MDPs, control, stochastic programming, bandits, simulation search, and reinforcement learning) are special cases of **five universal elements** and **four universal rule classes** (`PFA`, `CFA`, `VFA`, `DLA`). This report traces all 12 pillars of Sequential Decision Analytics in plain everyday language. Every number is pinned to our 12 deterministic Python labs and six fundamental limits: `information`, `boundary_constraint`, `sample_support`, `feedback_or_delay`, `incentive_or_proxy_gap`, and `waiting_or_movement`.
+Real-world decisions often fail before any computer code runs. They fail when an analyst picks a favorite math tool first, before mapping what is known when you act, what you control, and what surprises arrive later.
+
+Warren Powell shows that more than fifteen research fields all reduce to **five universal parts** and **four ways to make decisions**: direct cutoff rules, safety-buffer planners, future-value scores, and rolling lookahead plans. This report explains all 12 pillars in plain everyday language with zero assumed math background. Every number is pinned to our 12 deterministic Python tests and six fundamental limits: `information`, `boundary_constraint`, `sample_support`, `feedback_or_delay`, `incentive_or_proxy_gap`, and `waiting_or_movement`.
 
 ---
 
-## 1. Mapping Reality Before Picking a Solver
+## 1. Mapping Reality Before Picking a Tool
 
-### 1.1 Problem Framing & Picking a Tool Too Early
-When an analyst picks a fixed-schedule solver or Q-learning before interviewing the operator in plain English, timing lags and hard limits get dropped to fit the solver's input format. In `lab01_problem_framing_and_expertise_filtering` (200 episodes), forcing a fixed-schedule solver onto a daily stock problem dropped average profit from **629.01** to **541.77** (**-87.25/episode**) and nearly doubled shortages from **848** to **1,574** units.
+### 1.1 Framing the Problem Before Picking a Tool
+When an analyst picks a fixed-schedule planner before talking to the people doing the daily work, timing lags and hard limits get dropped so the job fits the tool's input format. In `lab01_problem_framing_and_expertise_filtering` (200 test runs), forcing a fixed-schedule planner onto a daily stock problem dropped average profit from **629.01** to **541.77** (**-87.25 per run**) and nearly doubled shortages from **848** to **1,574** units.
 
 **Fundamental Limit (`information`):** Every choice is bounded by what information exists at the exact moment you act.
 
-### 1.2 The Five Universal Elements
-Separating the *problem model* from the *decision rule* reduces every step-by-step problem to five parts:
-1. **Snapshot `S_t = (R_t, I_t, B_t)`** — physical stock, known facts/forecasts, and uncertain guesses.
-2. **Decision `x_t = X^pi(S_t | theta)`** — constrained inside explicit move limits `X_t(S_t)`.
-3. **Outside Information `W_{t+1}(S_t, x_t)`** — new facts arriving *after* `x_t` is locked in.
-4. **Update Rule `S_{t+1} = S^M(S_t, x_t, W_{t+1})`** — exact physical, informational, and belief updates.
-5. **Goal** — maximizing expected total reward over time.
+### 1.2 The Five Universal Parts
+Keeping the **world's rules** separate from your **decision rule** reduces every step-by-step problem to five exact parts:
+1. **Current Snapshot** — your physical stock on hand, the facts and forecasts you know, and your uncertain guesses about the future.
+2. **Your Move** — the choice you make, kept strictly inside hard physical limits such as warehouse space or battery size.
+3. **Outside Events** — new facts that arrive *after* your move is locked in, such as customer orders or weather.
+4. **Update Rule** — the exact rule that turns today's snapshot, your move, and those outside events into tomorrow's snapshot.
+5. **Goal** — earning the highest total reward (or lowest total cost) over time.
 
-In `lab02_universal_modeling_framework_five_elements` (150 episodes), an incomplete rule suffered **1,602** boundary violations and **224.46** reward. The 5-element model achieved **0** boundary violations and **471.44** reward.
+In `lab02_universal_modeling_framework_five_elements` (150 test runs), an incomplete rule suffered **1,602** physical boundary violations and **224.46** reward. The five-part model achieved **0** boundary violations and **471.44** reward.
 
-**Fundamental Limit (`boundary_constraint`):** Explicit `X_t(S_t)` limits and stock conservation keep rules inside feasible reality.
-
----
-
-## 2. Twelve Uncertainty Classes & The Static Replay Trap
-
-Outside events `W_{t+1}` follow **12 distinct patterns**. These include measurement noise, shifting forecasts, delivery shortfalls, rare extreme spikes, and demand that reacts to your choices. Testing on saved past logs silently assumes customers never react to new prices or policies.
-
-In `lab03_twelve_uncertainty_classes_and_exogenous_info` (500 steps), static log replay predicted **898.12** profit while live closed-loop operation yielded **368.01**. That is an overstatement of **530.11** (**144.0%** of live profit).
-
-**Fundamental Limit (`sample_support`):** Saved logs lack examples for untested choices and rare spikes; only closed-loop simulators bridge the gap.
+**Fundamental Limit (`boundary_constraint`):** Explicit physical limits and stock conservation keep rules inside what is physically possible.
 
 ---
 
-## 3. The Four Universal Rule Classes & The 5-Regime Test
+## 2. Twelve Uncertainty Patterns & The Saved-Log Trap
 
-Every possible decision rule belongs to one of two families—**Rule Search** (`PFA`, `CFA`) or **Lookahead** (`VFA`, `DLA`)—with no fifth class:
+Outside events that arrive after you act are not one simple coin flip. They follow **12 distinct patterns**. These include measurement error, shifting forecasts, delivery shortfalls, rare extreme spikes, and customer demand that drops when you raise prices. Testing a new rule on saved past logs silently assumes customers never react to your new prices.
 
-### 3.1 Direct Cutoff Rules (PFAs) & Offline Search
-A **PFA** maps what you see right now straight to a move (such as battery charge/sell price cutoffs) with no solver at runtime. In `lab04_policy_function_approximations_and_policy_search` (60 steps), offline **SPSA** with Common Random Numbers tuned `(45.0, 55.0)` to `(40.78, 54.97)` using only **2 simulator calls per step**, raising average profit from **360.52** to **361.89** (`+1.37`).
+In `lab03_twelve_uncertainty_classes_and_exogenous_info` (500 steps), replaying a saved log predicted **898.12** profit while live day-by-day operation yielded **368.01**. That is an overstatement of **530.11** (**144.0%** of live profit).
 
-**Fundamental Limit (`feedback_or_delay`):** Offline paired trials absorb delayed episode scores before fast live execution.
-
-### 3.2 Tunable Cost Solvers (CFAs)
-A **CFA** keeps a fast fixed-number math solver intact and adds tunable reserve buffers or cost penalties `theta`, tuned in an outer simulator. In `lab05_parametric_cost_function_approximations`, tuning a single reserve buffer to `theta = 3.0` cut average cost by **11.0%** (**744.526** to **662.605**) and cut shortage rate from **0.494** to **0.1565** without slowing the solver.
-
-**Fundamental Limit (`incentive_or_proxy_gap`):** Outer-loop tuning closes the gap between a simplified solver and true uncertain cost.
-
-### 3.3 Future-Value Scores (VFAs) & Step-Down Resource Curves
-Scoring a VFA at the **post-decision state** `S_t^x` removes the random-outcome loop from the choice step, while **monotonicity** shares updates across nearby states. In `lab06_value_function_approximations_and_adp`, monotonic ADP raised profit from **50.117** (short-sighted) to **92.667** (**+42.55/episode**). Unguided Q-learning on a zero-mean roulette game falsely showed a **+3.4333** upward bias.
-
-For multi-unit resources (`R_t`), **Separable Piecewise-Linear Concave VFAs (SPWL)** place step-down unit values directly inside fast solvers. In `lab11_vector_resource_allocation_and_piecewise_vfas`, SPWL learned step-down O-negative blood values (**20.54** for unit 1 down to **4.0** for unit 4), cutting shortage cost from **146.95** (short-sighted) to **133.0** and total cost from **155.31** to **148.96**.
-
-**Fundamental Limit (`waiting_or_movement`):** Step-down post-decision slopes price the exact future value of holding vs. moving each unit.
-
-### 3.4 Rolling Lookahead Plans (DLAs) & The 5-Regime Winner Map
-Rolling **DLAs** re-solve an explicit window `t .. t+H` every step as fresh forecasts arrive. In `lab07_direct_lookahead_and_rolling_forecasts`, rolling re-planning cut power-line boundary misses from **7.263** (open-loop, cost **2,184.72**) to **2.7** (cost **1,887.56**). Adding an end-of-window reserve lowered cost further to **1,876.12** (misses **2.85**).
-
-`lab09_hybrid_policies_and_five_regime_benchmark` proves that **no single pure rule wins all five energy-storage regimes**:
-- **Heavy-tailed Regime 1 (extreme spikes):** Threshold PFA leads (**69.91** vs **64.07** Det-DLA, **51.93** Hybrid).
-- **Low-noise Regime 4 (clean forecasts):** Det-DLA leads (**287.93** vs **-51.84** PFA, **33.12** Hybrid).
-- **Noisy shifting Regime 5:** **Hybrid DLA+CFA wins (54.15)**, beating both PFA (**51.74**) and Det-DLA (**19.19**).
+**Fundamental Limit (`sample_support`):** Saved logs lack examples for untested choices and rare spikes; only live reaction simulators fill the missing data.
 
 ---
 
-## 4. Optimal Learning, Multiagent Modeling & Adaptive Step Sizes
+## 3. Four Ways to Make Decisions & The 5-Condition Test
 
-### 4.1 Optimal Learning & Knowledge Gradient (KG)
-When tests are costly, **Knowledge Gradient** picks the test with the biggest one-step expected gain in the best final choice, with **zero tunable knobs**. In `lab08_optimal_learning_and_knowledge_gradient` (12-test budget over 8 options), KG achieved **0.61** correct selection (**0.3935** opportunity cost), beating equal testing (**0.525**, **0.6365**) and greedy testing (**0.375**, **0.9853**).
+Every possible decision rule belongs to one of two families—**Rule Search** (direct cutoff rules and safety-buffer planners) or **Lookahead** (future-value scores and rolling lookahead plans):
 
-**Fundamental Limit (`information`):** KG focuses scarce budget strictly where uncertainty can still flip the winner.
+### 3.1 Direct Cutoff Rules & Offline Tuning
+A **direct cutoff rule** (called a Policy Function Approximation) turns what you see right now straight into a move—such as charging a battery below a low price and selling above a high price—with no planning solver running at decision time. In `lab04_policy_function_approximations_and_policy_search` (60 tuning steps), offline simultaneous search tested two nudged settings on the **exact same random price path** to cancel luck. It moved the price cutoffs from `(45.0, 55.0)` to `(40.78, 54.97)` using only **2 simulator calls per step**, raising average profit from **360.52** to **361.89** (`+1.37`).
 
-### 4.2 Multiagent Modeling & Partial Information
-Separating the physical world (`q = 0`) from each controlling agent (`q`) with explicit beliefs `B_t^q` and message biases replaces huge joint hidden-state equations. In `lab10_multiagent_umf_and_partial_observability`, tracking field reporting bias (**4.104**) cut central Newsvendor cost from **21.786** to **6.638** (**3.28x** drop). Uncoordinated Beer Game ordering amplified demand swings by **5.663x**.
+**Fundamental Limit (`feedback_or_delay`):** Offline paired trials absorb delayed scores before fast live execution.
+
+### 3.2 Safety-Buffer Planners
+A **safety-buffer planner** (called a Cost Function Approximation) keeps a fast average-forecast planner intact and adds tunable reserve buffers, tuned in an outer simulator. In `lab05_parametric_cost_function_approximations`, tuning a single reserve buffer to **3.0** units cut average cost by **11.0%** (**744.526** to **662.605**) and cut the shortage rate from **0.494** (49.4%) to **0.1565** (15.65%) without slowing the planner.
+
+**Fundamental Limit (`incentive_or_proxy_gap`):** Outer-loop tuning closes the gap between a simplified average-forecast planner and true uncertain cost.
+
+### 3.3 Future-Value Scores & Step-Down Resource Curves
+Scoring future value at the **post-decision position** (right after your move and before tomorrow's news arrives) removes the random-outcome loop from the choice step. Enforcing common-sense shape rules (more stored energy is always worth at least as much as less) shares updates across nearby stock levels. In `lab06_value_function_approximations_and_adp`, shape-guided future-value scoring raised profit from **50.117** (short-sighted) to **92.667** (**+42.55 per run**). Unguided table learning (often called Q-learning) on a zero-average roulette game falsely showed a **+3.4333** upward error.
+
+For multi-unit stock like hospital blood bags, **step-down value curves** (Separable Piecewise-Linear Concave VFAs) place step-down unit values directly inside fast planners. In `lab11_vector_resource_allocation_and_piecewise_vfas`, step-down curves learned O-negative blood values (**20.54** for unit 1 down to **4.0** for unit 4), cutting shortage cost from **146.95** (short-sighted) to **133.0** and total cost from **155.31** to **148.96**.
+
+**Fundamental Limit (`waiting_or_movement`):** Step-down post-decision slopes price the exact future value of holding versus moving each unit.
+
+### 3.4 Rolling Lookahead Plans & The 5-Condition Winner Map
+**Rolling lookahead plans** (called Direct Lookahead Approximations) re-solve a future window every hour as fresh forecasts arrive, apply only the first move, and repeat. In `lab07_direct_lookahead_and_rolling_forecasts`, rolling re-planning cut power-line boundary misses from **7.263** (fixed start-to-finish plan, cost **2,184.72**) to **2.7** (cost **1,887.56**). Adding an end-of-window reserve lowered cost further to **1,876.12** (misses **2.85**).
+
+`lab09_hybrid_policies_and_five_regime_benchmark` proves that **no single pure rule wins all five energy-storage conditions**:
+- **Extreme-spike condition (Regime 1):** Direct price-cutoff rule leads (**69.91** vs **64.07** plain lookahead, **51.93** blend).
+- **Clean-forecast condition (Regime 4):** Plain lookahead leads (**287.93** vs **-51.84** direct cutoff, **33.12** blend).
+- **Noisy shifting condition (Regime 5):** **Blended Lookahead + Buffer wins (54.15)**, beating both direct cutoff (**51.74**) and plain lookahead (**19.19**).
+
+---
+
+## 4. Optimal Learning, Multi-Team Systems & Adaptive Step Sizes
+
+### 4.1 Optimal Learning & Picking the Most Informative Test
+When physical tests are costly, the **Knowledge Gradient** rule picks the test with the biggest one-step expected gain in the best final choice, with **zero tunable knobs**. In `lab08_optimal_learning_and_knowledge_gradient` (12-test budget over 8 options), Knowledge Gradient achieved **0.61** chance of picking the true best option (**0.3935** missed value), beating equal testing (**0.525**, **0.6365**) and greedy testing (**0.375**, **0.9853**).
+
+**Fundamental Limit (`information`):** Knowledge Gradient focuses scarce test budget strictly where uncertainty can still flip the winner.
+
+### 4.2 Multi-Team Systems & Hidden Information
+Separating the physical world from each decision-maker—with explicit per-team beliefs and message biases—replaces huge joint hidden-state equations. In `lab10_multiagent_umf_and_partial_observability`, tracking the field team's upward reporting bias (**4.104**) cut central stock-game cost from **21.786** to **6.638** (**3.28x** drop). Uncoordinated ordering in a multi-stage supply chain (the Beer Game) amplified customer demand swings by **5.663x**.
 
 ### 4.3 Adaptive Step Sizes & Multi-Start Tuning
-A step size `alpha_n` is itself a step-by-step decision rule. In `lab12_stepsizes_and_nonconvex_policy_tuning`, after a mid-run shift, fixed `a/(a+n)` froze at **25.736** average squared error (`MSE`), while **Kesten** reached **8.727** and **BAKF** tracked the shift at **2.694** `MSE` (**9.55x** lower). Pairing with **2-RSG** multi-seed selection improved bumpy rule tuning from **2.387** to **-1.463**.
+When learning from noisy scores, how much you trust each new observation—your **step size**—is itself a step-by-step decision rule. In `lab12_stepsizes_and_nonconvex_policy_tuning`, after a mid-run shift, a fixed shrinking schedule froze at **25.736** average squared error, while **Kesten's sign-flip rule** reached **8.727** and the **shift-aware BAKF rule** tracked the shift at **2.694** average squared error (**9.55x** lower). Pairing with a **multi-start selector** (2-RSG) improved bumpy rule tuning from **2.387** to **-1.463**.
 
-**Fundamental Limit (`feedback_or_delay`):** Separating bias from noise lets step sizes speed up during shifts and smooth out during steady noise.
+**Fundamental Limit (`feedback_or_delay`):** Separating one-sided shifts from random noise lets step sizes speed up during shifts and smooth out during steady noise.

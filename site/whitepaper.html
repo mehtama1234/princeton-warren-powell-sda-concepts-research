@@ -319,9 +319,9 @@
 <main class="container">
   <header class="hero">
     <p class="eyebrow">Signal-Desk Research Report · Coffee &amp; Cream Edition</p>
-    <h1>Sequential Decision Analytics from First Principles: Unifying 15 Fields Under Five Elements and Four Rule Classes</h1>
+    <h1>Sequential Decision Analytics from First Principles: Five Universal Parts and Four Rule Classes</h1>
     <p class="subtitle">
-      A plain-language summary of Warren Powell's five Princeton courses (Framing, SDAM / ORF 411, RLSO / ORF 544, Optimal Learning, and MATO), tested across Academia, Research Labs, and Daily Operations.
+      A plain-language summary of Warren Powell's five Princeton courses (Framing, SDAM / ORF 411, RLSO / ORF 544, Optimal Learning, and MATO), assuming zero background in math or operations research.
     </p>
     <div class="meta-strip">
       <span class="meta-pill">12 Pillars · 3 Waves</span>
@@ -334,49 +334,52 @@
   <nav class="toc" aria-label="Table of Contents">
     <h2>Report Sections</h2>
     <div class="toc-grid">
-      <a href="#sec-1">1. Problem Framing &amp; The Five Elements</a>
-      <a href="#sec-2">2. Twelve Uncertainty Patterns &amp; Replay Bias</a>
-      <a href="#sec-3">3. Four Rule Classes &amp; 5-Regime Test</a>
-      <a href="#sec-4">4. Safety-Buffer Solvers vs. Step-Down Value Curves</a>
-      <a href="#sec-5">5. Rolling Lookaheads &amp; Multiagent Systems</a>
-      <a href="#sec-6">6. Optimal Learning (KG) &amp; Adaptive Step Sizes</a>
+      <a href="#sec-1">1. What Is a Step-by-Step Decision &amp; Five Parts</a>
+      <a href="#sec-2">2. Twelve Uncertainty Patterns &amp; Saved-Log Bias</a>
+      <a href="#sec-3">3. Four Rule Classes &amp; 5-Condition Test</a>
+      <a href="#sec-4">4. Safety-Buffer Planners vs. Step-Down Curves</a>
+      <a href="#sec-5">5. Rolling Lookaheads &amp; Multi-Team Systems</a>
+      <a href="#sec-6">6. Best-Next-Test Learning &amp; Adaptive Step Sizes</a>
     </div>
   </nav>
 
   <section class="chapter" id="sec-1">
-    <h2>1. Mapping Reality First &amp; The Five Universal Elements</h2>
+    <h2>1. Mapping Reality First &amp; The Five Universal Parts</h2>
+    <p>
+      What is a step-by-step decision problem? Imagine running a store, a grid battery, or a hospital blood bank. Each day you make a choice, such as how much stock to order or how much power to store. Next, outside events you do not control happen, such as customer demand or weather. Then you see what is left tomorrow, count your profit or cost, and repeat the cycle.
+    </p>
     <p>
       Real-world decisions often fail before any code runs. They fail when an analyst picks a favorite math tool first, before mapping what is known when you act versus what arrives later.
     </p>
     <p>
-      In <code>lab01_problem_framing_and_expertise_filtering</code> (200 episodes), forcing a fixed-schedule solver onto a daily stock problem dropped average profit from <strong>629.01</strong> to <strong>541.77</strong>. That lost <strong>87.25</strong> per episode and nearly doubled shortages from <strong>848</strong> to <strong>1,574</strong> units.
+      In <code>lab01_problem_framing_and_expertise_filtering</code> (200 test runs), forcing a fixed-schedule planner onto a daily stock problem dropped average profit from <strong>629.01</strong> to <strong>541.77</strong>. That lost <strong>87.25</strong> per run and nearly doubled shortages from <strong>848</strong> to <strong>1,574</strong> units.
     </p>
     <div class="callout">
       <span class="limit-badge">information</span>
-      <strong>Core Rule:</strong> Every choice is bounded by what information exists at the exact moment you act. Separating the 5-part world model from the decision rule keeps timing lags visible.
+      <strong>Core Rule:</strong> Every choice is bounded by what information exists at the exact moment you act. Keeping the five-part world model separate from your decision rule keeps timing lags visible.
     </div>
     <p>
-      Warren Powell's <strong>Universal Modeling Framework (UMF)</strong> shows that 15+ decision fields share five exact parts. You track Snapshot <code>S_t = (R_t, I_t, B_t)</code>, Move <code>x_t = X^pi(S_t | theta)</code> inside limits <code>X_t(S_t)</code>, Outside Facts <code>W_{t+1}</code>, Update Rule <code>S^M</code>, and Goal. In <code>lab02</code> (150 episodes), enforcing explicit 5-part limits cut boundary violations from <strong>1,602</strong> to <strong>0</strong> and raised reward from <strong>224.46</strong> to <strong>471.44</strong>.
+      Warren Powell's five-part map (called the Universal Modeling Framework) shows that 15+ decision fields share five exact parts. You track your <strong>Current Snapshot</strong> (stock on hand, known facts, and uncertain guesses), your <strong>Move</strong> kept inside hard physical limits, <strong>Outside Events</strong> that arrive after you act, the <strong>Update Rule</strong> for tomorrow's snapshot, and your <strong>Goal</strong>. In <code>lab02</code> (150 test runs), enforcing explicit five-part limits cut physical boundary violations from <strong>1,602</strong> to <strong>0</strong> and raised reward from <strong>224.46</strong> to <strong>471.44</strong>.
     </p>
 
     <figure class="figure">
       <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="Universal Modeling Framework 5-Element Loop, 4 Policy Classes, and 5-Regime Benchmark" />
       <figcaption>
-        <strong>Figure 1 — Universal Modeling Framework &amp; 5-Regime Winner Map:</strong>
-        <span class="callout-num">1</span> Separating snapshot <code>S_t = (R_t, I_t, B_t)</code> and move limits <code>X_t(S_t)</code> removes 1,602 boundary violations (Lab 02).
-        <span class="callout-num">2</span> All decision rules fall into 4 classes (<code>PFA</code>, <code>CFA</code>, <code>VFA</code>, <code>DLA</code>).
-        <span class="callout-num">3</span> In Lab 09, no single pure rule wins everywhere: <code>PFA</code> leads spike-heavy Regime 1 (<strong>69.91</strong>), <code>Det-DLA</code> leads clean Regime 4 (<strong>287.93</strong>), and <code>Hybrid DLA+CFA</code> wins noisy shifting Regime 5 (<strong>54.15</strong>).
+        <strong>Figure 1 — Five Universal Parts &amp; 5-Condition Winner Map:</strong>
+        <span class="callout-num">1</span> Separating the five-part world model and physical move limits removes 1,602 boundary violations (Lab 02).
+        <span class="callout-num">2</span> All decision rules fall into 4 classes: direct cutoff rules, safety-buffer planners, future-value scores, and rolling lookaheads.
+        <span class="callout-num">3</span> In Lab 09, no single pure rule wins everywhere: a direct cutoff rule leads spike-heavy Regime 1 (<strong>69.91</strong>), a plain lookahead leads clean Regime 4 (<strong>287.93</strong>), and a blended Lookahead + Buffer wins noisy shifting Regime 5 (<strong>54.15</strong>).
       </figcaption>
     </figure>
   </section>
 
   <section class="chapter" id="sec-2">
-    <h2>2. Twelve Uncertainty Patterns &amp; The Static Replay Trap</h2>
+    <h2>2. Twelve Uncertainty Patterns &amp; The Saved-Log Trap</h2>
     <p>
-      New outside facts <code>W_{t+1}(S_t, x_t)</code> are not one simple coin flip. They follow 12 distinct patterns, including measurement error, shifting forecasts, delivery shortfalls, rare extreme spikes, and demand that reacts to your choices.
+      Outside events that arrive after you act are not one simple coin flip. They follow 12 distinct patterns, including measurement error, shifting forecasts, delivery shortfalls, rare extreme spikes, and customer demand that drops when you raise prices.
     </p>
     <p>
-      Testing a new rule on saved past logs silently assumes customers never react to your new prices. In <code>lab03_twelve_uncertainty_classes_and_exogenous_info</code> (500 steps), static log replay predicted <strong>898.12</strong> profit while live closed-loop operation earned only <strong>368.01</strong>. That is an overstatement of <strong>530.11</strong> (<strong>144.0%</strong> of live profit).
+      Testing a new rule on saved past logs silently assumes customers never react to your new prices. In <code>lab03_twelve_uncertainty_classes_and_exogenous_info</code> (500 steps), replaying a saved log predicted <strong>898.12</strong> profit while live day-by-day operation earned only <strong>368.01</strong>. That is an overstatement of <strong>530.11</strong> (<strong>144.0%</strong> of live profit).
     </p>
     <div class="callout">
       <span class="limit-badge">sample_support</span>
@@ -385,13 +388,13 @@
   </section>
 
   <section class="chapter" id="sec-3">
-    <h2>3. Rule Search (PFA &amp; CFA) vs. Lookahead (VFA &amp; DLA)</h2>
+    <h2>3. Rule Search vs. Lookahead Planning</h2>
     <p>
-      Powell proves that every decision rule belongs to either <strong>Rule Search</strong> (<code>PFA</code>, <code>CFA</code>) or <strong>Lookahead</strong> (<code>VFA</code>, <code>DLA</code>).
+      Powell proves that every decision rule belongs to either <strong>Rule Search</strong> (direct cutoff rules and safety-buffer planners) or <strong>Lookahead</strong> (future-value scores and rolling lookahead plans).
     </p>
     <ul>
-      <li><strong>Direct Cutoff Rules (PFA &amp; SPSA, Lab 04):</strong> Direct rules run in microseconds with no solver at runtime. Tuning battery price cutoffs offline with SPSA and Common Random Numbers took only <strong>2</strong> simulator calls per step over 60 steps. It shifted cutoffs from <code>(45.0, 55.0)</code> to <code>(40.78, 54.97)</code> and lifted profit from <strong>360.52</strong> to <strong>361.89</strong> (<code>feedback_or_delay</code>).</li>
-      <li><strong>Tunable Cost Solvers (CFA, Lab 05):</strong> Keeping a fast fixed-number solver intact and tuning one reserve buffer <code>theta = 3.0</code> in a simulator cut average cost by <strong>11.0%</strong> (<strong>744.526 &rarr; 662.605</strong>). It also cut the shortage rate from <strong>0.494</strong> to <strong>0.1565</strong> (<code>incentive_or_proxy_gap</code>).</li>
+      <li><strong>Direct Cutoff Rules &amp; Offline Tuning (Lab 04):</strong> Direct rules turn what you see right now straight into a move (such as charging a battery below a low price and selling above a high price) in microseconds, with no planner running. Tuning battery price cutoffs offline by testing two nudged settings on the exact same random price path (to cancel luck) took only <strong>2</strong> simulator calls per step over 60 steps. It shifted cutoffs from <code>(45.0, 55.0)</code> to <code>(40.78, 54.97)</code> and lifted profit from <strong>360.52</strong> to <strong>361.89</strong> (<code>feedback_or_delay</code>).</li>
+      <li><strong>Safety-Buffer Planners (Lab 05):</strong> Keeping a fast average-forecast planner intact and tuning one safety reserve of <strong>3.0</strong> units in a simulator cut average cost by <strong>11.0%</strong> (<strong>744.526 &rarr; 662.605</strong>). It also cut the shortage rate from <strong>0.494</strong> (49.4%) to <strong>0.1565</strong> (15.65%) (<code>incentive_or_proxy_gap</code>).</li>
     </ul>
 
     <!-- Inline Coffee & Cream SVG Chart: Policy Search & 5-Regime Comparison -->
@@ -402,20 +405,20 @@
         <!-- Regime 1 -->
         <text x="20" y="60" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 1 (Heavy-Tail)</text>
         <rect x="190" y="48" width="140" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
-        <text x="338" y="59" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">PFA: 69.91 (Winner)</text>
+        <text x="338" y="59" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Direct Cutoff: 69.91 (Winner)</text>
         <rect x="190" y="65" width="128" height="10" fill="#8f7d69"/>
-        <text x="326" y="74" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a5047">Det-DLA: 64.07 | Hybrid: 51.93</text>
+        <text x="326" y="74" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a5047">Lookahead: 64.07 | Blend: 51.93</text>
         <!-- Regime 4 -->
         <text x="20" y="114" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 4 (Low-Noise)</text>
         <rect x="190" y="102" width="460" height="14" fill="#3a2e26"/>
-        <text x="658" y="113" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">Det-DLA: 287.93 (Winner)</text>
-        <text x="190" y="130" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="700" fill="#9a4a22">PFA collapses: -51.84 | Hybrid: 33.12</text>
+        <text x="658" y="113" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">Lookahead: 287.93 (Winner)</text>
+        <text x="190" y="130" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="700" fill="#9a4a22">Direct Cutoff collapses: -51.84 | Blend: 33.12</text>
         <!-- Regime 5 -->
         <text x="20" y="168" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 5 (Noisy Shift)</text>
         <rect x="190" y="156" width="110" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
-        <text x="308" y="167" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Hybrid DLA+CFA: 54.15 (Winner)</text>
+        <text x="308" y="167" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Blended Lookahead+Buffer: 54.15 (Winner)</text>
         <rect x="190" y="173" width="104" height="10" fill="#8f7d69"/>
-        <text x="302" y="182" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a5047">PFA: 51.74 | Det-DLA: 19.19</text>
+        <text x="302" y="182" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a5047">Direct Cutoff: 51.74 | Lookahead: 19.19</text>
       </svg>
       <figcaption>
         <strong>Inline Chart 1:</strong> No single pure rule wins across steady, spike-heavy, and shifting operations.
@@ -424,60 +427,60 @@
   </section>
 
   <section class="chapter" id="sec-4">
-    <h2>4. Safety-Buffer Solvers vs. Step-Down Value Curves</h2>
+    <h2>4. Safety-Buffer Planners vs. Step-Down Value Curves</h2>
     <p>
-      Scoring future value at the <strong>post-decision state</strong> <code>S_t^x</code> removes the random-outcome loop from the choice step. In <code>lab06_value_function_approximations_and_adp</code>, monotonic post-decision ADP raised average profit from <strong>50.117</strong> (short-sighted) to <strong>92.667</strong> (<strong>+42.55/episode</strong>). Unguided Q-learning on a zero-mean roulette game falsely showed a <strong>+3.4333</strong> upward bias.
+      Scoring future value at the <strong>post-decision position</strong> (right after your move and before tomorrow's news arrives) removes the random-outcome loop from the choice step. Enforcing common-sense shape rules (more stored energy is always worth at least as much as less) shares updates across nearby stock levels. In <code>lab06_value_function_approximations_and_adp</code>, shape-guided future-value scoring raised average profit from <strong>50.117</strong> (short-sighted) to <strong>92.667</strong> (<strong>+42.55 per run</strong>). Unguided table learning (Q-learning) on a zero-average roulette game falsely showed a <strong>+3.4333</strong> upward error.
     </p>
     <p>
-      When stock counts have many types and ages (like hospital blood bags), <strong>Separable Piecewise-Linear Concave VFAs (SPWL)</strong> put step-down unit values inside fast solvers. In <code>lab11_vector_resource_allocation_and_piecewise_vfas</code>, SPWL learned unit values from <strong>20.54</strong> (unit 1) down to <strong>4.0</strong> (unit 4). That cut blood shortage cost from <strong>146.95</strong> to <strong>133.0</strong> and total cost from <strong>155.31</strong> to <strong>148.96</strong> (<code>waiting_or_movement</code>).
+      When stock counts have many types and ages (like hospital blood bags), <strong>step-down value curves</strong> put step-down unit values inside fast planners. In <code>lab11_vector_resource_allocation_and_piecewise_vfas</code>, step-down curves learned unit values from <strong>20.54</strong> (unit 1) down to <strong>4.0</strong> (unit 4). That cut blood shortage cost from <strong>146.95</strong> to <strong>133.0</strong> and total cost from <strong>155.31</strong> to <strong>148.96</strong> (<code>waiting_or_movement</code>).
     </p>
 
     <figure class="figure">
       <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="Parametric CFA Buffers vs Monotonic and Piecewise-Linear VFAs" />
       <figcaption>
         <strong>Figure 2 — Reserve Buffers vs. Step-Down Value Curves:</strong>
-        <span class="callout-num">1</span> Tuning a reserve buffer <code>theta = 3.0</code> inside a fixed-number solver cuts cost by <strong>11.0%</strong> (Lab 05).
-        <span class="callout-num">2</span> Monotonic post-decision ADP adds <strong>+42.55</strong> profit while avoiding the <strong>+3.4333</strong> Q-learning bias (Lab 06).
-        <span class="callout-num">3</span> Step-down SPWL slopes (<strong>20.54 &rarr; 4.0</strong>) protect universal O-negative blood inside fast solvers (Lab 11).
+        <span class="callout-num">1</span> Tuning a reserve buffer of <strong>3.0</strong> inside an average-forecast planner cuts cost by <strong>11.0%</strong> (Lab 05).
+        <span class="callout-num">2</span> Shape-guided future-value scoring adds <strong>+42.55</strong> profit while avoiding the <strong>+3.4333</strong> unguided table error (Lab 06).
+        <span class="callout-num">3</span> Step-down unit values (<strong>20.54 &rarr; 4.0</strong>) protect universal O-negative blood inside fast planners (Lab 11).
       </figcaption>
     </figure>
   </section>
 
   <section class="chapter" id="sec-5">
-    <h2>5. Rolling Lookaheads &amp; Multiagent Systems</h2>
+    <h2>5. Rolling Lookaheads &amp; Multi-Team Systems</h2>
     <p>
-      In <code>lab07_direct_lookahead_and_rolling_forecasts</code>, a fixed open-loop plan caused <strong>2,184.72</strong> average cost and <strong>7.263</strong> power-line boundary misses. Rolling re-planning cut misses to <strong>2.7</strong> (cost <strong>1,887.56</strong>). Adding an end-of-window reserve lowered cost further to <strong>1,876.12</strong> (misses <strong>2.85</strong>, <code>boundary_constraint</code>).
+      In <code>lab07_direct_lookahead_and_rolling_forecasts</code>, a fixed start-to-finish plan caused <strong>2,184.72</strong> average cost and <strong>7.263</strong> power-line boundary misses. Rolling re-planning (re-solving every hour as fresh forecasts arrive) cut misses to <strong>2.7</strong> (cost <strong>1,887.56</strong>). Adding an end-of-window reserve lowered cost further to <strong>1,876.12</strong> (misses <strong>2.85</strong>, <code>boundary_constraint</code>).
     </p>
     <p>
-      Across multiple agents, Powell replaces huge joint hidden-state equations by separating the physical world (<code>q = 0</code>) from each agent (<code>q</code>). Each agent tracks its own beliefs <code>B_t^q</code> and reporting biases. In <code>lab10_multiagent_umf_and_partial_observability</code>, learning the field agent's <strong>4.104</strong> reporting bias cut central Newsvendor cost from <strong>21.786</strong> to <strong>6.638</strong> (<strong>3.28x</strong> drop). Meanwhile, uncoordinated Beer Game ordering amplified demand swings by <strong>5.663x</strong> (<code>information</code>).
+      Across multiple teams, Powell replaces huge joint hidden-state equations by separating the physical world from each decision-maker. Each team tracks its own beliefs and reporting biases. In <code>lab10_multiagent_umf_and_partial_observability</code>, learning the field team's <strong>4.104</strong> upward reporting bias cut central stock-game cost from <strong>21.786</strong> to <strong>6.638</strong> (<strong>3.28x</strong> drop). Meanwhile, uncoordinated ordering in a multi-stage supply chain (the Beer Game) amplified customer demand swings by <strong>5.663x</strong> (<code>information</code>).
     </p>
 
     <figure class="figure">
       <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Replay Optimism Bias, Rolling DLA, and Multiagent UMF" />
       <figcaption>
-        <strong>Figure 3 — Replay Bias, Rolling Horizon &amp; Multiagent Systems:</strong>
-        <span class="callout-num">1</span> Static log replay overstates live profit by <strong>144.0%</strong> (Lab 03).
+        <strong>Figure 3 — Saved-Log Bias, Rolling Lookahead &amp; Multi-Team Systems:</strong>
+        <span class="callout-num">1</span> Replaying saved logs overstates live profit by <strong>144.0%</strong> (Lab 03).
         <span class="callout-num">2</span> Rolling lookahead re-planning cuts boundary misses by <strong>62.8%</strong> (Lab 07).
-        <span class="callout-num">3</span> Explicit bias tracking inside <code>B_t^q</code> cuts central Newsvendor cost from <strong>21.786 &rarr; 6.638</strong> (Lab 10).
+        <span class="callout-num">3</span> Explicit bias tracking cuts central stock-game cost from <strong>21.786 &rarr; 6.638</strong> (Lab 10).
       </figcaption>
     </figure>
   </section>
 
   <section class="chapter" id="sec-6">
-    <h2>6. Optimal Learning (Knowledge Gradient) &amp; Adaptive Step Sizes</h2>
+    <h2>6. Best-Next-Test Learning &amp; Adaptive Step Sizes</h2>
     <p>
-      When test budgets are tight, <strong>Knowledge Gradient (KG)</strong> picks the test with the biggest expected one-step gain in the best final choice, with <strong>zero tunable knobs</strong>. In <code>lab08_optimal_learning_and_knowledge_gradient</code> (12-test budget over 8 options), KG reached <strong>0.61</strong> correct selection (<strong>0.3935</strong> opportunity cost). It beat equal testing (<strong>0.525</strong>, <strong>0.6365</strong>) and greedy testing (<strong>0.375</strong>, <strong>0.9853</strong>).
+      When test budgets are tight, the <strong>Knowledge Gradient</strong> rule picks the test with the biggest expected one-step gain in the best final choice, with <strong>zero tunable knobs</strong>. In <code>lab08_optimal_learning_and_knowledge_gradient</code> (12-test budget over 8 options), Knowledge Gradient reached <strong>0.61</strong> chance of picking the true best option (<strong>0.3935</strong> missed value). It beat equal testing (<strong>0.525</strong>, missed value <strong>0.6365</strong>) and greedy testing (<strong>0.375</strong>, missed value <strong>0.9853</strong>).
     </p>
     <p>
-      Finally, a step size <code>alpha_n</code> is itself a step-by-step decision rule. In <code>lab12_stepsizes_and_nonconvex_policy_tuning</code>, after a mid-run shift, fixed <code>a/(a+n)</code> stalled at <strong>25.736</strong> average squared error (<code>MSE</code>). Kesten dropped to <strong>8.727</strong> and <strong>BAKF</strong> tracked the shift at <strong>2.694</strong> <code>MSE</code> (<strong>9.55x</strong> lower). Pairing with multi-start <strong>2-RSG</strong> selection improved bumpy rule tuning from <strong>2.387</strong> to <strong>-1.463</strong>.
+      Finally, how much you trust each new noisy observation—your <strong>step size</strong>—is itself a step-by-step decision rule. In <code>lab12_stepsizes_and_nonconvex_policy_tuning</code>, after a mid-run shift, a fixed shrinking schedule stalled at <strong>25.736</strong> average squared error. Kesten's sign-flip rule dropped to <strong>8.727</strong> and the shift-aware <strong>BAKF</strong> rule tracked the shift at <strong>2.694</strong> average squared error (<strong>9.55x</strong> lower). Pairing with a multi-start selector (<strong>2-RSG</strong>) improved bumpy rule tuning from <strong>2.387</strong> to <strong>-1.463</strong>.
     </p>
 
     <figure class="figure">
       <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Knowledge Gradient and Adaptive Stepsizes" />
       <figcaption>
-        <strong>Figure 4 — Optimal Learning &amp; Adaptive Step Sizes:</strong>
-        <span class="callout-num">1</span> Parameter-free KG reaches <strong>0.61</strong> correct selection under a 12-test budget (Lab 08).
-        <span class="callout-num">2</span> BAKF sees bias over noise during shifts to reach <strong>2.694</strong> MSE vs. <strong>25.736</strong> fixed (Lab 12).
+        <strong>Figure 4 — Best-Next-Test Learning &amp; Adaptive Step Sizes:</strong>
+        <span class="callout-num">1</span> Parameter-free Knowledge Gradient reaches <strong>0.61</strong> correct selection under a 12-test budget (Lab 08).
+        <span class="callout-num">2</span> Shift-aware BAKF sees one-sided shifts over random noise to reach <strong>2.694</strong> average squared error vs. <strong>25.736</strong> fixed (Lab 12).
         <span class="callout-num">3</span> Multi-start 2-RSG improves bumpy tuning score from <strong>2.387 &rarr; -1.463</strong>.
       </figcaption>
     </figure>
@@ -493,18 +496,18 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td>01</td><td>Problem Framing &amp; Picking a Tool Too Early</td><td><code>information</code></td><td>629.01 adaptive vs 541.77 static LP (+87.25)</td></tr>
-        <tr><td>02</td><td>Universal Modeling Framework (5 Elements)</td><td><code>boundary_constraint</code></td><td>0 violations (471.44) vs 1,602 (224.46)</td></tr>
-        <tr><td>03</td><td>12 Uncertainty Patterns &amp; Replay Bias</td><td><code>sample_support</code></td><td>898.12 replay vs 368.01 live (144.0% bias)</td></tr>
-        <tr><td>04</td><td>Direct Cutoff Rules (PFAs) &amp; Offline SPSA</td><td><code>feedback_or_delay</code></td><td>361.89 tuned vs 360.52 init (2 calls/step)</td></tr>
-        <tr><td>05</td><td>Tunable Cost Solvers (CFAs)</td><td><code>incentive_or_proxy_gap</code></td><td>-11.0% cost (744.526 &rarr; 662.605), shortage 0.1565</td></tr>
-        <tr><td>06</td><td>Monotonic Post-Decision ADP</td><td><code>waiting_or_movement</code></td><td>+42.55 profit (92.667 vs 50.117); +3.4333 Q-bias</td></tr>
-        <tr><td>07</td><td>Direct Lookahead &amp; Rolling Forecasts</td><td><code>boundary_constraint</code></td><td>2184.72 &rarr; 1876.12 cost; misses 7.263 &rarr; 2.7/2.85</td></tr>
-        <tr><td>08</td><td>Optimal Learning &amp; Knowledge Gradient</td><td><code>information</code></td><td>0.61 P(correct) vs 0.525 equal / 0.375 greedy</td></tr>
-        <tr><td>09</td><td>Blended Rules &amp; 5-Regime Benchmark</td><td><code>incentive_or_proxy_gap</code></td><td>PFA R1 (69.91), DLA R4 (287.93), Hybrid R5 (54.15)</td></tr>
-        <tr><td>10</td><td>Multiagent Modeling &amp; Partial Info</td><td><code>information</code></td><td>21.786 &rarr; 6.638 cost (4.104 bias); 5.663x bullwhip</td></tr>
-        <tr><td>11</td><td>Multi-Unit Allocation &amp; Step-Down VFA</td><td><code>waiting_or_movement</code></td><td>Shortage 146.95 &rarr; 133.0 (slopes 20.54 &rarr; 4.0)</td></tr>
-        <tr><td>12</td><td>Adaptive Step Sizes &amp; 2-RSG Tuning</td><td><code>feedback_or_delay</code></td><td>BAKF 2.694 MSE vs 25.736 fixed; 2-RSG -1.463</td></tr>
+        <tr><td>01</td><td>Framing Before Picking a Tool</td><td><code>information</code></td><td>629.01 step-by-step vs 541.77 fixed-schedule (+87.25)</td></tr>
+        <tr><td>02</td><td>Five Universal Parts</td><td><code>boundary_constraint</code></td><td>0 violations (471.44) vs 1,602 (224.46)</td></tr>
+        <tr><td>03</td><td>12 Uncertainty Patterns &amp; Saved-Log Bias</td><td><code>sample_support</code></td><td>898.12 saved log vs 368.01 live (144.0% bias)</td></tr>
+        <tr><td>04</td><td>Direct Cutoff Rules &amp; Offline Tuning</td><td><code>feedback_or_delay</code></td><td>361.89 tuned vs 360.52 start (2 calls/step)</td></tr>
+        <tr><td>05</td><td>Safety-Buffer Planners</td><td><code>incentive_or_proxy_gap</code></td><td>-11.0% cost (744.526 &rarr; 662.605), shortage 0.1565</td></tr>
+        <tr><td>06</td><td>Shape-Guided Future-Value Scoring</td><td><code>waiting_or_movement</code></td><td>+42.55 profit (92.667 vs 50.117); +3.4333 table error</td></tr>
+        <tr><td>07</td><td>Rolling Lookahead &amp; Fresh Forecasts</td><td><code>boundary_constraint</code></td><td>2184.72 &rarr; 1876.12 cost; misses 7.263 &rarr; 2.7/2.85</td></tr>
+        <tr><td>08</td><td>Best-Next-Test Learning (Knowledge Gradient)</td><td><code>information</code></td><td>0.61 correct pick vs 0.525 equal / 0.375 greedy</td></tr>
+        <tr><td>09</td><td>Blended Rules &amp; 5-Condition Test</td><td><code>incentive_or_proxy_gap</code></td><td>Cutoff R1 (69.91), Lookahead R4 (287.93), Blend R5 (54.15)</td></tr>
+        <tr><td>10</td><td>Multi-Team Systems &amp; Hidden Info</td><td><code>information</code></td><td>21.786 &rarr; 6.638 cost (4.104 bias); 5.663x order swing</td></tr>
+        <tr><td>11</td><td>Multi-Unit Allocation &amp; Step-Down Curves</td><td><code>waiting_or_movement</code></td><td>Shortage 146.95 &rarr; 133.0 (values 20.54 &rarr; 4.0)</td></tr>
+        <tr><td>12</td><td>Adaptive Step Sizes &amp; Multi-Start Tuning</td><td><code>feedback_or_delay</code></td><td>BAKF 2.694 error vs 25.736 fixed; 2-RSG -1.463</td></tr>
       </tbody>
     </table>
   </section>
