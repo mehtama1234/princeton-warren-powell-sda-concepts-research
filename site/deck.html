@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sequential Decision Analytics from First Principles — 16-Slide Conference Deck</title>
+<style>
+  :root {
+    --bg: #f3ede2;
+    --surface: #fbf7f0;
+    --surface-alt: #ece4d5;
+    --ink: #2b2622;
+    --espresso: #3a2e26;
+    --muted: #5a5047;
+    --line: #d9cdba;
+    --line-strong: #8f7d69;
+    --accent: #9a4a22;
+    --sand: #e3b98f;
+    --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); height: 100%; }
+
+  .deck-chrome {
+    position: fixed; top: 0; left: 0; right: 0; height: 52px;
+    background: var(--surface-alt); border-bottom: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; z-index: 40; gap: 12px;
+  }
+  .chrome-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a {
+    font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none;
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface);
+  }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso);
+    font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter { font: 600 12px/1 var(--font-mono); color: var(--espresso); min-width: 64px; text-align: center; }
+
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 6.25%; transition: width 180ms ease; }
+
+  .stage {
+    padding: 72px 24px 36px; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .slide {
+    display: none; width: 100%; max-width: 1040px; min-height: 540px;
+    background: var(--surface); border: 1.5px solid var(--line);
+    border-top: 5px solid var(--accent); border-radius: 14px;
+    padding: 32px 36px; box-shadow: 0 10px 28px rgba(58, 46, 38, 0.08);
+    flex-direction: column; justify-content: space-between; gap: 18px;
+  }
+  .slide.active { display: flex; }
+
+  .eyebrow {
+    font: 700 11.5px/1.2 var(--font-mono); text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--accent); margin: 0 0 8px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--espresso); margin: 0; }
+  h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; }
+  h2 { font-size: clamp(1.4rem, 2.3vw, 1.95rem); line-height: 1.2; }
+  .lead { font-size: 1.04rem; color: var(--muted); line-height: 1.55; margin: 10px 0 0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 15px 17px;
+  }
+  .card.copper { border-left: 4px solid var(--accent); }
+  .card.espresso { border-left: 4px solid var(--espresso); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 0.93rem; color: var(--ink); line-height: 1.5; }
+  .metric-big { font: 800 1.65rem/1.1 var(--font-mono); color: var(--accent); margin: 4px 0; }
+  .limit-pill {
+    display: inline-block; font: 700 11px/1 var(--font-mono); padding: 4px 8px;
+    border-radius: 4px; background: var(--espresso); color: var(--bg);
+  }
+  .diagram-wrap {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px;
+  }
+  .diagram-wrap img { width: 100%; height: auto; max-height: 330px; object-fit: contain; display: block; }
+
+  .slide-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line); padding-top: 10px;
+    font: 500 12px/1 var(--font-mono); color: var(--muted);
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    display: none; width: 100%; max-width: 1040px; margin-top: 14px;
+    background: var(--surface-alt); border: 1.5px solid var(--line-strong);
+    border-radius: 10px; padding: 14px 18px; font-size: 0.93rem; color: var(--espresso);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer strong { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+
+  /* Overview Grid */
+  .overview-overlay {
+    display: none; position: fixed; inset: 55px 0 0 0; background: rgba(243, 237, 226, 0.97);
+    z-index: 35; padding: 24px; overflow-y: auto;
+  }
+  .overview-overlay.open { display: block; }
+  .overview-grid {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px;
+  }
+  .ov-card {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 9px;
+    padding: 14px; cursor: pointer; text-align: left;
+  }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); box-shadow: 0 4px 12px rgba(154,74,34,0.12); }
+  .ov-card small { font: 700 11px/1 var(--font-mono); color: var(--accent); display: block; margin-bottom: 4px; }
+  .ov-card strong { font-family: var(--font-display); font-size: 0.98rem; color: var(--espresso); }
+
+  @media print {
+    .deck-chrome, .progress-track, .notes-drawer, .overview-overlay { display: none !important; }
+    .stage { padding: 0; display: block; }
+    .slide { display: flex !important; page-break-after: always; box-shadow: none; margin-bottom: 18px; min-height: 620px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <div class="chrome-brand">Powell SDA · 16-Slide Deck</div>
+    <nav class="chrome-links" aria-label="Sibling pages">
+      <a href="index.html">Portal</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="learn.html">Workbench</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button class="btn" id="prev-btn" type="button" title="Previous (Left Arrow)">&larr; Prev</button>
+    <span class="slide-counter" id="counter">1 / 16</span>
+    <button class="btn" id="next-btn" type="button" title="Next (Right Arrow / Space)">Next &rarr;</button>
+    <button class="btn" id="grid-btn" type="button" title="Overview Grid (G)">Grid (G)</button>
+    <button class="btn" id="notes-btn" type="button" title="Speaker Notes (N)">Notes (N)</button>
+    <button class="btn" type="button" onclick="window.print()">Print</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+<main class="stage" id="stage">
+  <!-- SLIDE 1 -->
+  <section class="slide active" data-notes="Open with the central thesis: 15+ stochastic optimization fields are all dialects of 5 universal elements and 4 policy classes.">
+    <div>
+      <p class="eyebrow">Slide 01 · Signal-Desk Conference Monograph</p>
+      <h1>Sequential Decision Analytics from First Principles</h1>
+      <p class="lead">Unifying 15+ optimization communities under Warren Powell's <strong>5 Universal Elements</strong> and <strong>4 Policy Classes</strong> — verified across 12 deterministic Zero-GPU labs.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card copper">
+        <h3>5 Courses Synthesized</h3>
+        <p>Framing, SDAM (ORF 411), RLSO (ORF 544), Optimal Learning, and MATO (<code>warrenpowell.org</code>).</p>
+      </div>
+      <div class="card espresso">
+        <h3>12 Verified Labs</h3>
+        <p>Every claim pinned to deterministic Python simulations in <code>lab-verification-results.json</code>.</p>
+      </div>
+      <div class="card copper">
+        <h3>6 Fundamental Limits</h3>
+        <p>Every mechanism bottoms out in information, boundaries, sample support, delay, proxy gap, or movement.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Use &larr; / &rarr; or Space to navigate · G for Grid · N for Notes</span><span>01 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" data-notes="Show how all 12 labs map cleanly onto the 6 fundamental limits without any circular buzzwords.">
+    <div>
+      <p class="eyebrow">Slide 02 · The Six Fundamental Limits</p>
+      <h2>Where Every Decision Mechanism Bottoms Out</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card copper"><h3><code>information</code> (3/12)</h3><p>Labs 01, 08, 10 — What is known when you act, KG value of information, and multiagent bias.</p></div>
+      <div class="card espresso"><h3><code>boundary_constraint</code> (2/12)</h3><p>Labs 02, 07 — Hard feasibility sets <code>X_t(S_t)</code> and rolling horizon feeder bounds.</p></div>
+      <div class="card copper"><h3><code>sample_support</code> (1/12)</h3><p>Lab 03 — Static historical replay lacks closed-loop reactions and rare tail shocks.</p></div>
+      <div class="card espresso"><h3><code>feedback_or_delay</code> (2/12)</h3><p>Labs 04, 12 — Delayed episode payoffs (SPSA) and adaptive stepsizes (BAKF).</p></div>
+      <div class="card copper"><h3><code>incentive_or_proxy_gap</code> (2/12)</h3><p>Labs 05, 09 — Deterministic LP buffers (CFA) and 5-regime policy hybridization.</p></div>
+      <div class="card espresso"><h3><code>waiting_or_movement</code> (2/12)</h3><p>Labs 06, 11 — Opportunity cost of holding energy or universal O-negative blood.</p></div>
+    </div>
+    <div class="slide-footer"><span>princeton-warren-powell-sda-concepts-research</span><span>02 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" data-notes="Lab 01 shows why expertise filtering (picking a static LP first) loses 87.25 profit per episode.">
+    <div>
+      <p class="eyebrow">Slide 03 · Pillar 01 · Fundamental Limit: information</p>
+      <h2>Problem Framing &amp; Expertise Filtering</h2>
+      <p class="lead">Picking your favorite math solver before mapping what you control and what arrives later deletes timing lags.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card copper">
+        <h3>Static LP (Expertise Filtered)</h3>
+        <div class="metric-big">541.77</div>
+        <p>Mean profit across 200 episodes. Suffers <strong>1,574</strong> shortage units by treating future demand as known.</p>
+      </div>
+      <div class="card espresso">
+        <h3>Sequentially Framed Policy</h3>
+        <div class="metric-big">629.01</div>
+        <p>Mean profit (<strong>+87.25 gain</strong>). Cuts shortages nearly in half to <strong>848</strong> units.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 01</span><span>03 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" data-notes="Lab 02 proves that explicit 5-element modeling eliminates 1,602 boundary violations down to 0.">
+    <div>
+      <p class="eyebrow">Slide 04 · Pillar 02 · Fundamental Limit: boundary_constraint</p>
+      <h2>Universal Modeling Framework: Five Elements</h2>
+    </div>
+    <div class="diagram-wrap">
+      <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="UMF Five Elements and Four Policy Classes" />
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 02: 0 vs 1,602 violations · Reward 471.44 vs 224.46</span><span>04 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" data-notes="Lab 03 exposes the 144.0% optimism bias when backtesting on static historical logs.">
+    <div>
+      <p class="eyebrow">Slide 05 · Pillar 03 · Fundamental Limit: sample_support</p>
+      <h2>Twelve Uncertainty Classes &amp; The Static Replay Trap</h2>
+      <p class="lead">Past logs only show outcomes under old decisions, missing decision-dependent demand and rare tail shocks.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card copper">
+        <h3>Static Historical Replay</h3>
+        <div class="metric-big">898.12</div>
+        <p>Predicted profit across 500 steps — an optimism bias of <strong>+530.11</strong> (<strong>144.0%</strong> of live profit).</p>
+      </div>
+      <div class="card espresso">
+        <h3>Closed-Loop Live Deployment</h3>
+        <div class="metric-big">368.01</div>
+        <p>Actual realized profit when demand reacts to price and fulfillment errors occur.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">sample_support</span> Lab 03</span><span>05 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" data-notes="Lab 04 shows how offline SPSA with Common Random Numbers tunes microsecond PFA cutoffs in 2 calls per step.">
+    <div>
+      <p class="eyebrow">Slide 06 · Pillar 04 · Fundamental Limit: feedback_or_delay</p>
+      <h2>Policy Function Approximations (PFAs) &amp; Offline SPSA</h2>
+      <p class="lead">Direct threshold rules execute in microseconds online; offline SPSA absorbs delayed episode scores.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card espresso">
+        <h3>Initial Cutoffs (45.0 / 55.0)</h3>
+        <div class="metric-big">360.52</div>
+        <p>Baseline mean profit before offline policy search.</p>
+      </div>
+      <div class="card copper">
+        <h3>SPSA Tuned (40.78 / 54.97)</h3>
+        <div class="metric-big">361.89</div>
+        <p><strong>+1.37</strong> gain in 60 iterations using only <strong>2 simulator calls/step</strong> via Common Random Numbers.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 04</span><span>06 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide" data-notes="Lab 05 demonstrates that a 1D reserve buffer theta=3.0 inside a deterministic LP cuts cost by 11.0%.">
+    <div>
+      <p class="eyebrow">Slide 07 · Pillar 05 · Fundamental Limit: incentive_or_proxy_gap</p>
+      <h2>Parametric Cost Function Approximations (CFAs)</h2>
+      <p class="lead">Keep the fast deterministic LP intact and tune a reserve buffer <code>theta</code> in an outer simulator.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card espresso">
+        <h3>Naive Point-Forecast LP (<code>theta = 0.0</code>)</h3>
+        <div class="metric-big">744.526</div>
+        <p>Average episode cost with a <strong>0.494</strong> (49.4%) shortage rate.</p>
+      </div>
+      <div class="card copper">
+        <h3>Tuned Reserve CFA (<code>theta = 3.0</code>)</h3>
+        <div class="metric-big">662.605</div>
+        <p><strong>-11.0% cost reduction</strong> and shortage rate slashed 3.16x to <strong>0.1565</strong>.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 05</span><span>07 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide" data-notes="Lab 06 contrasts post-decision monotonic ADP (+42.55 profit) against unguided Q-learning (+3.4333 roulette bias).">
+    <div>
+      <p class="eyebrow">Slide 08 · Pillar 06 · Fundamental Limit: waiting_or_movement</p>
+      <h2>Value Function Approximations (VFAs) &amp; Monotonic ADP</h2>
+      <p class="lead">Scoring the post-decision state <code>S_t^x</code> removes random-outcome loops; monotonicity shares updates across states.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card espresso"><h3>Myopic Policy</h3><div class="metric-big">50.117</div><p>Average profit/episode when ignoring future holding value.</p></div>
+      <div class="card copper"><h3>Monotonic ADP</h3><div class="metric-big">92.667</div><p><strong>+42.55 profit/episode</strong> by valuing stored energy for peak hours.</p></div>
+      <div class="card espresso"><h3>Roulette Q-Bias</h3><div class="metric-big">+3.4333</div><p>Unguided Q-learning hallucinates positive value on a zero-mean game.</p></div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 06</span><span>08 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide" data-notes="Lab 07 shows rolling re-planning cuts boundary misses from 7.263 to 2.7 and horizon reserve lowers cost to 1876.12.">
+    <div>
+      <p class="eyebrow">Slide 09 · Pillar 07 · Fundamental Limit: boundary_constraint</p>
+      <h2>Direct Lookahead Approximations (DLAs) &amp; Rolling Forecasts</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card espresso"><h3>Open-Loop Plan</h3><div class="metric-big">2,184.72</div><p><strong>7.263</strong> feeder boundary misses from stale <code>t=0</code> forecasts.</p></div>
+      <div class="card copper"><h3>Rolling Naive DLA</h3><div class="metric-big">1,887.56</div><p>Cuts boundary misses 62.8% down to <strong>2.70</strong>.</p></div>
+      <div class="card copper"><h3>Rolling + Reserve</h3><div class="metric-big">1,876.12</div><p>Lowest average cost (<strong>2.85</strong> misses) by guarding horizon cutoff.</p></div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 07</span><span>09 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide" data-notes="Lab 08 demonstrates parameter-free Knowledge Gradient achieving 0.61 correct selection under a tight 12-test budget.">
+    <div>
+      <p class="eyebrow">Slide 10 · Pillar 08 · Fundamental Limit: information</p>
+      <h2>Optimal Learning &amp; The Knowledge Gradient (KG)</h2>
+      <p class="lead">With 0 tunable parameters and a 12-test budget over 8 options, KG targets only decisions that can flip the winner.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card copper"><h3>Knowledge Gradient</h3><div class="metric-big">0.610</div><p>P(correct) with <strong>0.3935</strong> opportunity cost (0 tuning params).</p></div>
+      <div class="card espresso"><h3>Uniform Sampling</h3><div class="metric-big">0.525</div><p>P(correct) with <strong>0.6365</strong> opportunity cost (wastes tests on losers).</p></div>
+      <div class="card espresso"><h3>Greedy Selection</h3><div class="metric-big">0.375</div><p>P(correct) with <strong>0.9853</strong> opportunity cost (gets trapped early).</p></div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 08</span><span>10 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide" data-notes="Lab 09 proves no pure policy wins all 5 energy-storage regimes.">
+    <div>
+      <p class="eyebrow">Slide 11 · Pillar 09 · Fundamental Limit: incentive_or_proxy_gap</p>
+      <h2>Hybrid Policies &amp; 5-Regime Energy Storage Benchmark</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card copper"><h3>Regime 1: Heavy-Tailed</h3><div class="metric-big">69.91</div><p><strong>PFA wins</strong> vs Det-DLA (64.07) and Hybrid (51.93).</p></div>
+      <div class="card espresso"><h3>Regime 4: Low-Noise</h3><div class="metric-big">287.93</div><p><strong>Det-DLA wins</strong> while PFA collapses to <strong>-51.84</strong> (Hybrid 33.12).</p></div>
+      <div class="card copper"><h3>Regime 5: Noisy Shift</h3><div class="metric-big">54.15</div><p><strong>Hybrid DLA+CFA wins</strong> vs PFA (51.74) and Det-DLA (19.19).</p></div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 09</span><span>11 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 12 -->
+  <section class="slide" data-notes="Lab 10 shows multiagent UMF bias tracking cutting central cost 3.28x and Beer Game 5.663x bullwhip.">
+    <div>
+      <p class="eyebrow">Slide 12 · Pillar 10 · Fundamental Limit: information</p>
+      <h2>Multiagent UMF &amp; Partial Observability</h2>
+    </div>
+    <div class="diagram-wrap">
+      <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Multiagent UMF and Replay Bias" />
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 10: 21.786 &rarr; 6.638 cost (4.104 bias) · 5.663x Beer bullwhip</span><span>12 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 13 -->
+  <section class="slide" data-notes="Lab 11 shows SPWL concave slopes (20.54 -> 4.0) protecting universal O-negative blood inside polynomial-time LPs.">
+    <div>
+      <p class="eyebrow">Slide 13 · Pillar 11 · Fundamental Limit: waiting_or_movement</p>
+      <h2>Vector Resource Allocation &amp; Piecewise-Linear VFAs</h2>
+    </div>
+    <div class="diagram-wrap">
+      <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="CFA vs Monotonic and SPWL VFAs" />
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 11: Shortage 146.95 &rarr; 133.0 · Slopes 20.54 &rarr; 4.0</span><span>13 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 14 -->
+  <section class="slide" data-notes="Lab 12 shows BAKF (2.694 MSE) beating harmonic (25.736) by 9.55x after a regime shift, plus 2-RSG tuning.">
+    <div>
+      <p class="eyebrow">Slide 14 · Pillar 12 · Fundamental Limit: feedback_or_delay</p>
+      <h2>Adaptive Stepsizes &amp; Nonconvex 2-RSG Tuning</h2>
+    </div>
+    <div class="diagram-wrap">
+      <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Knowledge Gradient and Adaptive Stepsizes" />
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 12: BAKF 2.694 vs 25.736 MSE · 2-RSG 2.387 &rarr; -1.463</span><span>14 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 15 -->
+  <section class="slide" data-notes="Quick visual recap of all 4 Coffee & Cream isometric architecture diagrams.">
+    <div>
+      <p class="eyebrow">Slide 15 · Visual Architecture Synthesis</p>
+      <h2>Four Isometric Plates Across the 12-Lab Suite</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card copper"><h3>Plate 01 · UMF &amp; 4 Policies</h3><p>5-element loop + 5-regime energy storage winner map (Labs 02, 09).</p></div>
+      <div class="card espresso"><h3>Plate 02 · CFA vs. Structured VFA</h3><p>Reserve buffer <code>theta=3.0</code> (-11.0%) + SPWL concave blood slopes (Labs 05, 06, 11).</p></div>
+      <div class="card espresso"><h3>Plate 03 · Replay Bias &amp; Multiagent</h3><p>144.0% replay bias, rolling DLA, and 3.28x multiagent cost drop (Labs 03, 07, 10).</p></div>
+      <div class="card copper"><h3>Plate 04 · KG &amp; Adaptive Stepsizes</h3><p>Parameter-free KG (0.61) and BAKF regime tracking (2.694 MSE) (Labs 08, 12).</p></div>
+    </div>
+    <div class="slide-footer"><span>All 4 plates rendered in strict Coffee &amp; Cream 2.5D SVG</span><span>15 / 16</span></div>
+  </section>
+
+  <!-- SLIDE 16 -->
+  <section class="slide" data-notes="Close with the actionable 4-step Signal-Desk engineering checklist.">
+    <div>
+      <p class="eyebrow">Slide 16 · Production Engineering Checklist</p>
+      <h2>How to Design Any Sequential Decision System</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card copper"><h3>1. Frame in Plain English First</h3><p>List goals, decisions, and surprises before touching a solver (Lab 01).</p></div>
+      <div class="card espresso"><h3>2. Separate Model from Policy</h3><p>Write <code>S_t=(R_t,I_t,B_t)</code>, <code>X_t(S_t)</code>, <code>W_{t+1}</code>, <code>S^M</code> explicitly (Lab 02).</p></div>
+      <div class="card espresso"><h3>3. Test Closed-Loop &amp; Tails</h3><p>Never trust static replay when decisions shift arrivals (Lab 03).</p></div>
+      <div class="card copper"><h3>4. Match Policy Class to Regime</h3><p>Pick PFA, CFA, SPWL-VFA, Rolling-DLA, or Hybrid + adaptive BAKF/KG (Labs 04–12).</p></div>
+    </div>
+    <div class="slide-footer"><span>Explore interactive cards in learn.html or read the full Whitepaper</span><span>16 / 16</span></div>
+  </section>
+</main>
+
+<aside class="notes-drawer" id="notes-drawer">
+  <strong>Speaker Notes</strong>
+  <div id="notes-text"></div>
+</aside>
+
+<div class="overview-overlay" id="overview">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesText = document.getElementById('notes-text');
+  const overview = document.getElementById('overview');
+  const overviewGrid = document.getElementById('overview-grid');
+  const gridBtn = document.getElementById('grid-btn');
+  const notesBtn = document.getElementById('notes-btn');
+
+  let idx = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = `${idx + 1} / ${slides.length}`;
+    progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    notesText.textContent = slides[idx].dataset.notes || '';
+    Array.from(overviewGrid.children).forEach((c, i) => c.classList.toggle('current', i === idx));
+  }
+
+  function go(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    render();
+  }
+
+  slides.forEach((s, i) => {
+    const title = s.querySelector('h1, h2')?.textContent || `Slide ${i + 1}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ov-card';
+    btn.innerHTML = `<small>Slide ${String(i + 1).padStart(2, '0')}</small><strong>${title}</strong>`;
+    btn.addEventListener('click', () => {
+      go(i);
+      overview.classList.remove('open');
+      gridBtn.classList.remove('active');
+    });
+    overviewGrid.appendChild(btn);
+  });
+
+  document.getElementById('prev-btn').addEventListener('click', () => go(idx - 1));
+  document.getElementById('next-btn').addEventListener('click', () => go(idx + 1));
+  gridBtn.addEventListener('click', () => {
+    const open = overview.classList.toggle('open');
+    gridBtn.classList.toggle('active', open);
+  });
+  notesBtn.addEventListener('click', () => {
+    const open = notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active', open);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    else if (e.key.toLowerCase() === 'g') { gridBtn.click(); }
+    else if (e.key.toLowerCase() === 'n') { notesBtn.click(); }
+    else if (e.key === 'Escape' && overview.classList.contains('open')) { gridBtn.click(); }
+  });
+
+  render();
+</script>
+</body>
+</html>

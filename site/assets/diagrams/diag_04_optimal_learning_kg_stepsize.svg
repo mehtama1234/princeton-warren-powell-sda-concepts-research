@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Optimal Learning Knowledge Gradient and Adaptive Stepsizes">
+  <title>Optimal Learning (Knowledge Gradient) &amp; Adaptive Stepsizes (BAKF / Kesten)</title>
+  <desc>Left: Knowledge Gradient P(correct)=0.61 (opp cost 0.3935) vs Uniform 0.525 (0.6365) and Greedy 0.375 (0.9853) with 0 tunable parameters in Lab 08. Right: BAKF adaptive stepsize 2.694 MSE vs Kesten 8.727 and Harmonic 25.736 under mid-run regime shift, plus 2-RSG nonconvex tuning (2.387 -&gt; -1.463) in Lab 12.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arrow-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9a4a22"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="500" fill="#f3ede2"/>
+  <rect x="8" y="8" width="944" height="484" rx="10" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5"/>
+
+  <!-- Header Banner -->
+  <rect x="18" y="18" width="924" height="44" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/>
+  <text x="32" y="37" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="800" fill="#3a2e26">04 // OPTIMAL LEARNING (KNOWLEDGE GRADIENT) &amp; ADAPTIVE STEPSIZES</text>
+  <text x="32" y="53" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#5a5047">Parameter-Free Value of Information (0.61 P_correct) &amp; BAKF Regime Tracking (2.694 vs 25.736 MSE)</text>
+  <rect x="758" y="27" width="170" height="24" rx="4" fill="#9a4a22"/>
+  <text x="843" y="42.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#f3ede2">LABS 08 &amp; 12 VERIFIED</text>
+
+  <!-- Divider -->
+  <line x1="480" y1="74" x2="480" y2="480" stroke="#d9cdba" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- LEFT PANEL: Knowledge Gradient (Lab 08) -->
+  <text x="28" y="88" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#3a2e26">A. KNOWLEDGE GRADIENT (LAB 08)</text>
+  <text x="28" y="104" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">12-Test Budget over 8 Options · Zero Tunable Parameters</text>
+
+  <!-- KG Equation / Mechanism Card -->
+  <rect x="26" y="114" width="440" height="106" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <g>
+    <polygon points="42,134 52,127 450,127 440,134" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="440,134 450,127 450,202 440,209" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="42" y="134" width="398" height="75" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2"/>
+    <text x="241" y="154" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#9a4a22">KG(x) = E[ max_y mu_{t+1,y} | x_t = x ] - max_y mu_{t,y}</text>
+    <text x="241" y="173" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Tests only options that can overturn the current best argmax</text>
+    <text x="241" y="191" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#5a5047">Correlated beliefs let 1 test update neighboring options at once</text>
+  </g>
+
+  <!-- 2.5D Bar Chart: P(correct) & Opportunity Cost -->
+  <rect x="26" y="230" width="440" height="188" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="42" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">PROBABILITY OF CORRECT SELECTION &amp; OPP COST</text>
+
+  <!-- KG Bar -->
+  <rect x="42" y="266" width="244" height="28" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="52" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#f3ede2">KG (0 params): 0.610</text>
+  <text x="296" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Opp Cost: 0.3935</text>
+
+  <!-- Uniform Bar -->
+  <rect x="42" y="306" width="210" height="28" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="52" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#f3ede2">Uniform: 0.525</text>
+  <text x="262" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#3a2e26">Opp Cost: 0.6365</text>
+
+  <!-- Greedy Bar -->
+  <rect x="42" y="346" width="150" height="28" fill="#d9cdba" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="52" y="364" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">Greedy: 0.375</text>
+  <text x="202" y="364" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5a5047">Opp Cost: 0.9853</text>
+
+  <text x="42" y="398" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" fill="#5a5047">KG cuts opportunity cost 2.50x vs Greedy and 1.62x vs Uniform</text>
+
+  <!-- Left Footer -->
+  <rect x="26" y="428" width="440" height="48" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="38" y="447" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#3a2e26">INFORMATION LIMIT: Spend scarce tests only where beliefs can flip.</text>
+  <text x="38" y="464" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Zero tuning knobs makes KG ideal for physical &amp; clinical trials.</text>
+
+  <!-- RIGHT PANEL: Adaptive Stepsizes & 2-RSG (Lab 12) -->
+  <text x="498" y="88" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#3a2e26">B. ADAPTIVE STEPSIZES &amp; 2-RSG TUNING (LAB 12)</text>
+  <text x="498" y="104" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Post-Shift MSE Under Regime Shift + Nonconvex Policy Search</text>
+
+  <!-- Regime Shift Trajectory Box -->
+  <rect x="498" y="114" width="436" height="196" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="514" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">MID-RUN REGIME SHIFT: POST-SHIFT MSE COMPARISON</text>
+
+  <!-- Shift Line -->
+  <line x1="590" y1="146" x2="590" y2="294" stroke="#9a4a22" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="540" y="146" width="102" height="18" rx="3" fill="#9a4a22"/>
+  <text x="591" y="158" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#f3ede2">REGIME SHIFT</text>
+
+  <!-- Harmonic Bar (25.736) -->
+  <rect x="590" y="178" width="240" height="24" fill="#d9cdba" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="598" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">Harmonic a/(a+n): 25.736 MSE</text>
+  <text x="838" y="194" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#9a4a22">Freezes!</text>
+
+  <!-- Kesten Bar (8.727) -->
+  <rect x="590" y="214" width="110" height="24" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="708" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">Kesten (sign-flip): 8.727 MSE</text>
+
+  <!-- BAKF Bar (2.694) -->
+  <rect x="590" y="250" width="44" height="24" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="642" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">BAKF (bias/var): 2.694 MSE (9.55x better)</text>
+
+  <text x="514" y="294" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#5a5047">BAKF raises alpha_n when bias &gt;&gt; variance, then shrinks under noise</text>
+
+  <!-- Nonconvex 2-RSG Box -->
+  <rect x="498" y="320" width="436" height="98" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <rect x="510" y="328" width="224" height="20" rx="4" fill="#3a2e26"/>
+  <text x="622" y="341.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#f3ede2">NONCONVEX POLICY TUNING (2-RSG)</text>
+  <text x="744" y="341.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">OBJ: 2.387 -&gt; -1.463</text>
+
+  <rect x="514" y="356" width="196" height="50" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.1"/>
+  <text x="612" y="374" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#5a5047">Single Run: +2.387</text>
+  <text x="612" y="390" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#5a5047">Trapped in local basin</text>
+
+  <rect x="722" y="356" width="196" height="50" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.4"/>
+  <text x="820" y="374" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Two-Phase 2-RSG: -1.463</text>
+  <text x="820" y="390" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#3a2e26">Multi-seed + out-of-sample pick</text>
+
+  <!-- Right Footer -->
+  <rect x="498" y="428" width="436" height="48" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="510" y="447" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#3a2e26">FEEDBACK LIMIT: Stepsize alpha_n is itself a sequential policy.</text>
+  <text x="510" y="464" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Separating bias from noise prevents freezing without chasing jitter.</text>
+</svg>

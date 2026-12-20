@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Universal Modeling Framework, 4 Policy Classes, and 5-Regime Benchmark">
+  <title>Universal Modeling Framework (UMF), Four Policy Classes &amp; 5-Regime Benchmark</title>
+  <desc>Left: 2.5D 5-Element UMF Loop (S_t = (R_t, I_t, B_t) -&gt; X^pi -&gt; W_{t+1} -&gt; S^M) with 0 vs 1602 boundary violations (Lab 02) and 4 policy classes (PFA, CFA, VFA, DLA). Right: 5-Regime Energy Storage winner map from Lab 09.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arrow-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9a4a22"/>
+    </marker>
+    <marker id="arrow-taupe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8f7d69"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="500" fill="#f3ede2"/>
+  <rect x="8" y="8" width="944" height="484" rx="10" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5"/>
+
+  <!-- Header Banner -->
+  <rect x="18" y="18" width="924" height="44" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/>
+  <text x="32" y="37" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="800" fill="#3a2e26">01 // UNIVERSAL MODELING FRAMEWORK (UMF) &amp; 4 POLICY CLASSES</text>
+  <text x="32" y="53" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#5a5047">5-Element Loop (0 vs 1,602 Violations) + 5-Regime Energy Storage Winner Map (Lab 02 &amp; Lab 09)</text>
+  <rect x="758" y="27" width="170" height="24" rx="4" fill="#9a4a22"/>
+  <text x="843" y="42.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#f3ede2">LABS 02 &amp; 09 VERIFIED</text>
+
+  <!-- Divider -->
+  <line x1="480" y1="74" x2="480" y2="480" stroke="#d9cdba" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- LEFT PANEL: 5-Element UMF Loop & 4 Policy Classes -->
+  <text x="28" y="88" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#3a2e26">A. 5-ELEMENT UMF LOOP (2.5D ARCHITECTURE)</text>
+  <text x="28" y="104" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Separate Problem Model (S_t, x_t, W_{t+1}, S^M, Obj) from Policy X^pi</text>
+
+  <!-- Loop Background Plate -->
+  <rect x="26" y="114" width="440" height="214" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+
+  <!-- 2.5D Box 1: State S_t -->
+  <g>
+    <polygon points="44,138 54,131 184,131 174,138" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="174,138 184,131 184,195 174,202" fill="#d9cdba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="44" y="138" width="130" height="64" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
+    <text x="109" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">1. STATE S_t</text>
+    <text x="109" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#9a4a22">(R_t, I_t, B_t)</text>
+    <text x="109" y="185" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="500" fill="#5a5047">Physical · Info · Belief</text>
+    <text x="109" y="196" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="700" fill="#3a2e26">0 violations (vs 1,602)</text>
+  </g>
+
+  <!-- Arrow S_t -> X^pi -->
+  <line x1="186" y1="168" x2="254" y2="168" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrow-copper)"/>
+  <text x="220" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#9a4a22">X_t(S_t)</text>
+
+  <!-- 2.5D Box 2: Policy X^pi -> x_t -->
+  <g>
+    <polygon points="262,138 272,131 446,131 436,138" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="436,138 446,131 446,195 436,202" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="262" y="138" width="174" height="64" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2"/>
+    <text x="349" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">2. DECISION x_t = X^pi</text>
+    <text x="349" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#9a4a22">PFA · CFA · VFA · DLA</text>
+    <text x="349" y="185" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="500" fill="#5a5047">4 universal policy classes</text>
+    <text x="349" y="196" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="700" fill="#3a2e26">Reward: 471.44 (vs 224.46)</text>
+  </g>
+
+  <!-- Arrow x_t -> W_{t+1} -->
+  <line x1="349" y1="204" x2="349" y2="236" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrow-ink)"/>
+
+  <!-- 2.5D Box 3: Exogenous W_{t+1} -->
+  <g>
+    <polygon points="262,244 272,237 446,237 436,244" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="436,244 446,237 446,301 436,308" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="262" y="244" width="174" height="64" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
+    <text x="349" y="262" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">3. EXOGENOUS W_{t+1}</text>
+    <text x="349" y="277" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#9a4a22">12 Uncertainty Classes</text>
+    <text x="349" y="291" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="500" fill="#5a5047">Arrives AFTER x_t is locked</text>
+    <text x="349" y="302" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="700" fill="#3a2e26">W_{t+1}(S_t, x_t)</text>
+  </g>
+
+  <!-- Arrow W_{t+1} -> S^M -->
+  <line x1="258" y1="276" x2="188" y2="276" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrow-copper)"/>
+
+  <!-- 2.5D Box 4: Transition S^M -->
+  <g>
+    <polygon points="44,244 54,237 184,237 174,244" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="174,244 184,237 184,301 174,308" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="44" y="244" width="130" height="64" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2"/>
+    <text x="109" y="262" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">4. TRANSITION S^M</text>
+    <text x="109" y="277" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#9a4a22">S_{t+1}=S^M(S_t,x_t,W)</text>
+    <text x="109" y="291" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="500" fill="#5a5047">5. Objective: max E sum C</text>
+    <text x="109" y="302" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="700" fill="#3a2e26">Updates R_t, I_t, B_t</text>
+  </g>
+
+  <!-- Arrow S^M -> S_t -->
+  <line x1="109" y1="235" x2="109" y2="206" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrow-ink)"/>
+
+  <!-- 4 Policy Classes Strip -->
+  <text x="28" y="348" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="800" fill="#3a2e26">FOUR UNIVERSAL POLICY CLASSES (NO 5TH CLASS EXISTS)</text>
+  <rect x="26" y="356" width="104" height="62" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="78" y="374" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#9a4a22">1. PFA</text>
+  <text x="78" y="389" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#2b2622">Direct rule</text>
+  <text x="78" y="403" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#5a5047">Cutoffs / Neural</text>
+
+  <rect x="138" y="356" width="104" height="62" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="190" y="374" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#9a4a22">2. CFA</text>
+  <text x="190" y="389" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#2b2622">Tuned proxy</text>
+  <text x="190" y="403" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#5a5047">LP + theta buffer</text>
+
+  <rect x="250" y="356" width="104" height="62" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="302" y="374" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">3. VFA</text>
+  <text x="302" y="389" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#2b2622">Future value</text>
+  <text x="302" y="403" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#5a5047">ADP / SPWL</text>
+
+  <rect x="362" y="356" width="104" height="62" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="414" y="374" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">4. DLA</text>
+  <text x="414" y="389" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#2b2622">Horizon plan</text>
+  <text x="414" y="403" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#5a5047">MPC / Tree</text>
+
+  <!-- Left Footer Callout -->
+  <rect x="26" y="428" width="440" height="48" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="38" y="447" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#3a2e26">BOUNDARY CONTRACT: Explicit X_t(S_t) eliminates 1,602 violations -&gt; 0.</text>
+  <text x="38" y="464" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Policy Search (PFA/CFA) vs. Lookahead (VFA/DLA) covers every decision rule.</text>
+
+  <!-- RIGHT PANEL: 5-Regime Energy Storage Winner Map (Lab 09) -->
+  <text x="498" y="88" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#3a2e26">B. 5-REGIME ENERGY STORAGE BENCHMARK (LAB 09)</text>
+  <text x="498" y="104" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">No Pure Policy Wins All Regimes — Hybrid DLA+CFA Bridges Forecast Noise</text>
+
+  <!-- Regime 1 Card -->
+  <rect x="498" y="114" width="436" height="94" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <rect x="510" y="122" width="196" height="20" rx="4" fill="#9a4a22"/>
+  <text x="608" y="135.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#f3ede2">REGIME 1: HEAVY-TAILED</text>
+  <text x="720" y="135.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">WINNER: PFA (69.91)</text>
+  <!-- 2.5D Bar Chart for Regime 1 -->
+  <rect x="514" y="152" width="180" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
+  <text x="702" y="163" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="800" fill="#9a4a22">PFA: 69.91 (reacts to live spikes)</text>
+  <rect x="514" y="170" width="165" height="14" fill="#8f7d69" stroke="#3a2e26" stroke-width="1"/>
+  <text x="687" y="181" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" fill="#3a2e26">Det-DLA: 64.07</text>
+  <rect x="514" y="188" width="134" height="14" fill="#d9cdba" stroke="#3a2e26" stroke-width="1"/>
+  <text x="656" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" fill="#5a5047">Hybrid: 51.93</text>
+
+  <!-- Regime 4 Card -->
+  <rect x="498" y="216" width="436" height="98" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <rect x="510" y="224" width="196" height="20" rx="4" fill="#3a2e26"/>
+  <text x="608" y="237.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#f3ede2">REGIME 4: LOW-NOISE FORECAST</text>
+  <text x="720" y="237.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">WINNER: DET-DLA (287.93)</text>
+  <!-- 2.5D Bars for Regime 4 -->
+  <rect x="570" y="254" width="220" height="14" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/>
+  <text x="798" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="800" fill="#3a2e26">Det-DLA: 287.93</text>
+  <rect x="570" y="272" width="38" height="14" fill="#e3b98f" stroke="#3a2e26" stroke-width="1"/>
+  <text x="616" y="283" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" fill="#5a5047">Hybrid: 33.12</text>
+  <rect x="524" y="290" width="46" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
+  <line x1="570" y1="252" x2="570" y2="306" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="578" y="301" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="800" fill="#9a4a22">PFA: -51.84 (misses predictable peaks)</text>
+
+  <!-- Regime 5 Card -->
+  <rect x="498" y="322" width="436" height="98" rx="6" fill="#f3ede2" stroke="#9a4a22" stroke-width="1.4"/>
+  <rect x="510" y="330" width="212" height="20" rx="4" fill="#9a4a22"/>
+  <text x="616" y="343.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#f3ede2">REGIME 5: NONSTATIONARY NOISY</text>
+  <text x="734" y="343.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">WINNER: HYBRID (54.15)</text>
+  <rect x="514" y="360" width="205" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
+  <text x="727" y="371" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="800" fill="#9a4a22">Hybrid DLA+CFA: 54.15</text>
+  <rect x="514" y="378" width="194" height="14" fill="#8f7d69" stroke="#3a2e26" stroke-width="1"/>
+  <text x="716" y="389" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" fill="#3a2e26">PFA: 51.74</text>
+  <rect x="514" y="396" width="74" height="14" fill="#d9cdba" stroke="#3a2e26" stroke-width="1"/>
+  <text x="596" y="407" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#5a5047">Det-DLA: 19.19 (overtrusts noisy forecast)</text>
+
+  <!-- Right Footer Callout -->
+  <rect x="498" y="428" width="436" height="48" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="510" y="447" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#3a2e26">PROXY LESSON: Match policy class to regime uncertainty structure.</text>
+  <text x="510" y="464" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Hybrid DLA+CFA pairs multi-hour lookahead with a tuned noise buffer.</text>
+</svg>

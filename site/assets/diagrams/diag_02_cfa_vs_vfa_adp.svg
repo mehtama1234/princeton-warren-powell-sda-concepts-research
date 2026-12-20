@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="CFA Reserve Buffers vs Monotonic and Piecewise-Linear VFAs">
+  <title>Parametric CFA Reserve Buffers vs. Monotonic &amp; Piecewise-Linear VFAs</title>
+  <desc>Left: CFA reserve-buffer theta=3.0 cuts cost 11.0% (744.526 -&gt; 662.605) and shortage rate (0.494 -&gt; 0.1565) in Lab 05. Right: Monotonic ADP (+42.55 profit vs +3.4333 roulette max-Q bias in Lab 06) and SPWL concave slopes (20.54 -&gt; 4.0) cutting blood shortage cost (146.95 -&gt; 133.0 in Lab 11).</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arrow-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9a4a22"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="500" fill="#f3ede2"/>
+  <rect x="8" y="8" width="944" height="484" rx="10" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5"/>
+
+  <!-- Header Banner -->
+  <rect x="18" y="18" width="924" height="44" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/>
+  <text x="32" y="37" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="800" fill="#3a2e26">02 // PARAMETRIC CFA BUFFERS VS. MONOTONIC &amp; PIECEWISE-LINEAR VFAS</text>
+  <text x="32" y="53" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#5a5047">How Tuned Buffers (-11.0% Cost) and Concave Future-Value Slopes Beat Myopic &amp; Unguided Q-Learning</text>
+  <rect x="758" y="27" width="170" height="24" rx="4" fill="#9a4a22"/>
+  <text x="843" y="42.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#f3ede2">LABS 05, 06 &amp; 11</text>
+
+  <!-- Divider -->
+  <line x1="480" y1="74" x2="480" y2="480" stroke="#d9cdba" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- LEFT PANEL: CFA Reserve Buffer (Lab 05) -->
+  <text x="28" y="88" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#3a2e26">A. PARAMETRIC CFA BUFFER (LAB 05)</text>
+  <text x="28" y="104" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Keep Fast Deterministic LP + Tune Reserve theta=3.0 in Outer Simulator</text>
+
+  <!-- Naive vs Tuned CFA 2.5D Comparison -->
+  <rect x="26" y="114" width="440" height="196" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+
+  <!-- Naive theta=0.0 block -->
+  <g>
+    <polygon points="44,142 54,135 224,135 214,142" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="214,142 224,135 224,250 214,257" fill="#d9cdba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="44" y="142" width="170" height="115" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
+    <text x="129" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">NAIVE LP (theta = 0.0)</text>
+    <text x="129" y="182" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="800" fill="#9a4a22">744.526</text>
+    <text x="129" y="196" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" fill="#5a5047">avg episode cost</text>
+    <rect x="64" y="210" width="130" height="32" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.2"/>
+    <text x="129" y="225" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#9a4a22">Shortage: 0.494</text>
+    <text x="129" y="237" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#5a5047">Knife-edge point forecast</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="228" y1="196" x2="262" y2="196" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arrow-copper)"/>
+  <text x="245" y="186" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="800" fill="#9a4a22">-11.0%</text>
+
+  <!-- Tuned CFA theta=3.0 block -->
+  <g>
+    <polygon points="268,154 278,147 450,147 440,154" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="440,154 450,147 450,250 440,257" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="268" y="154" width="172" height="103" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.4"/>
+    <text x="354" y="174" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#9a4a22">TUNED CFA (theta = 3.0)</text>
+    <text x="354" y="194" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="800" fill="#3a2e26">662.605</text>
+    <text x="354" y="208" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" fill="#5a5047">avg episode cost</text>
+    <rect x="288" y="218" width="132" height="30" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
+    <text x="354" y="232" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">Shortage: 0.1565</text>
+    <text x="354" y="244" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#5a5047">3.16x fewer stockouts</text>
+  </g>
+
+  <text x="246" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#3a2e26">Outer Sim Loop: min_theta E[Cost(X^CFA(S_t | theta))]</text>
+  <text x="246" y="301" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#5a5047">Zero slowdown to inner LP/MILP solver; closes proxy gap</text>
+
+  <!-- Lab 06 Monotonic ADP & Roulette Bias Card -->
+  <rect x="26" y="320" width="440" height="98" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <rect x="38" y="328" width="210" height="20" rx="4" fill="#3a2e26"/>
+  <text x="143" y="341.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#f3ede2">LAB 06: POST-DECISION ADP</text>
+  <text x="260" y="341.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">+42.55 PROFIT / EPISODE</text>
+
+  <rect x="40" y="356" width="198" height="50" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="139" y="373" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">Monotonic ADP: 92.667</text>
+  <text x="139" y="388" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" fill="#5a5047">vs. Myopic: 50.117</text>
+
+  <rect x="248" y="356" width="204" height="50" rx="4" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.2"/>
+  <text x="350" y="373" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Roulette Q-Bias: +3.4333</text>
+  <text x="350" y="388" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" fill="#5a5047">True value = 0 (max-op trap)</text>
+
+  <!-- Left Footer -->
+  <rect x="26" y="428" width="440" height="48" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="38" y="447" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#3a2e26">STRUCTURAL RULE: Post-decision S_t^x removes random-outcome loop.</text>
+  <text x="38" y="464" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Monotonicity shares updates across states; unguided Q-learning overfits noise.</text>
+
+  <!-- RIGHT PANEL: Vector Resource Allocation & SPWL Concave VFA (Lab 11) -->
+  <text x="498" y="88" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#3a2e26">B. VECTOR SPWL CONCAVE VFA (LAB 11)</text>
+  <text x="498" y="104" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Perishable O- Blood Allocation: Concave Marginal Slopes Inside Fast LP</text>
+
+  <!-- Concave Piecewise-Linear Curve Box -->
+  <rect x="498" y="114" width="436" height="196" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="514" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="800" fill="#3a2e26">CONCAVE MARGINAL VALUE CURVE V(R_t)</text>
+
+  <!-- Axes -->
+  <line x1="538" y1="274" x2="900" y2="274" stroke="#3a2e26" stroke-width="1.5"/>
+  <line x1="538" y1="146" x2="538" y2="274" stroke="#3a2e26" stroke-width="1.5"/>
+  <text x="720" y="295" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#5a5047">Reserve O- Blood Units Held (R_t)</text>
+
+  <!-- Piecewise-Linear Concave Segments -->
+  <polygon points="538,274 624,200 710,170 796,154 882,146 882,274" fill="#e3b98f" fill-opacity="0.35"/>
+  <polyline points="538,274 624,200 710,170 796,154 882,146" fill="none" stroke="#9a4a22" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Segment Breakpoints -->
+  <circle cx="624" cy="200" r="4.5" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.2"/>
+  <circle cx="710" cy="170" r="4.5" fill="#3a2e26" stroke="#fbf7f0" stroke-width="1.2"/>
+  <circle cx="796" cy="154" r="4.5" fill="#3a2e26" stroke="#fbf7f0" stroke-width="1.2"/>
+  <circle cx="882" cy="146" r="4.5" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2"/>
+
+  <!-- Slope Callouts -->
+  <rect x="548" y="156" width="124" height="32" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.2"/>
+  <text x="610" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="800" fill="#9a4a22">Unit 1 Slope: 20.54</text>
+  <text x="610" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#5a5047">Protects emergency reserve</text>
+
+  <rect x="758" y="176" width="136" height="32" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2"/>
+  <text x="826" y="190" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="800" fill="#3a2e26">Unit 4 Slope: 4.00</text>
+  <text x="826" y="202" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#5a5047">Diminishing marginal value</text>
+
+  <!-- Lab 11 Results Comparison -->
+  <rect x="498" y="320" width="436" height="98" rx="6" fill="#f3ede2" stroke="#d9cdba" stroke-width="1.2"/>
+  <rect x="510" y="328" width="212" height="20" rx="4" fill="#9a4a22"/>
+  <text x="616" y="341.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#f3ede2">SHORTAGE COST: 146.95 -&gt; 133.0</text>
+  <text x="734" y="341.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">TOTAL: 155.31 -&gt; 148.96</text>
+
+  <rect x="514" y="358" width="280" height="16" fill="#d9cdba" stroke="#3a2e26" stroke-width="1"/>
+  <text x="802" y="370" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#5a5047">Myopic LP: 146.95</text>
+
+  <rect x="514" y="382" width="253" height="16" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
+  <text x="775" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="800" fill="#9a4a22">SPWL LP: 133.00 (-9.5%)</text>
+
+  <!-- Right Footer -->
+  <rect x="498" y="428" width="436" height="48" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/>
+  <text x="510" y="447" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#3a2e26">POLYNOMIAL-TIME SCALING: Concave slopes plug straight into LPs.</text>
+  <text x="510" y="464" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#5a5047">Stops wasting universal O- blood on non-urgent substitutions.</text>
+</svg>

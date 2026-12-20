@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sequential Decision Analytics from First Principles — Whitepaper</title>
+  <style>
+    :root {
+      --bg-paper: #f3ede2;
+      --bg-surface: #ece4d5;
+      --bg-card: #fbf7f0;
+      --ink-primary: #2b2622;
+      --ink-heading: #3a2e26;
+      --ink-muted: #5a5047;
+      --accent-copper: #9a4a22;
+      --accent-taupe: #8f7d69;
+      --accent-sand: #e3b98f;
+      --border-warm: #d9cdba;
+      --border-strong: #8f7d69;
+      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #ece4d5;
+      border-bottom: 1.5px solid var(--border-warm);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-heading);
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-heading);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 6px;
+      background: var(--bg-card);
+    }
+    .btn-link:hover { border-color: var(--accent-copper); color: var(--accent-copper); }
+    .btn-link.active { background: var(--ink-heading); color: var(--bg-paper); border-color: var(--ink-heading); }
+
+    .btn-print {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f3ede2;
+      background-color: var(--accent-copper);
+      border: 1.5px solid var(--accent-copper);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-print:hover { background-color: var(--ink-heading); border-color: var(--ink-heading); }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-warm);
+      border-top: 5px solid var(--accent-copper);
+      border-radius: 12px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-copper);
+      margin: 0 0 0.6rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.18;
+      color: var(--ink-heading);
+      margin: 0 0 0.85rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-heading);
+      border-top: 1px solid var(--border-warm);
+      padding-top: 0.9rem;
+    }
+    .meta-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    .toc {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .toc h2 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-heading);
+      margin: 0 0 0.65rem;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.4rem 1.2rem;
+    }
+    .toc a {
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .toc a:hover { color: var(--accent-copper); text-decoration: underline; }
+
+    section.chapter {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    section.chapter h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--ink-heading);
+      margin: 0 0 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--border-warm);
+    }
+
+    section.chapter h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--accent-copper);
+      margin: 1.4rem 0 0.5rem;
+    }
+
+    p { margin: 0 0 0.95rem; }
+
+    .limit-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f3ede2;
+      background: var(--ink-heading);
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+
+    .callout {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-copper);
+      border-radius: 0 8px 8px 0;
+      padding: 0.95rem 1.2rem;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .figure {
+      margin: 1.4rem 0;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .figure img, .figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    .figure figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .callout-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--accent-copper);
+      color: #f3ede2;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border-warm);
+    }
+    th {
+      background: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--ink-heading);
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-surface);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      padding: 1.5rem 0;
+    }
+
+    @media print {
+      .topbar { display: none; }
+      body { background: #fbf7f0; }
+      .container { max-width: 100%; padding: 0; }
+      section.chapter, .hero, .figure { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">princeton-warren-powell-sda-concepts-research · Whitepaper</div>
+  <nav class="topbar-actions" aria-label="Navigation">
+    <a class="btn-link" href="index.html">Course Portal</a>
+    <a class="btn-link" href="deck.html">16-Slide Deck</a>
+    <a class="btn-link active" href="whitepaper.html">Whitepaper</a>
+    <a class="btn-link" href="learn.html">Active Workbench</a>
+    <button type="button" class="btn-print" onclick="window.print()">Print / PDF</button>
+  </nav>
+</header>
+
+<main class="container">
+  <header class="hero">
+    <p class="eyebrow">Signal-Desk Research Monograph · Coffee &amp; Cream Edition</p>
+    <h1>Sequential Decision Analytics from First Principles: Unifying 15 Fields Under Five Elements and Four Policy Classes</h1>
+    <p class="subtitle">
+      A plain-language, evidence-pinned synthesis of Warren Powell's five Princeton courses (Framing, SDAM / ORF 411, RLSO / ORF 544, Optimal Learning, and MATO), triangulated across Academia, Industrial Labs, and Production Operations.
+    </p>
+    <div class="meta-strip">
+      <span class="meta-pill">12 Pillars · 3 Waves</span>
+      <span class="meta-pill">12 Zero-GPU Labs Verified</span>
+      <span class="meta-pill">6 Fundamental Limits</span>
+      <span class="meta-pill">draft_awaiting_meaning_review (claims_allowed: false)</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Table of Contents">
+    <h2>Monograph Structure</h2>
+    <div class="toc-grid">
+      <a href="#sec-1">1. Problem Framing &amp; The 5-Element UMF</a>
+      <a href="#sec-2">2. Twelve Uncertainty Classes &amp; Replay Bias</a>
+      <a href="#sec-3">3. Four Policy Classes &amp; 5-Regime Benchmark</a>
+      <a href="#sec-4">4. CFA Buffers vs. Monotonic &amp; SPWL VFAs</a>
+      <a href="#sec-5">5. Rolling DLAs &amp; Multiagent UMF</a>
+      <a href="#sec-6">6. Optimal Learning (KG) &amp; Adaptive Stepsizes</a>
+    </div>
+  </nav>
+
+  <section class="chapter" id="sec-1">
+    <h2>1. Framing Reality First &amp; The Five Universal Elements</h2>
+    <p>
+      Real-world decisions fail most often before a single line of code is written—through <strong>expertise filtering</strong>, where an analyst forces a favorite solver (like a static linear program or tabular Q-learning) onto an operation without first mapping what is known when a choice is made versus what arrives afterward.
+    </p>
+    <p>
+      In <code>lab01_problem_framing_and_expertise_filtering</code> (200 episodes), forcing a static LP onto a sequential inventory problem dropped mean profit from <strong>629.01</strong> to <strong>541.77</strong> (losing <strong>87.25/episode</strong>) and nearly doubled shortages from <strong>848</strong> to <strong>1,574</strong> units.
+    </p>
+    <div class="callout">
+      <span class="limit-badge">information</span>
+      <strong>Causal Anchor:</strong> Every sequential choice is bounded by what information exists at the exact moment you act. Separating the 5-element problem model from the policy prevents silent timing omissions.
+    </div>
+    <p>
+      Warren Powell's <strong>Universal Modeling Framework (UMF)</strong> proves that 15+ stochastic optimization fields share five exact building blocks: State <code>S_t = (R_t, I_t, B_t)</code>, Decision <code>x_t = X^pi(S_t | theta)</code> inside <code>X_t(S_t)</code>, Exogenous Information <code>W_{t+1}</code>, Transition <code>S^M</code>, and Objective. In <code>lab02</code> (150 episodes), enforcing explicit 5-element boundaries cut feasibility violations from <strong>1,602</strong> down to <strong>0</strong> and raised reward from <strong>224.46</strong> to <strong>471.44</strong>.
+    </p>
+
+    <figure class="figure">
+      <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="Universal Modeling Framework 5-Element Loop, 4 Policy Classes, and 5-Regime Benchmark" />
+      <figcaption>
+        <strong>Figure 1 — Universal Modeling Framework &amp; 5-Regime Winner Map:</strong>
+        <span class="callout-num">1</span> Separating state <code>S_t = (R_t, I_t, B_t)</code> and bounds <code>X_t(S_t)</code> eliminates 1,602 boundary violations (Lab 02).
+        <span class="callout-num">2</span> All decision rules fall into 4 universal classes (<code>PFA</code>, <code>CFA</code>, <code>VFA</code>, <code>DLA</code>).
+        <span class="callout-num">3</span> In Lab 09, no pure class wins all regimes: <code>PFA</code> leads heavy-tailed Regime 1 (<strong>69.91</strong>), <code>Det-DLA</code> leads low-noise Regime 4 (<strong>287.93</strong>), and <code>Hybrid DLA+CFA</code> wins noisy nonstationary Regime 5 (<strong>54.15</strong>).
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="sec-2">
+    <h2>2. Twelve Uncertainty Classes &amp; The Static Replay Trap</h2>
+    <p>
+      Exogenous information <code>W_{t+1}(S_t, x_t)</code> is not one generic random noise term—it spans 12 distinct classes including observation noise, forecast evolution, implementation/control shortfalls, rare tail shocks, and decision-dependent arrivals.
+    </p>
+    <p>
+      Testing a new policy on static historical logs silently assumes that demand never reacts to your choices and that rare tail shocks are fully represented in past records. In <code>lab03_twelve_uncertainty_classes_and_exogenous_info</code> (500 steps), static historical replay predicted <strong>898.12</strong> profit while closed-loop live deployment yielded only <strong>368.01</strong>—an optimism bias of <strong>530.11</strong> (<strong>144.0%</strong> of live profit).
+    </p>
+    <div class="callout">
+      <span class="limit-badge">sample_support</span>
+      <strong>Causal Anchor:</strong> Passive historical logs lack sample support for untested actions and rare tails. Structural closed-loop simulators are mandatory before live deployment.
+    </div>
+  </section>
+
+  <section class="chapter" id="sec-3">
+    <h2>3. Policy Search (PFA &amp; CFA) vs. Lookahead (VFA &amp; DLA)</h2>
+    <p>
+      Powell proves that every sequential policy belongs to either <strong>Policy Search</strong> (<code>PFA</code>, <code>CFA</code>) or <strong>Lookahead</strong> (<code>VFA</code>, <code>DLA</code>).
+    </p>
+    <ul>
+      <li><strong>PFA &amp; SPSA (Lab 04):</strong> Direct threshold rules execute in microseconds at runtime. Tuning battery charge/discharge cutoffs offline via SPSA with Common Random Numbers (only <strong>2</strong> simulator calls per step across 60 iterations) shifted cutoffs from <code>(45.0, 55.0)</code> to <code>(40.78, 54.97)</code> and lifted profit from <strong>360.52</strong> to <strong>361.89</strong> (<code>feedback_or_delay</code>).</li>
+      <li><strong>Parametric CFA (Lab 05):</strong> Keeping a fast deterministic LP intact and tuning a single 1D reserve buffer <code>theta = 3.0</code> in an outer simulator cut average cost by <strong>11.0%</strong> (<strong>744.526 &rarr; 662.605</strong>) and dropped shortage rate from <strong>0.494</strong> to <strong>0.1565</strong> (<code>incentive_or_proxy_gap</code>).</li>
+    </ul>
+
+    <!-- Inline Coffee & Cream SVG Chart: Policy Search & 5-Regime Comparison -->
+    <figure class="figure">
+      <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="5-Regime Energy Storage Profit Comparison">
+        <rect x="0" y="0" width="820" height="220" rx="8" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.2"/>
+        <text x="20" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="#3a2e26">INLINE TELEMETRY // LAB 09 5-REGIME ENERGY STORAGE PROFIT BY POLICY CLASS</text>
+        <!-- Regime 1 -->
+        <text x="20" y="60" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 1 (Heavy-Tail)</text>
+        <rect x="190" y="48" width="140" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
+        <text x="338" y="59" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">PFA: 69.91 (Winner)</text>
+        <rect x="190" y="65" width="128" height="10" fill="#8f7d69"/>
+        <text x="326" y="74" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a5047">Det-DLA: 64.07 | Hybrid: 51.93</text>
+        <!-- Regime 4 -->
+        <text x="20" y="114" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 4 (Low-Noise)</text>
+        <rect x="190" y="102" width="460" height="14" fill="#3a2e26"/>
+        <text x="658" y="113" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">Det-DLA: 287.93 (Winner)</text>
+        <text x="190" y="130" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="700" fill="#9a4a22">PFA collapses: -51.84 | Hybrid: 33.12</text>
+        <!-- Regime 5 -->
+        <text x="20" y="168" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 5 (Noisy Shift)</text>
+        <rect x="190" y="156" width="110" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
+        <text x="308" y="167" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Hybrid DLA+CFA: 54.15 (Winner)</text>
+        <rect x="190" y="173" width="104" height="10" fill="#8f7d69"/>
+        <text x="302" y="182" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a5047">PFA: 51.74 | Det-DLA: 19.19</text>
+      </svg>
+      <figcaption>
+        <strong>Inline Chart 1:</strong> Regime-dependent dominance proves why no single pure policy suffices across stationary, heavy-tailed, and nonstationary operations.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="sec-4">
+    <h2>4. CFA Buffers vs. Monotonic &amp; Piecewise-Linear VFAs</h2>
+    <p>
+      Evaluating value approximations at the <strong>post-decision state</strong> <code>S_t^x</code> removes the expectation over random outcomes from the decision step. In <code>lab06_value_function_approximations_and_adp</code>, monotonic post-decision ADP raised average profit from <strong>50.117</strong> (myopic) to <strong>92.667</strong> (<strong>+42.55/episode</strong>), while unguided Q-learning on a zero-mean roulette game suffered <strong>+3.4333</strong> max-operator upward bias.
+    </p>
+    <p>
+      When resource states are high-dimensional vectors (like blood inventories by type and age), <strong>Separable Piecewise-Linear Concave VFAs (SPWL)</strong> embed decreasing marginal slopes inside fast LPs. In <code>lab11_vector_resource_allocation_and_piecewise_vfas</code>, SPWL learned slopes from <strong>20.54</strong> (unit 1) down to <strong>4.0</strong> (unit 4), cutting blood shortage cost from <strong>146.95</strong> to <strong>133.0</strong> and total cost from <strong>155.31</strong> to <strong>148.96</strong> (<code>waiting_or_movement</code>).
+    </p>
+
+    <figure class="figure">
+      <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="Parametric CFA Buffers vs Monotonic and Piecewise-Linear VFAs" />
+      <figcaption>
+        <strong>Figure 2 — CFA Reserve Buffers vs. Structured VFAs:</strong>
+        <span class="callout-num">1</span> Tuning a 1D reserve <code>theta = 3.0</code> inside a deterministic LP cuts cost by <strong>11.0%</strong> (Lab 05).
+        <span class="callout-num">2</span> Monotonic post-decision ADP adds <strong>+42.55</strong> profit while avoiding the <strong>+3.4333</strong> Q-learning max-operator trap (Lab 06).
+        <span class="callout-num">3</span> SPWL concave slopes (<strong>20.54 &rarr; 4.0</strong>) protect universal O-negative blood inside polynomial-time LPs (Lab 11).
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="sec-5">
+    <h2>5. Rolling Lookaheads &amp; Multiagent Partial Observability</h2>
+    <p>
+      In <code>lab07_direct_lookahead_and_rolling_forecasts</code>, open-loop planning suffered <strong>2,184.72</strong> average cost and <strong>7.263</strong> feeder boundary misses. Rolling re-planning cut misses to <strong>2.7</strong> (cost <strong>1,887.56</strong>), and adding a horizon-cutoff reserve lowered cost further to <strong>1,876.12</strong> (misses <strong>2.85</strong>, <code>boundary_constraint</code>).
+    </p>
+    <p>
+      Across multiple agents, Powell replaces intractable joint POMDPs by separating the environment (<code>q = 0</code>) from each controlling agent (<code>q</code>) with explicit belief states <code>B_t^q</code> and reporting biases. In <code>lab10_multiagent_umf_and_partial_observability</code>, learning the field agent's <strong>4.104</strong> reporting bias cut central Newsvendor cost from <strong>21.786</strong> to <strong>6.638</strong> (<strong>3.28x</strong> reduction), while uncoordinated Beer Game ordering amplified demand variance by <strong>5.663x</strong> (<code>information</code>).
+    </p>
+
+    <figure class="figure">
+      <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Replay Optimism Bias, Rolling DLA, and Multiagent UMF" />
+      <figcaption>
+        <strong>Figure 3 — Replay Bias, Rolling Horizon &amp; Multiagent UMF:</strong>
+        <span class="callout-num">1</span> Static historical replay overstates live profit by <strong>144.0%</strong> (Lab 03).
+        <span class="callout-num">2</span> Rolling DLA re-anchoring cuts boundary misses by <strong>62.8%</strong> (Lab 07).
+        <span class="callout-num">3</span> Explicit bias tracking inside <code>B_t^q</code> slashes central Newsvendor cost from <strong>21.786 &rarr; 6.638</strong> (Lab 10).
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter" id="sec-6">
+    <h2>6. Optimal Learning (Knowledge Gradient) &amp; Adaptive Stepsizes</h2>
+    <p>
+      Under tight experimental budgets, <strong>Knowledge Gradient (KG)</strong> maximizes the one-step expected gain in the best final decision with <strong>zero tunable parameters</strong>. In <code>lab08_optimal_learning_and_knowledge_gradient</code> (12-test budget over 8 options), KG achieved <strong>0.61</strong> correct selection (<strong>0.3935</strong> opportunity cost), beating uniform (<strong>0.525</strong>, <strong>0.6365</strong>) and greedy (<strong>0.375</strong>, <strong>0.9853</strong>).
+    </p>
+    <p>
+      Finally, stepsize <code>alpha_n</code> is itself a sequential policy. In <code>lab12_stepsizes_and_nonconvex_policy_tuning</code>, after a mid-run regime shift, harmonic <code>a/(a+n)</code> stalled at <strong>25.736</strong> MSE, whereas Kesten dropped to <strong>8.727</strong> and <strong>BAKF</strong> tracked the new regime at <strong>2.694</strong> MSE (<strong>9.55x</strong> better than harmonic). Pairing with two-phase <strong>2-RSG</strong> selection improved nonconvex policy tuning from <strong>2.387</strong> to <strong>-1.463</strong>.
+    </p>
+
+    <figure class="figure">
+      <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Knowledge Gradient and Adaptive Stepsizes" />
+      <figcaption>
+        <strong>Figure 4 — Optimal Learning &amp; Adaptive Stepsizes:</strong>
+        <span class="callout-num">1</span> Parameter-free KG reaches <strong>0.61</strong> correct selection under a 12-test budget (Lab 08).
+        <span class="callout-num">2</span> BAKF detects bias-over-variance during regime shifts to achieve <strong>2.694</strong> MSE vs. <strong>25.736</strong> harmonic (Lab 12).
+        <span class="callout-num">3</span> Multi-start 2-RSG improves nonconvex objective from <strong>2.387 &rarr; -1.463</strong>.
+      </figcaption>
+    </figure>
+
+    <h3>Summary Verification Ledger (All 12 Labs)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Lab</th>
+          <th>Topic</th>
+          <th>Fundamental Limit</th>
+          <th>Verified Key Metric</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>Problem Framing &amp; Expertise Filtering</td><td><code>information</code></td><td>629.01 adaptive vs 541.77 static LP (+87.25)</td></tr>
+        <tr><td>02</td><td>Universal Modeling Framework (5 Elements)</td><td><code>boundary_constraint</code></td><td>0 violations (471.44) vs 1,602 (224.46)</td></tr>
+        <tr><td>03</td><td>12 Uncertainty Classes &amp; Replay Bias</td><td><code>sample_support</code></td><td>898.12 replay vs 368.01 live (144.0% bias)</td></tr>
+        <tr><td>04</td><td>PFAs &amp; Offline Policy Search (SPSA)</td><td><code>feedback_or_delay</code></td><td>361.89 tuned vs 360.52 init (2 calls/step)</td></tr>
+        <tr><td>05</td><td>Parametric CFAs (Reserve Buffer)</td><td><code>incentive_or_proxy_gap</code></td><td>-11.0% cost (744.526 &rarr; 662.605), shortage 0.1565</td></tr>
+        <tr><td>06</td><td>Monotonic Post-Decision ADP</td><td><code>waiting_or_movement</code></td><td>+42.55 profit (92.667 vs 50.117); +3.4333 Q-bias</td></tr>
+        <tr><td>07</td><td>Direct Lookahead &amp; Rolling Forecasts</td><td><code>boundary_constraint</code></td><td>2184.72 &rarr; 1876.12 cost; misses 7.263 &rarr; 2.7/2.85</td></tr>
+        <tr><td>08</td><td>Optimal Learning &amp; Knowledge Gradient</td><td><code>information</code></td><td>0.61 P(correct) vs 0.525 uniform / 0.375 greedy</td></tr>
+        <tr><td>09</td><td>Hybrid Policies &amp; 5-Regime Benchmark</td><td><code>incentive_or_proxy_gap</code></td><td>PFA R1 (69.91), DLA R4 (287.93), Hybrid R5 (54.15)</td></tr>
+        <tr><td>10</td><td>Multiagent UMF &amp; Partial Observability</td><td><code>information</code></td><td>21.786 &rarr; 6.638 cost (4.104 bias); 5.663x bullwhip</td></tr>
+        <tr><td>11</td><td>Vector Resource Allocation &amp; SPWL VFA</td><td><code>waiting_or_movement</code></td><td>Shortage 146.95 &rarr; 133.0 (slopes 20.54 &rarr; 4.0)</td></tr>
+        <tr><td>12</td><td>Adaptive Stepsizes &amp; 2-RSG Tuning</td><td><code>feedback_or_delay</code></td><td>BAKF 2.694 MSE vs 25.736 harmonic; 2-RSG -1.463</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Signal-Desk OS · princeton-warren-powell-sda-concepts-research · Coffee &amp; Cream Monograph
+  </footer>
+</main>
+</body>
+</html>
