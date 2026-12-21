@@ -1,4 +1,4 @@
-# Deep Survey 08: Optimal Learning & The Knowledge Gradient (KG)
+# Deep Survey 08: Optimal Learning and Picking the Most Informative Test
 
 ## 1. Evidence Pinning & Inspected Local Sources
 - **Primary Book Source:** `raw-material/auto-ingested/powell-optimallearningwileymarch112018.txt`
@@ -10,37 +10,37 @@
 
 ---
 
-## 2. Offline vs. Online Learning & The Knowledge Gradient
-In sequential information collection, Powell and Ryzhov distinguish two core objectives (`optimal-learning-and-knowledge-gradient.md`; `powell-optimallearningwileymarch112018.txt`, Chapters 3–5):
-- **Offline learning (Ranking & Selection):** Maximize the quality of the *final* design selected after a budget of $N$ experiments, without paying for intermediate trial rewards (e.g., lab material discovery, clinical trial design).
-- **Online learning (Multi-Armed Bandits):** Maximize *cumulative* reward earned across all $N$ trials (e.g., ad-click ranking, live dynamic pricing).
+## 2. Offline vs. Online Testing & The Knowledge Gradient Rule
+When you have a limited budget of $N$ noisy tests to figure out which option is best, Powell and Ryzhov separate two goals (`optimal-learning-and-knowledge-gradient.md`; `powell-optimallearningwileymarch112018.txt`, Chapters 3–5):
+- **Offline testing (find the best final design):** Only the **final** choice after all $N$ tests counts—you do not earn money during the lab trials (such as testing new battery materials or medical treatments).
+- **Online testing (earn while you learn):** Every single trial counts toward your total score (such as picking website headlines or setting live prices).
 
-The **Knowledge Gradient (KG)** (`powell-optimallearningwileymarch112018.txt`, Pages 108–112) is a one-step lookahead value-of-information policy. Given belief state $S^n = (\bar{\mu}_x^n, \beta_x^n)_{x \in \mathcal{X}}$ where $\beta_x^n = 1 / (\bar{\sigma}_x^{2,n})$ is precision:
-- Current stopping value: $V^n(S^n) = \max_{x \in \mathcal{X}} \bar{\mu}_x^n$.
-- Knowledge Gradient of measuring alternative $x$:
-  $$\nu_x^{\text{KG}, n} = \mathbb{E}_\mu \mathbb{E}_{W \mid \mu} \left\{ V^{n+1}(S^{n+1}(x)) - V^n(S^n) \mid S^n \right\}$$
-- The KG policy selects $X^{\text{KG}, n} = \arg\max_{x \in \mathcal{X}} \nu_x^{\text{KG}, n}$.
+The **Knowledge Gradient** (`powell-optimallearningwileymarch112018.txt`, Pages 108–112) is a one-step lookahead rule that asks: *If I run one more test on option $x$, how much do I expect my best final pick to improve?* For each option $x$, you track your current average guess $\bar{\mu}_x^n$ and your uncertainty $\bar{\sigma}_x^{2,n}$ (or precision $\beta_x^n = 1 / \bar{\sigma}_x^{2,n}$):
+- Value if you stopped testing right now: $V^n(S^n) = \max_{x \in \mathcal{X}} \bar{\mu}_x^n$.
+- Expected gain from testing option $x$ one more time:
+  $$\nu_x^{\text{KG}, n} = \mathbb{E} \left\{ V^{n+1}(S^{n+1}(x)) - V^n(S^n) \,\middle|\, S^n \right\}$$
+- The rule always picks the option with the largest expected gain: $\arg\max_{x \in \mathcal{X}} \nu_x^{\text{KG}, n}$.
 
 ---
 
-## 3. Closed-Form Independent KG & Extensions
-For independent normal beliefs with measurement variance $\sigma_W^2$ (Pages 110–112):
-1. **Predictive variance of the mean change:**
+## 3. Exact Formula for Independent & Correlated Options
+When each option has independent bell-curve uncertainty and test noise $\sigma_W^2$ (Pages 110–112):
+1. **How much one test shrinks uncertainty ($\tilde{\sigma}_x^{2,n}$):**
    $$\tilde{\sigma}_x^{2,n} = \bar{\sigma}_x^{2,n} - \bar{\sigma}_x^{2,n+1} = \frac{\bar{\sigma}_x^{2,n}}{1 + \sigma_W^2 / \bar{\sigma}_x^{2,n}}$$
-2. **Normalized influence** (distance to the best *other* alternative):
+2. **How many standard steps option $x$ is from the best *other* option ($\zeta_x^n$):**
    $$\zeta_x^n = -\left| \frac{\bar{\mu}_x^n - \max_{x' \neq x} \bar{\mu}_{x'}^n}{\tilde{\sigma}_x^n} \right|$$
-3. **Closed-form KG value:**
+3. **Exact one-step value of testing $x$:**
    $$\nu_x^{\text{KG}, n} = \tilde{\sigma}_x^n \left( \zeta_x^n \Phi(\zeta_x^n) + \phi(\zeta_x^n) \right)$$
-   where $\Phi$ and $\phi$ are the standard normal CDF and PDF.
+   where $\Phi$ and $\phi$ are the standard bell-curve cumulative and density functions.
 
-For **online** problems with remaining horizon $N - n$, Ryzhov's online KG adds immediate expected reward to the value of information (`optimal-learning-and-knowledge-gradient.md`):
+For **online** testing with $N - n$ trials left, Ryzhov's online version adds today's expected reward to the future value of information (`optimal-learning-and-knowledge-gradient.md`):
 $$\nu_x^{\text{online}, n} = \bar{\mu}_x^n + (N - n)\nu_x^{\text{offline}, n}$$
-And when beliefs are **correlated** (Section 4.5, `optimal-learning-and-knowledge-gradient.md`), a single experiment updates beliefs across all correlated alternatives, allowing KG to identify top candidates in ~50 experiments out of 10,000 choices.
+When options share traits (**correlated beliefs**, Section 4.5), testing one candidate updates your guesses for similar candidates too, letting this rule spot top winners in about **50 experiments out of 10,000 choices**.
 
 ---
 
-## 4. 3-Lens Triangulation & Fundamental Limit
-- **Academia:** KG maximizes the single-step expected value of information with **zero tunable exploration hyperparameters**, unlike UCB ($\theta_{\text{UCB}}$) or Interval Estimation ($\theta_{\text{IE}}$).
-- **Industrial Lab:** Correlated KG and Bayesian optimization accelerate materials/drug discovery under tight experimental budgets.
-- **Industry Production:** Tunable UCB/IE policies dominate cheap, high-volume digital ranking (ads), whereas KG shines in expensive physical or clinical experiments where offline hyperparameter tuning is infeasible.
-- **Fundamental Limit (`information`):** Every experiment trades limited budget for **information** about unknown true means $\mu_x$. Information only has value if it can *change the final decision* (`powell-optimallearningwileymarch112018.txt`, Page 111)—which is why $\zeta_x^n$ measures the gap to the best *other* option.
+## 4. Three-Lens View & Fundamental Limit
+- **Theory:** Knowledge Gradient picks the most informative next test with **zero tunable exploration knobs**, unlike upper-confidence rules that require hand-tuning an exploration weight.
+- **Research Labs:** Correlated Knowledge Gradient and Bayesian search speed up materials and drug discovery when each lab test is expensive.
+- **Real Operations:** Hand-tuned confidence rules work well for cheap, high-volume digital tests (like web ads), whereas Knowledge Gradient fits expensive physical or clinical trials where you cannot afford to waste runs tuning exploration knobs.
+- **Fundamental Limit (`information`):** Every test spends scarce budget to buy **information** about unknown true values. Information is only worth buying if it can **change your final choice** (`powell-optimallearningwileymarch112018.txt`, Page 111)—which is why $\zeta_x^n$ measures the gap to the best *other* option. In `lab08_optimal_learning_and_knowledge_gradient` (12 tests over 8 options), Knowledge Gradient picked the true winner **0.61** of the time (**0.3935** missed value), beating equal testing (**0.525**, missed value **0.6365**) and greedy testing (**0.375**, missed value **0.9853**).

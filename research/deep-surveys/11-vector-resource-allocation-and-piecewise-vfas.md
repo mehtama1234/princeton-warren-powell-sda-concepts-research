@@ -1,4 +1,4 @@
-# Deep Survey 11: Vector Resource Allocation, Piecewise-Linear VFAs & Benders Cuts
+# Deep Survey 11: Multi-Unit Allocation and Step-Down Value Curves
 
 ## 1. Evidence Pinning & Inspected Local Sources
 - **Primary Course Source 1 (Blood Management):** `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-second-half.txt`
@@ -6,32 +6,32 @@
   - `inspection_scope`: `selected_sections_read` (Pages 182–208 / Lines 2398–2600, Blood Management Problem)
 - **Primary Course Source 2 (Convex ADP & SDDP):** `raw-material/auto-ingested/orf-544-week-11-approximate-dynamic-prograrmming-monotonicity-an.txt`
   - `sha256`: `5f5601774b6572332fdd5cd0067a584f4da8c1e74e7dcd43e26222635e2f9fc2`
-  - `inspection_scope`: `selected_sections_read` (Pages 60–77 & 174–185 / Lines 740–950 & 2436–2565, Piecewise-Linear Concave VFAs & Benders Cuts)
+  - `inspection_scope`: `selected_sections_read` (Pages 60–77 & 174–185 / Lines 740–950 & 2436–2565, Step-Down Value Curves & Cutting-Plane Bounds)
 - **Frontier Synthesis Anchor:** `raw-material/frontier-sources/rlso-20-chapter-architecture-and-convex-adp.md`
   - `sha256`: `199b073eb66072e137a278a1ead41df0cb6f047e2c8feaada73751fff9130ae4`
   - `inspection_scope`: `complete_source_read`
 
 ---
 
-## 2. High-Dimensional Vector Resource Allocation
-In **Blood Management** (`orf-411-lecture-notes-fall-2018-second-half.txt`, Pages 186–203) and **Freight/EV Fleet Allocation** (`orf-544-week-11-approximate-dynamic-prograrmming-monotonicity-an.txt`, Pages 72–77), the resource state $R_t = (R_{ta})_{a \in \mathcal{A}}$ is a high-dimensional vector counting units across attribute tuples $a$:
-- For blood: 8 ABO/Rh blood types, location, age (up to 42-day shelf life), and frozen status, matched to surgery demands with asymmetric substitution rules (e.g., O- is universal donor, but infants cannot accept substitution).
-- For fleets: vehicles distributed across locations and battery/capacity states.
+## 2. High-Dimensional Multi-Unit Allocation
+In **Blood Management** (`orf-411-lecture-notes-fall-2018-second-half.txt`, Pages 186–203) and **Freight or Electric-Vehicle Fleet Allocation** (`orf-544-week-11-approximate-dynamic-prograrmming-monotonicity-an.txt`, Pages 72–77), your stock $R_t = (R_{ta})_{a \in \mathcal{A}}$ is a long list of counts across many categories $a$:
+- For blood: 8 blood types, hospital location, age (up to a **42-day shelf life**), and frozen status, matched to surgery needs with one-way substitution rules (for example, O-negative can go to any patient, but infants cannot receive older or substituted blood).
+- For fleets: vehicles spread across cities with different battery charge levels.
 
-A lookup-table VFA over $R_t$ is impossible because the state space grows exponentially in $|\mathcal{A}|$.
-
----
-
-## 3. Piecewise-Linear Separable Concave VFAs (SPWL) & Benders Cuts (SDDP)
-Powell's convex ADP architecture (`rlso-20-chapter-architecture-and-convex-adp.md`, Claim 1; `orf-544-week-11-approximate-dynamic-prograrmming-monotonicity-an.txt`, Pages 60–77 & 174–185) exploits **concavity** of the post-decision value function $\bar{V}_t(R_t^x)$:
-1. **Separable Piecewise-Linear Concave VFAs (SPWL):** Approximate $\bar{V}_t(R_t^x) \approx \sum_{a \in \mathcal{A}} \bar{V}_{ta}(R_{ta}^x)$, where each $\bar{V}_{ta}$ is a piecewise-linear concave function on the integers with monotonically decreasing marginal slopes $v_{ta}(0) \ge v_{ta}(1) \ge \dots$. Because it is piecewise-linear concave, $\bar{V}_t(R_t^x)$ embeds directly into a **Linear Program** solved at each time step.
-2. **Maintaining Concavity:** Naive stochastic gradient/dual updates $\hat{v}_{ta}^n$ can violate slope monotonicity. Powell compares **CAVE** (range-shrinking slope updates), **Leveling** (parameter-free slope projection), and **SPAR** (nearest-point projection), finding CAVE and Leveling effective in practice (Page 66).
-3. **Benders Cuts / SDDP with Regularization (Pages 174–185):** Stochastic Dual Dynamic Programming (Pereira 1991) builds non-separable cutting planes $\bar{V}_t(R_t^x) \le \theta_t + \langle \pi_t, R_t^x \rangle$ via forward simulation and backward LP dual passes. Adding **Asamov-Powell regularization** (penalizing deviations from the previous resource state) dramatically tightens the lower bound at minimal cost, while **SPWL** often converges faster than SDDP on large multi-battery/fleet problems (Pages 184–185).
+A plain lookup table over every combination of counts is impossible because the number of combinations explodes as soon as you track more than a few categories.
 
 ---
 
-## 4. 3-Lens Triangulation & Fundamental Limit
-- **Academia:** Exploiting concavity in post-decision resource vectors $R_t^x$ turns an intractable Bellman recursion into a sequence of polynomial-time Linear Programs with provable dual-slope structure.
-- **Industrial Lab:** Convex/piecewise-linear VFAs and regularized SDDP scale to hundreds of time periods and thousands of resource attributes without GPU training.
-- **Industry Production:** Freight railroads (Norfolk Southern), blood banks, and hydro-thermal grid dispatchers rely on LP-embedded piecewise-linear VFAs and Benders cuts because decisions must respect hard flow-conservation constraints.
-- **Fundamental Limit (`waiting_or_movement`):** Every allocation decision moves or holds scarce physical units (blood units aging toward 42-day expiration, or trucks/batteries positioned across a network); concave marginal values quantify the exact future opportunity cost of **holding vs. moving** each marginal unit.
+## 3. Step-Down Value Curves and Regularized Cutting Planes
+Powell's method (`rlso-20-chapter-architecture-and-convex-adp.md`, Claim 1; `orf-544-week-11-approximate-dynamic-prograrmming-monotonicity-an.txt`, Pages 60–77 & 174–185) uses a simple physical fact: **the first saved unit is worth more than the second, which is worth more than the third** (diminishing marginal value):
+1. **Step-Down Value Curves (called *Separable Piecewise-Linear Concave VFAs*):** Approximate total future value as a sum across categories $\sum_{a \in \mathcal{A}} \bar{V}_{ta}(R_{ta}^x)$, where each category curve has step-down unit slopes $v_{ta}(0) \ge v_{ta}(1) \ge \dots$. Because step-down curves are built from straight segments, they plug directly into a fast **Linear Program** solved at every time step.
+2. **Keeping Slopes Stepping Down:** Raw simulation updates can accidentally make the 3rd unit look worth more than the 2nd. Powell compares three clean-up rules—**CAVE** (shrinking-range slope updates), **Leveling** (parameter-free slope flattening), and **SPAR** (nearest valid curve)—finding CAVE and Leveling fast and reliable in practice (Page 66).
+3. **Cutting-Plane Bounds with Anchoring (Pages 174–185):** Multi-stage cutting-plane planning (Stochastic Dual Dynamic Programming, Pereira 1991) builds joint value bounds across all categories using forward runs and backward dual passes. Adding **Asamov-Powell anchoring** (penalizing jumps far from the previous stock level) tightens the lower bound at almost no extra cost, while step-down curves often converge faster on large multi-battery and fleet problems (Pages 184–185).
+
+---
+
+## 4. Three-Lens View & Fundamental Limit
+- **Theory:** Using diminishing marginal value turns an exploding backward table over multi-unit stocks into a fast sequence of standard linear solvers.
+- **Research Labs:** Step-down curves and anchored cutting planes scale to hundreds of time steps and thousands of stock categories on ordinary CPUs, with zero GPU training.
+- **Real Operations:** Freight railroads (Norfolk Southern), blood banks, and hydro-thermal power grids use linear-solver step-down curves because every move must obey strict flow-conservation rules.
+- **Fundamental Limit (`waiting_or_movement`):** Every allocation choice either **holds** a scarce unit for tomorrow or **uses/moves** it today (such as holding universal O-negative blood before its 42-day expiration, or moving trucks across cities). Step-down slopes measure the exact future value of holding one more unit. In `lab11_vector_resource_allocation_and_piecewise_vfas`, step-down curves learned O-negative unit values from **20.54** (1st unit) down to **4.0** (4th unit), cutting blood shortage cost from **146.95** to **133.0** and total cost from **155.31** to **148.96**.

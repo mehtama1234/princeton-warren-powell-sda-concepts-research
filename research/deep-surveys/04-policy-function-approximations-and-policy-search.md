@@ -1,31 +1,36 @@
-# Deep Survey 04: Policy Function Approximations (PFAs) and Policy Search
+# Deep Survey 04: Direct Cutoff Rules and Offline Policy Search
 
 ## Evidence Pinning & Verified Local Sources
-- `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (ORF 544 Week 8, Pages 4–44: battery arbitrage threshold PFA, linear decision rules, neural network policies, finite differences, SPSA, stepsize sensitivity, and noisy Fibonacci search)
-- `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 71–77: stochastic numerical derivatives, common random numbers $\omega$, SPSA with two function evaluations, and empirical scaling/stepsize issues)
-- `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` (PFAs as direct analytical/tabular/neural mappings without embedded optimization)
+- `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (ORF 544 Week 8, Pages 4–44: battery price-cutoff rule, straight-line rules, neural rules, coordinate nudging, paired two-call search, step-size sensitivity, and noisy one-variable search)
+- `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 71–77: noisy slope estimates, paired runs on the same random path $\omega$, two-evaluation simultaneous search, and scaling/step-size issues)
+- `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` (Direct cutoff and formula rules with no optimization solver running at decision time)
 
 ---
 
-## 1. Core Concept: Direct State-to-Action Rules Tuned by Simulation
-A **Policy Function Approximation (PFA)** is any function $X^\pi(S_t \mid \theta)$ that maps the state $S_t$ directly to a decision $x_t$ **without solving an embedded optimization problem** (`raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md`). Common forms in `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (Pages 6–14) include:
-- **Lookup tables** (e.g., discrete state-to-action rules).
-- **Parametric threshold / order-up-to rules:** For example, in battery arbitrage (`orf-544-week-8`, Page 6), charge ($+1$) when electricity price $p_t < \theta^{\text{charge}}$, hold ($0$) when $\theta^{\text{charge}} < p_t < \theta^{\text{discharge}}$, and discharge ($-1$) when $p_t > \theta^{\text{discharge}}$.
-- **Linear decision rules** and **neural network policies** parameterized by weight vector $\theta$.
+## 1. Core Concept: Direct Snapshot-to-Move Rules Tuned in a Simulator
+A **direct cutoff rule** (called a *Policy Function Approximation* in Powell's notes) is any simple formula or table that turns today's snapshot straight into a move **without running an optimization solver at decision time** (`raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md`). Common forms in `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (Pages 6–14) include:
+- **Lookup tables:** A list mapping each situation to a preset move.
+- **Cutoff / target-level rules:** For example, in battery trading (`orf-544-week-8`, Page 6), charge ($+1$) when the electricity price $p_t$ is below a low cutoff $\theta^{\text{charge}}$, hold ($0$) between the two cutoffs, and sell ($-1$) when the price is above a high cutoff $\theta^{\text{discharge}}$.
+- **Weighted formulas and neural nets:** Direct equations controlled by a list of tunable numbers $\theta$.
 
-Because expectations over multi-period uncertainty cannot be computed analytically, **policy search** optimizes $\theta$ via simulation:
-$$\max_\theta \; \mathbb{E} \left\{ \sum_{t=0}^T \gamma^t C\big(S_t, X^\pi(S_t \mid \theta)\big) \right\}$$
+Because you cannot solve multi-day randomness with pen and paper, **offline policy search** tunes those settings $\theta$ by running many simulated episodes:
+$$\max_\theta \; \mathbb{E}\left\{ \sum_{t=0}^T \gamma^t \, \text{Score}(\text{Snapshot}_t, \text{Rule}(\text{Snapshot}_t \mid \theta)) \right\}$$
 
-When analytical gradients are unavailable (such as discontinuous threshold policies or black-box simulators), `orf-544-week-8` (Pages 22–40) and `orf-544-week-3` (Pages 72–77) detail three practical search mechanisms:
-1. **Finite Differences (with Common Random Numbers $\omega$):** Perturb each coordinate by $\delta$ using the *same* sample path $\omega$ to cut variance (`orf-544-week-3`, Page 72).
-2. **Simultaneous Perturbation Stochastic Approximation (SPSA):** Perturb all $p$ dimensions at once with a random vector $Z_n$ so each gradient estimate requires only **two** simulator evaluations regardless of dimension $p$ (`orf-544-week-8`, Page 28; `orf-544-week-3`, Pages 75–76).
-3. **Stepsize Rules & Noisy Derivative-Free Search:** Stochastic gradient steps $\theta_{n+1} = \theta_n + \alpha_n \nabla_\theta F$ depend heavily on stepsize tuning and starting point (`orf-544-week-8`, Pages 30–37); for low-dimensional unimodular functions, noisy Fibonacci search provides a derivative-free alternative (`orf-544-week-8`, Pages 38–44).
+When smooth calculus slopes are missing (such as sharp if-then cutoffs or black-box simulators), `orf-544-week-8` (Pages 22–40) and `orf-544-week-3` (Pages 72–77) give three practical ways to tune $\theta$:
+1. **Nudge One Setting at a Time (with Paired Random Paths $\omega$):** Nudge each setting slightly up and down using the *exact same* sequence of random outside events $\omega$ so luck cancels out (`orf-544-week-3`, Page 72).
+2. **Nudge All Settings Together (Simultaneous Two-Run Search):** Nudge every setting at once with a random $+1/-1$ pattern. Each slope estimate needs only **two** simulator runs, no matter how many settings you are tuning (`orf-544-week-8`, Page 28; `orf-544-week-3`, Pages 75–76).
+3. **Careful Step Sizes & Noisy Interval Search:** Update steps $\theta_{n+1} = \theta_n + \alpha_n \times \text{slope}$ are sensitive to step size and starting guess (`orf-544-week-8`, Pages 30–37). For a single setting with one peak, noisy interval shrinking (noisy Fibonacci search) finds the peak without any slopes (`orf-544-week-8`, Pages 38–44).
 
-## 2. Three-Lens Triangulation
-- **Academia Signal:** PFAs map $S_t \to x_t$ directly and are tuned via stochastic gradient (finite difference / SPSA) or derivative-free search (`raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt`, Pages 18–28).
-- **Industrial Lab Signal:** SPSA and policy-gradient/stepsize rules enable tuning smooth or threshold parametric policies even when analytical gradients through a simulator are unavailable.
-- **Industry Production Signal:** Rule-based and threshold PFAs dominate low-latency edge and embedded control because they execute in microseconds and are auditable by human operators (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
-- **Gap Diagnosis:** Simple PFAs are fast to execute at runtime, but tuning $\theta$ suffers from noisy delayed feedback across long episodes and breaks when constraints couple many variables or shift after deployment.
+---
 
-## 3. Fundamental Limit & Failure Modes
-- **Fundamental Limit (`feedback_or_delay`):** In sequential policy search, you only observe the cumulative episode payoff *after* a chain of decisions and delayed exogenous shocks; noisy gradients and poorly tuned stepsize schedules can stall or miss the optimum completely (`orf-544-week-8`, Pages 30–37).
+## 2. Three-Lens View (Theory, Research Labs, Real Operations)
+- **Theory:** Direct rules map snapshots straight to moves and are tuned offline using noisy slope search or slope-free interval search (`raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt`, Pages 18–28).
+- **Research Labs:** Simultaneous two-run nudging lets teams tune cutoff rules even when the simulator is a black box with sharp if-then jumps.
+- **Real Operations:** Simple cutoff rules dominate fast embedded hardware and factory controllers because they run in microseconds and operators can read and audit them (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
+- **The Gap:** Direct rules are fast once deployed, but tuning their cutoffs offline struggles when feedback arrives only at the end of a long run, and fixed cutoffs break when many coupled limits shift after launch.
+
+---
+
+## 3. Cause, Effect, and the Fundamental Limit
+- **Fundamental Limit (`feedback_or_delay`):** In step-by-step policy search, you only see the total episode profit *after* a long chain of choices and delayed outside events. Noisy scores and poorly chosen step sizes can stall tuning or miss the best cutoffs (`orf-544-week-8`, Pages 30–37).
+- **How It Works in Practice:** In `lab04_policy_function_approximations_and_policy_search`, simultaneous two-run search with paired random paths used only **2 simulator calls per iteration** across 60 iterations. It moved battery price cutoffs from `(45.0, 55.0)` to `(40.78, 54.97)` and lifted average profit from **360.52** to **361.89** (**+1.37** gain).

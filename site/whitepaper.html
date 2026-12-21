@@ -192,9 +192,26 @@
       font-family: var(--font-serif);
       font-size: 1.55rem;
       color: var(--ink-heading);
-      margin: 0 0 0.8rem;
-      padding-bottom: 0.5rem;
+      margin: 0;
+    }
+    .chapter-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.55rem;
       border-bottom: 1.5px solid var(--border-warm);
+    }
+    .icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-warm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     section.chapter h3 {
@@ -344,9 +361,12 @@
   </nav>
 
   <section class="chapter" id="sec-1">
-    <h2>1. Mapping Reality First &amp; The Five Universal Parts</h2>
+    <div class="chapter-head">
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9a4a22"/></svg></span>
+      <h2>1. Mapping Reality First &amp; The Five Universal Parts</h2>
+    </div>
     <p>
-      What is a step-by-step decision problem? Imagine running a store, a grid battery, or a hospital blood bank. Each day you make a choice, such as how much stock to order or how much power to store. Next, outside events you do not control happen, such as customer demand or weather. Then you see what is left tomorrow, count your profit or cost, and repeat the cycle.
+      In a store, a grid battery, or a hospital blood bank, you make a choice each day, such as how much stock to order or how much power to store. Next, outside events you do not control happen, such as customer demand or weather. Then you see what is left tomorrow, count your profit or cost, and repeat the cycle.
     </p>
     <p>
       Real-world decisions often fail before any code runs. They fail when an analyst picks a favorite math tool first, before mapping what is known when you act versus what arrives later.
@@ -374,7 +394,10 @@
   </section>
 
   <section class="chapter" id="sec-2">
-    <h2>2. Twelve Uncertainty Patterns &amp; The Saved-Log Trap</h2>
+    <div class="chapter-head">
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9a4a22"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
+      <h2>2. Twelve Uncertainty Patterns &amp; The Saved-Log Trap</h2>
+    </div>
     <p>
       Outside events that arrive after you act are not one simple coin flip. They follow 12 distinct patterns, including measurement error, shifting forecasts, delivery shortfalls, rare extreme spikes, and customer demand that drops when you raise prices.
     </p>
@@ -388,7 +411,10 @@
   </section>
 
   <section class="chapter" id="sec-3">
-    <h2>3. Rule Search vs. Lookahead Planning</h2>
+    <div class="chapter-head">
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9a4a22"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
+      <h2>3. Rule Search vs. Lookahead Planning</h2>
+    </div>
     <p>
       Powell proves that every decision rule belongs to either <strong>Rule Search</strong> (direct cutoff rules and safety-buffer planners) or <strong>Lookahead</strong> (future-value scores and rolling lookahead plans).
     </p>
@@ -427,7 +453,10 @@
   </section>
 
   <section class="chapter" id="sec-4">
-    <h2>4. Safety-Buffer Planners vs. Step-Down Value Curves</h2>
+    <div class="chapter-head">
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
+      <h2>4. Safety-Buffer Planners vs. Step-Down Value Curves</h2>
+    </div>
     <p>
       Scoring future value at the <strong>post-decision position</strong> (right after your move and before tomorrow's news arrives) removes the random-outcome loop from the choice step. Enforcing common-sense shape rules (more stored energy is always worth at least as much as less) shares updates across nearby stock levels. In <code>lab06_value_function_approximations_and_adp</code>, shape-guided future-value scoring raised average profit from <strong>50.117</strong> (short-sighted) to <strong>92.667</strong> (<strong>+42.55 per run</strong>). Unguided table learning (Q-learning) on a zero-average roulette game falsely showed a <strong>+3.4333</strong> upward error.
     </p>
@@ -447,7 +476,10 @@
   </section>
 
   <section class="chapter" id="sec-5">
-    <h2>5. Rolling Lookaheads &amp; Multi-Team Systems</h2>
+    <div class="chapter-head">
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9a4a22"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
+      <h2>5. Rolling Lookaheads &amp; Multi-Team Systems</h2>
+    </div>
     <p>
       In <code>lab07_direct_lookahead_and_rolling_forecasts</code>, a fixed start-to-finish plan caused <strong>2,184.72</strong> average cost and <strong>7.263</strong> power-line boundary misses. Rolling re-planning (re-solving every hour as fresh forecasts arrive) cut misses to <strong>2.7</strong> (cost <strong>1,887.56</strong>). Adding an end-of-window reserve lowered cost further to <strong>1,876.12</strong> (misses <strong>2.85</strong>, <code>boundary_constraint</code>).
     </p>
@@ -467,7 +499,10 @@
   </section>
 
   <section class="chapter" id="sec-6">
-    <h2>6. Best-Next-Test Learning &amp; Adaptive Step Sizes</h2>
+    <div class="chapter-head">
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9a4a22"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
+      <h2>6. Best-Next-Test Learning &amp; Adaptive Step Sizes</h2>
+    </div>
     <p>
       When test budgets are tight, the <strong>Knowledge Gradient</strong> rule picks the test with the biggest expected one-step gain in the best final choice, with <strong>zero tunable knobs</strong>. In <code>lab08_optimal_learning_and_knowledge_gradient</code> (12-test budget over 8 options), Knowledge Gradient reached <strong>0.61</strong> chance of picking the true best option (<strong>0.3935</strong> missed value). It beat equal testing (<strong>0.525</strong>, missed value <strong>0.6365</strong>) and greedy testing (<strong>0.375</strong>, missed value <strong>0.9853</strong>).
     </p>
