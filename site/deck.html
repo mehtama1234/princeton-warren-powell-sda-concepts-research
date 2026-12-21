@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sequential Decision Analytics from First Principles — 16-Slide Conference Deck</title>
+<title>Sequential Decision Analytics from First Principles — 17-Slide Conference Deck</title>
 <style>
   :root {
     --bg: #f3ede2;
@@ -47,7 +47,7 @@
   .slide-counter { font: 600 12px/1 var(--font-mono); color: var(--espresso); min-width: 64px; text-align: center; }
 
   .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
-  .progress-fill { height: 100%; background: var(--accent); width: 6.25%; transition: width 180ms ease; }
+  .progress-fill { height: 100%; background: var(--accent); width: 5.88%; transition: width 180ms ease; }
 
   .stage {
     padding: 72px 24px 36px; min-height: 100vh;
@@ -141,16 +141,18 @@
 
 <header class="deck-chrome">
   <div class="chrome-left">
-    <div class="chrome-brand">Powell SDA · 16-Slide Deck</div>
+    <div class="chrome-brand">Powell SDA · 17-Slide Deck</div>
     <nav class="chrome-links" aria-label="Sibling pages">
       <a href="index.html">Portal</a>
       <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html" style="background:var(--espresso);color:var(--bg);border-color:var(--espresso);">17-Slide Deck</a>
       <a href="learn.html">Workbench</a>
+      <a href="studio.html">Studio</a>
     </nav>
   </div>
   <div class="chrome-controls">
     <button class="btn" id="prev-btn" type="button" title="Previous (Left Arrow)">&larr; Prev</button>
-    <span class="slide-counter" id="counter">1 / 16</span>
+    <span class="slide-counter" id="counter">1 / 17</span>
     <button class="btn" id="next-btn" type="button" title="Next (Right Arrow / Space)">Next &rarr;</button>
     <button class="btn" id="grid-btn" type="button" title="Overview Grid (G)">Grid (G)</button>
     <button class="btn" id="notes-btn" type="button" title="Speaker Notes (N)">Notes (N)</button>
@@ -186,16 +188,47 @@
         <p>Every rule hits one of six walls: information, physical bounds, data coverage, delay, model-vs-reality gap, or holding vs. moving.</p>
       </div>
     </div>
-    <div class="slide-footer"><span>Use &larr; / &rarr; or Space to navigate · G for Grid · N for Notes</span><span>01 / 16</span></div>
+    <div class="slide-footer"><span>Use &larr; / &rarr; or Space to navigate · G for Grid · N for Notes</span><span>01 / 17</span></div>
   </section>
 
-  <!-- SLIDE 2 -->
+  <!-- SLIDE 2: BEFORE YOU START -->
+  <section class="slide" data-notes="Introduce the 4-step daily loop and the 4 rule families in plain everyday words before any symbols or diagram abbreviations appear.">
+    <div>
+      <div class="slide-head">
+        <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9a4a22"/></svg></span>
+        <div>
+          <p class="eyebrow">Slide 03 · Before You Start (60-Second Plain-Word Guide)</p>
+          <h2>Before You Start: 60-Second Plain-Word Guide</h2>
+        </div>
+      </div>
+      <p class="lead">Zero background needed: every warehouse, battery, or hospital problem uses this 4-step daily loop and 4 ways to choose.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card espresso">
+        <h3>The 4-Step Daily Loop</h3>
+        <p><strong>Today's snapshot (<code>S_t</code>):</strong> What you have and know right now.<br>
+        <strong>Your allowed choice (<code>x_t</code>):</strong> Your move inside hard physical limits.<br>
+        <strong>New surprises later (<code>W_{t+1}</code>):</strong> Demand or weather arriving <em>after</em> you act.<br>
+        <strong>The update rule (<code>S^M</code>):</strong> How snapshot, choice, and surprise set tomorrow.</p>
+      </div>
+      <div class="card copper">
+        <h3>Why Each of the 4 Rule Families Works</h3>
+        <p><strong>Simple rule (cutoff / PFA):</strong> Acts instantly on today's price trigger.<br>
+        <strong>Safety buffer (CFA):</strong> Adds a tuned reserve cushion to a fast schedule.<br>
+        <strong>Learned future score (VFA):</strong> Scores your landing spot to value holding stock.<br>
+        <strong>Rolling look-ahead (DLA):</strong> Plans ahead, takes step 1, and re-plans hourly.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Plain-Word Key for all diagrams &amp; labs</span><span>02 / 17</span></div>
+  </section>
+
+  <!-- SLIDE 3 -->
   <section class="slide" data-notes="Show how all 12 labs trace down to 6 real-world limits using plain everyday words.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 8h16M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z" stroke="#3a2e26"/><path d="M8 21h8" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 02 · The Six Fundamental Limits</p>
+          <p class="eyebrow">Slide 03 · The Six Fundamental Limits</p>
           <h2>Where Every Decision Mechanism Bottoms Out</h2>
         </div>
       </div>
@@ -209,16 +242,16 @@
       <div class="card copper"><h3><code>incentive_or_proxy_gap</code> (2/12)</h3><p>Labs 05, 09 — Simplified planners miss real risk until you add safety buffers or blend rules.</p></div>
       <div class="card espresso"><h3><code>waiting_or_movement</code> (2/12)</h3><p>Labs 06, 11 — Future value of holding energy or O-negative blood instead of spending it early.</p></div>
     </div>
-    <div class="slide-footer"><span>princeton-warren-powell-sda-concepts-research</span><span>02 / 16</span></div>
+    <div class="slide-footer"><span>princeton-warren-powell-sda-concepts-research</span><span>03 / 17</span></div>
   </section>
 
-  <!-- SLIDE 3 -->
+  <!-- SLIDE 4 -->
   <section class="slide" data-notes="Lab 01 shows why picking a fixed-schedule planner first loses 87.25 profit per run.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 03 · Pillar 01 · Fundamental Limit: information</p>
+          <p class="eyebrow">Slide 04 · Pillar 01 · Fundamental Limit: information</p>
           <h2>Framing the Problem Before Picking a Tool</h2>
         </div>
       </div>
@@ -236,16 +269,16 @@
         <p>Average profit (<strong>+87.25 gain</strong>); cuts shortages nearly in half to <strong>848</strong> units.</p>
       </div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 01</span><span>03 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 01</span><span>04 / 17</span></div>
   </section>
 
-  <!-- SLIDE 4 -->
+  <!-- SLIDE 5 -->
   <section class="slide" data-notes="Lab 02 proves that explicit 5-part modeling cuts boundary violations from 1,602 down to 0.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5" stroke="#9a4a22"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="8" cy="19" r="2.5" stroke="#8f7d69"/><circle cx="16" cy="19" r="2.5" stroke="#8f7d69"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 04 · Pillar 02 · Fundamental Limit: boundary_constraint</p>
+          <p class="eyebrow">Slide 05 · Pillar 02 · Fundamental Limit: boundary_constraint</p>
           <h2>Five Universal Parts of Every Decision Problem</h2>
         </div>
       </div>
@@ -254,16 +287,16 @@
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="UMF Five Elements and Four Policy Classes" />
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 02: 0 vs 1,602 violations · Reward 471.44 vs 224.46</span><span>04 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 02: 0 vs 1,602 violations · Reward 471.44 vs 224.46</span><span>05 / 17</span></div>
   </section>
 
-  <!-- SLIDE 5 -->
+  <!-- SLIDE 6 -->
   <section class="slide" data-notes="Lab 03 exposes the 144.0% overstatement when testing rules on saved past logs.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9a4a22"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 05 · Pillar 03 · Fundamental Limit: sample_support</p>
+          <p class="eyebrow">Slide 06 · Pillar 03 · Fundamental Limit: sample_support</p>
           <h2>Twelve Uncertainty Patterns &amp; The Saved-Log Trap</h2>
         </div>
       </div>
@@ -281,16 +314,16 @@
         <p>Real profit when demand reacts to price and delivery shortfalls happen.</p>
       </div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">sample_support</span> Lab 03</span><span>05 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">sample_support</span> Lab 03</span><span>06 / 17</span></div>
   </section>
 
-  <!-- SLIDE 6 -->
+  <!-- SLIDE 7 -->
   <section class="slide" data-notes="Lab 04 shows how offline paired search on the same random path tunes microsecond cutoff rules in 2 calls per step.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9a4a22"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 06 · Pillar 04 · Fundamental Limit: feedback_or_delay</p>
+          <p class="eyebrow">Slide 07 · Pillar 04 · Fundamental Limit: feedback_or_delay</p>
           <h2>Direct Cutoff Rules &amp; Offline Paired Tuning</h2>
         </div>
       </div>
@@ -308,16 +341,16 @@
         <p><strong>+1.37</strong> gain in 60 steps using only <strong>2 simulator calls/step</strong> despite delayed full-run scores.</p>
       </div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 04</span><span>06 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 04</span><span>07 / 17</span></div>
   </section>
 
-  <!-- SLIDE 7 -->
+  <!-- SLIDE 8 -->
   <section class="slide" data-notes="Lab 05 shows that a reserve buffer of 3.0 units inside an average-forecast planner cuts cost by 11.0%.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="#3a2e26"/><path d="M9 12l2 2 4-4" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 07 · Pillar 05 · Fundamental Limit: incentive_or_proxy_gap</p>
+          <p class="eyebrow">Slide 08 · Pillar 05 · Fundamental Limit: incentive_or_proxy_gap</p>
           <h2>Safety-Buffer Planners</h2>
         </div>
       </div>
@@ -335,16 +368,16 @@
         <p><strong>-11.0% cost drop</strong> and shortage rate cut 3.16x to <strong>0.1565</strong> (15.65%) with zero slowdown.</p>
       </div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 05</span><span>07 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 05</span><span>08 / 17</span></div>
   </section>
 
-  <!-- SLIDE 8 -->
+  <!-- SLIDE 9 -->
   <section class="slide" data-notes="Lab 06 compares shape-guided future-value scoring (+42.55 profit) against unguided table learning (+3.4333 roulette error).">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 2 7-9" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 08 · Pillar 06 · Fundamental Limit: waiting_or_movement</p>
+          <p class="eyebrow">Slide 09 · Pillar 06 · Fundamental Limit: waiting_or_movement</p>
           <h2>Future-Value Scores &amp; Common-Sense Shape Rules</h2>
         </div>
       </div>
@@ -355,16 +388,16 @@
       <div class="card copper"><h3>Shape-Guided Future Value</h3><div class="metric-big">92.667</div><p><strong>+42.55 profit per run</strong> by valuing stored energy for peak hours.</p></div>
       <div class="card espresso"><h3>Unguided Table Error</h3><div class="metric-big">+3.4333</div><p>Picking the top noisy estimate favors lucky errors, falsely predicting gain on zero-average roulette.</p></div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 06</span><span>08 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 06</span><span>09 / 17</span></div>
   </section>
 
-  <!-- SLIDE 9 -->
+  <!-- SLIDE 10 -->
   <section class="slide" data-notes="Lab 07 shows rolling re-planning cuts boundary misses from 7.263 to 2.7 and an end reserve lowers cost to 1876.12.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 9l3 3-3 3" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 09 · Pillar 07 · Fundamental Limit: boundary_constraint</p>
+          <p class="eyebrow">Slide 10 · Pillar 07 · Fundamental Limit: boundary_constraint</p>
           <h2>Rolling Lookahead Plans &amp; Fresh Forecasts</h2>
         </div>
       </div>
@@ -375,36 +408,36 @@
       <div class="card copper"><h3>Rolling Lookahead Plan</h3><div class="metric-big">1,887.56</div><p>Cuts boundary misses 62.8% down to <strong>2.70</strong> by re-anchoring every hour.</p></div>
       <div class="card copper"><h3>Rolling + End Reserve</h3><div class="metric-big">1,876.12</div><p>Lowest average cost (<strong>2.85</strong> misses) by stopping end-of-window stock drain.</p></div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 07</span><span>09 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 07</span><span>10 / 17</span></div>
   </section>
 
-  <!-- SLIDE 10 -->
+  <!-- SLIDE 11 -->
   <section class="slide" data-notes="Lab 08 shows parameter-free Knowledge Gradient reaching 0.61 correct selection with a 12-test budget.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9a4a22"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 10 · Pillar 08 · Fundamental Limit: information</p>
+          <p class="eyebrow">Slide 11 · Pillar 08 · Fundamental Limit: information</p>
           <h2>Optimal Learning &amp; Picking the Most Informative Test</h2>
         </div>
       </div>
-      <p class="lead">With 0 tuning knobs, Knowledge Gradient picks the best option out of 8 in just 12 tests by focusing only on contenders that can beat the leader.</p>
+      <p class="lead">With 0 tuning knobs, a Best-Next-Test rule (Knowledge Gradient) picks the best option out of 8 in just 12 tests by focusing only on contenders that can beat the leader.</p>
     </div>
     <div class="grid-3">
-      <div class="card copper"><h3>Knowledge Gradient</h3><div class="metric-big">0.610</div><p>Chance of best pick with <strong>0.3935</strong> missed value (0 tuning knobs).</p></div>
+      <div class="card copper"><h3>Best-Next-Test (Knowledge Gradient)</h3><div class="metric-big">0.610</div><p>Chance of best pick with <strong>0.3935</strong> missed value (0 tuning knobs).</p></div>
       <div class="card espresso"><h3>Equal Testing</h3><div class="metric-big">0.525</div><p>Chance of best pick with <strong>0.6365</strong> missed value (wastes tests on clear losers).</p></div>
       <div class="card espresso"><h3>Greedy Testing</h3><div class="metric-big">0.375</div><p>Chance of best pick with <strong>0.9853</strong> missed value (stops testing too early).</p></div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 08</span><span>10 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 08</span><span>11 / 17</span></div>
   </section>
 
-  <!-- SLIDE 11 -->
+  <!-- SLIDE 12 -->
   <section class="slide" data-notes="Lab 09 proves no single pure rule wins all 5 energy-storage conditions.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5" stroke="#3a2e26"/><circle cx="15" cy="12" r="5" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 11 · Pillar 09 · Fundamental Limit: incentive_or_proxy_gap</p>
+          <p class="eyebrow">Slide 12 · Pillar 09 · Fundamental Limit: incentive_or_proxy_gap</p>
           <h2>Blended Rules &amp; 5-Condition Energy Storage Test</h2>
         </div>
       </div>
@@ -415,16 +448,16 @@
       <div class="card espresso"><h3>Regime 4: Clean Forecasts</h3><div class="metric-big">287.93</div><p><strong>Plain Lookahead wins</strong> while Direct Cutoff drops to <strong>-51.84</strong> (Blend 33.12).</p></div>
       <div class="card copper"><h3>Regime 5: Noisy Shift</h3><div class="metric-big">54.15</div><p><strong>Blended Lookahead+Buffer wins</strong> vs Direct Cutoff (51.74) and Plain Lookahead (19.19).</p></div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 09</span><span>11 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 09</span><span>12 / 17</span></div>
   </section>
 
-  <!-- SLIDE 12 -->
+  <!-- SLIDE 13 -->
   <section class="slide" data-notes="Lab 10 shows multi-team bias tracking cutting central cost 3.28x and supply-chain order swings growing 5.663x.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9a4a22"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 12 · Pillar 10 · Fundamental Limit: information</p>
+          <p class="eyebrow">Slide 13 · Pillar 10 · Fundamental Limit: information</p>
           <h2>Multi-Team Systems &amp; Hidden Information</h2>
         </div>
       </div>
@@ -433,16 +466,16 @@
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Multiagent UMF and Replay Bias" />
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 10: 21.786 &rarr; 6.638 cost (4.104 bias) · 5.663x order swing</span><span>12 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 10: 21.786 &rarr; 6.638 cost (4.104 bias) · 5.663x order swing</span><span>13 / 17</span></div>
   </section>
 
-  <!-- SLIDE 13 -->
+  <!-- SLIDE 14 -->
   <section class="slide" data-notes="Lab 11 shows step-down value curves (20.54 to 4.0) protecting universal O-negative blood inside fast planners.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 13 · Pillar 11 · Fundamental Limit: waiting_or_movement</p>
+          <p class="eyebrow">Slide 14 · Pillar 11 · Fundamental Limit: waiting_or_movement</p>
           <h2>Multi-Unit Allocation &amp; Step-Down Value Curves</h2>
         </div>
       </div>
@@ -451,34 +484,34 @@
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="CFA vs Monotonic and SPWL VFAs" />
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 11: Shortage 146.95 &rarr; 133.0 · Values 20.54 &rarr; 4.0</span><span>13 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 11: Shortage 146.95 &rarr; 133.0 · Values 20.54 &rarr; 4.0</span><span>14 / 17</span></div>
   </section>
 
-  <!-- SLIDE 14 -->
+  <!-- SLIDE 15 -->
   <section class="slide" data-notes="Lab 12 shows shift-aware BAKF (2.694 error) beating fixed step sizes (25.736) by 9.55x after a shift, plus multi-start tuning.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0" stroke="#3a2e26"/><path d="M12 15l4-5" stroke="#9a4a22"/><circle cx="12" cy="15" r="1.5" fill="#3a2e26"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 14 · Pillar 12 · Fundamental Limit: feedback_or_delay</p>
+          <p class="eyebrow">Slide 15 · Pillar 12 · Fundamental Limit: feedback_or_delay</p>
           <h2>Adaptive Step Sizes &amp; Multi-Start Tuning</h2>
         </div>
       </div>
-      <p class="lead">Fixed shrinking step sizes freeze when averages shift (<strong>25.736</strong> error); shift-aware <strong>BAKF</strong> tracks the change (<strong>2.694</strong> error, <strong>9.55x</strong> lower) and multi-start tuning improves bumpy scores (<strong>2.387 &rarr; -1.463</strong>, lower is better).</p>
+      <p class="lead">Fixed shrinking step sizes freeze when averages shift (<strong>25.736</strong> error); a shift-aware step rule (<strong>BAKF</strong>) tracks the change (<strong>2.694</strong> error, <strong>9.55x</strong> lower) and multi-start tuning improves bumpy scores (<strong>2.387 &rarr; -1.463</strong>, lower is better).</p>
     </div>
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Knowledge Gradient and Adaptive Stepsizes" />
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 12: BAKF 2.694 vs 25.736 error · Multi-start 2.387 &rarr; -1.463</span><span>14 / 16</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 12: BAKF 2.694 vs 25.736 error · Multi-start 2.387 &rarr; -1.463</span><span>15 / 17</span></div>
   </section>
 
-  <!-- SLIDE 15 -->
+  <!-- SLIDE 16 -->
   <section class="slide" data-notes="Quick visual recap of all 4 Coffee & Cream 2.5D diagrams.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 15 · Visual Diagram Summary</p>
+          <p class="eyebrow">Slide 16 · Visual Diagram Summary</p>
           <h2>Four Annotated Plates Across the 12-Lab Suite</h2>
         </div>
       </div>
@@ -488,18 +521,18 @@
       <div class="card copper"><h3>Plate 01 · 5 Parts &amp; 4 Rules</h3><p>5-part loop (0 vs 1,602 violations) + 5-condition energy storage winner map (Labs 02, 09).</p></div>
       <div class="card espresso"><h3>Plate 02 · Buffers vs. Value Curves</h3><p>Reserve buffer of 3.0 (-11.0% cost) + step-down blood values (Labs 05, 06, 11).</p></div>
       <div class="card espresso"><h3>Plate 03 · Saved-Log Bias &amp; Multi-Team</h3><p>144.0% saved-log bias, rolling lookahead, and 3.28x multi-team cost drop (Labs 03, 07, 10).</p></div>
-      <div class="card copper"><h3>Plate 04 · Best Test &amp; Step Sizes</h3><p>Parameter-free Knowledge Gradient (0.61) and shift-aware BAKF (2.694 error) (Labs 08, 12).</p></div>
+      <div class="card copper"><h3>Plate 04 · Best Test &amp; Step Sizes</h3><p>Parameter-free Best-Next-Test (Knowledge Gradient, 0.61) and shift-aware step rule (BAKF) (2.694 error) (Labs 08, 12).</p></div>
     </div>
-    <div class="slide-footer"><span>All 4 plates rendered in Coffee &amp; Cream 2.5D SVG</span><span>15 / 16</span></div>
+    <div class="slide-footer"><span>All 4 plates rendered in Coffee &amp; Cream 2.5D SVG</span><span>16 / 17</span></div>
   </section>
 
-  <!-- SLIDE 16 -->
+  <!-- SLIDE 17 -->
   <section class="slide" data-notes="Close with the 4-step checklist for building any step-by-step decision system.">
     <div>
       <div class="slide-head">
         <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8" stroke="#9a4a22"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" stroke="#3a2e26"/></svg></span>
         <div>
-          <p class="eyebrow">Slide 16 · Practical Checklist</p>
+          <p class="eyebrow">Slide 17 · Practical Checklist</p>
           <h2>How to Design Any Step-by-Step Decision System</h2>
         </div>
       </div>
@@ -511,7 +544,7 @@
       <div class="card espresso"><h3>3. Test Live Reactions &amp; Spikes</h3><p>Never trust saved-log replay when choices change future arrivals (Lab 03).</p></div>
       <div class="card copper"><h3>4. Match Decision Rule to Conditions</h3><p>Pick direct cutoff, safety buffer, step-down curve, rolling lookahead, or a blend (Labs 04–12).</p></div>
     </div>
-    <div class="slide-footer"><span>Explore interactive cards in learn.html or read the full Whitepaper</span><span>16 / 16</span></div>
+    <div class="slide-footer"><span>Explore interactive cards in learn.html or read the full Whitepaper</span><span>17 / 17</span></div>
   </section>
 </main>
 

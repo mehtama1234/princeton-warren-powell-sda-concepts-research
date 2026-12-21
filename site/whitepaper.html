@@ -326,9 +326,10 @@
   <div class="topbar-brand">princeton-warren-powell-sda-concepts-research · Whitepaper</div>
   <nav class="topbar-actions" aria-label="Navigation">
     <a class="btn-link" href="index.html">Course Portal</a>
-    <a class="btn-link" href="deck.html">16-Slide Deck</a>
+    <a class="btn-link" href="deck.html">17-Slide Deck</a>
     <a class="btn-link active" href="whitepaper.html">Whitepaper</a>
     <a class="btn-link" href="learn.html">Active Workbench</a>
+    <a class="btn-link" href="studio.html">Course Studio</a>
     <button type="button" class="btn-print" onclick="window.print()">Print / PDF</button>
   </nav>
 </header>
@@ -351,6 +352,7 @@
   <nav class="toc" aria-label="Table of Contents">
     <h2>Report Sections</h2>
     <div class="toc-grid">
+      <a href="#primer">0. Before You Start: 60-Second Plain-Word Guide</a>
       <a href="#sec-1">1. What Is a Step-by-Step Decision &amp; Five Parts</a>
       <a href="#sec-2">2. Twelve Uncertainty Patterns &amp; Saved-Log Bias</a>
       <a href="#sec-3">3. Four Rule Classes &amp; 5-Condition Test</a>
@@ -359,6 +361,31 @@
       <a href="#sec-6">6. Best-Next-Test Learning &amp; Adaptive Step Sizes</a>
     </div>
   </nav>
+
+  <section class="chapter" id="primer">
+    <div class="chapter-head">
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9a4a22"/></svg></span>
+      <h2>0. Before You Start: 60-Second Plain-Word Guide</h2>
+    </div>
+    <p>
+      Every problem in this report—whether dispatching trucks, charging a grid battery, or managing hospital blood bags—follows the same four-step daily loop:
+    </p>
+    <ul>
+      <li><strong>Today's snapshot (<code>S_t</code>):</strong> Everything you know right now before acting—physical stock on hand, current prices, and your best guesses about uncertain trends.</li>
+      <li><strong>Your allowed choice (<code>x_t</code>):</strong> The move you pick today inside hard physical limits, such as how many units to order, charge, or hold.</li>
+      <li><strong>New surprises that arrive later (<code>W_{t+1}</code>):</strong> Outside events you do not control that show up <em>after</em> your choice is locked in, such as customer demand, weather spikes, or delivery shortfalls.</li>
+      <li><strong>The update rule (<code>S^M</code>):</strong> The exact step that combines today's snapshot, your choice, and the surprise to give tomorrow's starting snapshot.</li>
+    </ul>
+    <p>
+      To pick your choice at each step, every method in operations research and AI falls into one of four plain-language rule families:
+    </p>
+    <ul>
+      <li><strong>Simple rule (cutoff / PFA):</strong> Reads today's snapshot and acts instantly using tuned triggers (for example, buy power below \$40.78 and sell above \$54.97).</li>
+      <li><strong>Safety buffer (CFA):</strong> Keeps a fast average-forecast schedule intact and adds a tuned reserve cushion (such as 3.0 extra units) so normal surprises do not cause shortages.</li>
+      <li><strong>Learned future score (VFA / ADP):</strong> Attaches a learned score to your landing spot right after your move so you know whether holding stock for later beats selling now.</li>
+      <li><strong>Rolling look-ahead (DLA):</strong> Plans several steps into the future using fresh forecasts, executes only the first move, and re-plans at the next step.</li>
+    </ul>
+  </section>
 
   <section class="chapter" id="sec-1">
     <div class="chapter-head">
@@ -504,10 +531,10 @@
       <h2>6. Best-Next-Test Learning &amp; Adaptive Step Sizes</h2>
     </div>
     <p>
-      When test budgets are tight, the <strong>Knowledge Gradient</strong> rule picks the test with the biggest expected one-step gain in the best final choice, with <strong>zero tunable knobs</strong> because it measures information gain directly in the units of expected final choice improvement. In <code>lab08_optimal_learning_and_knowledge_gradient</code> (12-test budget over 8 options), Knowledge Gradient reached <strong>0.61</strong> chance of picking the true best option (<strong>0.3935</strong> missed value). It beat equal testing (<strong>0.525</strong>, missed value <strong>0.6365</strong>) and greedy testing (<strong>0.375</strong>, missed value <strong>0.9853</strong>).
+      When test budgets are tight, a <strong>Best-Next-Test rule (Knowledge Gradient)</strong> picks the test with the biggest expected one-step gain in the best final choice, with <strong>zero tunable knobs</strong> because it measures information gain directly in the units of expected final choice improvement. In <code>lab08_optimal_learning_and_knowledge_gradient</code> (12-test budget over 8 options), this Best-Next-Test rule reached <strong>0.61</strong> chance of picking the true best option (<strong>0.3935</strong> missed value). It beat equal testing (<strong>0.525</strong>, missed value <strong>0.6365</strong>) and greedy testing (<strong>0.375</strong>, missed value <strong>0.9853</strong>).
     </p>
     <p>
-      Finally, how much you trust each new noisy observation—your <strong>step size</strong>—is itself a step-by-step decision rule. In <code>lab12_stepsizes_and_nonconvex_policy_tuning</code>, after a mid-run shift, a fixed shrinking schedule stalled at <strong>25.736</strong> average squared error. Kesten's sign-flip rule dropped to <strong>8.727</strong> and the shift-aware <strong>BAKF</strong> rule tracked the shift at <strong>2.694</strong> average squared error (<strong>9.55x</strong> lower). Pairing with a multi-start selector (<strong>2-RSG</strong>, which runs multiple starting seeds and picks the lowest-error candidate on fresh test runs) improved bumpy rule tuning from <strong>2.387</strong> to <strong>-1.463</strong> (lower is better).
+      Finally, how much you trust each new noisy observation—your <strong>step size</strong>—is itself a step-by-step decision rule. In <code>lab12_stepsizes_and_nonconvex_policy_tuning</code>, after a mid-run shift, a fixed shrinking schedule stalled at <strong>25.736</strong> average squared error. A sign-flip rule (Kesten's rule) dropped to <strong>8.727</strong> and a shift-aware step rule (<strong>BAKF</strong>) tracked the shift at <strong>2.694</strong> average squared error (<strong>9.55x</strong> lower). Pairing with a multi-start selector (<strong>2-RSG</strong>, which runs multiple starting seeds and picks the lowest-error candidate on fresh test runs) improved bumpy rule tuning from <strong>2.387</strong> to <strong>-1.463</strong> (lower is better).
     </p>
 
     <figure class="figure">

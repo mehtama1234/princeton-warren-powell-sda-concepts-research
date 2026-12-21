@@ -140,9 +140,10 @@
   </div>
   <nav class="nav-links" aria-label="Primary navigation">
     <a href="index.html" class="active">Course Portal</a>
-    <a href="deck.html">16-Slide Deck</a>
+    <a href="deck.html">17-Slide Deck</a>
     <a href="whitepaper.html">Whitepaper</a>
     <a href="learn.html">Active Workbench</a>
+    <a href="studio.html">Course Studio</a>
   </nav>
 </header>
 
@@ -157,9 +158,9 @@
       <a class="launch-card copper" href="deck.html">
         <div class="launch-head">
           <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4" stroke="#3a2e26"/></svg></span>
-          <div><small>Presentation · 16 Slides</small><br><strong>Conference Slide Deck</strong></div>
+          <div><small>Presentation · 17 Slides</small><br><strong>Conference Slide Deck</strong></div>
         </div>
-        <span>16 slides with 4 diagrams, Grid (G), Notes (N), and print-ready layout.</span>
+        <span>17 slides with plain-word primer, 4 diagrams, Grid (G), Notes (N), and print-ready layout.</span>
       </a>
       <a class="launch-card" href="learn.html">
         <div class="launch-head">
@@ -175,6 +176,62 @@
         </div>
         <span>Full guide covering the 5 parts, 4 rule classes, step-down values, best-next-test learning, and adaptive step sizes.</span>
       </a>
+      <a class="launch-card" href="studio.html">
+        <div class="launch-head">
+          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6" stroke="#9a4a22"/></svg></span>
+          <div><small>Interactive · 5-Tab OS</small><br><strong>Course Studio</strong></div>
+        </div>
+        <span>Interactive sliders, 12 lab results, transfer drills, and meaning review queue.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel" id="primer">
+    <div class="panel-head">
+      <div class="section-title-row">
+        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9a4a22"/></svg></span>
+        <div>
+          <p class="eyebrow">Before You Start · Zero Background Needed</p>
+          <h2>Before You Start: 60-Second Plain-Word Guide</h2>
+        </div>
+      </div>
+    </div>
+    <p class="dek" style="margin-top:0;margin-bottom:14px;">Every diagram and lab on this site uses the same four-step daily loop and four ways to pick a move:</p>
+    <div class="xr-grid" style="margin-bottom:14px;">
+      <div class="topic-card" style="border-top-color:var(--espresso);">
+        <h3>1. Today's Snapshot (<code>S_t</code>)</h3>
+        <p>Everything you know right now before acting: stock on hand (trucks, battery charge, blood bags), current prices, and your best guesses.</p>
+      </div>
+      <div class="topic-card" style="border-top-color:var(--accent);">
+        <h3>2. Your Allowed Choice (<code>x_t</code>)</h3>
+        <p>The move you pick today inside hard physical limits—how many units to order, charge, or dispatch without breaking capacity bounds.</p>
+      </div>
+      <div class="topic-card" style="border-top-color:var(--espresso);">
+        <h3>3. New Surprises Later (<code>W_{t+1}</code>)</h3>
+        <p>Outside events that arrive <em>after</em> your choice is locked in: customer demand, storm spikes, delivery shortfalls, or price shifts.</p>
+      </div>
+      <div class="topic-card" style="border-top-color:var(--accent);">
+        <h3>4. The Update Rule (<code>S^M</code>)</h3>
+        <p>The exact step that combines today's snapshot, your choice, and the surprise to give tomorrow's starting snapshot.</p>
+      </div>
+    </div>
+    <div class="xr-grid">
+      <div class="topic-card">
+        <h3>Simple Rule (Cutoff / PFA)</h3>
+        <p>Reads today's snapshot and acts instantly with a tuned trigger (like buying power below \$40.78). Fastest at runtime, no planner needed.</p>
+      </div>
+      <div class="topic-card">
+        <h3>Safety Buffer (CFA)</h3>
+        <p>Keeps a fast average-forecast schedule intact and adds a tuned reserve cushion (like 3.0 extra units) so normal surprises do not cause shortages.</p>
+      </div>
+      <div class="topic-card">
+        <h3>Learned Future Score (VFA / ADP)</h3>
+        <p>Attaches a learned score to your landing spot right after your move so you know whether holding energy or blood for later beats selling now.</p>
+      </div>
+      <div class="topic-card">
+        <h3>Rolling Look-Ahead (DLA)</h3>
+        <p>Plans several hours ahead using fresh forecasts, executes only the first move, and re-plans next hour as new updates arrive.</p>
+      </div>
     </div>
   </section>
 
@@ -256,7 +313,7 @@
       </div>
       <div class="diag-card">
         <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Best-Next-Test Learning and Adaptive Step Sizes">
-        <p><strong>04 · Best-Next-Test &amp; Adaptive Step Sizes:</strong> Parameter-free Knowledge Gradient (0.61) and shift-aware adaptive step tracking (2.694 vs 25.736 error).</p>
+        <p><strong>04 · Best-Next-Test &amp; Adaptive Step Sizes:</strong> Parameter-free Best-Next-Test rule (Knowledge Gradient, 0.61) and shift-aware adaptive step tracking (2.694 vs 25.736 error).</p>
       </div>
     </div>
   </section>
