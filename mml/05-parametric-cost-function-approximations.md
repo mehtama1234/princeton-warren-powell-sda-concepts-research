@@ -12,7 +12,7 @@ A simple schedule solves fast because it treats one guess as if it were certain.
 2. **Why it helps:** The solver still executes a fast deterministic linear or mixed-integer program in high-dimensional action spaces, while the tuned parameters steer decisions away from fragile boundary solutions that fail when real demand or arrivals deviate from point forecasts.
 3. **Why that matters:** Closes the gap between a simplified deterministic proxy model and true long-run stochastic costs without paying exponential compute.
 4. **Simple picture:** Leaving fifteen minutes early for the airport: you still use a simple route map instead of calculating every possible traffic jam, because a small time buffer absorbs normal delays.
-5. **What would disprove it:** If a deterministic optimization with tuned reserve buffers or objective penalties performs worse in out-of-sample simulation than the untuned deterministic baseline (or if optimal parameters fail to beat naive point-forecast planning across noise levels), the CFA parameterization fails.
+5. **What would disprove it:** If a deterministic optimization with tuned reserve buffers or objective penalties performs worse in out-of-sample simulation than the untuned deterministic baseline (or if optimal parameters fail to beat naive point-forecast planning across noise levels), the safety-buffer (CFA) parameterization fails.
 
 ## Layer 2 — Familiar Example, Break Point & Transfer Check
 - **Familiar situation:** A bakery uses a simple daily recipe plan based on average foot traffic, then adds a small extra batch of loaves and a higher priority score for unfilled pre-orders so afternoon walk-ins do not wipe out morning commitments.

@@ -16,7 +16,7 @@
   "layer_1_plain_answer": "An experiment only pays off if its result can shift which recipe looks best at the end. By scoring each candidate on how much one new test could raise the top belief within a tight budget, the lab targets close contenders and uncertain dark horses with zero tuning knobs. However, if initial beliefs are badly miscalibrated, early tests can still chase the wrong neighborhood.",
   "why_ladder": {
     "what_changed": "The Knowledge Gradient policy computes the exact one-step expected increase in the maximum posterior mean across all alternatives, with zero tunable exploration hyperparameters, and propagates updates across correlated beliefs.",
-    "why_it_helps": "Measuring an option whose mean is far below the current leader with low uncertainty cannot change the final argmax, so KG automatically concentrates finite experimental budget on alternatives capable of overturning the current best choice.",
+    "why_it_helps": "Measuring an option whose mean is far below the current leader with low uncertainty cannot change which option wins (the final argmax), so the Knowledge Gradient (KG) automatically concentrates finite experimental budget on alternatives capable of overturning the current best choice.",
     "why_that_matters": "Extracts the maximum decision-changing information per expensive trial under a finite budget.",
     "fundamental_limit": "information",
     "simple_picture": "Tasting one more chili pot before picking the contest winner: you do not taste the watery pot everyone already dislikes; you taste the close runner-up that might actually beat the leader.",

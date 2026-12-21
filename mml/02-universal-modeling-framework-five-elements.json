@@ -16,7 +16,7 @@
   "layer_1_plain_answer": "Every ongoing decision problem boils down to five pieces: your current snapshot, your allowed move, the fresh news that arrives next, the step that updates the snapshot, and the final score. Different fields just rename these same five pieces. If a decision happens only once with no follow-up step, then you do not need the update piece.",
   "why_ladder": {
     "what_changed": "Separating the problem model (five universal elements: state S_t, decision x_t, exogenous info W_{t+1}, transition S^M, and objective) from the solution policy X^pi(S_t | theta).",
-    "why_it_helps": "Factoring state S_t into physical resources R_t, information I_t, and beliefs B_t while enforcing explicit feasibility bounds x_t in X_t(S_t) keeps physical limits, forecasts, and learning in one consistent boundary contract.",
+    "why_it_helps": "Splitting the current snapshot into physical items, known facts, and uncertain beliefs while enforcing explicit move limits keeps physical bounds, forecasts, and learning in one consistent boundary contract.",
     "why_that_matters": "Prevents teams from violating hard boundary constraints or dropping belief and forecast metadata when switching between rules, planners, and learning algorithms.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "In any board game, you look at the board (snapshot), play a card within the rules (move), draw a random card (news), move your piece (step), and count your points (score).",

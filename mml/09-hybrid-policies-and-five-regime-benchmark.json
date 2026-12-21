@@ -15,16 +15,16 @@
   ],
   "layer_1_plain_answer": "Each simple rule relies on one shortcut, such as trusting a price cutoff or trusting a weather forecast. When prices swing wildly or a forecast turns noisy, that shortcut breaks down. Adding a tunable buffer to a planned rule creates a blend that absorbs forecast errors during a shift. However, if the shift happens faster than you can tune the buffer, even a blend falls behind.",
   "why_ladder": {
-    "what_changed": "Powell and Meisel benchmarked all four pure policy classes (PFA, CFA, VFA, deterministic DLA) and hybrid combinations (DLA+CFA, VFA+PFA, CFA+PFA) across five distinct regimes of the same energy storage problem.",
-    "why_it_helps": "Each pure policy relies on a different structural proxy—price cutoffs ignore time-varying load, deterministic lookaheads trust point forecasts, and static value tables lag shifting regimes—whereas a hybrid pairs a forward plan or value table with a tunable reserve parameter tuned directly in a simulator.",
+    "what_changed": "Powell and Meisel benchmarked all four pure rule classes (direct cutoff rules, safety-buffer planners, future-value tables, and deterministic rolling lookaheads) and blended hybrids (lookahead-plus-buffer, value-plus-cutoff, buffer-plus-cutoff) across five distinct test conditions of the same energy storage problem.",
+    "why_it_helps": "Each pure rule relies on a different structural proxy—price cutoffs ignore time-varying load, deterministic lookaheads trust point forecasts, and static value tables lag shifting conditions—whereas a hybrid pairs a forward plan or value table with a tunable reserve parameter tuned directly in a simulator.",
     "why_that_matters": "Closes the mismatch between a simplified planning proxy and the true stochastic payoff when volatility and forecast accuracy change across regimes.",
     "fundamental_limit": "incentive_or_proxy_gap",
     "simple_picture": "Driving with both a weather map and a spare gas can: the map plans your route for tomorrow's hills, while the spare can protects you when the forecast misses a headwind.",
-    "disproof_test": "If a single pure policy class (such as pure deterministic DLA or pure threshold PFA) achieves the highest fraction of posterior-optimal profit across all five energy-storage regimes without hybridization or regime-specific switching, the multi-regime hybrid advantage is falsified."
+    "disproof_test": "If a single pure rule class (such as pure deterministic lookahead or pure threshold cutoff) achieves the highest fraction of hindsight-optimal profit across all five energy-storage conditions without blending or switching, the multi-condition hybrid advantage is falsified."
   },
   "familiar_situation": {
     "example": "A baker uses a weekly sales forecast to order flour, but keeps a tuned extra sack on the shelf whenever weekend foot traffic becomes unpredictable.",
-    "what_analogy_does_not_preserve": "A baker adjusts flour stock by intuition once a week, whereas a DLA+CFA storage controller solves a multi-period linear program every hour with reserve bounds tuned over simulated sample paths."
+    "what_analogy_does_not_preserve": "A baker adjusts flour stock by intuition once a week, whereas a blended lookahead-plus-buffer (DLA+CFA) storage controller solves a multi-period linear program every hour with reserve bounds tuned over simulated sample paths."
   },
   "concepts": [
     {

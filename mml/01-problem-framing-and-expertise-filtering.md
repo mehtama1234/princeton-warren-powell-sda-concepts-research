@@ -5,7 +5,7 @@
 ## Layer 1 — Everyday Puzzle & Plain Answer
 **Puzzle:** A warehouse manager needs to decide how many trucks to book each morning, so why does starting with a favorite math tool often produce bad plans?
 
-Picking a tool before writing down the goal, the choices, and each daily surprise forces the problem to fit the tool instead of reality. You must first list what you control, what you learn late, and what rule updates tomorrow. If every tomorrow were fixed and known today, then picking a single static tool right away would not hurt.
+Picking a tool before writing down the goal, the choices, and each daily surprise forces the problem to fit the tool instead of reality. You must first list what you control, what surprises arrive later, and what rule updates tomorrow. If every tomorrow were fixed and known today, then picking a single static tool right away would not hurt.
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `information`)
 1. **What changed:** Replacing solver-first problem modeling (expertise filtering) with a plain-English framing checklist that separates goals, decisions, and unknown arrivals before choosing an algorithm.

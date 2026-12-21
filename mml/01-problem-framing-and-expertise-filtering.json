@@ -13,7 +13,7 @@
     "rule",
     "tool"
   ],
-  "layer_1_plain_answer": "Picking a tool before writing down the goal, the choices, and each daily surprise forces the problem to fit the tool instead of reality. You must first list what you control, what you learn late, and what rule updates tomorrow. If every tomorrow were fixed and known today, then picking a single static tool right away would not hurt.",
+  "layer_1_plain_answer": "Picking a tool before writing down the goal, the choices, and each daily surprise forces the problem to fit the tool instead of reality. You must first list what you control, what surprises arrive later, and what rule updates tomorrow. If every tomorrow were fixed and known today, then picking a single static tool right away would not hurt.",
   "why_ladder": {
     "what_changed": "Replacing solver-first problem modeling (expertise filtering) with a plain-English framing checklist that separates goals, decisions, and unknown arrivals before choosing an algorithm.",
     "why_it_helps": "Listing what is controlled, what arrives later, and how state carries forward preserves decision lags, hard limits, and uncertainty instead of silently dropping them to fit a pre-selected solver.",

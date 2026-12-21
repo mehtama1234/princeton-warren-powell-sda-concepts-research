@@ -9,7 +9,7 @@ An experiment only pays off if its result can shift which recipe looks best at t
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `information`)
 1. **What changed:** The Knowledge Gradient policy computes the exact one-step expected increase in the maximum posterior mean across all alternatives, with zero tunable exploration hyperparameters, and propagates updates across correlated beliefs.
-2. **Why it helps:** Measuring an option whose mean is far below the current leader with low uncertainty cannot change the final argmax, so KG automatically concentrates finite experimental budget on alternatives capable of overturning the current best choice.
+2. **Why it helps:** Measuring an option whose mean is far below the current leader with low uncertainty cannot change which option wins (the final argmax), so the Knowledge Gradient (KG) automatically concentrates finite experimental budget on alternatives capable of overturning the current best choice.
 3. **Why that matters:** Extracts the maximum decision-changing information per expensive trial under a finite budget.
 4. **Simple picture:** Tasting one more chili pot before picking the contest winner: you do not taste the watery pot everyone already dislikes; you taste the close runner-up that might actually beat the leader.
 5. **What would disprove it:** If Knowledge Gradient requires more trials than an untuned exploration heuristic (or pure random search) to identify the true best alternative in a finite-budget Bayesian ranking-and-selection benchmark, the value-of-information advantage is falsified.

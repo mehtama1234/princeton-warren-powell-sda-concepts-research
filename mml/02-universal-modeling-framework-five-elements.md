@@ -9,7 +9,7 @@ Every ongoing decision problem boils down to five pieces: your current snapshot,
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `boundary_constraint`)
 1. **What changed:** Separating the problem model (five universal elements: state S_t, decision x_t, exogenous info W_{t+1}, transition S^M, and objective) from the solution policy X^pi(S_t | theta).
-2. **Why it helps:** Factoring state S_t into physical resources R_t, information I_t, and beliefs B_t while enforcing explicit feasibility bounds x_t in X_t(S_t) keeps physical limits, forecasts, and learning in one consistent boundary contract.
+2. **Why it helps:** Splitting the current snapshot into physical items, known facts, and uncertain beliefs while enforcing explicit move limits keeps physical bounds, forecasts, and learning in one consistent boundary contract.
 3. **Why that matters:** Prevents teams from violating hard boundary constraints or dropping belief and forecast metadata when switching between rules, planners, and learning algorithms.
 4. **Simple picture:** In any board game, you look at the board (snapshot), play a card within the rules (move), draw a random card (news), move your piece (step), and count your points (score).
 5. **What would disprove it:** Find a sequential decision problem under uncertainty that cannot be written using (S_t, x_t, W_{t+1}, S^M, objective) or show a production failure where explicit state and feasibility boundaries were satisfied yet impossible actions still occurred.

@@ -197,33 +197,33 @@
       <span style="font:600 12px/1 var(--font-mono);color:var(--muted);">Click any limit to filter the 12 topics below (click again to reset)</span>
     </div>
     <div class="xr-grid">
-      <button type="button" class="xr-btn" data-limit-filter="information" aria-pressed="false">
-        <div class="xr-top"><code>information</code><span class="xr-count">3 / 12</span></div>
+      <button type="button" class="xr-btn" data-limit-filter="information" data-limit-label="Information" aria-pressed="false">
+        <div class="xr-top"><strong>Information</strong><span class="xr-count">3 / 12</span></div>
         <div class="xr-bar"><span style="width:100%"></span></div>
         <p class="xr-desc">Labs 01, 08, 10 — What you know when you act (+87.25), best-next-test value (0.61), and field reporting bias (21.786 &rarr; 6.638).</p>
       </button>
-      <button type="button" class="xr-btn" data-limit-filter="boundary_constraint" aria-pressed="false">
-        <div class="xr-top"><code>boundary_constraint</code><span class="xr-count">2 / 12</span></div>
+      <button type="button" class="xr-btn" data-limit-filter="boundary_constraint" data-limit-label="Physical Bounds" aria-pressed="false">
+        <div class="xr-top"><strong>Physical Bounds</strong><span class="xr-count">2 / 12</span></div>
         <div class="xr-bar"><span style="width:67%"></span></div>
-        <p class="xr-desc">Labs 02, 07 — Hard physical move limits (0 vs 1,602 violations) and rolling lookahead misses (7.263 &rarr; 2.7).</p>
+        <p class="xr-desc">Labs 02, 07 — Hard physical move limits (0 vs 1,602 violations) and rolling lookahead cuts misses (7.263 &rarr; 2.7).</p>
       </button>
-      <button type="button" class="xr-btn" data-limit-filter="feedback_or_delay" aria-pressed="false">
-        <div class="xr-top"><code>feedback_or_delay</code><span class="xr-count">2 / 12</span></div>
+      <button type="button" class="xr-btn" data-limit-filter="feedback_or_delay" data-limit-label="Feedback &amp; Delay" aria-pressed="false">
+        <div class="xr-top"><strong>Feedback &amp; Delay</strong><span class="xr-count">2 / 12</span></div>
         <div class="xr-bar"><span style="width:67%"></span></div>
         <p class="xr-desc">Labs 04, 12 — Offline paired search (2 calls/step) and shift-aware step sizes after a shift (2.694 vs 25.736 error).</p>
       </button>
-      <button type="button" class="xr-btn" data-limit-filter="incentive_or_proxy_gap" aria-pressed="false">
-        <div class="xr-top"><code>incentive_or_proxy_gap</code><span class="xr-count">2 / 12</span></div>
+      <button type="button" class="xr-btn" data-limit-filter="incentive_or_proxy_gap" data-limit-label="Proxy &amp; Incentive Gap" aria-pressed="false">
+        <div class="xr-top"><strong>Proxy &amp; Incentive Gap</strong><span class="xr-count">2 / 12</span></div>
         <div class="xr-bar"><span style="width:67%"></span></div>
-        <p class="xr-desc">Labs 05, 09 — Tuned safety reserve of 3.0 (-11.0% cost) and 5-condition blended winner (54.15).</p>
+        <p class="xr-desc">Labs 05, 09 — Tuned safety reserve of 3.0 (-11.0% cost) and blended rule leads shifting Case 5 (54.15).</p>
       </button>
-      <button type="button" class="xr-btn" data-limit-filter="waiting_or_movement" aria-pressed="false">
-        <div class="xr-top"><code>waiting_or_movement</code><span class="xr-count">2 / 12</span></div>
+      <button type="button" class="xr-btn" data-limit-filter="waiting_or_movement" data-limit-label="Waiting &amp; Movement" aria-pressed="false">
+        <div class="xr-top"><strong>Waiting &amp; Movement</strong><span class="xr-count">2 / 12</span></div>
         <div class="xr-bar"><span style="width:67%"></span></div>
-        <p class="xr-desc">Labs 06, 11 — Shape-guided future-value scoring (+42.55 profit) and step-down O-negative blood values (146.95 &rarr; 133.0).</p>
+        <p class="xr-desc">Labs 06, 11 — Shape-guided future-value scoring (+42.55 profit) and step-down blood values cut shortages (146.95 &rarr; 133.0).</p>
       </button>
-      <button type="button" class="xr-btn" data-limit-filter="sample_support" aria-pressed="false">
-        <div class="xr-top"><code>sample_support</code><span class="xr-count">1 / 12</span></div>
+      <button type="button" class="xr-btn" data-limit-filter="sample_support" data-limit-label="Sample Support" aria-pressed="false">
+        <div class="xr-top"><strong>Sample Support</strong><span class="xr-count">1 / 12</span></div>
         <div class="xr-bar"><span style="width:33%"></span></div>
         <p class="xr-desc">Lab 03 — Saved logs lack live reaction data (898.12 predicted vs 368.01 live, +144.0% bias).</p>
       </button>
@@ -243,20 +243,20 @@
     </div>
     <div class="gallery-grid">
       <div class="diag-card">
-        <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="UMF Five Elements and Four Policy Classes">
+        <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="Five Elements and Four Rule Classes">
         <p><strong>01 · 5 Parts &amp; 4 Rule Classes:</strong> 5-part loop (0 vs 1,602 violations) and 5-condition energy storage winners.</p>
       </div>
       <div class="diag-card">
-        <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="CFA Reserve Buffers vs Monotonic and SPWL VFAs">
+        <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="Safety Buffers vs Future-Value Curves">
         <p><strong>02 · Reserve Buffers vs. Future-Value Curves:</strong> Safety reserve of 3.0 (-11.0% cost) and step-down blood values (20.54 &rarr; 4.0).</p>
       </div>
       <div class="diag-card">
-        <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Replay Bias, Rolling DLA, and Multiagent UMF">
+        <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Saved-Log Bias, Rolling Lookahead, and Multi-Team Systems">
         <p><strong>03 · Saved-Log Bias &amp; Multi-Team Systems:</strong> 144.0% saved-log bias, rolling lookahead, and 3.28x multi-team cost drop.</p>
       </div>
       <div class="diag-card">
-        <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Knowledge Gradient and Adaptive Stepsizes">
-        <p><strong>04 · Best-Next-Test &amp; Adaptive Step Sizes:</strong> Parameter-free Knowledge Gradient (0.61) and shift-aware BAKF tracking (2.694 vs 25.736 error).</p>
+        <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Best-Next-Test Learning and Adaptive Step Sizes">
+        <p><strong>04 · Best-Next-Test &amp; Adaptive Step Sizes:</strong> Parameter-free Knowledge Gradient (0.61) and shift-aware adaptive step tracking (2.694 vs 25.736 error).</p>
       </div>
     </div>
   </section>
@@ -275,7 +275,7 @@
     </div>
     <div class="topics-grid" id="topics-grid">
       <article class="topic-card" data-limit="information">
-        <div class="topic-meta"><span>01 · WAVE 1</span><span class="topic-limit">information</span></div>
+        <div class="topic-meta"><span>01 · FOUNDATIONS</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9a4a22"/></svg></span>
           <h3>Framing Before Picking a Tool</h3>
@@ -284,7 +284,7 @@
         <div class="topic-metric">Step-by-step 629.01 vs Fixed-schedule 541.77 (+87.25)</div>
       </article>
       <article class="topic-card" data-limit="boundary_constraint">
-        <div class="topic-meta"><span>02 · WAVE 1</span><span class="topic-limit">boundary_constraint</span></div>
+        <div class="topic-meta"><span>02 · FOUNDATIONS</span><span class="topic-limit">Physical Bounds</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5" stroke="#9a4a22"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="8" cy="19" r="2.5" stroke="#8f7d69"/><circle cx="16" cy="19" r="2.5" stroke="#8f7d69"/></svg></span>
           <h3>Five Universal Parts of Every Problem</h3>
@@ -293,7 +293,7 @@
         <div class="topic-metric">0 violations (vs 1,602) · 471.44 vs 224.46 reward</div>
       </article>
       <article class="topic-card" data-limit="sample_support">
-        <div class="topic-meta"><span>03 · WAVE 1</span><span class="topic-limit">sample_support</span></div>
+        <div class="topic-meta"><span>03 · FOUNDATIONS</span><span class="topic-limit">Sample Support</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9a4a22"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
           <h3>12 Uncertainty Patterns &amp; Outside Events</h3>
@@ -302,16 +302,16 @@
         <div class="topic-metric">Saved log 898.12 vs Live 368.01 (144.0% optimism bias)</div>
       </article>
       <article class="topic-card" data-limit="feedback_or_delay">
-        <div class="topic-meta"><span>04 · WAVE 1</span><span class="topic-limit">feedback_or_delay</span></div>
+        <div class="topic-meta"><span>04 · FOUNDATIONS</span><span class="topic-limit">Feedback &amp; Delay</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9a4a22"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
           <h3>Direct Cutoff Rules &amp; Offline Tuning</h3>
         </div>
-        <p>Tune microsecond cutoff rules offline with 2-call/step paired runs on the same random path.</p>
+        <p>Tune fast cutoff rules offline using paired simulator runs on the same random path.</p>
         <div class="topic-metric">360.52 &rarr; 361.89 profit (60 tuning steps)</div>
       </article>
       <article class="topic-card" data-limit="incentive_or_proxy_gap">
-        <div class="topic-meta"><span>05 · WAVE 2</span><span class="topic-limit">incentive_or_proxy_gap</span></div>
+        <div class="topic-meta"><span>05 · POLICY RULES</span><span class="topic-limit">Proxy &amp; Incentive Gap</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="#3a2e26"/><path d="M9 12l2 2 4-4" stroke="#9a4a22"/></svg></span>
           <h3>Safety-Buffer Planners</h3>
@@ -320,7 +320,7 @@
         <div class="topic-metric">Reserve 3.0 cuts cost 11.0% (744.526 &rarr; 662.605)</div>
       </article>
       <article class="topic-card" data-limit="waiting_or_movement">
-        <div class="topic-meta"><span>06 · WAVE 2</span><span class="topic-limit">waiting_or_movement</span></div>
+        <div class="topic-meta"><span>06 · POLICY RULES</span><span class="topic-limit">Waiting &amp; Movement</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 2 7-9" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
           <h3>Future-Value Scores &amp; Shape Rules</h3>
@@ -329,7 +329,7 @@
         <div class="topic-metric">+42.55 profit/run (92.667) · Unguided error +3.4333</div>
       </article>
       <article class="topic-card" data-limit="boundary_constraint">
-        <div class="topic-meta"><span>07 · WAVE 2</span><span class="topic-limit">boundary_constraint</span></div>
+        <div class="topic-meta"><span>07 · POLICY RULES</span><span class="topic-limit">Physical Bounds</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 9l3 3-3 3" stroke="#9a4a22"/></svg></span>
           <h3>Rolling Lookahead &amp; Fresh Forecasts</h3>
@@ -338,7 +338,7 @@
         <div class="topic-metric">Misses 7.263 &rarr; 2.7 · Cost 2184.72 &rarr; 1876.12</div>
       </article>
       <article class="topic-card" data-limit="information">
-        <div class="topic-meta"><span>08 · WAVE 2</span><span class="topic-limit">information</span></div>
+        <div class="topic-meta"><span>08 · POLICY RULES</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9a4a22"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
           <h3>Optimal Learning &amp; Best-Next-Test</h3>
@@ -347,16 +347,16 @@
         <div class="topic-metric">0.61 best pick vs 0.525 equal / 0.375 greedy</div>
       </article>
       <article class="topic-card" data-limit="incentive_or_proxy_gap">
-        <div class="topic-meta"><span>09 · WAVE 3</span><span class="topic-limit">incentive_or_proxy_gap</span></div>
+        <div class="topic-meta"><span>09 · FRONTIER &amp; TUNING</span><span class="topic-limit">Proxy &amp; Incentive Gap</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5" stroke="#3a2e26"/><circle cx="15" cy="12" r="5" stroke="#9a4a22"/></svg></span>
           <h3>Blended Rules &amp; 5-Condition Benchmark</h3>
         </div>
-        <p>No pure rule wins every condition; blended Lookahead + Buffer leads noisy shifting Regime 5.</p>
-        <div class="topic-metric">R1 Cutoff 69.91 · R4 Lookahead 287.93 · R5 Blend 54.15</div>
+        <p>No pure rule wins every condition; blended Lookahead + Buffer leads noisy shifting Case 5.</p>
+        <div class="topic-metric">Case 1 Cutoff 69.91 · Case 4 Lookahead 287.93 · Case 5 Blend 54.15</div>
       </article>
       <article class="topic-card" data-limit="information">
-        <div class="topic-meta"><span>10 · WAVE 3</span><span class="topic-limit">information</span></div>
+        <div class="topic-meta"><span>10 · FRONTIER &amp; TUNING</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9a4a22"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
           <h3>Multi-Team Systems &amp; Hidden Info</h3>
@@ -365,7 +365,7 @@
         <div class="topic-metric">Cost 21.786 &rarr; 6.638 (4.104 bias) · 5.663x order swing</div>
       </article>
       <article class="topic-card" data-limit="waiting_or_movement">
-        <div class="topic-meta"><span>11 · WAVE 3</span><span class="topic-limit">waiting_or_movement</span></div>
+        <div class="topic-meta"><span>11 · FRONTIER &amp; TUNING</span><span class="topic-limit">Waiting &amp; Movement</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
           <h3>Multi-Unit Allocation &amp; Step-Down Curves</h3>
@@ -374,13 +374,13 @@
         <div class="topic-metric">Shortage 146.95 &rarr; 133.0 (values 20.54 &rarr; 4.0)</div>
       </article>
       <article class="topic-card" data-limit="feedback_or_delay">
-        <div class="topic-meta"><span>12 · WAVE 3</span><span class="topic-limit">feedback_or_delay</span></div>
+        <div class="topic-meta"><span>12 · FRONTIER &amp; TUNING</span><span class="topic-limit">Feedback &amp; Delay</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0" stroke="#3a2e26"/><path d="M12 15l4-5" stroke="#9a4a22"/><circle cx="12" cy="15" r="1.5" fill="#3a2e26"/></svg></span>
           <h3>Adaptive Step Sizes &amp; Multi-Start Tuning</h3>
         </div>
-        <p>Shift-aware BAKF separates real shifts from random noise; multi-start escapes poor valleys.</p>
-        <div class="topic-metric">BAKF 2.694 vs 25.736 error · Multi-start 2.387 &rarr; -1.463</div>
+        <p>Shift-aware adaptive step sizes separate real shifts from noise; multi-start escapes poor valleys.</p>
+        <div class="topic-metric">Adaptive step 2.694 vs 25.736 error · Multi-start 2.387 &rarr; -1.463</div>
       </article>
     </div>
   </section>
@@ -399,6 +399,7 @@
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const limit = btn.dataset.limitFilter;
+      const label = btn.dataset.limitLabel || limit;
       activeLimit = (activeLimit === limit) ? null : limit;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.limitFilter === activeLimit)));
       let shown = 0;
@@ -408,7 +409,7 @@
         if (match) shown += 1;
       });
       statusEl.textContent = activeLimit
-        ? `Showing ${shown} / 12 topics (${activeLimit})`
+        ? `Showing ${shown} / 12 topics (${label})`
         : 'Showing 12 / 12 topics';
     });
   });
