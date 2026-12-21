@@ -5,184 +5,199 @@
     "01-problem-framing-and-expertise-filtering-clean-writeup.md": {
       "id": "1jONKG-jVflbZ-jzVWXxixINcJf70l6Qtsu0ACxGJiSo",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:28+00:00"
+      "updated_at": "2026-12-21T01:03:21+00:00"
     },
     "01-problem-framing-and-expertise-filtering-notebooklm-source.md": {
       "id": "1f66gwgNRW4hstr3kFFrO2ZnZ4mSxyZ0J9wrUZ5aBLAE",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:30+00:00"
+      "updated_at": "2026-12-21T01:03:22+00:00"
     },
     "02-universal-modeling-framework-five-elements-clean-writeup.md": {
       "id": "1NUtBddfucaIUxTN7skPj1d6DKv_OZWctXFTo4wJGMwc",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:32+00:00"
+      "updated_at": "2026-12-21T01:03:24+00:00"
     },
     "02-universal-modeling-framework-five-elements-notebooklm-source.md": {
       "id": "1JHiv43ebOdrbFKmy7V4ImQdChoUEKQFZV60F1ugnBS0",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:34+00:00"
+      "updated_at": "2026-12-21T01:03:27+00:00"
     },
     "03-twelve-uncertainty-classes-and-exogenous-info-clean-writeup.md": {
       "id": "1_lh2zqfcW-S7C31o6ytUkkAZ-RrFPwrO1mscXfQUw4c",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:35+00:00"
+      "updated_at": "2026-12-21T01:03:29+00:00"
     },
     "03-twelve-uncertainty-classes-and-exogenous-info-notebooklm-source.md": {
       "id": "1mrZsaKVLbaDoIQxOHqVUQdWU9975yB102UYydXXp2yQ",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:37+00:00"
+      "updated_at": "2026-12-21T01:03:31+00:00"
     },
     "04-policy-function-approximations-and-policy-search-clean-writeup.md": {
       "id": "1RDW-MAzV7AMiKbM1WZCK2dSamFydC7HprsMblQNT868",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:39+00:00"
+      "updated_at": "2026-12-21T01:03:33+00:00"
     },
     "04-policy-function-approximations-and-policy-search-notebooklm-source.md": {
       "id": "1pHa9pqVTfC8Li8LcBaL1VONeKDzYHfHSlfeBZFdXDpM",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:41+00:00"
+      "updated_at": "2026-12-21T01:03:35+00:00"
     },
     "05-parametric-cost-function-approximations-clean-writeup.md": {
       "id": "1FUu5fPK60omf3MyPaZU4Eh8YvMHZKeVRpweM0974VEE",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:43+00:00"
+      "updated_at": "2026-12-21T01:03:36+00:00"
     },
     "05-parametric-cost-function-approximations-notebooklm-source.md": {
       "id": "1WC9CpbPOGfbzMKP-Oz9yawZnXhsD3yV_fsh6ghHhy64",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:45+00:00"
+      "updated_at": "2026-12-21T01:03:38+00:00"
     },
     "06-value-function-approximations-and-adp-clean-writeup.md": {
       "id": "1FHVCXVgVUuf4z6WdpGJKJisTvydFlfwON6bsaLTGvK8",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:47+00:00"
+      "updated_at": "2026-12-21T01:03:40+00:00"
     },
     "06-value-function-approximations-and-adp-notebooklm-source.md": {
       "id": "17ZugGj1whXtWOYzbgXSpDK66mQeCtnFXLY-0dpSlEKs",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:49+00:00"
+      "updated_at": "2026-12-21T01:03:42+00:00"
     },
     "07-direct-lookahead-and-rolling-forecasts-clean-writeup.md": {
       "id": "1rrgwQONBlK441HgjmCO4-nOeuHY2ohFp2D_uun7thBQ",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:51+00:00"
+      "updated_at": "2026-12-21T01:03:43+00:00"
     },
     "07-direct-lookahead-and-rolling-forecasts-notebooklm-source.md": {
       "id": "13lxOM5SlKsU9cSLd6idaHrredZK7TQESqaY9yB7SWXM",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:53+00:00"
+      "updated_at": "2026-12-21T01:03:45+00:00"
     },
     "08-optimal-learning-and-knowledge-gradient-clean-writeup.md": {
       "id": "1-lXhMCCMfC8yLVFQOpo6jvhcJzdogtuSVhCFWOgHRhc",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:55+00:00"
+      "updated_at": "2026-12-21T01:03:47+00:00"
     },
     "08-optimal-learning-and-knowledge-gradient-notebooklm-source.md": {
       "id": "168mN_9dFupcybsymo5wI1CcY4X2GzKX0X1mUH9SRpF4",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T21:59:57+00:00"
+      "updated_at": "2026-12-21T01:03:49+00:00"
     },
     "01-problem-framing-and-expertise-filtering-podcast-prompt.txt": {
       "id": "1ehQl2CcN1IFIRjxKzZV6iea63Mk14deW",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:19+00:00"
+      "updated_at": "2026-12-21T01:04:09+00:00"
     },
     "02-universal-modeling-framework-five-elements-podcast-prompt.txt": {
       "id": "1bnQT6ifrg8LP4-WgDRlNr-eRfClmOWoM",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:20+00:00"
+      "updated_at": "2026-12-21T01:04:10+00:00"
     },
     "03-twelve-uncertainty-classes-and-exogenous-info-podcast-prompt.txt": {
       "id": "1y_xOjKUcUhp5zbqGAU-64jH3iMG7_vTk",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:20+00:00"
+      "updated_at": "2026-12-21T01:04:11+00:00"
     },
     "04-policy-function-approximations-and-policy-search-podcast-prompt.txt": {
       "id": "1HBe-nDo54cHvvVXDVCs3hywvmJ0VK3WQ",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:21+00:00"
+      "updated_at": "2026-12-21T01:04:12+00:00"
     },
     "05-parametric-cost-function-approximations-podcast-prompt.txt": {
       "id": "14WsF9S6koN6EZC_4xa7XZwkkAoKWc104",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:22+00:00"
+      "updated_at": "2026-12-21T01:04:13+00:00"
     },
     "06-value-function-approximations-and-adp-podcast-prompt.txt": {
       "id": "195wNe29hjeiYBezVWCznn71u3OXP14CD",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:22+00:00"
+      "updated_at": "2026-12-21T01:04:13+00:00"
     },
     "07-direct-lookahead-and-rolling-forecasts-podcast-prompt.txt": {
       "id": "1b74ERTEmQGVsT4a8QFK4FQmObg4xUpLa",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:23+00:00"
+      "updated_at": "2026-12-21T01:04:14+00:00"
     },
     "08-optimal-learning-and-knowledge-gradient-podcast-prompt.txt": {
       "id": "1FgDwMdjTaIdMug8wFIWJ31AxQfQyagNE",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:24+00:00"
+      "updated_at": "2026-12-21T01:04:15+00:00"
     },
     "09-hybrid-policies-and-five-regime-benchmark-clean-writeup.md": {
       "id": "1bzlpMBG1NE5K7jG5o3551ngMNra8BCZp-TO8du0MSZo",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T22:00:00+00:00"
+      "updated_at": "2026-12-21T01:03:50+00:00"
     },
     "09-hybrid-policies-and-five-regime-benchmark-notebooklm-source.md": {
       "id": "1tgqZ7NlCD87zgPSx7Kb79KE25Jw3GNdAqfH7BOAVhRk",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T22:00:03+00:00"
+      "updated_at": "2026-12-21T01:03:52+00:00"
     },
     "10-multiagent-umf-and-partial-observability-clean-writeup.md": {
       "id": "10ekIVG13hP993zVTtM0lT-dCP9l5TyRu3N8ysc3zYaQ",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T22:00:05+00:00"
+      "updated_at": "2026-12-21T01:03:54+00:00"
     },
     "10-multiagent-umf-and-partial-observability-notebooklm-source.md": {
       "id": "1M5o-h3hMzJviVVaq7wKtvymIEjbkC2hqzY5ui0NEGsE",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T22:00:08+00:00"
+      "updated_at": "2026-12-21T01:03:56+00:00"
     },
     "11-vector-resource-allocation-and-piecewise-vfas-clean-writeup.md": {
       "id": "1ukUZXJ0mGtCtgNkx-QcD_jjqQmRecIKRb_5mHe2PGWo",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T22:00:11+00:00"
+      "updated_at": "2026-12-21T01:03:57+00:00"
     },
     "11-vector-resource-allocation-and-piecewise-vfas-notebooklm-source.md": {
       "id": "1spXIZynuBWkMdO7rFJDSIR7blGEjJqOYDCouRhpwxnk",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T22:00:13+00:00"
+      "updated_at": "2026-12-21T01:03:59+00:00"
     },
     "12-stepsizes-and-nonconvex-policy-tuning-clean-writeup.md": {
       "id": "1dsa8epD9UZ3pqOR5az49JfikB3tBVV49fbpQVnFWOm4",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T22:00:16+00:00"
+      "updated_at": "2026-12-21T01:04:01+00:00"
     },
     "12-stepsizes-and-nonconvex-policy-tuning-notebooklm-source.md": {
       "id": "1BRLih-2jl9nDYaTTvjchjssyOiCtrMSMPhJjspWKHCk",
       "as_gdoc": true,
-      "updated_at": "2026-12-13T22:00:18+00:00"
+      "updated_at": "2026-12-21T01:04:03+00:00"
     },
     "09-hybrid-policies-and-five-regime-benchmark-podcast-prompt.txt": {
       "id": "1qvurssLEPVqWMDAI6Pj8HDWfzPlYJ01H",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:24+00:00"
+      "updated_at": "2026-12-21T01:04:16+00:00"
     },
     "10-multiagent-umf-and-partial-observability-podcast-prompt.txt": {
       "id": "1v-pdIVfkbEJoJ5A4CHo7hWtIbhrwT0rT",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:25+00:00"
+      "updated_at": "2026-12-21T01:04:17+00:00"
     },
     "11-vector-resource-allocation-and-piecewise-vfas-podcast-prompt.txt": {
       "id": "1wocGb0PtSblZFS1jK-QmjoCP8okpFxXT",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:26+00:00"
+      "updated_at": "2026-12-21T01:04:17+00:00"
     },
     "12-stepsizes-and-nonconvex-policy-tuning-podcast-prompt.txt": {
       "id": "1EdPFCsek_YdN34na1qybwuRitIV7xu2M",
       "as_gdoc": false,
-      "updated_at": "2026-12-13T22:00:26+00:00"
+      "updated_at": "2026-12-21T01:04:19+00:00"
+    },
+    "princeton-warren-powell-sda-concepts-research-analysis-notebooklm-source.md": {
+      "id": "1ta84LEwGF3Ibwb6P2kE29oZpy2vFUbOoL142xIjP8yY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-21T01:04:05+00:00"
+    },
+    "princeton-warren-powell-sda-concepts-research-raw-material-notebooklm-source.md": {
+      "id": "1mVASP2Am56u2ki8tixJnpvnJQRk-yNCI5xK08Tyz00M",
+      "as_gdoc": true,
+      "updated_at": "2026-12-21T01:04:07+00:00"
+    },
+    "princeton-warren-powell-sda-concepts-research-research-deep-surveys-notebooklm-source.md": {
+      "id": "1MiUSAOU6DgFERP4eWiG9DwvHcIWV8Y0gicAZvIqjWos",
+      "as_gdoc": true,
+      "updated_at": "2026-12-21T01:04:08+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1ombTRnwr6FwAHoxILgpO-Dp77a2Vx11y",
-  "updated_at": "2026-12-13T22:00:26+00:00"
+  "updated_at": "2026-12-21T01:04:19+00:00"
 }

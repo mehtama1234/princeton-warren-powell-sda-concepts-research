@@ -1,34 +1,40 @@
 # princeton-warren-powell-sda-concepts-research — Why does picking your math tool first break real-world decisions?
 
-# Deep Survey 01: Problem Framing and Expertise Filtering
+# Deep Survey 01: Framing the Problem Before Picking a Tool
 
 ## Evidence Pinning & Verified Local Sources
 - `raw-material/auto-ingested/orf-411-2018-syllabus.txt` (ORF 411: Sequential Decision Analytics and Modeling, Fall 2018, pages 1–4)
-- `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 55–57, 71–73: plain-English problem description, domain-expert conversation, and five core components)
-- `raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt` (ORF 544: Stochastic Optimization and Learning, Spring 2019, pages 4–23: diverse domain applications across energy, drug discovery, materials, e-commerce, battery arbitrage, and fleet management)
-- `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md` (Expertise filtering, plain-English framing checklist, and production MILP/MPC vs. rule-based PFAs vs. RL)
+- `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 55–57, 71–73: plain-English problem description, domain-expert conversation, and five core parts)
+- `raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt` (ORF 544: Stochastic Optimization and Learning, Spring 2019, pages 4–23: real applications across energy, drug discovery, materials, online retail, battery storage, and vehicle fleets)
+- `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md` (Tool-first bias, plain-English framing checklist, and production fixed-schedule planners vs. cutoff rules vs. trial-and-error learning)
 
 ---
 
-## 1. Core Concept: What Is Expertise Filtering?
-In sequential decision analytics, **expertise filtering** occurs when an analyst frames a real-world operational problem through the lens of their favorite mathematical tool—such as linear/integer programming, Markov decision processes (MDPs), decision trees, or model-free reinforcement learning—before understanding the underlying decision problem.
+## 1. Core Concept: What Is Tool-First Bias?
+A step-by-step decision problem happens whenever you make a choice today, wait for outside events you do not control (such as customer demand or weather), see what is left tomorrow, and count your score.
 
-As documented in `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`, traditional modeling asks questions shaped by the solver the analyst already knows how to run, distorting the problem before its actual structure is captured. Powell's antidote in `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 71–72) is a **non-linear, plain-English modeling conversation** with the domain expert *before* any solver is chosen:
-1. **Plain-English Narrative:** A short description of the problem giving the operational context without solver jargon.
-2. **Performance Metrics (Objective Function):** What are we minimizing or maximizing, and how do we trade off competing goals or risk?
-3. **Decision Variables:** What do we actually control (scalar vs. vector, static vs. lagged)?
-4. **Exogenous Information:** What do we learn for the first time *after* making a decision (prices, demands, weather, equipment status)?
-5. **State & Transition:** What do we need to know at time $t$ (and *only* what we need) to make the decision and compute how the system evolves from $t$ to $t+1$?
+**Tool-first bias** (called *expertise filtering* in Warren Powell's notes) happens when an analyst forces a real-world problem into their favorite math tool before understanding how the problem actually works. For example, an analyst who knows fixed-schedule linear planning, step-by-step state tables, decision trees, or trial-and-error learning software may start writing equations for that tool right away.
 
-## 2. Three-Lens Triangulation
-- **Academia Signal:** Formal decision theory separates problem formulation from solution policy. Prematurely locking into an MDP or MILP formalism biases what state variables and uncertainties get represented (`raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt`, Page 55).
-- **Industrial Lab Signal:** Frontier engineering and operations teams use structured plain-English framing checklists (metrics, decision types, uncertainty sources) before choosing between simulators, planners, or learned policies (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
-- **Industry Production Signal:** Production systems fail when expertise filtering forces a static deterministic LP onto a dynamic dispatch problem with uncertain arrivals, or forces sample-hungry model-free RL onto a constrained grid/microgrid where deterministic MILP + rolling-horizon MPC or simple threshold rules suffice (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
-- **Gap Diagnosis:** Most optimization curricula begin with the simplex algorithm, integer programming, or Bellman equations rather than teaching how to translate messy English operations into metrics, decisions, and uncertainties (`raw-material/auto-ingested/orf-411-2018-syllabus.txt`, Pages 1–2).
+As documented in `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`, starting with a favorite solver makes the analyst ask only the questions that solver can answer. Important real-world details—such as uncertain future demand, shipping delays, or hard limits—get left out. Powell's fix in `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 71–72) is a **plain-English conversation** with the person who runs the operation *before* picking any math tool:
+1. **Plain-English Story:** Describe what happens day by day in ordinary words, with zero math terms.
+2. **Scorecard (Goal):** What are you trying to raise (such as profit) or lower (such as cost or shortages), and how do you weigh competing goals?
+3. **Choices (Decisions):** What do you actually control right now—a single number (like how much to order) or a whole list (like where to send 100 trucks), and do choices take effect right away or after a delay?
+4. **Outside Events:** What new facts do you learn *after* you make your choice (such as actual customer orders, electricity prices, weather, or machine breakdowns)?
+5. **Starting Snapshot & Next-Day Rule:** What exact facts do you need at the moment you decide, and how does today's choice plus today's outside events create tomorrow's snapshot?
 
-## 3. Fundamental Limit & Failure Modes
-- **Fundamental Limit (`information`):** Choosing a solver before gathering the right structural information about what is known, what is controlled, and what arrives unpredictably discards critical operational information (such as forecast uncertainty, decision lags, or hard constraints).
-- **Observable Failure Mode:** If a team replaces a plain-English framing step with a pre-selected solver template (e.g., static deterministic LP vs. sequential policy), the resulting decisions either violate real-time constraints when uncertainty arrives or leave value on the table by ignoring future information arrival.
+---
+
+## 2. Three-Lens View (Theory, Research Labs, Real Operations)
+- **Theory:** Separating the real-world problem description from the tool used to solve it prevents early bias. Locking into a fixed-schedule solver or a state-table tool too early hides which facts are known when you act (`raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt`, Page 55).
+- **Research Labs:** Strong engineering teams write down a plain-English checklist—scorecard, choices, and outside events—before choosing between a simulator, a rolling planner, or a learned rule (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
+- **Real Operations:** Company systems fail when tool-first bias forces a one-shot fixed schedule onto a daily dispatch problem where demand changes unexpectedly. They also fail when teams force slow trial-and-error learning onto a power grid where a rolling planner or a simple cutoff rule already works well (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
+- **The Gap:** Most university classes start by teaching solver algorithms (such as linear solvers or step-by-step value tables) instead of teaching how to turn messy everyday operations into clear goals, choices, and outside events (`raw-material/auto-ingested/orf-411-2018-syllabus.txt`, Pages 1–2).
+
+---
+
+## 3. Cause, Effect, and the Fundamental Limit
+- **Fundamental Limit (`information`):** Every choice is limited by the **information** available at the exact moment you act. Picking a math tool before mapping what is known now versus what arrives later throws away critical timing information (such as forecast error, shipping lags, or hard stock limits).
+- **How Failure Happens:** When a team skips plain-English framing and forces a fixed-schedule planner onto a changing daily problem, the planner treats future demand as already known. In `lab01_problem_framing_and_expertise_filtering` (200 test runs), that mistake dropped average profit from **629.01** (step-by-step framed rule) to **541.77** (fixed-schedule planner)—a loss of **87.25** per run—and nearly doubled shortages from **848** to **1,574** units.
 
 ---
 
@@ -39,7 +45,7 @@ As documented in `raw-material/frontier-sources/industrial-production-milp-mpc-v
 ## Layer 1 — Everyday Puzzle & Plain Answer
 **Puzzle:** A warehouse manager needs to decide how many trucks to book each morning, so why does starting with a favorite math tool often produce bad plans?
 
-Picking a tool before writing down the goal, the choices, and each daily surprise forces the problem to fit the tool instead of reality. You must first list what you control, what you learn late, and what rule updates tomorrow. If every tomorrow were fixed and known today, then picking a single static tool right away would not hurt.
+Picking a tool before writing down the goal, the choices, and each daily surprise forces the problem to fit the tool instead of reality. You must first list what you control, what surprises arrive later, and what rule updates tomorrow. If every tomorrow were fixed and known today, then picking a single static tool right away would not hurt.
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `information`)
 1. **What changed:** Replacing solver-first problem modeling (expertise filtering) with a plain-English framing checklist that separates goals, decisions, and unknown arrivals before choosing an algorithm.

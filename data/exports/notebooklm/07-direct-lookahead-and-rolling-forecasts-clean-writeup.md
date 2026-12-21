@@ -8,7 +8,7 @@
 A forecast cannot predict every surprise, so a long plan quickly drifts off course. By planning over a short moving window and only taking the first step, the controller can adjust as fresh weather and price news arrive while respecting hard physical limits. However, if the window cutoff ignores what happens right after the horizon ends, the plan may drain the battery dry.
 
 ## 2. 5-Rung Why-Ladder
-1. **What changed:** Direct Lookahead Approximations solve a simplified, finite-horizon lookahead model (via horizon truncation, stage/outcome aggregation, or MCTS rollouts) at each step, implement only the immediate decision, and re-solve on a rolling horizon as new information arrives.
+1. **What changed:** Direct Lookahead Approximations (DLAs) solve a simplified, finite-horizon lookahead model (cutting the planning window short, grouping future outcomes, or using Monte Carlo tree search rollouts) at each step, implement only the immediate decision, and re-solve on a rolling horizon as new information arrives.
 2. **Why it helps:** Solving an explicit multi-period model enforces coupled physical and operational boundary constraints across time, while rolling re-planning incorporates fresh observations without needing a full-horizon stochastic tree.
 3. **Why that matters:** Prevents violating hard physical boundaries (battery capacity, grid limits, crew schedules) while keeping lookahead computation tractable over a truncated window.
 4. **Simple picture:** Driving at night with headlights: you plan your steering using the road lit up ahead, keep updating as new curves appear, and leave enough braking room at the edge of the beam.
