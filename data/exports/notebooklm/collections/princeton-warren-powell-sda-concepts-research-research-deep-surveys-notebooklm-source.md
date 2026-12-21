@@ -1,149 +1,172 @@
 # princeton-warren-powell-sda-concepts-research — Collection: research-deep-surveys
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-14`) | Files: 12
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 12
 
 ## Source: `research/deep-surveys/01-problem-framing-and-expertise-filtering.md`
 
-# Deep Survey 01: Problem Framing and Expertise Filtering
+# Deep Survey 01: Framing the Problem Before Picking a Tool
 
 ## Evidence Pinning & Verified Local Sources
 - `raw-material/auto-ingested/orf-411-2018-syllabus.txt` (ORF 411: Sequential Decision Analytics and Modeling, Fall 2018, pages 1–4)
-- `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 55–57, 71–73: plain-English problem description, domain-expert conversation, and five core components)
-- `raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt` (ORF 544: Stochastic Optimization and Learning, Spring 2019, pages 4–23: diverse domain applications across energy, drug discovery, materials, e-commerce, battery arbitrage, and fleet management)
-- `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md` (Expertise filtering, plain-English framing checklist, and production MILP/MPC vs. rule-based PFAs vs. RL)
+- `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 55–57, 71–73: plain-English problem description, domain-expert conversation, and five core parts)
+- `raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt` (ORF 544: Stochastic Optimization and Learning, Spring 2019, pages 4–23: real applications across energy, drug discovery, materials, online retail, battery storage, and vehicle fleets)
+- `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md` (Tool-first bias, plain-English framing checklist, and production fixed-schedule planners vs. cutoff rules vs. trial-and-error learning)
 
 ---
 
-## 1. Core Concept: What Is Expertise Filtering?
-In sequential decision analytics, **expertise filtering** occurs when an analyst frames a real-world operational problem through the lens of their favorite mathematical tool—such as linear/integer programming, Markov decision processes (MDPs), decision trees, or model-free reinforcement learning—before understanding the underlying decision problem.
+## 1. Core Concept: What Is Tool-First Bias?
+A step-by-step decision problem happens whenever you make a choice today, wait for outside events you do not control (such as customer demand or weather), see what is left tomorrow, and count your score.
 
-As documented in `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`, traditional modeling asks questions shaped by the solver the analyst already knows how to run, distorting the problem before its actual structure is captured. Powell's antidote in `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 71–72) is a **non-linear, plain-English modeling conversation** with the domain expert *before* any solver is chosen:
-1. **Plain-English Narrative:** A short description of the problem giving the operational context without solver jargon.
-2. **Performance Metrics (Objective Function):** What are we minimizing or maximizing, and how do we trade off competing goals or risk?
-3. **Decision Variables:** What do we actually control (scalar vs. vector, static vs. lagged)?
-4. **Exogenous Information:** What do we learn for the first time *after* making a decision (prices, demands, weather, equipment status)?
-5. **State & Transition:** What do we need to know at time $t$ (and *only* what we need) to make the decision and compute how the system evolves from $t$ to $t+1$?
+**Tool-first bias** (called *expertise filtering* in Warren Powell's notes) happens when an analyst forces a real-world problem into their favorite math tool before understanding how the problem actually works. For example, an analyst who knows fixed-schedule linear planning, step-by-step state tables, decision trees, or trial-and-error learning software may start writing equations for that tool right away.
 
-## 2. Three-Lens Triangulation
-- **Academia Signal:** Formal decision theory separates problem formulation from solution policy. Prematurely locking into an MDP or MILP formalism biases what state variables and uncertainties get represented (`raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt`, Page 55).
-- **Industrial Lab Signal:** Frontier engineering and operations teams use structured plain-English framing checklists (metrics, decision types, uncertainty sources) before choosing between simulators, planners, or learned policies (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
-- **Industry Production Signal:** Production systems fail when expertise filtering forces a static deterministic LP onto a dynamic dispatch problem with uncertain arrivals, or forces sample-hungry model-free RL onto a constrained grid/microgrid where deterministic MILP + rolling-horizon MPC or simple threshold rules suffice (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
-- **Gap Diagnosis:** Most optimization curricula begin with the simplex algorithm, integer programming, or Bellman equations rather than teaching how to translate messy English operations into metrics, decisions, and uncertainties (`raw-material/auto-ingested/orf-411-2018-syllabus.txt`, Pages 1–2).
+As documented in `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`, starting with a favorite solver makes the analyst ask only the questions that solver can answer. Important real-world details—such as uncertain future demand, shipping delays, or hard limits—get left out. Powell's fix in `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 71–72) is a **plain-English conversation** with the person who runs the operation *before* picking any math tool:
+1. **Plain-English Story:** Describe what happens day by day in ordinary words, with zero math terms.
+2. **Scorecard (Goal):** What are you trying to raise (such as profit) or lower (such as cost or shortages), and how do you weigh competing goals?
+3. **Choices (Decisions):** What do you actually control right now—a single number (like how much to order) or a whole list (like where to send 100 trucks), and do choices take effect right away or after a delay?
+4. **Outside Events:** What new facts do you learn *after* you make your choice (such as actual customer orders, electricity prices, weather, or machine breakdowns)?
+5. **Starting Snapshot & Next-Day Rule:** What exact facts do you need at the moment you decide, and how does today's choice plus today's outside events create tomorrow's snapshot?
 
-## 3. Fundamental Limit & Failure Modes
-- **Fundamental Limit (`information`):** Choosing a solver before gathering the right structural information about what is known, what is controlled, and what arrives unpredictably discards critical operational information (such as forecast uncertainty, decision lags, or hard constraints).
-- **Observable Failure Mode:** If a team replaces a plain-English framing step with a pre-selected solver template (e.g., static deterministic LP vs. sequential policy), the resulting decisions either violate real-time constraints when uncertainty arrives or leave value on the table by ignoring future information arrival.
+---
+
+## 2. Three-Lens View (Theory, Research Labs, Real Operations)
+- **Theory:** Separating the real-world problem description from the tool used to solve it prevents early bias. Locking into a fixed-schedule solver or a state-table tool too early hides which facts are known when you act (`raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt`, Page 55).
+- **Research Labs:** Strong engineering teams write down a plain-English checklist—scorecard, choices, and outside events—before choosing between a simulator, a rolling planner, or a learned rule (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
+- **Real Operations:** Company systems fail when tool-first bias forces a one-shot fixed schedule onto a daily dispatch problem where demand changes unexpectedly. They also fail when teams force slow trial-and-error learning onto a power grid where a rolling planner or a simple cutoff rule already works well (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
+- **The Gap:** Most university classes start by teaching solver algorithms (such as linear solvers or step-by-step value tables) instead of teaching how to turn messy everyday operations into clear goals, choices, and outside events (`raw-material/auto-ingested/orf-411-2018-syllabus.txt`, Pages 1–2).
+
+---
+
+## 3. Cause, Effect, and the Fundamental Limit
+- **Fundamental Limit (`information`):** Every choice is limited by the **information** available at the exact moment you act. Picking a math tool before mapping what is known now versus what arrives later throws away critical timi
 
 ## Source: `research/deep-surveys/02-universal-modeling-framework-five-elements.md`
 
-# Deep Survey 02: Universal Modeling Framework — Five Elements
+# Deep Survey 02: Five Universal Parts of Every Decision Problem
 
 ## Evidence Pinning & Verified Local Sources
-- `raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt` (ORF 544 Week 6, Pages 42–43, 62–66: the five elements, $S_t = (R_t, I_t, B_t)$, decision notations $a_t, u_t, x_t$, and belief states)
-- `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 55–57, 71–72: five core components of dynamic systems and the non-linear modeling process)
-- `raw-material/auto-ingested/orf-411-2018-syllabus.txt` (Page 1: five major components—states, decisions, exogenous information, transition function, objective function)
-- `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` (UMF 5 elements, model-first principle, and 4 universal meta-classes of policies)
+- `raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt` (ORF 544 Week 6, Pages 42–43, 62–66: the five parts, snapshot $S_t = (R_t, I_t, B_t)$, choice notations $a_t, u_t, x_t$, and belief tracking)
+- `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 55–57, 71–72: five core parts of changing systems and the plain-English modeling steps)
+- `raw-material/auto-ingested/orf-411-2018-syllabus.txt` (Page 1: five major parts—snapshots, choices, outside events, update rule, and scorecard)
+- `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` (Five-part model, model-first rule, and four universal families of decision rules)
 
 ---
 
-## 1. Core Concept: One Canonical Model Across 15+ Communities
-As shown in `raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt` (Pages 42–43) and `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md`, more than fifteen stochastic optimization communities—including Markov decision processes (discrete action $a_t$), optimal control (low-dimensional continuous vector $u_t$), operations research (high-dimensional vector $x_t$), stochastic programming, bandits, and simulation optimization—all study the **exact same five mathematical elements**:
+## 1. Core Concept: One Shared Map Across 15+ Fields
+As shown in `raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt` (Pages 42–43) and `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md`, more than fifteen research fields—including operations research, control engineering, trial-and-error learning, bandit testing, and simulation—all study the **exact same five parts** under different names and letter symbols ($a_t$, $u_t$, or $x_t$):
 
-1. **State Variable $S_t = (R_t, I_t, B_t)$:** Everything needed at time $t$ (and *only* what is needed) to make decisions, compute costs/contributions, and evolve the system forward:
-   - **Physical / Resource State ($R_t$):** Location/status of trucks, energy in a battery, inventory on hand.
-   - **Other Information State ($I_t$):** Prices, weather, deterministic forecasts, and non-physical parameters needed right now.
-   - **Belief State ($B_t$):** Probability distribution parameters representing the "state of knowledge" about unknown quantities (e.g., $\bar{\mu}_n, \Sigma_n$ for correlated beliefs, or posterior weights $p_k^n = \Pr(\theta = \theta_k)$).
-2. **Decision Variable $x_t = X^\pi(S_t \mid \theta)$:** What we control at time $t$, governed by a policy $\pi$ within feasible boundary constraints $x_t \in \mathcal{X}_t(S_t)$.
-3. **Exogenous Information $W_{t+1}(S_t, x_t)$:** New information arriving for the first time between $t$ and $t+1$ (demands, spot prices, travel times, experimental outcomes).
-4. **Transition Function $S_{t+1} = S^M(S_t, x_t, W_{t+1})$:** The exact equations updating physical resources, information, and beliefs from $t$ to $t+1$.
-5. **Objective Function:** Searching over policy families $f \in \mathcal{F}$ and tunable parameters $\theta \in \Theta^f$ to maximize expected cumulative contribution:
-   $$\max_{f \in \mathcal{F}} \max_{\theta \in \Theta^f} \mathbb{E}_W \left\{ \sum_{t=0}^T C\big(S_t, X^\pi(S_t \mid \theta)\big) \,\middle|\, S_0 \right\}$$
+1. **Current Snapshot ($S_t$):** Everything you need to know at step $t$ (and *only* what you need) to make your choice, count your score, and compute tomorrow's snapshot. It has three pieces:
+   - **Physical Stock ($R_t$):** Concrete counts such as trucks at each depot, energy in a battery, or items on a shelf.
+   - **Known Facts ($I_t$):** Prices, weather readings, and current forecasts needed right now.
+   - **Uncertain Guesses ($B_t$, called a *belief state*):** Numbers that track what you currently believe about an unknown quantity (such as your best average guess and how uncertain you still are).
+2. **Your Choice ($x_t$):** What you control at step $t$, picked by a decision rule within hard physical limits (you cannot sell stock you do not have or charge a battery past full).
+3. **Outside Events ($W_{t+1}$):** New facts that arrive for the first time *after* you make your choice and before the next step (such as customer demand, market prices, travel times, or lab test results).
+4. **Update Rule ($S_{t+1}$):** The exact bookkeeping equations that turn today's snapshot, your choice, and today's outside events into tomorrow's snapshot.
+5. **Goal (Scorecard):** Picking a decision rule and tuning its settings to earn the highest expected total score (or lowest total cost) across all steps from start to finish:
+   $$\max_{\text{rule, settings}} \; \mathbb{E}\left\{ \sum_{t=0}^T \text{Score}(\text{Snapshot}_t, \text{Choice}_t) \,\middle|\, \text{Start}_0 \right\}$$
 
-## 2. Model First, Then Solve
-A central discipline in `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` is separating the **problem model** (the 5 elements) from the **solution policy** ($X^\pi(S_t \mid \theta)$). Deterministic optimization searches for a single decision vector $x$; sequential decision optimization searches for a *function* (policy) that maps evolving states $S_t$ into feasible decisions $x_t$.
+---
 
-## 3. Three-Lens Triangulation
-- **Academia Signal:** Separating $S_t = (R_t, I_t, B_t)$, $x_t$, $W_{t+1}$, $S^M$, and $\max_\pi \mathbb{E}\sum C$ unifies physical control, stochastic programming, and Bayesian active learning (`raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt`, Pages 42, 65–66).
-- **Industrial Lab Signal:** Explicitly tracking $R_t$, $I_t$, and $B_t$ in one simulator interface lets teams combine physical dispatch with online parameter learning without rewriting the problem definition.
-- **Industry Production Signal:** Production systems break when state variables omit forecast/belief metadata or hide implicit constraints inside ad-hoc heuristics instead of explicit $x_t \in \mathcal{X}_t(S_t)$ and $S^M$ (`raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md`).
-- **Gap Diagnosis:** Academic papers frequently omit the explicit transition function $S^M$ or conflate the problem model with a specific solution algorithm (e.g., calling a problem an "MDP" when it is actually a state-dependent sequentia
+## 2. Build the World Map First, Then Pick the Decision Rule
+A core rule in `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` is keeping the **world model** (the five parts above) completely separate from the **decision rule** (the method that chooses $x_t$). A one-shot planner looks for a single fixed list of numbers. A step-by-step decision problem looks for a **decision rule**—a repeatable method that reads today's snapshot and outputs a valid choice every day.
+
+---
+
+## 3. Three-Lens View (Theory, Research Labs, Real Operations)
+- **Theory:** Putting physical stock, known facts, uncertain guesses, choices, outside events, the update rule, and the scorecard into one shared map connects physical dispatch, planning under uncertainty, and active lab testing (`raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt`, Pages 42, 65–66).
+- **Research Labs:** Keeping physical stock, known facts, and uncertain guesses in one simulator layout lets teams combine daily dispatch with live learning without rewriting the problem from scratch.
+- **Real Operations:** Production systems break when teams leave forecast metadata out of the snapshot or hide physical limits inside ad-hoc code instead of writing explicit move limits and update rules (`raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md`).
+- **The Gap:** Academic papers often skip writing down the exact update rule or confuse the problem itself with one specific solver tool.
+
+---
+
+## 4. Cause, Effect, and the Fundamental Limit
+- **Fundamental Limit (`boundary_constraint`):** Every real operation is bounded by h
 
 ## Source: `research/deep-surveys/03-twelve-uncertainty-classes-and-exogenous-info.md`
 
-# Deep Survey 03: Twelve Uncertainty Classes and Exogenous Information
+# Deep Survey 03: Twelve Uncertainty Patterns and Outside Events
 
 ## Evidence Pinning & Verified Local Sources
-- `raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt` (ORF 544 Week 7, Pages 4–17: initial state $S_0$ vs. exogenous information $W_t$, passive vs. active information, and the distinct classes of uncertainty)
-- `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 28–38: model uncertainty $S_0$, learning uncertainty $W_1, \dots, W_N$, and implementation uncertainty $\widehat{W}$)
-- `raw-material/auto-ingested/orf-411-2018-syllabus.txt` (Page 3: modeling uncertainty—empirical distributions, time series, mean reversion, jump diffusion, hidden semi-Markov models)
+- `raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt` (ORF 544 Week 7, Pages 4–17: starting snapshot $S_0$ vs. outside events $W_t$, passive vs. active information, and the distinct patterns of uncertainty)
+- `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 28–38: model uncertainty $S_0$, training-sample uncertainty $W_1, \dots, W_N$, and live-test uncertainty $\widehat{W}$)
+- `raw-material/auto-ingested/orf-411-2018-syllabus.txt` (Page 3: modeling uncertainty—past data counts, time series, drifting averages, sudden jumps, and hidden state switches)
 
 ---
 
-## 1. Core Concept: Why "Randomness" Is Not One Thing
-In `raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt` (Pages 4–17), Powell shows that treating all uncertainty as a single generic noise term obscures how information actually enters a sequential decision system. Two information processes drive any system:
-- **Endogenous decisions ($x_t$):** What we control.
-- **Exogenous information ($S_0$ and $W_{t+1}$):** What arrives from outside our direct control—either **passive** (purely exogenous like rainfall, or state/action-dependent like congestion or price-responsive demand) or **active** (information we deliberately collect via a lab experiment or diagnostic test).
+## 1. Core Concept: Why "Randomness" Is Not One Simple Thing
+In `raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt` (Pages 4–17), Powell shows that lumping all unpredictability into one generic "noise" term hides how outside facts actually enter a decision system. Every system is driven by two sides:
+- **Your own choices ($x_t$):** What you control.
+- **Outside events ($S_0$ and $W_{t+1}$):** What comes from outside your direct control. Some outside events are **passive** (such as rainfall, or customer demand that drops when you raise prices). Other outside events are **active** (information you only learn by paying to run a lab test or medical scan).
 
-Across Weeks 3 and 7 of ORF 544, Powell catalogs **12 distinct classes of uncertainty**:
-1. **Observational uncertainty:** Errors in measuring the current state (e.g., noisy sensors, uncertain infection counts).
-2. **Exogenous uncertainty:** Arrival of new external information $W_t = \mu_t + \epsilon_t + \psi_t$ spanning base forecasts, high-frequency noise, and low-frequency regime shifts/scenarios.
-3. **Prognostic uncertainty:** Uncertainty in a forecast $W_{t,t'}$ of a future event $W_{t'}$ given what is known at $t$ (forecast evolution).
-4. **Inferential (diagnostic) uncertainty:** Uncertainty in parameters estimated from data or hidden states (e.g., transformer age, patient disease state).
-5. **Experimental noise:** Variability across repeated lab or field trials.
-6. **Model uncertainty (parameters):** Uncertainty in the parameters characterizing the system model ($S_0$).
-7. **Model uncertainty (structure):** Uncertainty in the equations themselves (e.g., linear approximation of a nonlinear system).
-8. **Transitional uncertainty:** Known physics/transition structure $S_{t+1} = S^M(S_t, x_t) + \varepsilon_{t+1}$ perturbed by exogenous shocks.
-9. **Control (implementation) uncertainty:** Asking for $x_t$ but receiving $x_t + \varepsilon_t$ (e.g., ordering 10 items and receiving 8 due to a stockout, or a driver declining a dispatch).
-10. **Algorithmic uncertainty:** Non-determinism or truncation/approximation error in the solver or compute environment.
-11. **Goal uncertainty:** Ambiguity in how decision-makers weight competing objectives (cost vs. risk vs. service).
-12. **Learning & implementation uncertainty (offline vs. online, Week 3 Page 28):** Variability in the learned policy $x^{\pi,N}$ from finite training samples $W_1, \dots, W_N$, distinct from the fresh implementation draws $\widehat{W}$ seen after deployment.
+Across Weeks 3 and 7 of ORF 544, Powell lists **12 distinct patterns of uncertainty**:
+1. **Measurement error:** Mistakes in reading the current state (such as a noisy sensor or an uncertain patient count).
+2. **Outside arrivals:** New external events combining a steady trend, everyday ups and downs, and rare sudden shifts.
+3. **Forecast error:** Mistakes in a forecast made today about an event that will happen later.
+4. **Hidden-state uncertainty:** Uncertainty in numbers estimated from past data (such as how worn a power transformer is, or a patient's true health).
+5. **Test-to-test variation:** Different results when you repeat the exact same lab or field trial.
+6. **Model-number uncertainty:** Not knowing the exact fixed numbers inside your world equations (such as true price sensitivity).
+7. **Model-shape uncertainty:** Using simplified equations (such as a straight line) when the real world bends or curves.
+8. **Transition shocks:** Known physical rules bumped off course by sudden outside shocks.
+9. **Execution error:** Asking for one move and getting another (such as ordering 10 boxes and receiving only 8 because the supplier ran short, or a driver turning down a job).
+10. **Solver variation:** Small differences caused by random numbers or early stopping inside the computer solver itself.
+11. **Goal uncertainty:** Disagreement or uncertainty about how to weigh competing goals (such as cost versus customer wait time).
+12. **Training vs. live-run uncertainty (Week 3 Page 28):** Errors in a rule tuned on a limited batch of past samples ($W_1, \dots, W_N$), which differ from the fresh events ($\widehat{W}$) seen after launch.
 
-## 2. Three-Lens Triangulation
-- **Academia Signal:** Exogenous information $W_{t+1}(S_t, x_t)$ spans 12 distinct uncertainty classes, including observation noise, forecast evolution, rare tails, and decision-dependent arrivals (`raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt`, Pages 6–17).
-- **Industrial Lab Signal:** Static historical replay fails whenever $W_{t+1}$ depends on prior decisions $x_t$ (price elasticity, traffic congestion, clinical trial enrollment) or when forecast updates evolve sequentially, requiring generative/structural simulators.
-- **Industry Production Signal:** Supply chains and power grids fail when point forecasts replace full uncertainty distributions, when control uncertainty (partial fulfillment) is ignored, or when rare tail events are clipped out of backtests (`raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt`, Page 17).
-- **Gap Diagnosis:** Backtesting on static historical traces silently assumes exogenous independence and zero tail/control risk, overstating policy performance when deployed closed-loop.
+---
 
-## 3. Fundamental Limit & Failure Modes
-- **Fundament
+## 2. Three-Lens View (Theory, Research Labs, Real Operations)
+- **Theory:** Outside events span 12 distinct patterns, including measurement error, shifting forecasts, rare extreme spikes, and customer demand that reacts to your choices (`raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt`, Pages 6–17).
+- **Research Labs:** Replaying saved historical logs fails whenever outside events depend on your past choices (such as price-driven demand, traffic jams, or clinical trial sign-ups) or when forecasts update step by step. Teams need a reaction simulator instead of static replay.
+- **Real Operations:** Supply chains and power grids fail when teams plan around a single average forecast, ignore partial deliveries, or trim rare extreme spikes out of their test data (`raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt`, Page 17).
+- **The Gap:** Testing a new rule on saved historical logs silently assumes customers never react to your new choices and that rare spikes will not happen, making the rule look far better on paper than in real life.
+
+---
+
+## 3. Cause, Effect, and the Fundamental Limit
+- **Fundamental Limit (`sample_support`):** A finite saved log cannot provide real examples for choices you never tried before, rare extreme spikes, or demand that shifts in response to your price. Without representative data cov
 
 ## Source: `research/deep-surveys/04-policy-function-approximations-and-policy-search.md`
 
-# Deep Survey 04: Policy Function Approximations (PFAs) and Policy Search
+# Deep Survey 04: Direct Cutoff Rules and Offline Policy Search
 
 ## Evidence Pinning & Verified Local Sources
-- `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (ORF 544 Week 8, Pages 4–44: battery arbitrage threshold PFA, linear decision rules, neural network policies, finite differences, SPSA, stepsize sensitivity, and noisy Fibonacci search)
-- `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 71–77: stochastic numerical derivatives, common random numbers $\omega$, SPSA with two function evaluations, and empirical scaling/stepsize issues)
-- `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` (PFAs as direct analytical/tabular/neural mappings without embedded optimization)
+- `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (ORF 544 Week 8, Pages 4–44: battery price-cutoff rule, straight-line rules, neural rules, coordinate nudging, paired two-call search, step-size sensitivity, and noisy one-variable search)
+- `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 71–77: noisy slope estimates, paired runs on the same random path $\omega$, two-evaluation simultaneous search, and scaling/step-size issues)
+- `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` (Direct cutoff and formula rules with no optimization solver running at decision time)
 
 ---
 
-## 1. Core Concept: Direct State-to-Action Rules Tuned by Simulation
-A **Policy Function Approximation (PFA)** is any function $X^\pi(S_t \mid \theta)$ that maps the state $S_t$ directly to a decision $x_t$ **without solving an embedded optimization problem** (`raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md`). Common forms in `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (Pages 6–14) include:
-- **Lookup tables** (e.g., discrete state-to-action rules).
-- **Parametric threshold / order-up-to rules:** For example, in battery arbitrage (`orf-544-week-8`, Page 6), charge ($+1$) when electricity price $p_t < \theta^{\text{charge}}$, hold ($0$) when $\theta^{\text{charge}} < p_t < \theta^{\text{discharge}}$, and discharge ($-1$) when $p_t > \theta^{\text{discharge}}$.
-- **Linear decision rules** and **neural network policies** parameterized by weight vector $\theta$.
+## 1. Core Concept: Direct Snapshot-to-Move Rules Tuned in a Simulator
+A **direct cutoff rule** (called a *Policy Function Approximation* in Powell's notes) is any simple formula or table that turns today's snapshot straight into a move **without running an optimization solver at decision time** (`raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md`). Common forms in `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (Pages 6–14) include:
+- **Lookup tables:** A list mapping each situation to a preset move.
+- **Cutoff / target-level rules:** For example, in battery trading (`orf-544-week-8`, Page 6), charge ($+1$) when the electricity price $p_t$ is below a low cutoff $\theta^{\text{charge}}$, hold ($0$) between the two cutoffs, and sell ($-1$) when the price is above a high cutoff $\theta^{\text{discharge}}$.
+- **Weighted formulas and neural nets:** Direct equations controlled by a list of tunable numbers $\theta$.
 
-Because expectations over multi-period uncertainty cannot be computed analytically, **policy search** optimizes $\theta$ via simulation:
-$$\max_\theta \; \mathbb{E} \left\{ \sum_{t=0}^T \gamma^t C\big(S_t, X^\pi(S_t \mid \theta)\big) \right\}$$
+Because you cannot solve multi-day randomness with pen and paper, **offline policy search** tunes those settings $\theta$ by running many simulated episodes:
+$$\max_\theta \; \mathbb{E}\left\{ \sum_{t=0}^T \gamma^t \, \text{Score}(\text{Snapshot}_t, \text{Rule}(\text{Snapshot}_t \mid \theta)) \right\}$$
 
-When analytical gradients are unavailable (such as discontinuous threshold policies or black-box simulators), `orf-544-week-8` (Pages 22–40) and `orf-544-week-3` (Pages 72–77) detail three practical search mechanisms:
-1. **Finite Differences (with Common Random Numbers $\omega$):** Perturb each coordinate by $\delta$ using the *same* sample path $\omega$ to cut variance (`orf-544-week-3`, Page 72).
-2. **Simultaneous Perturbation Stochastic Approximation (SPSA):** Perturb all $p$ dimensions at once with a random vector $Z_n$ so each gradient estimate requires only **two** simulator evaluations regardless of dimension $p$ (`orf-544-week-8`, Page 28; `orf-544-week-3`, Pages 75–76).
-3. **Stepsize Rules & Noisy Derivative-Free Search:** Stochastic gradient steps $\theta_{n+1} = \theta_n + \alpha_n \nabla_\theta F$ depend heavily on stepsize tuning and starting point (`orf-544-week-8`, Pages 30–37); for low-dimensional unimodular functions, noisy Fibonacci search provides a derivative-free alternative (`orf-544-week-8`, Pages 38–44).
+When smooth calculus slopes are missing (such as sharp if-then cutoffs or black-box simulators), `orf-544-week-8` (Pages 22–40) and `orf-544-week-3` (Pages 72–77) give three practical ways to tune $\theta$:
+1. **Nudge One Setting at a Time (with Paired Random Paths $\omega$):** Nudge each setting slightly up and down using the *exact same* sequence of random outside events $\omega$ so luck cancels out (`orf-544-week-3`, Page 72).
+2. **Nudge All Settings Together (Simultaneous Two-Run Search):** Nudge every setting at once with a random $+1/-1$ pattern. Each slope estimate needs only **two** simulator runs, no matter how many settings you are tuning (`orf-544-week-8`, Page 28; `orf-544-week-3`, Pages 75–76).
+3. **Careful Step Sizes & Noisy Interval Search:** Update steps $\theta_{n+1} = \theta_n + \alpha_n \times \text{slope}$ are sensitive to step size and starting guess (`orf-544-week-8`, Pages 30–37). For a single setting with one peak, noisy interval shrinking (noisy Fibonacci search) finds the peak without any slopes (`orf-544-week-8`, Pages 38–44).
 
-## 2. Three-Lens Triangulation
-- **Academia Signal:** PFAs map $S_t \to x_t$ directly and are tuned via stochastic gradient (finite difference / SPSA) or derivative-free search (`raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt`, Pages 18–28).
-- **Industrial Lab Signal:** SPSA and policy-gradient/stepsize rules enable tuning smooth or threshold parametric policies even when analytical gradients through a simulator are unavailable.
-- **Industry Production Signal:** Rule-based and threshold PFAs dominate low-latency edge and embedded control because they execute in microseconds and are auditable by human operators (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
-- **Gap Diagnosis:** Simple PFAs are fast to execute at runtime, but tuning $\theta$ suffers from noisy delayed feedback across long episodes and breaks when constraints couple many variables or shift after deployment.
+---
 
-## 3. Fundamental Limit & Failure Modes
-- **Fundamental Limit (`feedback_or_delay`):** In sequential policy search, you only observe the cumulative episode payoff *after* a chain of decisions and delayed exogenous shocks; noisy gradients and poorly tuned stepsize schedules can stall or miss the optimum completely (`orf-544-week-8`, Pages 30–37).
+## 2. Three-Lens View (Theory, Research Labs, Real Operations)
+- **Theory:** Direct rules map snapshots straight to moves and are tuned offline using noisy slope search or slope-free interval search (`raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt`, Pages 18–28).
+- **Research Labs:** Simultaneous two-run nudging lets teams tune cutoff rules even when the simulator is a black box with sharp if-then jumps.
+- **Real Operations:** Simple cutoff rules dominate fast embedded hardware and factory controllers because they run in microseconds and operators can read and audit them (`raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md`).
+- **The Gap:** Direct rules are fast once deployed, but tuning their cutoffs offline struggles when feedback arrives only at the end of a long run, and fixed cutoffs break when many coupled limits shift after launch.
+
+---
+
+## 3. Cause, Effect, and the Fundamental Limit
+- **Fundamental Limit (`feedback_or_delay`):** In step-by-step policy search, you only see the total episode profit *after* a long chain of choices and delayed outside events. Noisy scores and poorly chosen step sizes can stall tuning or miss the best cutoffs (`orf-544-week-8`, Pages 30–37).
+- **How It Works in Practice:** In `lab04_policy_function_approximations_and_policy_search`, simultaneous t
 
 ## Source: `research/deep-surveys/05-parametric-cost-function-approximations.md`
 
-# Deep Survey 05: Parametric Cost Function Approximations (CFAs)
+# Deep Survey 05: Safety-Buffer Planners (Parametric Cost Function Approximations)
 
 ## 1. Evidence Pinning & Inspected Local Sources
 - **Primary Course Source:** `raw-material/auto-ingested/orf-544-week-9-cfas-and-intro-to-mdp.txt`
@@ -156,38 +179,38 @@ When analytical gradients are unavailable (such as discontinuous threshold polic
 ---
 
 ## 2. Core Problem & Mechanism
-In high-dimensional sequential decision problems (such as energy storage dispatch, supplier procurement, and truckload driver dispatching), exact dynamic programming and scenario-tree stochastic programming become computationally intractable. Meanwhile, a purely deterministic optimization model using point forecasts $\hat{D}_t$ ignores uncertainty—resulting in brittle plans that under-provision reserves or leave delayed loads stranded.
+When a decision problem has hundreds or thousands of moving parts—such as power grid storage, factory ordering, or truckload dispatching—building giant future-value tables or branching scenario trees becomes far too slow to compute. On the other hand, running a fast average-forecast planner that plugs in a single expected demand $\hat{D}_t$ ignores surprises. That leaves warehouses short when demand spikes and leaves delayed shipments stranded.
 
-**Parametric Cost Function Approximations (CFAs)** resolve this by embedding a low-dimensional vector of tunable parameters $\theta$ directly inside a deterministic optimization problem:
-$$X^\pi(S_t \mid \theta) = \arg\max_{x \in \mathcal{X}_t(\theta)} \bar{C}(S_t, x \mid \theta)$$
-subject to parametrically modified constraints $A_t x = b_t(\theta)$ or parametrically modified objective terms $\bar{c}_t(\theta) x$. The parameters $\theta$ are then tuned in an outer simulation loop:
-$$\min_\theta \mathbb{E} \sum_{t=0}^T C(S_t, X^\pi(S_t \mid \theta))$$
-using derivative-based or derivative-free policy search (`orf-544-week-9-cfas-and-intro-to-mdp.txt`, Pages 3–5).
+**Safety-buffer planners** (called *Parametric Cost Function Approximations* in Powell's notes) solve this by keeping the fast average-forecast planner intact and adding a small list of tunable numbers $\theta$ inside its cost numbers or limits:
+$$\text{Choice}(S_t \mid \theta) = \arg\max_{x \in \mathcal{X}_t(\theta)} \text{ApproxScore}(S_t, x \mid \theta)$$
+where $\theta$ adjusts either the planner's constraint limits (such as extra reserve stock) or its cost numbers (such as extra rewards for serving delayed jobs). Those few numbers $\theta$ are then tuned in an outer simulator loop:
+$$\min_\theta \; \mathbb{E}\left\{ \sum_{t=0}^T \text{TrueCost}(S_t, \text{Choice}(S_t \mid \theta)) \right\}$$
+using simulator policy search (`orf-544-week-9-cfas-and-intro-to-mdp.txt`, Pages 3–5).
 
 ---
 
 ## 3. Concrete Examples from Inspected Sources
-1. **Supplier Procurement with Reserve Buffers (Pages 7–9):**
-   - A naive deterministic model orders $\sum_{p} x_{tp} \ge \hat{D}_t$ to meet forecasted demand $\hat{D}_t$.
-   - A CFA replaces the demand constraint with $\sum_{p} x_{tp} \ge \hat{D}_t + \theta$ (adding a tunable reserve buffer stock $\theta$) to hedge against demand spikes, transit delays, and supplier uncertainty.
+1. **Supplier Ordering with Safety Reserves (Pages 7–9):**
+   - A plain average-forecast planner orders $\sum_p x_{tp} \ge \hat{D}_t$ to match expected demand $\hat{D}_t$.
+   - A safety-buffer planner changes that rule to $\sum_p x_{tp} \ge \hat{D}_t + \theta$, adding a tunable safety reserve $\theta$ to protect against demand spikes, shipping delays, and supplier shortfalls.
 2. **Truckload Driver Dispatching (Pages 10–15):**
-   - A myopic assignment minimizes immediate cost $\sum c_{tdl} x_{tdl}$, which ignores loads that have already been delayed and eventually must be served.
-   - A CFA modifies the objective cost by adding a delay penalty or bonus term parameterized by $\theta$ so delayed loads are prioritized before service levels collapse.
-3. **Energy Storage Optimization / Hybrid Lookahead-CFA (Pages 40–51 & Frontier Source):**
-   - A deterministic lookahead model plans battery charge/discharge over a rolling horizon using point forecasts.
-   - A CFA injects tunable forecast multipliers $\theta_\tau$ ($\tau = t' - t$) or reserve constraints into the lookahead model. When forecasts are perfect, $\theta_i^* = 1$ (Page 46); when forecasts are uncertain, tuning $\theta$ in a stochastic simulator hedges against forecast errors without building exponential scenario trees.
+   - A short-sighted dispatch planner minimizes only today's cost $\sum c_{tdl} x_{tdl}$, which ignores loads that have already waited and must eventually be moved.
+   - A safety-buffer planner adds a tunable bonus or late penalty parameterized by $\theta$ so delayed loads get picked up before service breaks down.
+3. **Battery Storage Planning (Pages 40–51 & Frontier Source):**
+   - A rolling planner schedules battery charging and selling over future hours using average forecasts.
+   - A safety-buffer planner multiplies future forecasts by tunable weights $\theta_\tau$ or adds reserve limits inside the planner. When forecasts are 100% accurate, the best weights equal $\theta_i^* = 1$ (Page 46); when forecasts are noisy, tuning $\theta$ in a simulator protects against forecast errors without building slow branching trees.
 
 ---
 
-## 4. 3-Lens Triangulation & Fundamental Limit
-- **Academia:** CFAs unify heuristic industrial practices (reserve margins, slack penalties, UCB/IE bonuses) under a formal policy class tuned via stochastic optimization (`parametric-cost-function-approximations.md`).
-- **Industrial Lab:** Hybrid Lookahead-CFAs achieve near-optimal stochastic control on high-dimensional energy storage and fleet dispatch while preserving fast LP/MILP solve times.
-- **Industry Production:** Parameterized deterministic LP/MILP solvers are the workhorse of airline, freight, and grid operations, though parameterization structure ($\theta$ placement) is often designed ad hoc.
-- **Fundamental Limit (`incentive_or_proxy_gap`):** A deterministic optimization model solves a *proxy* objective over *proxy* point forecasts. When $\theta$ is untuned or misaligned, the proxy incentives diverge from true long-run stochastic cost; tuning $\theta$ in a simulator closes this proxy gap without abandoning deterministic solver speed.
+## 4. Three-Lens View & Fundamental Limit
+- **Theory:** Safety-buffer planners turn everyday industry habits—such as safety stock, late-job penalties, and exploration bonuses—into a formal family of decision rules tuned against true simulated cost (`parametric-cost-function-approximations.md`).
+- **Research Labs:** Adding tunable buffers to rolling planners achieves near-best results on large battery and truck-dispatch problems while keeping fast linear-solver runtimes.
+- **Real Operations:** Parameterized linear planners already run airlines, freight networks, and power grids, though teams often pick buffer numbers by guesswork instead of tuning them in a simulator.
+- **Fundamental Limit (`incentive_or_proxy_gap`):** An average-forecast planner solves a **stand-in** problem using average numbers rather than true uncertain future costs. When $\theta$ is left at zero or guessed badly, the planner's stand-in incentives drift away from true long-run cost. Tuning $\theta$ in a simulator closes that gap while keeping the solver fast. In `lab05_parametric_cost_function_approximations`, tuning a reserve of **3.0** units cut average cost by **11.0%** (**744.526** down to **662.605**) and cut the shortage rate from **0.494** (49.4%) to **0.1565** (15.65%).
 
 ## Source: `research/deep-surveys/06-value-function-approximations-and-adp.md`
 
-# Deep Survey 06: Value Function Approximations (VFAs) & Approximate Dynamic Programming
+# Deep Survey 06: Future-Value Scores and Shape Rules
 
 ## 1. Evidence Pinning & Inspected Local Sources
 - **Primary Course Sources:**
@@ -200,41 +223,40 @@ using derivative-based or derivative-free policy search (`orf-544-week-9-cfas-an
 
 ---
 
-## 2. Core Problem: The Three Curses of Dimensionality
-Bellman's optimality equation expresses the optimal decision as maximizing immediate contribution plus expected future value:
-$$V_t(S_t) = \max_{x_t \in \mathcal{X}_t} \left( C(S_t, x_t) + \gamma \mathbb{E}[V_{t+1}(S_{t+1}) \mid S_t, x_t] \right)$$
-However, solving this backward exactly is blocked by the **three curses of dimensionality** (`orf-544-week-10-approximate-dynamic-prograrmming-and-q-learning.txt`, Pages 5–8):
-1. **State space $S_t$:** Enumerating multi-dimensional states (e.g., wind $E_t^{\text{wind}}$, price $P_t^{\text{grid}}$, demand $D_t^{\text{load}}$, battery $R_t^{\text{battery}}$) grows exponentially.
-2. **Outcome space $W_{t+1}$:** Computing expectations over multi-dimensional random variables requires nested integration or summation.
-3. **Action space $x_t$:** Enumerating vector decisions (e.g., 5+ power flow variables) inside every state loop is intractable.
+## 2. Core Problem: Why Exact Backward Tables Explode
+In theory, the best choice today maximizes today's reward plus the expected future value of tomorrow's snapshot:
+$$V_t(S_t) = \max_{x_t \in \mathcal{X}_t} \left( \text{Score}(S_t, x_t) + \gamma \, \mathbb{E}[V_{t+1}(S_{t+1}) \mid S_t, x_t] \right)$$
+In practice, computing this exact table backward from the end is blocked by **three explosions in size** (`orf-544-week-10-approximate-dynamic-prograrmming-and-q-learning.txt`, Pages 5–8):
+1. **Snapshot size ($S_t$):** Listing every combination of wind, price, demand, and battery level grows exponentially with each added variable.
+2. **Outside-event size ($W_{t+1}$):** Averaging over all combinations of tomorrow's random prices, wind, and demand takes nested sums that explode in size.
+3. **Choice size ($x_t$):** Checking every combination of multi-part moves (such as five or more power-flow settings) inside every snapshot is too slow to finish.
 
 ---
 
-## 3. Post-Decision State, Q-Learning, and Structural ADP
-To break these curses, Approximate Dynamic Programming (ADP) and Value Function Approximations (VFAs) use three key mechanisms:
-1. **Post-Decision State $S_t^x$ (`week-10` Page 56; `week-11` Page 27):**
-   - Instead of computing $\mathbb{E}[V_{t+1}(S_{t+1}) \mid S_t, x_t]$ inside the optimization, ADP approximates the value around the **post-decision state** $S_t^x = S^{M,x}(S_t, x_t)$ (the state immediately after decision $x_t$ and before exogenous information $W_{t+1}$ arrives).
-   - The decision step becomes a deterministic optimization:
-     $$X^{\text{VFA}}(S_t^n) = \arg\max_{x_t} \left( C(S_t^n, x_t) + \bar{V}_t^{n-1}(S^{M,x}(S_t^n, x_t)) \right)$$
-     avoiding the expectation inside the `argmax`.
-2. **Forward Simulation & Recursive Updating (`week-10` Pages 41–56):**
-   - **Approximate Value Iteration (AVI / TD(0)):** Steps forward along simulated trajectories, computes a sample value $\hat{v}_t^n$, and updates $\bar{V}_{t-1}^n(S_{t-1}^{x,n}) = (1 - \alpha_{n-1}) \bar{V}_{t-1}^{n-1}(S_{t-1}^{x,n}) + \alpha_{n-1} \hat{v}_t^n$.
-   - **Q-Learning (`week-10` Pages 41–53):** Learns state-action values $\bar{Q}_n(s, a)$ directly from observed transitions without an explicit transition model. However, Powell notes two severe limits: lookup-table Q-learning does not scale past ~3 dimensions (Page 47), and taking $\max_{a'} \bar{Q}_n(s', a')$ over noisy estimates introduces **max-operator bias**—demonstrated on roulette where optimal $Q=0$ yet Q-learning overestimates action values across 10,000 iterations (Pages 48–52).
-3. **Exploiting Monotonicity & Structure (`week-11` Pages 3–17):**
-   - Many operational value functions (equipment replacement, queues, energy storage, clinical trials, mutual fund cash) are monotonic in state variables.
-   - Enforcing monotonicity in forward ADP (M-ADP) dramatically cuts sample and compute requirements: on a clinical trial problem, backward MDP took 268–485 hours, whereas backward/forward ADP exploiting structure reached within 1.2% of optimal in 20 minutes to 18–30 hours (Page 17). However, lookup tables with monotonicity still hit a practical ceiling around 7 dimensions (Page 16).
+## 3. Three Fixes: Post-Move Position, Table Limits, and Common-Sense Shape Rules
+To break these three explosions, Powell's future-value scoring methods (called *Approximate Dynamic Programming* and *Value Function Approximations*) use three mechanisms:
+1. **Score the Post-Move Position ($S_t^x$, `week-10` Page 56; `week-11` Page 27):**
+   - Instead of running an average over tomorrow's random events inside the decision step, score the **post-move position** $S_t^x$—the snapshot right *after* your move $x_t$ and *before* tomorrow's outside events $W_{t+1}$ arrive.
+   - That turns the choice step into a fast, non-random search:
+     $$\text{Choice}(S_t^n) = \arg\max_{x_t} \left( \text{Score}(S_t^n, x_t) + \bar{V}_t^{n-1}(S_t^x) \right)$$
+2. **Forward Simulation & Why Unguided Table Learning Fails (`week-10` Pages 41–56):**
+   - **Forward Value Updates:** Step forward through simulated episodes, observe a sample future value $\hat{v}_t^n$, and blend it into the saved score for the post-move position: $\bar{V}_{t-1}^n(S_{t-1}^{x,n}) = (1 - \alpha_{n-1}) \bar{V}_{t-1}^{n-1}(S_{t-1}^{x,n}) + \alpha_{n-1} \hat{v}_t^n$.
+   - **Unguided Action-Value Tables (`Q-learning`, `week-10` Pages 41–53):** Learning a separate score $\bar{Q}_n(s, a)$ for every state-action pair without an update model hits two hard limits. First, lookup tables stop scaling past about **3 dimensions** (Page 47). Second, taking the maximum over noisy estimates ($\max_{a'} \bar{Q}_n(s', a')$) creates **upward bias**—proven on a zero-average roulette game where true value is `0` yet table learning falsely predicts positive values across 10,000 runs (Pages 48–52).
+3. **Common-Sense Shape Rules (`week-11` Pages 3–17):**
+   - In many real operations—such as battery storage, queues, machine replacement, clinical trials, and cash reserves—having more stock or better health is never worth less than having less.
+   - Enforcing this shape rule (more stock means higher or equal future value) shares learning across neighboring levels. On a clinical trial problem, an exact backward table took **268–485 hours**, whereas shape-guided forward scoring reached within **1.2%** of optimal in **20 minutes to 18–30 hours** (Page 17). Even with shape rules, plain lookup tables still hit a practical ceiling around **7 dimensions** (Page 16).
 
 ---
 
-## 4. 3-Lens Triangulation & Fundamental Limit
-- **Academia:** Post-decision states and structural properties (monotonicity, convexity) make backward/forward ADP tractable where exact Bellman recursion explodes.
-- **Industrial Lab:** Deep Q-learning and actor-critic VFAs succeed in stationary simulators where millions of rollouts are cheap.
-- **Industry Production:** Pure model-free VFAs struggle in non-stationary industrial settings (such as driverless EV dispatching, `week-11` Pages 18–26) when sample budgets are small and hard constraints must be guaranteed.
-- **Fundamental Limit (`waiting_or_movement`):** Value functions quantify the *f
+## 4. Three-Lens View & Fundamental Limit
+- **Theory:** Scoring the post-move position and enforcing shape rules make future-value scoring workable where exact backward tables explode.
+- **Research Labs:** Neural-network value tables work in fast game or physics simulators where millions of trial runs are cheap.
+- **Real Operations:** Unguided trial-and-error tables struggle in changing industrial settings (such as driverless electric-car dispatch, `week-11` Pages 18–26) where trial budgets are small and hard limits cannot be broken.
+- **Fundamental Limit (`wa
 
 ## Source: `research/deep-surveys/07-direct-lookahead-and-rolling-forecasts.md`
 
-# Deep Survey 07: Direct Lookahead Approximations (DLAs) & Rolling Forecasts
+# Deep Survey 07: Rolling Lookaheads and Fresh Forecasts
 
 ## 1. Evidence Pinning & Inspected Local Sources
 - **Primary Course Source:** `raw-material/auto-ingested/orf-544-week-12-lookahead-policies.txt`
@@ -246,40 +268,40 @@ To break these curses, Approximate Dynamic Programming (ADP) and Value Function 
 
 ---
 
-## 2. Base Model vs. Lookahead Model
-Powell draws a sharp distinction between two models (`orf-544-week-12-lookahead-policies.txt`, Pages 3–6):
-- **Base model:** The true problem (simulator or real world) evaluated over $t = 0, \dots, T$, seeking $\max_\pi \mathbb{E} \sum_{t=0}^T C(S_t, X^\pi(S_t \mid \theta))$.
-- **Lookahead model:** A simplified, temporary approximation of the future constructed at time $t$ over a limited horizon $t' = t, \dots, t+H$, using "tilde variables" ($\tilde{S}_{t,t'}, \tilde{x}_{t,t'}, \tilde{W}_{t,t'}$):
-  $$X_t^{\text{DLA}}(S_t) = \arg\max_{x_t} \left( C(S_t, x_t) + \max_{\tilde{\pi}} \mathbb{E} \left\{ \sum_{t'=t+1}^{t+H} \tilde{C}(\tilde{S}_{t,t'}, \tilde{X}^{\tilde{\pi}}(\tilde{S}_{t,t'})) \mid S_t, x_t \right\} \right)$$
-Only the immediate decision $x_t$ is implemented; at $t+1$, new exogenous information arrives and the lookahead is re-solved on a rolling horizon.
+## 2. Real World vs. Temporary Planning Window
+Powell draws a sharp line between two models (`orf-544-week-12-lookahead-policies.txt`, Pages 3–6):
+- **Real-world model (Base model):** The true operation or simulator evaluated over all steps $t = 0, \dots, T$, trying to earn the highest expected total score across the whole run.
+- **Temporary planning model (Lookahead model):** A simplified short-term plan built right now at step $t$ over a limited future window $t' = t, \dots, t+H$, using temporary future variables ($\tilde{S}_{t,t'}, \tilde{x}_{t,t'}, \tilde{W}_{t,t'}$):
+  $$\text{Choice}^{\text{Lookahead}}(S_t) = \arg\max_{x_t} \left( \text{Score}(S_t, x_t) + \max_{\tilde{\pi}} \mathbb{E} \left\{ \sum_{t'=t+1}^{t+H} \text{TempScore}(\tilde{S}_{t,t'}, \tilde{x}_{t,t'}) \,\middle|\, S_t, x_t \right\} \right)$$
+You carry out **only** today's immediate move $x_t$. At step $t+1$, fresh outside events and updated forecasts arrive, and you throw away the old plan and re-solve over the next shifted window.
 
 ---
 
-## 3. Five Classes of Lookahead Approximations & MCTS
-Because solving the full stochastic lookahead is intractable, DLAs use five classes of approximations (Page 12):
-1. **Horizon truncation:** Optimizing over $t, \dots, t+H$ instead of $T$.
-2. **Stage aggregation:** Collapsing multistage uncertainty into a two-stage approximation.
-3. **Outcome aggregation / sampling:** Using a deterministic point forecast (Det-DLA / Model Predictive Control) or a sampled scenario tree.
-4. **Discretization:** Coarsening time, state, or decision grids.
-5. **Dimensionality reduction:** Dropping variables (such as evolving forecast states) from the lookahead model, making them latent variables.
+## 3. Five Ways to Simplify a Lookahead & Selective Tree Search
+Because solving every possible future path over a long window is too slow, rolling lookahead planners use five simplifications (Page 12):
+1. **Shorter window:** Plan only $H$ steps ahead instead of all the way to $T$.
+2. **Two-stage collapse:** Treat all future uncertainty as one big reveal instead of step-by-step reveals.
+3. **Single average forecast or sample paths:** Replace all possible futures with one average forecast (often called *Model Predictive Control*) or a small set of sampled scenarios.
+4. **Coarser steps:** Group hours into blocks or round stock levels to a coarser grid.
+5. **Dropping extra state details:** Leave out secondary variables (such as how forecasts evolve) inside the temporary plan.
 
-For discrete action spaces with huge state/belief spaces, **Monte Carlo Tree Search (MCTS)** (`week-12`, Pages 62–77) builds a selective lookahead tree using:
-- **Expansion & UCB selection:** Balancing immediate contribution + downstream rollout value + exploration bonus $\theta \sqrt{\log N(s_t) / N(s_t, x_t)}$.
-- **Simulation (Rollout policy):** Using a fast default policy to peek into the future.
-- **Backpropagation:** Updating upstream node values.
-Powell illustrates MCTS on **Hurricane Sandy emergency storm response** (Pages 71–77), where the belief state tracks unknown network outages vs. known outage calls. MCTS is immune to large state/belief spaces, but breaks down when action sets are large (Page 66).
+When choices are discrete (such as picking which road crew to send) and snapshots are huge, **selective tree search** (called *Monte Carlo Tree Search*, `week-12`, Pages 62–77) builds only the most promising branches of the future:
+- **Branch picking:** Pick branches using current score + simulated future score + an exploration bonus $\theta \sqrt{\log N(s_t) / N(s_t, x_t)}$.
+- **Fast rollouts:** Use a quick default rule to estimate what happens from a branch to the end of the window.
+- **Score pass-back:** Send those rollout scores back up the tree to guide the next branch check.
+Powell shows this on **Hurricane Sandy storm response** (Pages 71–77), where the crew knows confirmed outage calls while other damage stays hidden. Selective tree search handles huge hidden-state spaces, but breaks down when too many different moves are possible at once (Page 66).
 
 ---
 
-## 4. 3-Lens Triangulation & Fundamental Limit
-- **Academia:** Formalizes Det-DLA (MPC), Stoch-DLA, and MCTS as approximations of the exact future lookahead using tilde variables and 5 structural simplifications.
-- **Industrial Lab:** Combines rolling-horizon deterministic lookaheads with parameterized forecasts or terminal VFA/CFA tail corrections.
-- **Industry Production:** Rolling-horizon MILP/MPC with ML forecasts is the dominant commercial standard for microgrids, routing, and inventory (`industrial-production-milp-mpc-vs-rl.md`) because it enforces hard constraints and provides explainable schedules.
-- **Fundamental Limit (`boundary_constraint`):** Every lookahead must truncate time ($H < T$), simplify future uncertainty, and enforce coupled physical/operational boundaries across the horizon. A naive deterministic lookahead using point forecasts hits boundary constraints (stockouts, empty batteries, violated schedules) whenever real outcomes deviate from the forecast, unless reserves or terminal conditions are properly structured.
+## 4. Three-Lens View & Fundamental Limit
+- **Theory:** Rolling lookaheads—whether single-forecast planners, scenario trees, or selective search trees—are all approximations of the exact future plan built from those five simplifications.
+- **Research Labs:** Teams pair rolling average-forecast planners with tuned safety parameters or end-of-window value curves.
+- **Real Operations:** Rolling-horizon linear and integer planners fed by fresh forecasts run most commercial microgrids, delivery routes, and warehouses (`industrial-production-milp-mpc-vs-rl.md`) because they obey hard physical limits and produce clear schedules.
+- **Fundamental Limit (`boundary_constraint`):** Every lookahead must cut off time ($H < T$), simplify future surprises, and respect physical limits across the window. A plain lookahead that trusts average forecasts hits hard physical limits (empty batteries, stockouts, missed power bounds) whenever real events differ from the forecast, unless an end-of-window reserve is kept. In `lab07_direct_lookahead_and_rolling_forecasts`, a fixed start-to-finish plan caused **2,184.72** cost and **7.263** boundary misses; rolling hourly re-planning cut misses to **2.7** (cost **1,887.56**), and addin
 
 ## Source: `research/deep-surveys/08-optimal-learning-and-knowledge-gradient.md`
 
-# Deep Survey 08: Optimal Learning & The Knowledge Gradient (KG)
+# Deep Survey 08: Optimal Learning and Picking the Most Informative Test
 
 ## 1. Evidence Pinning & Inspected Local Sources
 - **Primary Book Source:** `raw-material/auto-ingested/powell-optimallearningwileymarch112018.txt`
@@ -291,37 +313,37 @@ Powell illustrates MCTS on **Hurricane Sandy emergency storm response** (Pages 7
 
 ---
 
-## 2. Offline vs. Online Learning & The Knowledge Gradient
-In sequential information collection, Powell and Ryzhov distinguish two core objectives (`optimal-learning-and-knowledge-gradient.md`; `powell-optimallearningwileymarch112018.txt`, Chapters 3–5):
-- **Offline learning (Ranking & Selection):** Maximize the quality of the *final* design selected after a budget of $N$ experiments, without paying for intermediate trial rewards (e.g., lab material discovery, clinical trial design).
-- **Online learning (Multi-Armed Bandits):** Maximize *cumulative* reward earned across all $N$ trials (e.g., ad-click ranking, live dynamic pricing).
+## 2. Offline vs. Online Testing & The Knowledge Gradient Rule
+When you have a limited budget of $N$ noisy tests to figure out which option is best, Powell and Ryzhov separate two goals (`optimal-learning-and-knowledge-gradient.md`; `powell-optimallearningwileymarch112018.txt`, Chapters 3–5):
+- **Offline testing (find the best final design):** Only the **final** choice after all $N$ tests counts—you do not earn money during the lab trials (such as testing new battery materials or medical treatments).
+- **Online testing (earn while you learn):** Every single trial counts toward your total score (such as picking website headlines or setting live prices).
 
-The **Knowledge Gradient (KG)** (`powell-optimallearningwileymarch112018.txt`, Pages 108–112) is a one-step lookahead value-of-information policy. Given belief state $S^n = (\bar{\mu}_x^n, \beta_x^n)_{x \in \mathcal{X}}$ where $\beta_x^n = 1 / (\bar{\sigma}_x^{2,n})$ is precision:
-- Current stopping value: $V^n(S^n) = \max_{x \in \mathcal{X}} \bar{\mu}_x^n$.
-- Knowledge Gradient of measuring alternative $x$:
-  $$\nu_x^{\text{KG}, n} = \mathbb{E}_\mu \mathbb{E}_{W \mid \mu} \left\{ V^{n+1}(S^{n+1}(x)) - V^n(S^n) \mid S^n \right\}$$
-- The KG policy selects $X^{\text{KG}, n} = \arg\max_{x \in \mathcal{X}} \nu_x^{\text{KG}, n}$.
+The **Knowledge Gradient** (`powell-optimallearningwileymarch112018.txt`, Pages 108–112) is a one-step lookahead rule that asks: *If I run one more test on option $x$, how much do I expect my best final pick to improve?* For each option $x$, you track your current average guess $\bar{\mu}_x^n$ and your uncertainty $\bar{\sigma}_x^{2,n}$ (or precision $\beta_x^n = 1 / \bar{\sigma}_x^{2,n}$):
+- Value if you stopped testing right now: $V^n(S^n) = \max_{x \in \mathcal{X}} \bar{\mu}_x^n$.
+- Expected gain from testing option $x$ one more time:
+  $$\nu_x^{\text{KG}, n} = \mathbb{E} \left\{ V^{n+1}(S^{n+1}(x)) - V^n(S^n) \,\middle|\, S^n \right\}$$
+- The rule always picks the option with the largest expected gain: $\arg\max_{x \in \mathcal{X}} \nu_x^{\text{KG}, n}$.
 
 ---
 
-## 3. Closed-Form Independent KG & Extensions
-For independent normal beliefs with measurement variance $\sigma_W^2$ (Pages 110–112):
-1. **Predictive variance of the mean change:**
+## 3. Exact Formula for Independent & Correlated Options
+When each option has independent bell-curve uncertainty and test noise $\sigma_W^2$ (Pages 110–112):
+1. **How much one test shrinks uncertainty ($\tilde{\sigma}_x^{2,n}$):**
    $$\tilde{\sigma}_x^{2,n} = \bar{\sigma}_x^{2,n} - \bar{\sigma}_x^{2,n+1} = \frac{\bar{\sigma}_x^{2,n}}{1 + \sigma_W^2 / \bar{\sigma}_x^{2,n}}$$
-2. **Normalized influence** (distance to the best *other* alternative):
+2. **How many standard steps option $x$ is from the best *other* option ($\zeta_x^n$):**
    $$\zeta_x^n = -\left| \frac{\bar{\mu}_x^n - \max_{x' \neq x} \bar{\mu}_{x'}^n}{\tilde{\sigma}_x^n} \right|$$
-3. **Closed-form KG value:**
+3. **Exact one-step value of testing $x$:**
    $$\nu_x^{\text{KG}, n} = \tilde{\sigma}_x^n \left( \zeta_x^n \Phi(\zeta_x^n) + \phi(\zeta_x^n) \right)$$
-   where $\Phi$ and $\phi$ are the standard normal CDF and PDF.
+   where $\Phi$ and $\phi$ are the standard bell-curve cumulative and density functions.
 
-For **online** problems with remaining horizon $N - n$, Ryzhov's online KG adds immediate expected reward to the value of information (`optimal-learning-and-knowledge-gradient.md`):
+For **online** testing with $N - n$ trials left, Ryzhov's online version adds today's expected reward to the future value of information (`optimal-learning-and-knowledge-gradient.md`):
 $$\nu_x^{\text{online}, n} = \bar{\mu}_x^n + (N - n)\nu_x^{\text{offline}, n}$$
-And when beliefs are **correlated** (Section 4.5, `optimal-learning-and-knowledge-gradient.md`), a single experiment updates beliefs across all correlated alternatives, allowing KG to identify top candidates in ~50 experiments out of 10,000 choices.
+When options share traits (**correlated beliefs**, Section 4.5), testing one candidate updates your guesses for similar candidates too, letting this rule spot top winners in about **50 experiments out of 10,000 choices**.
 
 ---
 
-## 4. 3-Lens Triangulation & Fundamental Limit
-- **Academia:** KG maximizes the single-step expected value of information with **zero tunable exploration hyperparameters**, unlike UCB ($\theta_{\text{UCB}}$) or Interval Estimation ($\theta_{\text{IE}}$).
-- **Industrial Lab:** Correlated KG and Bayesian optimization accelerate materials/drug discovery under tight experimental budgets.
-- **Industry Production:** Tunable UCB/IE policies dominate cheap, high-volume digital ranking (ads), whereas KG shines in expensive physical or clinical experiments where offline hyperparameter tuning is infeasible.
-- **Fundamental Limit (`information`):** Every experiment trades limited budget for **information** about unknown true means $\mu_x$. Information only has value if it can *change the final decision* (`powell-optimallearningwileymarch112018.txt`, Page 111)—which is why $\zeta_x^n$ measures the gap to the best *other* option.
+## 4. Three-Lens View & Fundamental Limit
+- **Theory:** Knowledge Gradient picks the most informative next test with **zero tunable exploration knobs**, unlike upper-confidence rules that require hand-tuning an exploration weight.
+- **Research Labs:** Correlated Knowledge Gradient and Bayesian search speed up materials and drug discovery when each lab test is expensive.
+- **Real Operations:** Hand-tuned confidence rules work well for cheap, high-volume digital tests (like web ads), whereas Knowledge Gradient fits expensive physical or clinical trials where you cannot afford to waste runs tuning exploration knobs.
+- **Fundamental Limit (`information`):** Every test spends scarce budget to buy **information** about unknown true values. Information is only worth buying if it can **change your final choice** (`powell-optimallearningwileymarch112018.txt`, Page 111)—which is why $\zeta_x^n$ measures the gap to the best *other* option. In `lab08_optimal_learning_and_knowledge_gradient` (12 tests over 8 options), Knowledge Gradient picked the true winner **0.61** of the time (**0.3

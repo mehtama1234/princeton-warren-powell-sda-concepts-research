@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-14T08:11:14+00:00",
+  "generated_at": "2026-12-21T08:09:25+00:00",
   "domain_id": "princeton-warren-powell-sda-concepts-research",
   "source_type": "course",
   "drive_subfolder": "princeton-warren-powell-sda-concepts-research",
-  "files_scanned": 36,
-  "new_files": 0,
-  "changed_files": 0,
-  "unchanged_files": 36,
+  "files_scanned": 38,
+  "new_files": 2,
+  "changed_files": 12,
+  "unchanged_files": 24,
   "existing_mml_packets": 12,
   "cluster_count": 3,
   "wave_size": 4,
@@ -14,13 +14,60 @@
     {
       "wave": 1,
       "clusters": [
-        "raw-material",
         "research-deep-surveys",
-        "analysis"
+        "analysis",
+        "raw-material"
       ]
     }
   ],
   "clusters": [
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 12,
+      "new_or_changed": 12,
+      "total_kb": 56.4,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/01-problem-framing-and-expertise-filtering.md",
+        "research/deep-surveys/02-universal-modeling-framework-five-elements.md",
+        "research/deep-surveys/03-twelve-uncertainty-classes-and-exogenous-info.md",
+        "research/deep-surveys/04-policy-function-approximations-and-policy-search.md",
+        "research/deep-surveys/05-parametric-cost-function-approximations.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/01-problem-framing-and-expertise-filtering.md",
+        "research/deep-surveys/02-universal-modeling-framework-five-elements.md",
+        "research/deep-surveys/03-twelve-uncertainty-classes-and-exogenous-info.md",
+        "research/deep-surveys/04-policy-function-approximations-and-policy-search.md",
+        "research/deep-surveys/05-parametric-cost-function-approximations.md",
+        "research/deep-surveys/06-value-function-approximations-and-adp.md",
+        "research/deep-surveys/07-direct-lookahead-and-rolling-forecasts.md",
+        "research/deep-surveys/08-optimal-learning-and-knowledge-gradient.md",
+        "research/deep-surveys/09-hybrid-policies-and-five-regime-benchmark.md",
+        "research/deep-surveys/10-multiagent-umf-and-partial-observability.md",
+        "research/deep-surveys/11-vector-resource-allocation-and-piecewise-vfas.md",
+        "research/deep-surveys/12-stepsizes-and-nonconvex-policy-tuning.md"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 3,
+      "new_or_changed": 2,
+      "total_kb": 56.5,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/5-whys-deep-dive.md",
+        "analysis/survey/themes-and-3-lens-survey.md",
+        "analysis/whitepaper/sequential-decision-analytics-whitepaper.md"
+      ],
+      "all_files": [
+        "analysis/5-whys-deep-dive.md",
+        "analysis/survey/themes-and-3-lens-survey.md",
+        "analysis/whitepaper/sequential-decision-analytics-whitepaper.md"
+      ]
+    },
     {
       "cluster": "raw-material",
       "file_count": 23,
@@ -59,49 +106,6 @@
         "raw-material/frontier-sources/parametric-cost-function-approximations.md",
         "raw-material/frontier-sources/rlso-20-chapter-architecture-and-convex-adp.md",
         "raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md"
-      ]
-    },
-    {
-      "cluster": "research-deep-surveys",
-      "file_count": 12,
-      "new_or_changed": 0,
-      "total_kb": 52.6,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "research/deep-surveys/01-problem-framing-and-expertise-filtering.md",
-        "research/deep-surveys/02-universal-modeling-framework-five-elements.md",
-        "research/deep-surveys/03-twelve-uncertainty-classes-and-exogenous-info.md",
-        "research/deep-surveys/04-policy-function-approximations-and-policy-search.md",
-        "research/deep-surveys/05-parametric-cost-function-approximations.md"
-      ],
-      "all_files": [
-        "research/deep-surveys/01-problem-framing-and-expertise-filtering.md",
-        "research/deep-surveys/02-universal-modeling-framework-five-elements.md",
-        "research/deep-surveys/03-twelve-uncertainty-classes-and-exogenous-info.md",
-        "research/deep-surveys/04-policy-function-approximations-and-policy-search.md",
-        "research/deep-surveys/05-parametric-cost-function-approximations.md",
-        "research/deep-surveys/06-value-function-approximations-and-adp.md",
-        "research/deep-surveys/07-direct-lookahead-and-rolling-forecasts.md",
-        "research/deep-surveys/08-optimal-learning-and-knowledge-gradient.md",
-        "research/deep-surveys/09-hybrid-policies-and-five-regime-benchmark.md",
-        "research/deep-surveys/10-multiagent-umf-and-partial-observability.md",
-        "research/deep-surveys/11-vector-resource-allocation-and-piecewise-vfas.md",
-        "research/deep-surveys/12-stepsizes-and-nonconvex-policy-tuning.md"
-      ]
-    },
-    {
-      "cluster": "analysis",
-      "file_count": 1,
-      "new_or_changed": 0,
-      "total_kb": 9.3,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "analysis/survey/themes-and-3-lens-survey.md"
-      ],
-      "all_files": [
-        "analysis/survey/themes-and-3-lens-survey.md"
       ]
     }
   ]

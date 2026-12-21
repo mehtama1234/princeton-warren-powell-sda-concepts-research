@@ -1,6 +1,6 @@
 # princeton-warren-powell-sda-concepts-research — Collection: raw-material
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-14`) | Files: 23
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 23
 
 ## Source: `raw-material/auto-ingested/ghadimi-stochastic-optimization-for-nonconvex-problems-feb-25.txt`
 
