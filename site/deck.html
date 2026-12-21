@@ -170,12 +170,12 @@
           <h1>Sequential Decision Analytics from First Principles</h1>
         </div>
       </div>
-      <p class="lead">Make a choice today, wait for outside events, see tomorrow's stock, and count your score.</p>
+      <p class="lead">Make a choice today, wait for outside events, see tomorrow's stock, and count your score. Without mapping this loop first, teams pick the wrong math tool and lose profit before code even runs.</p>
     </div>
     <div class="grid-3">
       <div class="card copper">
         <h3>5 Courses Covered</h3>
-        <p>Framing, SDAM (ORF 411), RLSO (ORF 544), Optimal Learning, and MATO (<code>warrenpowell.org</code>).</p>
+        <p>Framing, Sequential Decision Analytics (ORF 411), RL &amp; Stochastic Optimization (ORF 544), Optimal Learning, and Multi-Agent Systems (<code>warrenpowell.org</code>).</p>
       </div>
       <div class="card espresso">
         <h3>12 Verified Labs</h3>
@@ -183,7 +183,7 @@
       </div>
       <div class="card copper">
         <h3>6 Fundamental Limits</h3>
-        <p>Every rule bottoms out in information, boundaries, sample support, delay, proxy gap, or movement.</p>
+        <p>Every rule hits one of six walls: information, physical bounds, data coverage, delay, model-vs-reality gap, or holding vs. moving.</p>
       </div>
     </div>
     <div class="slide-footer"><span>Use &larr; / &rarr; or Space to navigate · G for Grid · N for Notes</span><span>01 / 16</span></div>
@@ -199,14 +199,15 @@
           <h2>Where Every Decision Mechanism Bottoms Out</h2>
         </div>
       </div>
+      <p class="lead">Every decision rule fails when it hits one of six physical or information walls.</p>
     </div>
     <div class="grid-3">
-      <div class="card copper"><h3><code>information</code> (3/12)</h3><p>Labs 01, 08, 10 — Known facts at decision time, best test, and reporting bias.</p></div>
-      <div class="card espresso"><h3><code>boundary_constraint</code> (2/12)</h3><p>Labs 02, 07 — Hard physical move limits and rolling power-line bounds.</p></div>
-      <div class="card copper"><h3><code>sample_support</code> (1/12)</h3><p>Lab 03 — Saved logs lack live customer reactions and rare extreme spikes.</p></div>
-      <div class="card espresso"><h3><code>feedback_or_delay</code> (2/12)</h3><p>Labs 04, 12 — Delayed full-run scores and shift-aware step sizes.</p></div>
-      <div class="card copper"><h3><code>incentive_or_proxy_gap</code> (2/12)</h3><p>Labs 05, 09 — Safety reserve buffers and five-condition blended rules.</p></div>
-      <div class="card espresso"><h3><code>waiting_or_movement</code> (2/12)</h3><p>Labs 06, 11 — Future value of holding energy or universal O-negative blood.</p></div>
+      <div class="card copper"><h3><code>information</code> (3/12)</h3><p>Labs 01, 08, 10 — What you know when acting, which test informs best, and team reporting bias.</p></div>
+      <div class="card espresso"><h3><code>boundary_constraint</code> (2/12)</h3><p>Labs 02, 07 — Hard physical move limits and rolling power-line bounds that break naive scripts.</p></div>
+      <div class="card copper"><h3><code>sample_support</code> (1/12)</h3><p>Lab 03 — Saved logs miss live customer reactions and rare extreme spikes.</p></div>
+      <div class="card espresso"><h3><code>feedback_or_delay</code> (2/12)</h3><p>Labs 04, 12 — Delayed full-run scores and step sizes that freeze when averages shift.</p></div>
+      <div class="card copper"><h3><code>incentive_or_proxy_gap</code> (2/12)</h3><p>Labs 05, 09 — Simplified planners miss real risk until you add safety buffers or blend rules.</p></div>
+      <div class="card espresso"><h3><code>waiting_or_movement</code> (2/12)</h3><p>Labs 06, 11 — Future value of holding energy or O-negative blood instead of spending it early.</p></div>
     </div>
     <div class="slide-footer"><span>princeton-warren-powell-sda-concepts-research</span><span>02 / 16</span></div>
   </section>
@@ -248,6 +249,7 @@
           <h2>Five Universal Parts of Every Decision Problem</h2>
         </div>
       </div>
+      <p class="lead">Separating the <strong>5 world parts</strong> from your <strong>decision rule</strong> cuts physical boundary violations from <strong>1,602 to 0</strong> and lifts reward from <strong>224.46 to 471.44</strong>.</p>
     </div>
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="UMF Five Elements and Four Policy Classes" />
@@ -292,18 +294,18 @@
           <h2>Direct Cutoff Rules &amp; Offline Paired Tuning</h2>
         </div>
       </div>
-      <p class="lead">Direct cutoffs run in microseconds online; offline paired runs handle delayed episode scores.</p>
+      <p class="lead">Direct cutoffs run in microseconds online; offline paired runs test two nudged settings on the exact same random price path to cancel luck.</p>
     </div>
     <div class="grid-2">
       <div class="card espresso">
         <h3>Starting Cutoffs (45.0 / 55.0)</h3>
         <div class="metric-big">360.52</div>
-        <p>Starting average profit before offline search.</p>
+        <p>Starting profit; running a heavy planner online instead misses millisecond deadlines.</p>
       </div>
       <div class="card copper">
         <h3>Tuned Cutoffs (40.78 / 54.97)</h3>
         <div class="metric-big">361.89</div>
-        <p><strong>+1.37</strong> gain in 60 steps using only <strong>2 simulator calls/step</strong> with paired runs.</p>
+        <p><strong>+1.37</strong> gain in 60 steps using only <strong>2 simulator calls/step</strong> despite delayed full-run scores.</p>
       </div>
     </div>
     <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 04</span><span>06 / 16</span></div>
@@ -325,12 +327,12 @@
       <div class="card espresso">
         <h3>Plain Average-Forecast Planner (Zero Reserve)</h3>
         <div class="metric-big">744.526</div>
-        <p>Average run cost with a <strong>0.494</strong> (49.4%) shortage rate.</p>
+        <p>Treats average forecasts as 100% certain, causing a <strong>0.494</strong> (49.4%) shortage rate.</p>
       </div>
       <div class="card copper">
         <h3>Tuned Safety-Buffer Planner (3.0 Reserve)</h3>
         <div class="metric-big">662.605</div>
-        <p><strong>-11.0% cost drop</strong> and shortage rate cut 3.16x to <strong>0.1565</strong> (15.65%).</p>
+        <p><strong>-11.0% cost drop</strong> and shortage rate cut 3.16x to <strong>0.1565</strong> (15.65%) with zero slowdown.</p>
       </div>
     </div>
     <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 05</span><span>07 / 16</span></div>
@@ -346,12 +348,12 @@
           <h2>Future-Value Scores &amp; Common-Sense Shape Rules</h2>
         </div>
       </div>
-      <p class="lead">Score the position right after your move; shape rules share learning across stock levels.</p>
+      <p class="lead">Score the position right after your move; shape rules (more stock is worth at least as much as less) share learning across levels.</p>
     </div>
     <div class="grid-3">
-      <div class="card espresso"><h3>Short-Sighted Rule</h3><div class="metric-big">50.117</div><p>Average profit per run when ignoring future holding value.</p></div>
+      <div class="card espresso"><h3>Short-Sighted Rule</h3><div class="metric-big">50.117</div><p>Average profit per run when ignoring future holding value and selling cheap too early.</p></div>
       <div class="card copper"><h3>Shape-Guided Future Value</h3><div class="metric-big">92.667</div><p><strong>+42.55 profit per run</strong> by valuing stored energy for peak hours.</p></div>
-      <div class="card espresso"><h3>Unguided Table Error</h3><div class="metric-big">+3.4333</div><p>Unguided table learning falsely predicts gain on zero-average roulette.</p></div>
+      <div class="card espresso"><h3>Unguided Table Error</h3><div class="metric-big">+3.4333</div><p>Picking the top noisy estimate favors lucky errors, falsely predicting gain on zero-average roulette.</p></div>
     </div>
     <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 06</span><span>08 / 16</span></div>
   </section>
@@ -366,11 +368,12 @@
           <h2>Rolling Lookahead Plans &amp; Fresh Forecasts</h2>
         </div>
       </div>
+      <p class="lead">Re-solve a future window every hour as fresh forecasts arrive, apply only the first move, and guard the window end.</p>
     </div>
     <div class="grid-3">
-      <div class="card espresso"><h3>Fixed Start-to-Finish Plan</h3><div class="metric-big">2,184.72</div><p><strong>7.263</strong> power-line misses from stale starting forecasts.</p></div>
-      <div class="card copper"><h3>Rolling Lookahead Plan</h3><div class="metric-big">1,887.56</div><p>Cuts boundary misses 62.8% down to <strong>2.70</strong>.</p></div>
-      <div class="card copper"><h3>Rolling + End Reserve</h3><div class="metric-big">1,876.12</div><p>Lowest average cost (<strong>2.85</strong> misses) by guarding the window cutoff.</p></div>
+      <div class="card espresso"><h3>Fixed Start-to-Finish Plan</h3><div class="metric-big">2,184.72</div><p><strong>7.263</strong> power-line misses because stale starting forecasts drift out of bounds.</p></div>
+      <div class="card copper"><h3>Rolling Lookahead Plan</h3><div class="metric-big">1,887.56</div><p>Cuts boundary misses 62.8% down to <strong>2.70</strong> by re-anchoring every hour.</p></div>
+      <div class="card copper"><h3>Rolling + End Reserve</h3><div class="metric-big">1,876.12</div><p>Lowest average cost (<strong>2.85</strong> misses) by stopping end-of-window stock drain.</p></div>
     </div>
     <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 07</span><span>09 / 16</span></div>
   </section>
@@ -385,12 +388,12 @@
           <h2>Optimal Learning &amp; Picking the Most Informative Test</h2>
         </div>
       </div>
-      <p class="lead">With 0 tuning knobs, Knowledge Gradient tests only choices that can beat the leader.</p>
+      <p class="lead">With 0 tuning knobs, Knowledge Gradient picks the best option out of 8 in just 12 tests by focusing only on contenders that can beat the leader.</p>
     </div>
     <div class="grid-3">
       <div class="card copper"><h3>Knowledge Gradient</h3><div class="metric-big">0.610</div><p>Chance of best pick with <strong>0.3935</strong> missed value (0 tuning knobs).</p></div>
-      <div class="card espresso"><h3>Equal Testing</h3><div class="metric-big">0.525</div><p>Chance of best pick with <strong>0.6365</strong> missed value (wastes tests on losers).</p></div>
-      <div class="card espresso"><h3>Greedy Testing</h3><div class="metric-big">0.375</div><p>Chance of best pick with <strong>0.9853</strong> missed value (stops too early).</p></div>
+      <div class="card espresso"><h3>Equal Testing</h3><div class="metric-big">0.525</div><p>Chance of best pick with <strong>0.6365</strong> missed value (wastes tests on clear losers).</p></div>
+      <div class="card espresso"><h3>Greedy Testing</h3><div class="metric-big">0.375</div><p>Chance of best pick with <strong>0.9853</strong> missed value (stops testing too early).</p></div>
     </div>
     <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 08</span><span>10 / 16</span></div>
   </section>
@@ -405,6 +408,7 @@
           <h2>Blended Rules &amp; 5-Condition Energy Storage Test</h2>
         </div>
       </div>
+      <p class="lead">Forcing one rule onto every market condition causes heavy losses; matching the rule to spikes, clean forecasts, or noisy shifts decides profit.</p>
     </div>
     <div class="grid-3">
       <div class="card copper"><h3>Regime 1: Extreme Spikes</h3><div class="metric-big">69.91</div><p><strong>Direct Cutoff wins</strong> vs Plain Lookahead (64.07) and Blend (51.93).</p></div>
@@ -424,6 +428,7 @@
           <h2>Multi-Team Systems &amp; Hidden Information</h2>
         </div>
       </div>
+      <p class="lead">Tracking each team's reporting bias (<strong>4.104</strong> units) cuts central cost <strong>3.28x</strong> (<strong>21.786 &rarr; 6.638</strong>), while uncoordinated ordering amplifies demand swings <strong>5.663x</strong>.</p>
     </div>
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Multiagent UMF and Replay Bias" />
@@ -441,6 +446,7 @@
           <h2>Multi-Unit Allocation &amp; Step-Down Value Curves</h2>
         </div>
       </div>
+      <p class="lead">Step-down unit values (<strong>20.54 &rarr; 4.0</strong>) protect scarce O-negative blood inside fast planners, cutting shortage cost from <strong>146.95 to 133.0</strong>.</p>
     </div>
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="CFA vs Monotonic and SPWL VFAs" />
@@ -458,6 +464,7 @@
           <h2>Adaptive Step Sizes &amp; Multi-Start Tuning</h2>
         </div>
       </div>
+      <p class="lead">Fixed shrinking step sizes freeze when averages shift (<strong>25.736</strong> error); shift-aware <strong>BAKF</strong> tracks the change (<strong>2.694</strong> error, <strong>9.55x</strong> lower) and multi-start tuning improves bumpy scores (<strong>2.387 &rarr; -1.463</strong>, lower is better).</p>
     </div>
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Knowledge Gradient and Adaptive Stepsizes" />
@@ -475,6 +482,7 @@
           <h2>Four Annotated Plates Across the 12-Lab Suite</h2>
         </div>
       </div>
+      <p class="lead">Each plate pairs a core decision mechanism with its verified lab outcome.</p>
     </div>
     <div class="grid-2">
       <div class="card copper"><h3>Plate 01 · 5 Parts &amp; 4 Rules</h3><p>5-part loop (0 vs 1,602 violations) + 5-condition energy storage winner map (Labs 02, 09).</p></div>
@@ -495,6 +503,7 @@
           <h2>How to Design Any Step-by-Step Decision System</h2>
         </div>
       </div>
+      <p class="lead">Four practical steps to avoid premature tools, boundary violations, and saved-log traps.</p>
     </div>
     <div class="grid-2">
       <div class="card copper"><h3>1. Map It in Plain English First</h3><p>List goals, choices, and unknown events before picking a planner (Lab 01).</p></div>

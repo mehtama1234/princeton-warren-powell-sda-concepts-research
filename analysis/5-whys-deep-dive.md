@@ -2,7 +2,7 @@
 
 What is a step-by-step decision problem? Imagine running a store, a grid battery, or a hospital blood bank. Each day you make a choice, such as how much stock to order or how much power to store. Next, outside events you do not control happen, such as customer demand or weather. Then you see what is left tomorrow, count your profit or cost, and repeat the cycle.
 
-This deep dive explains all 12 parts of **Warren Powell's Sequential Decision Analytics** (`warrenpowell.org`: **Framing Decision Problems**, **SDAM / ORF 411**, **RLSO / ORF 544**, **Optimal Learning**, and **MATO**). It assumes zero background in math, operations research, or artificial intelligence. It uses everyday words only, zero analogies, and zero vague claims. Every mechanism traces down to one of six real-world limits: `information`, `boundary_constraint`, `sample_support`, `feedback_or_delay`, `incentive_or_proxy_gap`, or `waiting_or_movement`.
+This deep dive explains all 12 parts of **Warren Powell's Sequential Decision Analytics** (`warrenpowell.org`: **Framing Decision Problems**, **Sequential Decision Analytics and Modeling / ORF 411**, **RL and Stochastic Optimization / ORF 544**, **Optimal Learning**, and **Multi-Agent Team Optimization**). It assumes zero background in math, operations research, or artificial intelligence. It uses everyday words only, zero analogies, and zero vague claims. Every mechanism traces down to one of six real-world limits: `information`, `boundary_constraint`, `sample_support`, `feedback_or_delay`, `incentive_or_proxy_gap`, or `waiting_or_movement`.
 
 All numbers come from the deterministic Python tests in `data/exports/lab-verification-results.json`.
 
@@ -130,7 +130,7 @@ All numbers come from the deterministic Python tests in `data/exports/lab-verifi
 2. **Why It Is a Problem (What Breaks Without It)**
    A short-sighted rule ignores the future value of waiting, selling energy cheap today instead of holding it for peak hours. Conversely, unguided trial-and-error table learning (often called Q-learning) struggles with too many states and suffers from **upward max-choice error** when scores are noisy. In `lab06_value_function_approximations_and_adp`, shape-guided future-value scoring raised profit from **50.117** (short-sighted) to **92.667** (**+42.55** per test run). Unguided table learning on a zero-average roulette game falsely showed a **+3.4333** positive value error.
 3. **Why It Is Challenging (Trade-Off)**
-   Scoring the post-decision position removes the random-outcome loop from the choice step, and shape rules speed up learning. Yet plain lookup-table value scores still stall above roughly 3 dimensions (and shape-guided tables hit a ceiling around 7 dimensions) without a structured curve.
+   Scoring the post-decision position removes the random-outcome loop from the choice step, and shape rules speed up learning. Yet plain lookup-table value scores still stall above roughly 3 state variables (such as stock, price, and wind), and shape-guided tables hit a ceiling around 7 variables without a structured curve.
 4. **Deep 5-Whys Chain**
    - **Why 1:** Why did shape-guided future-value scoring earn **+42.55** more profit per run (**92.667** vs **50.117**) than short-sighted dispatch? It learned the future value of holding energy in the battery for higher-price hours.
    - **Why 2:** Why did scoring the *post-decision* position make this fast to compute? Right after your move, the landing spot is known, removing the random-outcome loop from the choice step.
@@ -183,7 +183,7 @@ All numbers come from the deterministic Python tests in `data/exports/lab-verifi
    - **Why 5 (Fundamental Limit — `information`):** Under a fixed test budget, results are bounded by **decision-changing information** per trial. Knowledge Gradient extracts the exact maximum one-step value of information.
 5. **Current Field Practice & Cross-Course Links**
    - **Primary Source:** `raw-material/auto-ingested/powell-optimallearningwileymarch112018.txt`, `research/deep-surveys/08-optimal-learning-and-knowledge-gradient.md`
-   - **Field Practice:** Correlated Bayesian search and Knowledge Gradient find materials, molecules, and tuning settings in ~50 trials out of 10,000+ options.
+   - **Field Practice:** Correlated belief updating and Knowledge Gradient find materials, molecules, and tuning settings in ~50 trials out of 10,000+ options.
    - **Cross-Course Links:** `david-mackay` (`bayesian-inference-and-information`), `statistical-rethinking-2026` (`bayesian-updating`).
 
 ---
@@ -221,7 +221,7 @@ All numbers come from the deterministic Python tests in `data/exports/lab-verifi
 1. **Why It Works (Plain Mechanism)**
    Instead of solving huge joint guessing equations over every hidden variable, Powell's multi-team model separates the physical world from each decision-maker. Each decision-maker has their own snapshot (stock, known facts, and guesses) plus explicit messages, delays, and reporting biases. Tracking field reporting bias inside the central planner's guesses lets central command filter out padded requests before shipping stock.
 2. **Why It Is a Problem (What Breaks Without It)**
-   When a central planner treats padded or delayed field requests as raw truth, shortages and order swings explode up the supply chain. In `lab10_multiagent_umf_and_partial_observability`, a naive central planner in a two-team stock game suffered **21.786** average cost. A bias-aware central planner learned the field team's upward padding (**4.104** units) and cut average cost to **6.638** (**3.28x** drop). Meanwhile, uncoordinated ordering in a multi-stage supply chain (the Beer Game) amplified customer demand swings by **5.663x**.
+   When a central planner treats padded or delayed field requests as raw truth, shortages and order swings explode up the supply chain. In `lab10_multiagent_umf_and_partial_observability`, a naive central planner in a two-team stock game suffered **21.786** average cost. A bias-aware central planner learned the field team's upward padding (**4.104** units) and cut average cost to **6.638** (**3.28x** drop). Meanwhile, uncoordinated ordering in a four-stage supply chain (the classic Beer Game) amplified customer demand swings by **5.663x**.
 3. **Why It Is Challenging (Trade-Off)**
    Field teams may pad orders more when they fear shortages, making bias a moving target. Multi-step shipping delays also make it hard to tell true demand shifts from pipeline lag.
 4. **Deep 5-Whys Chain**
@@ -265,14 +265,14 @@ All numbers come from the deterministic Python tests in `data/exports/lab-verifi
 1. **Why It Works (Plain Mechanism)**
    When learning from noisy scores, how much you trust each new observation—your **step size**—is itself a step-by-step decision rule. It balances learning fast against smoothing out random noise. Adaptive rules (such as Kesten's sign-flip rule and the Bias-Adjusted Kalman Filter, or BAKF) watch whether errors keep pointing the same way over time or bounce randomly. When averages shift, the step size stays large; under steady noise, it shrinks smoothly. For bumpy score surfaces with many dead-end valleys, a **multi-start selector** (2-RSG) runs multiple starting seeds and picks the best candidate on fresh test runs.
 2. **Why It Is a Problem (What Breaks Without It)**
-   A fixed schedule that shrinks blindly with step count freezes up right when the world shifts. In `lab12_stepsizes_and_nonconvex_policy_tuning`, after a mid-run shift, a fixed shrinking schedule stalled at **25.736** average squared error. Kesten's sign-flip rule dropped to **8.727** and the shift-aware BAKF rule tracked the new level at **2.694** (**9.55x** lower). Meanwhile, multi-start selection improved the bumpy tuning score from **2.387** (single run) to **-1.463**.
+   A fixed schedule that shrinks blindly with step count freezes up right when the world shifts. In `lab12_stepsizes_and_nonconvex_policy_tuning`, after a mid-run shift, a fixed shrinking schedule stalled at **25.736** average squared error. Kesten's sign-flip rule dropped to **8.727** and the shift-aware BAKF rule tracked the new level at **2.694** (**9.55x** lower). Meanwhile, multi-start selection improved the bumpy tuning score from **2.387** (single run) to **-1.463** (lower is better).
 3. **Why It Is Challenging (Trade-Off)**
    Keeping the step size too large chases random noise, while shrinking it too fast ignores real shifts. Also, bumpy score surfaces trap single runs in poor valleys unless paired with multi-start selection.
 4. **Deep 5-Whys Chain**
    - **Why 1:** Why did the shift-aware rule reach **2.694** average squared error after a shift while a fixed shrinking schedule stalled at **25.736**? It saw repeated same-sign errors (real shift beating random noise) and raised the step size back up automatically.
    - **Why 2:** Why did the fixed shrinking schedule freeze up? It only looks at the step counter, not at whether its errors are one-sided or random.
    - **Why 3:** Why not use a constant step size forever? A constant step size never averages out steady noise, leaving permanent jitter around the target.
-   - **Why 4:** Why does bumpy rule tuning also need multi-start selection (**2.387 -> -1.463**)? Noisy slopes on bumpy surfaces settle in different local valleys depending on where you start and stop.
+   - **Why 4:** Why does bumpy rule tuning also need multi-start selection (**2.387 -> -1.463**, lower is better)? Noisy slopes on bumpy surfaces settle in different local valleys depending on where you start and stop.
    - **Why 5 (Fundamental Limit — `feedback_or_delay`):** Step-by-step tuning is bounded by **delayed, noisy feedback**. Adaptive step sizes separate real shifts from random jitter so learning neither freezes nor chases noise.
 5. **Current Field Practice & Cross-Course Links**
    - **Primary Source:** `research/deep-surveys/12-stepsizes-and-nonconvex-policy-tuning.md`
