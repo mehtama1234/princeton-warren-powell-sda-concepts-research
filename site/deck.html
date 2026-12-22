@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sequential Decision Analytics from First Principles — 17-Slide Conference Deck</title>
+<title>Sequential Decision Analytics from First Principles — 19-Slide Conference Deck</title>
 <style>
   :root {
     --bg: #f3ede2;
@@ -44,10 +44,12 @@
   }
   .btn:hover { border-color: var(--accent); color: var(--accent); }
   .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .btn.btn-print { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn.btn-print:hover { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
   .slide-counter { font: 600 12px/1 var(--font-mono); color: var(--espresso); min-width: 64px; text-align: center; }
 
   .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
-  .progress-fill { height: 100%; background: var(--accent); width: 5.88%; transition: width 180ms ease; }
+  .progress-fill { height: 100%; background: var(--accent); width: 5.26%; transition: width 180ms ease; }
 
   .stage {
     padding: 72px 24px 36px; min-height: 100vh;
@@ -131,9 +133,29 @@
   .ov-card strong { font-family: var(--font-display); font-size: 0.98rem; color: var(--espresso); }
 
   @media print {
+    @page { size: landscape; margin: 0.4in; }
     .deck-chrome, .progress-track, .notes-drawer, .overview-overlay { display: none !important; }
-    .stage { padding: 0; display: block; }
-    .slide { display: flex !important; page-break-after: always; box-shadow: none; margin-bottom: 18px; min-height: 620px; }
+    html, body {
+      height: auto;
+      background: #f3ede2 !important;
+      color: #2b2622 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide {
+      display: flex !important;
+      break-inside: avoid;
+      break-after: page;
+      page-break-after: always;
+      box-shadow: none;
+      margin: 0 0 18px;
+      min-height: 600px;
+      background: #fbf7f0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
   }
 </style>
 </head>
@@ -141,22 +163,22 @@
 
 <header class="deck-chrome">
   <div class="chrome-left">
-    <div class="chrome-brand">Powell SDA · 17-Slide Deck</div>
+    <div class="chrome-brand">Powell SDA · 19-Slide Deck</div>
     <nav class="chrome-links" aria-label="Sibling pages">
       <a href="index.html">Portal</a>
       <a href="whitepaper.html">Whitepaper</a>
-      <a href="deck.html" style="background:var(--espresso);color:var(--bg);border-color:var(--espresso);">17-Slide Deck</a>
+      <a href="deck.html" style="background:var(--espresso);color:var(--bg);border-color:var(--espresso);">19-Slide Deck</a>
       <a href="learn.html">Workbench</a>
       <a href="studio.html">Studio</a>
     </nav>
   </div>
   <div class="chrome-controls">
     <button class="btn" id="prev-btn" type="button" title="Previous (Left Arrow)">&larr; Prev</button>
-    <span class="slide-counter" id="counter">1 / 17</span>
+    <span class="slide-counter" id="counter">1 / 19</span>
     <button class="btn" id="next-btn" type="button" title="Next (Right Arrow / Space)">Next &rarr;</button>
     <button class="btn" id="grid-btn" type="button" title="Overview Grid (G)">Grid (G)</button>
     <button class="btn" id="notes-btn" type="button" title="Speaker Notes (N)">Notes (N)</button>
-    <button class="btn" type="button" onclick="window.print()">Print</button>
+    <button class="btn btn-print" type="button" onclick="window.print()">Print / Save PDF</button>
   </div>
 </header>
 <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
@@ -188,7 +210,7 @@
         <p>Every rule hits one of six walls: information, physical bounds, data coverage, delay, model-vs-reality gap, or holding vs. moving.</p>
       </div>
     </div>
-    <div class="slide-footer"><span>Use &larr; / &rarr; or Space to navigate · G for Grid · N for Notes</span><span>01 / 17</span></div>
+    <div class="slide-footer"><span>Use &larr; / &rarr; or Space to navigate · G for Grid · N for Notes</span><span>01 / 19</span></div>
   </section>
 
   <!-- SLIDE 2: BEFORE YOU START -->
@@ -219,7 +241,7 @@
         <strong>Rolling look-ahead (DLA):</strong> Plans ahead, takes step 1, and re-plans hourly.</p>
       </div>
     </div>
-    <div class="slide-footer"><span>Plain-Word Key for all diagrams &amp; labs</span><span>02 / 17</span></div>
+    <div class="slide-footer"><span>Plain-Word Key for all diagrams &amp; labs</span><span>02 / 19</span></div>
   </section>
 
   <!-- SLIDE 3 -->
@@ -242,7 +264,7 @@
       <div class="card copper"><h3><code>incentive_or_proxy_gap</code> (2/12)</h3><p>Labs 05, 09 — Simplified planners miss real risk until you add safety buffers or blend rules.</p></div>
       <div class="card espresso"><h3><code>waiting_or_movement</code> (2/12)</h3><p>Labs 06, 11 — Future value of holding energy or O-negative blood instead of spending it early.</p></div>
     </div>
-    <div class="slide-footer"><span>princeton-warren-powell-sda-concepts-research</span><span>03 / 17</span></div>
+    <div class="slide-footer"><span>princeton-warren-powell-sda-concepts-research</span><span>03 / 19</span></div>
   </section>
 
   <!-- SLIDE 4 -->
@@ -269,7 +291,7 @@
         <p>Average profit (<strong>+87.25 gain</strong>); cuts shortages nearly in half to <strong>848</strong> units.</p>
       </div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 01</span><span>04 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 01</span><span>04 / 19</span></div>
   </section>
 
   <!-- SLIDE 5 -->
@@ -287,7 +309,7 @@
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="UMF Five Elements and Four Policy Classes" />
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 02: 0 vs 1,602 violations · Reward 471.44 vs 224.46</span><span>05 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 02: 0 vs 1,602 violations · Reward 471.44 vs 224.46</span><span>05 / 19</span></div>
   </section>
 
   <!-- SLIDE 6 -->
@@ -314,7 +336,7 @@
         <p>Real profit when demand reacts to price and delivery shortfalls happen.</p>
       </div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">sample_support</span> Lab 03</span><span>06 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">sample_support</span> Lab 03</span><span>06 / 19</span></div>
   </section>
 
   <!-- SLIDE 7 -->
@@ -341,7 +363,7 @@
         <p><strong>+1.37</strong> gain in 60 steps using only <strong>2 simulator calls/step</strong> despite delayed full-run scores.</p>
       </div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 04</span><span>07 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 04</span><span>07 / 19</span></div>
   </section>
 
   <!-- SLIDE 8 -->
@@ -368,7 +390,7 @@
         <p><strong>-11.0% cost drop</strong> and shortage rate cut 3.16x to <strong>0.1565</strong> (15.65%) with zero slowdown.</p>
       </div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 05</span><span>08 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 05</span><span>08 / 19</span></div>
   </section>
 
   <!-- SLIDE 9 -->
@@ -388,7 +410,7 @@
       <div class="card copper"><h3>Shape-Guided Future Value</h3><div class="metric-big">92.667</div><p><strong>+42.55 profit per run</strong> by valuing stored energy for peak hours.</p></div>
       <div class="card espresso"><h3>Unguided Table Error</h3><div class="metric-big">+3.4333</div><p>Picking the top noisy estimate favors lucky errors, falsely predicting gain on zero-average roulette.</p></div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 06</span><span>09 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 06</span><span>09 / 19</span></div>
   </section>
 
   <!-- SLIDE 10 -->
@@ -408,7 +430,7 @@
       <div class="card copper"><h3>Rolling Lookahead Plan</h3><div class="metric-big">1,887.56</div><p>Cuts boundary misses 62.8% down to <strong>2.70</strong> by re-anchoring every hour.</p></div>
       <div class="card copper"><h3>Rolling + End Reserve</h3><div class="metric-big">1,876.12</div><p>Lowest average cost (<strong>2.85</strong> misses) by stopping end-of-window stock drain.</p></div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 07</span><span>10 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">boundary_constraint</span> Lab 07</span><span>10 / 19</span></div>
   </section>
 
   <!-- SLIDE 11 -->
@@ -428,7 +450,7 @@
       <div class="card espresso"><h3>Equal Testing</h3><div class="metric-big">0.525</div><p>Chance of best pick with <strong>0.6365</strong> missed value (wastes tests on clear losers).</p></div>
       <div class="card espresso"><h3>Greedy Testing</h3><div class="metric-big">0.375</div><p>Chance of best pick with <strong>0.9853</strong> missed value (stops testing too early).</p></div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 08</span><span>11 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 08</span><span>11 / 19</span></div>
   </section>
 
   <!-- SLIDE 12 -->
@@ -448,7 +470,7 @@
       <div class="card espresso"><h3>Regime 4: Clean Forecasts</h3><div class="metric-big">287.93</div><p><strong>Plain Lookahead wins</strong> while Direct Cutoff drops to <strong>-51.84</strong> (Blend 33.12).</p></div>
       <div class="card copper"><h3>Regime 5: Noisy Shift</h3><div class="metric-big">54.15</div><p><strong>Blended Lookahead+Buffer wins</strong> vs Direct Cutoff (51.74) and Plain Lookahead (19.19).</p></div>
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 09</span><span>12 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> Lab 09</span><span>12 / 19</span></div>
   </section>
 
   <!-- SLIDE 13 -->
@@ -466,7 +488,7 @@
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Multiagent UMF and Replay Bias" />
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 10: 21.786 &rarr; 6.638 cost (4.104 bias) · 5.663x order swing</span><span>13 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Lab 10: 21.786 &rarr; 6.638 cost (4.104 bias) · 5.663x order swing</span><span>13 / 19</span></div>
   </section>
 
   <!-- SLIDE 14 -->
@@ -484,7 +506,7 @@
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="CFA vs Monotonic and SPWL VFAs" />
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 11: Shortage 146.95 &rarr; 133.0 · Values 20.54 &rarr; 4.0</span><span>14 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">waiting_or_movement</span> Lab 11: Shortage 146.95 &rarr; 133.0 · Values 20.54 &rarr; 4.0</span><span>14 / 19</span></div>
   </section>
 
   <!-- SLIDE 15 -->
@@ -502,7 +524,7 @@
     <div class="diagram-wrap">
       <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Knowledge Gradient and Adaptive Stepsizes" />
     </div>
-    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 12: BAKF 2.694 vs 25.736 error · Multi-start 2.387 &rarr; -1.463</span><span>15 / 17</span></div>
+    <div class="slide-footer"><span><span class="limit-pill">feedback_or_delay</span> Lab 12: BAKF 2.694 vs 25.736 error · Multi-start 2.387 &rarr; -1.463</span><span>15 / 19</span></div>
   </section>
 
   <!-- SLIDE 16 -->
@@ -523,7 +545,7 @@
       <div class="card espresso"><h3>Plate 03 · Saved-Log Bias &amp; Multi-Team</h3><p>144.0% saved-log bias, rolling lookahead, and 3.28x multi-team cost drop (Labs 03, 07, 10).</p></div>
       <div class="card copper"><h3>Plate 04 · Best Test &amp; Step Sizes</h3><p>Parameter-free Best-Next-Test (Knowledge Gradient, 0.61) and shift-aware step rule (BAKF) (2.694 error) (Labs 08, 12).</p></div>
     </div>
-    <div class="slide-footer"><span>All 4 plates rendered in Coffee &amp; Cream 2.5D SVG</span><span>16 / 17</span></div>
+    <div class="slide-footer"><span>All 4 plates rendered in Coffee &amp; Cream 2.5D SVG</span><span>16 / 19</span></div>
   </section>
 
   <!-- SLIDE 17 -->
@@ -544,7 +566,76 @@
       <div class="card espresso"><h3>3. Test Live Reactions &amp; Spikes</h3><p>Never trust saved-log replay when choices change future arrivals (Lab 03).</p></div>
       <div class="card copper"><h3>4. Match Decision Rule to Conditions</h3><p>Pick direct cutoff, safety buffer, step-down curve, rolling lookahead, or a blend (Labs 04–12).</p></div>
     </div>
-    <div class="slide-footer"><span>Explore interactive cards in learn.html or read the full Whitepaper</span><span>17 / 17</span></div>
+    <div class="slide-footer"><span>Explore interactive cards in learn.html or read the full Whitepaper</span><span>17 / 19</span></div>
+  </section>
+
+  <!-- SLIDE 18 -->
+  <section class="slide" data-notes="Explain in plain words how sequential decision analytics merges with AI agents, pre-trained forecasts, real-time grid/fleet control, and automated rule-family selection over 2027-2030.">
+    <div>
+      <div class="slide-head">
+        <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 7v5l3 3" stroke="#9a4a22"/><path d="M17 3l4 4" stroke="#8f7d69"/></svg></span>
+        <div>
+          <p class="eyebrow">Slide 18 · Outlook · Next 3–5 Years (2027–2030)</p>
+          <h2>Where the Field Is Headed: Next 3–5 Years (2027–2030)</h2>
+        </div>
+      </div>
+      <p class="lead">Forecasting software and automated text-reading assistants (AI agents) will sit inside the five-part loop—gathering cleaner snapshots while physical rules guard every move.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card copper">
+        <h3>1. AI Agents Inside Five-Part Guardrails</h3>
+        <p>Automated assistants read emails, delay alerts, and sensor logs to update today's snapshot, while a separate decision layer blocks impossible physical moves (<code>boundary_constraint</code>).</p>
+      </div>
+      <div class="card espresso">
+        <h3>2. Pre-Trained Forecasts Feed Buffers</h3>
+        <p>Large pre-trained weather, traffic, and price forecasts plug directly into safety-buffer planners and rolling lookaheads instead of acting as certain truth.</p>
+      </div>
+      <div class="card espresso">
+        <h3>3. Two-Speed Grid &amp; Fleet Control</h3>
+        <p>Edge controllers run microsecond price-cutoff rules during sudden spikes, while hourly planners update step-down future-value scores and safety reserves.</p>
+      </div>
+      <div class="card copper">
+        <h3>4. Automated Rule-Family Selection</h3>
+        <p>Platforms watch live error rates and switch between direct cutoffs, safety buffers, future-value scores, rolling lookaheads, or blended rules when patterns shift (Lab 09).</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">information</span> Zero-background plain-English outlook</span><span>18 / 19</span></div>
+  </section>
+
+  <!-- SLIDE 19 -->
+  <section class="slide" data-notes="Highlight the four concrete enterprise/startup opportunities and explain why proxy traps and unmodeled tail risks break simple AI wrappers.">
+    <div>
+      <div class="slide-head">
+        <span class="slide-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#9a4a22"/><path d="M3 13h18" stroke="#8f7d69"/></svg></span>
+        <div>
+          <p class="eyebrow">Slide 19 · Commercial &amp; Product Opportunities</p>
+          <h2>Commercial &amp; Product Opportunities</h2>
+        </div>
+      </div>
+      <p class="lead">Durable products pair the four rule families with live reaction simulators—avoiding the proxy traps and rare extreme spikes that break simple AI wrappers.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card copper">
+        <h3>Grid &amp; Battery Dispatch Software</h3>
+        <p>Combine microsecond price cutoffs with rolling lookaheads and shape-guided future values so commercial batteries buy low, sell peaks, and obey line bounds.</p>
+      </div>
+      <div class="card espresso">
+        <h3>Supply-Chain Safety-Buffer Tuning</h3>
+        <p>Keep existing fast planning software intact and tune safety reserves in a simulator—cutting cost <strong>11.0%</strong> and shortages from <strong>49.4% to 15.65%</strong> (Lab 05).</p>
+      </div>
+      <div class="card espresso">
+        <h3>Clinical &amp; Materials Learning Labs</h3>
+        <p>Use parameter-free best-next-test rules (Knowledge Gradient, Lab 08) to pick the most informative drug or materials experiment under tight budgets.</p>
+      </div>
+      <div class="card copper">
+        <h3>Multiagent Fleet Coordination</h3>
+        <p>Track each team's reporting bias (<strong>3.28x</strong> cost drop) and tame <strong>5.663x</strong> order swings (Lab 10) across trucks, warehouses, and blood banks.</p>
+      </div>
+    </div>
+    <div class="card espresso" style="padding:12px 16px;">
+      <p><strong>Where Simple AI Wrappers Break:</strong> Optimizing an easy stand-in score (<strong>proxy trap</strong>, such as saved-log replay that overstated profit by <strong>144.0%</strong> in Lab 03) or ignoring <strong>rare extreme events</strong> (freezes, port closures, or mid-run shifts where fixed steps stall at <strong>25.736</strong> error vs. <strong>2.694</strong> in Lab 12) causes stockouts and losses when chat-based wrappers touch live operations without physical guardrails.</p>
+    </div>
+    <div class="slide-footer"><span><span class="limit-pill">incentive_or_proxy_gap</span> <span class="limit-pill">sample_support</span> Live simulator + physical bounds</span><span>19 / 19</span></div>
   </section>
 </main>
 
