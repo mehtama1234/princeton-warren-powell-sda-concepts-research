@@ -56,7 +56,7 @@ When test budgets are tight, a **Best-Next-Test rule (Knowledge Gradient)** pick
 
 Finally, how much you trust each new noisy observation—your **step size**—is itself a step-by-step decision rule. In `lab12_stepsizes_and_nonconvex_policy_tuning`, after a mid-run shift, a fixed shrinking schedule stalled at **25.736** average squared error. A sign-flip rule (Kesten's rule) dropped to **8.727** and a shift-aware step rule (**BAKF**) tracked the shift at **2.694** average squared error (**9.55x** lower). Pairing with a multi-start selector (running multiple starting seeds and picking the lowest-error candidate on fresh test runs) improved bumpy rule tuning from **2.387** to **-1.463** (lower is better).
 
-### Reproducible Verification Ledger Across All 12 Decision Labs
+### Measured Proof Across Sequential Decision Mechanisms
 
 | Lab | Topic | Fundamental Limit | Verified Key Metric |
 | --- | --- | --- | --- |
