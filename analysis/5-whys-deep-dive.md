@@ -1,6 +1,6 @@
 # 5-Whys Deep Dive: Warren Powell's Sequential Decision Analytics from First Principles
 
-What is a step-by-step decision problem? Imagine running a store, a grid battery, or a hospital blood bank. Each day you make a choice, such as how much stock to order or how much power to store. Next, outside events you do not control happen, such as customer demand or weather. Then you see what is left tomorrow, count your profit or cost, and repeat the cycle.
+What is a step-by-step decision problem? Consider running a store, a grid battery, or a hospital blood bank. Each day you make a choice, such as how much stock to order or how much power to store. Next, outside events you do not control happen, such as customer demand or weather. Then you see what is left tomorrow, count your profit or cost, and repeat the cycle.
 
 This deep dive explains all 12 parts of **Warren Powell's Sequential Decision Analytics** (`warrenpowell.org`: **Framing Decision Problems**, **Sequential Decision Analytics and Modeling / ORF 411**, **RL and Stochastic Optimization / ORF 544**, **Optimal Learning**, and **Multi-Agent Team Optimization**). It assumes zero background in math, operations research, or artificial intelligence. It uses everyday words only, zero analogies, and zero vague claims. Every mechanism traces down to one of six real-world limits: `information`, `boundary_constraint`, `sample_support`, `feedback_or_delay`, `incentive_or_proxy_gap`, or `waiting_or_movement`.
 
@@ -20,7 +20,7 @@ All numbers come from the deterministic Python tests in `data/exports/lab-verifi
 3. **Why It Is Challenging (Trade-Off)**
    Workers on the floor describe jobs in messy detail, while computer planners require exact numbers and rules. Writing a plain-English map takes time up front. If every future customer order were truly known today, a single fixed-schedule planner would work fine.
 4. **Deep 5-Whys Chain**
-   - **Why 1:** Why did the fixed-schedule planner lose **87.25** in profit and cause **1,574** shortage units? It ordered stock as if future demand were known in advance, instead of updating after each day's sales arrived.
+   - **Why 1:** Why did the fixed-schedule planner lose **87.25** in profit and cause **1,574** shortage units? It ordered stock assuming future demand was known in advance, instead of updating after each day's sales arrived.
    - **Why 2:** Why did the analyst use a fixed-schedule planner on a step-by-step problem? They picked their favorite math tool before mapping the daily order of choices and new facts.
    - **Why 3:** Why does picking a tool first distort the problem? Every computer planner expects a fixed input shape, so any detail outside that shape gets dropped.
    - **Why 4:** Why does dropping timing and new facts hurt real work? You cannot undo today's order after tomorrow's sales arrive.
