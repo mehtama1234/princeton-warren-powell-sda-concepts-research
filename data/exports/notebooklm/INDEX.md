@@ -1,6 +1,6 @@
 # princeton-warren-powell-sda-concepts-research — NotebookLM Source & First-Principles Companion Index
 
-Generated: `2026-12-21` | Drive subfolder: `Signal-Desk-NotebookLM/princeton-warren-powell-sda-concepts-research/`
+Generated: `2026-12-25` | Drive subfolder: `Signal-Desk-NotebookLM/princeton-warren-powell-sda-concepts-research/`
 
 | Slug | Fundamental Limit | NotebookLM Source | Custom Host Prompt | Clean 3-Min Writeup |
 | --- | --- | --- | --- | --- |
