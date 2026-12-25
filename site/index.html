@@ -191,46 +191,46 @@
       <div class="section-title-row">
         <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Core Concepts</p>
-          <h2>Key Terms Before We Begin</h2>
+          <p class="eyebrow">How Every Decision Loop Works</p>
+          <h2>Separate World Rules from Your Decision Rule Before Writing Code</h2>
         </div>
       </div>
     </div>
-    <p class="dek" style="margin-top:0;margin-bottom:14px;">Every diagram and lab on this site uses the same four-step daily loop and four ways to pick a move:</p>
+    <p class="dek" style="margin-top:0;margin-bottom:14px;">Every warehouse, battery, or blood-bank problem breaks when teams blur what they control with what arrives later. Keep these four daily steps and four rule families distinct:</p>
     <div class="xr-grid" style="margin-bottom:14px;">
       <div class="topic-card" style="border-top-color:var(--espresso);">
-        <h3>1. Today's Snapshot (<code>S_t</code>)</h3>
-        <p>Everything you know right now before acting: stock on hand (trucks, battery charge, blood bags), current prices, and your best guesses.</p>
+        <h3>1. Today's Snapshot Sets What You Know Before Acting</h3>
+        <p>Track stock on hand (trucks, battery charge, blood bags), current prices, and your best estimates before locking in a move.</p>
       </div>
       <div class="topic-card" style="border-top-color:var(--accent);">
-        <h3>2. Your Allowed Choice (<code>x_t</code>)</h3>
-        <p>The move you pick today inside hard physical limits—how many units to order, charge, or dispatch without breaking capacity bounds.</p>
+        <h3>2. Hard Physical Limits Bound Every Allowed Choice</h3>
+        <p>Pick how many units to order, charge, or dispatch inside capacity, weight, and power-line bounds so planners never request impossible moves.</p>
       </div>
       <div class="topic-card" style="border-top-color:var(--espresso);">
-        <h3>3. New Surprises Later (<code>W_{t+1}</code>)</h3>
-        <p>Outside events that arrive <em>after</em> your choice is locked in: customer demand, storm spikes, delivery shortfalls, or price shifts.</p>
+        <h3>3. Outside Surprises Arrive After Your Choice Locks In</h3>
+        <p>Customer demand, storm spikes, delivery shortfalls, and price shifts happen <em>after</em> you act—never treat them as known in advance.</p>
       </div>
       <div class="topic-card" style="border-top-color:var(--accent);">
-        <h3>4. The Update Rule (<code>S^M</code>)</h3>
-        <p>The exact step that combines today's snapshot, your choice, and the surprise to give tomorrow's starting snapshot.</p>
+        <h3>4. The Update Rule Builds Tomorrow's Starting Snapshot</h3>
+        <p>Combine today's snapshot, your chosen move, and the outside surprise to compute tomorrow's exact starting inventory and beliefs.</p>
       </div>
     </div>
     <div class="xr-grid">
       <div class="topic-card">
-        <h3>Simple Rule (Cutoff / PFA)</h3>
-        <p>Reads today's snapshot and acts instantly with a tuned trigger (like buying power below \$40.78). Fastest at runtime, no planner needed.</p>
+        <h3>Instant Price Cutoff (Acts in Microseconds)</h3>
+        <p>Reads today's snapshot and fires on a tuned trigger (buy power below \$40.78, sell above \$54.97). Wins during sudden spikes; fails when clean forecasts allow multi-hour planning.</p>
       </div>
       <div class="topic-card">
-        <h3>Safety Buffer (CFA)</h3>
-        <p>Keeps a fast average-forecast schedule intact and adds a tuned reserve cushion (like 3.0 extra units) so normal surprises do not cause shortages.</p>
+        <h3>Safety-Buffer Planner (Cushions Average Forecasts)</h3>
+        <p>Keeps a fast average-forecast schedule intact and adds a tuned reserve cushion (such as 3.0 extra units) so routine surprises do not trigger shortages.</p>
       </div>
       <div class="topic-card">
-        <h3>Learned Future Score (VFA / ADP)</h3>
-        <p>Attaches a learned score to your landing spot right after your move so you know whether holding energy or blood for later beats selling now.</p>
+        <h3>Future-Value Score (Values Holding Stock for Later)</h3>
+        <p>Scores your landing spot right after your move so the rule knows when holding energy or O-negative blood for peak hours beats selling now.</p>
       </div>
       <div class="topic-card">
-        <h3>Rolling Look-Ahead (DLA)</h3>
-        <p>Plans several hours ahead using fresh forecasts, executes only the first move, and re-plans next hour as new updates arrive.</p>
+        <h3>Rolling Look-Ahead (Re-Plans Hourly on Fresh Forecasts)</h3>
+        <p>Plans several hours ahead, applies only the first move, and re-solves next hour as new weather or demand arrives so stale forecasts do not drift out of bounds.</p>
       </div>
     </div>
   </section>
@@ -241,8 +241,8 @@
       <div class="section-title-row">
         <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 8h16M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z" stroke="#3a2e26"/><path d="M8 21h8" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Core Constraints</p>
-          <h2>Six Fundamental Limits Across 12 Decision Topics</h2>
+          <p class="eyebrow">Root-Cause Failure Map</p>
+          <h2>Every Decision Failure Bottoms Out in One of Six Physical or Information Limits</h2>
         </div>
       </div>
       <span style="font:600 12px/1 var(--font-mono);color:var(--muted);">Click any limit to filter the 12 topics below (click again to reset)</span>
@@ -251,7 +251,7 @@
       <button type="button" class="xr-btn" data-limit-filter="information" data-limit-label="Information" aria-pressed="false">
         <div class="xr-top"><strong>Information</strong><span class="xr-count">3 / 12</span></div>
         <div class="xr-bar"><span style="width:100%"></span></div>
-        <p class="xr-desc">Topics 01, 08, 10 — What you know when you act (+87.25), best-next-test value (0.61), and field reporting bias (21.786 &rarr; 6.638).</p>
+        <p class="xr-desc">Topics 01, 08, 10 — What you know when acting (+87.25), which test informs best (0.61), and team reporting bias (21.786 &rarr; 6.638).</p>
       </button>
       <button type="button" class="xr-btn" data-limit-filter="boundary_constraint" data-limit-label="Physical Bounds" aria-pressed="false">
         <div class="xr-top"><strong>Physical Bounds</strong><span class="xr-count">2 / 12</span></div>
@@ -287,27 +287,27 @@
       <div class="section-title-row">
         <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">2.5D Isometric Architecture Plates</p>
-          <h2>Four Annotated Technical Diagrams</h2>
+          <p class="eyebrow">System Architecture Plates</p>
+          <h2>Four Mechanisms That Stop Violations, Saved-Log Bias, and Shortages</h2>
         </div>
       </div>
     </div>
     <div class="gallery-grid">
       <div class="diag-card">
         <img src="assets/diagrams/diag_01_umf_four_policies.svg" alt="Five Elements and Four Rule Classes">
-        <p><strong>01 · 5 Parts &amp; 4 Rule Classes:</strong> 5-part loop (0 vs 1,602 violations) and 5-condition energy storage winners.</p>
+        <p><strong>01 · Separating World Rules from Decision Rules:</strong> Eliminates 1,602 boundary violations and maps which rule wins across 5 operating conditions.</p>
       </div>
       <div class="diag-card">
         <img src="assets/diagrams/diag_02_cfa_vs_vfa_adp.svg" alt="Safety Buffers vs Future-Value Curves">
-        <p><strong>02 · Reserve Buffers vs. Future-Value Curves:</strong> Safety reserve of 3.0 (-11.0% cost) and step-down blood values (20.54 &rarr; 4.0).</p>
+        <p><strong>02 · Reserve Buffers vs. Step-Down Value Curves:</strong> A 3.0-unit safety reserve cuts cost 11.0%, and step-down blood values (20.54 &rarr; 4.0) prevent premature use.</p>
       </div>
       <div class="diag-card">
         <img src="assets/diagrams/diag_03_multiagent_and_uncertainty.svg" alt="Saved-Log Bias, Rolling Lookahead, and Multi-Team Systems">
-        <p><strong>03 · Saved-Log Bias &amp; Multi-Team Systems:</strong> 144.0% saved-log bias, rolling lookahead, and 3.28x multi-team cost drop.</p>
+        <p><strong>03 · Saved-Log Bias &amp; Multi-Team Drift:</strong> Exposes 144.0% saved-log overstatement, cuts rolling boundary misses 62.8%, and drops multi-team cost 3.28x.</p>
       </div>
       <div class="diag-card">
         <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Best-Next-Test Learning and Adaptive Step Sizes">
-        <p><strong>04 · Best-Next-Test &amp; Adaptive Step Sizes:</strong> Parameter-free Best-Next-Test rule (Knowledge Gradient, 0.61) and shift-aware adaptive step tracking (2.694 vs 25.736 error).</p>
+        <p><strong>04 · Best-Next-Test &amp; Shift-Aware Step Sizes:</strong> Parameter-free test selection reaches 0.61 best pick, and shift-aware tracking cuts error from 25.736 to 2.694.</p>
       </div>
     </div>
   </section>
@@ -318,8 +318,8 @@
       <div class="section-title-row">
         <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10" stroke="#3a2e26"/><circle cx="18" cy="18" r="2.5" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Course Curriculum</p>
-          <h2>All 12 Sequential Decision Analytics Topics</h2>
+          <p class="eyebrow">12 Verified Case Studies</p>
+          <h2>How Framing, Buffers, Lookahead, and Adaptive Steps Cut Cost and Risk</h2>
         </div>
       </div>
       <span id="filter-status" style="font:600 12px/1 var(--font-mono);color:var(--accent);">Showing 12 / 12 topics</span>
@@ -329,108 +329,108 @@
         <div class="topic-meta"><span>01 · FOUNDATIONS</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9a4a22"/></svg></span>
-          <h3>Framing Before Picking a Tool</h3>
+          <h3>Picking a Planner Before Mapping Timing Loses +87.25 Per Run</h3>
         </div>
-        <p>Write down goals, choices, and unknown events in plain English before picking a planner.</p>
+        <p>Fixed schedules assume future demand is known in advance; framing choices and surprises first cuts shortages nearly in half.</p>
         <div class="topic-metric">Step-by-step 629.01 vs Fixed-schedule 541.77 (+87.25)</div>
       </article>
       <article class="topic-card" data-limit="boundary_constraint">
         <div class="topic-meta"><span>02 · FOUNDATIONS</span><span class="topic-limit">Physical Bounds</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5" stroke="#9a4a22"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="8" cy="19" r="2.5" stroke="#8f7d69"/><circle cx="16" cy="19" r="2.5" stroke="#8f7d69"/></svg></span>
-          <h3>Five Universal Parts of Every Problem</h3>
+          <h3>Separating Five World Parts Cuts Boundary Violations to Zero</h3>
         </div>
-        <p>Keep snapshot, move limits, outside events, update rule, and goal separate from your decision rule.</p>
+        <p>Mixing the rule with capacity bounds causes 1,602 impossible moves; isolating snapshot, move limits, surprises, updates, and goal fixes it.</p>
         <div class="topic-metric">0 violations (vs 1,602) · 471.44 vs 224.46 reward</div>
       </article>
       <article class="topic-card" data-limit="sample_support">
         <div class="topic-meta"><span>03 · FOUNDATIONS</span><span class="topic-limit">Sample Support</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9a4a22"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
-          <h3>12 Uncertainty Patterns &amp; Outside Events</h3>
+          <h3>Saved Logs Overstate Live Profit by 144.0% When Customers React</h3>
         </div>
-        <p>Saved past logs miss choice-driven demand and rare extreme spikes.</p>
+        <p>Replaying past logs ignores price-driven demand drops and rare spikes; live reaction simulation exposes the real return.</p>
         <div class="topic-metric">Saved log 898.12 vs Live 368.01 (144.0% optimism bias)</div>
       </article>
       <article class="topic-card" data-limit="feedback_or_delay">
         <div class="topic-meta"><span>04 · FOUNDATIONS</span><span class="topic-limit">Feedback &amp; Delay</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9a4a22"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
-          <h3>Direct Cutoff Rules &amp; Offline Tuning</h3>
+          <h3>Paired Simulator Runs Tune Microsecond Cutoffs Without Slow Planners</h3>
         </div>
-        <p>Tune fast cutoff rules offline using paired simulator runs on the same random path.</p>
+        <p>Heavy planners miss millisecond deadlines; nudging cutoff knobs on identical random paths cancels luck in two calls per step.</p>
         <div class="topic-metric">360.52 &rarr; 361.89 profit (60 tuning steps)</div>
       </article>
       <article class="topic-card" data-limit="incentive_or_proxy_gap">
         <div class="topic-meta"><span>05 · POLICY RULES</span><span class="topic-limit">Proxy &amp; Incentive Gap</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="#3a2e26"/><path d="M9 12l2 2 4-4" stroke="#9a4a22"/></svg></span>
-          <h3>Safety-Buffer Planners</h3>
+          <h3>Adding a 3.0-Unit Safety Reserve Cuts Shortage Rates 3.16x</h3>
         </div>
-        <p>Add tunable reserve buffers to fast average-forecast planners and tune them in a simulator.</p>
+        <p>Average-forecast planners treat predictions as certain and leave zero margin; tuning one safety buffer cuts cost 11.0%.</p>
         <div class="topic-metric">Reserve 3.0 cuts cost 11.0% (744.526 &rarr; 662.605)</div>
       </article>
       <article class="topic-card" data-limit="waiting_or_movement">
         <div class="topic-meta"><span>06 · POLICY RULES</span><span class="topic-limit">Waiting &amp; Movement</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 2 7-9" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
-          <h3>Future-Value Scores &amp; Shape Rules</h3>
+          <h3>Shape-Guided Future Scores Add +42.55 Profit and Block Table Error</h3>
         </div>
-        <p>Score the position right after your move with common-sense shape rules to avoid unguided table error.</p>
+        <p>Unguided tables chase lucky noise (+3.4333 roulette error); scoring landing spots with common-sense shape rules values holding stock.</p>
         <div class="topic-metric">+42.55 profit/run (92.667) · Unguided error +3.4333</div>
       </article>
       <article class="topic-card" data-limit="boundary_constraint">
         <div class="topic-meta"><span>07 · POLICY RULES</span><span class="topic-limit">Physical Bounds</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 9l3 3-3 3" stroke="#9a4a22"/></svg></span>
-          <h3>Rolling Lookahead &amp; Fresh Forecasts</h3>
+          <h3>Hourly Re-Planning Cuts Power-Line Misses 62.8% Over Fixed Schedules</h3>
         </div>
-        <p>Re-plan every hour over a future window with an end reserve to stay inside physical bounds.</p>
+        <p>Stale starting forecasts drift past power-line limits; re-solving every hour with an end reserve lowers cost to 1,876.12.</p>
         <div class="topic-metric">Misses 7.263 &rarr; 2.7 · Cost 2184.72 &rarr; 1876.12</div>
       </article>
       <article class="topic-card" data-limit="information">
         <div class="topic-meta"><span>08 · POLICY RULES</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9a4a22"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
-          <h3>Optimal Learning &amp; Best-Next-Test</h3>
+          <h3>Best-Next-Test Selection Picks the Winner Without Tuning Knobs</h3>
         </div>
-        <p>Pick the test with the biggest expected gain in the best final choice, with zero tuning knobs.</p>
+        <p>Equal testing wastes runs on clear losers and greedy testing quits too early; valuing final-choice gain reaches 0.61 accuracy.</p>
         <div class="topic-metric">0.61 best pick vs 0.525 equal / 0.375 greedy</div>
       </article>
       <article class="topic-card" data-limit="incentive_or_proxy_gap">
         <div class="topic-meta"><span>09 · FRONTIER &amp; TUNING</span><span class="topic-limit">Proxy &amp; Incentive Gap</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5" stroke="#3a2e26"/><circle cx="15" cy="12" r="5" stroke="#9a4a22"/></svg></span>
-          <h3>Blended Rules &amp; 5-Condition Benchmark</h3>
+          <h3>No Pure Rule Wins Everywhere; Blended Rules Lead Noisy Shifts</h3>
         </div>
-        <p>No pure rule wins every condition; blended Lookahead + Buffer leads noisy shifting Case 5.</p>
+        <p>Direct cutoffs win extreme spikes (69.91), plain lookahead wins clean forecasts (287.93), and Lookahead + Buffer wins shifting markets (54.15).</p>
         <div class="topic-metric">Case 1 Cutoff 69.91 · Case 4 Lookahead 287.93 · Case 5 Blend 54.15</div>
       </article>
       <article class="topic-card" data-limit="information">
         <div class="topic-meta"><span>10 · FRONTIER &amp; TUNING</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9a4a22"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
-          <h3>Multi-Team Systems &amp; Hidden Info</h3>
+          <h3>Tracking Team Reporting Bias Cuts Central Cost 3.28x</h3>
         </div>
-        <p>Separate the physical world from each team and track explicit beliefs and reporting biases.</p>
+        <p>Uncoordinated tiers amplify demand swings 5.663x; separating physical stock from each team's beliefs and 4.104 bias cuts cost to 6.638.</p>
         <div class="topic-metric">Cost 21.786 &rarr; 6.638 (4.104 bias) · 5.663x order swing</div>
       </article>
       <article class="topic-card" data-limit="waiting_or_movement">
         <div class="topic-meta"><span>11 · FRONTIER &amp; TUNING</span><span class="topic-limit">Waiting &amp; Movement</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
-          <h3>Multi-Unit Allocation &amp; Step-Down Curves</h3>
+          <h3>Step-Down Unit Values Protect Scarce Blood Inside Fast Planners</h3>
         </div>
-        <p>Step-down unit values place future blood and fleet value directly inside fast planners.</p>
+        <p>Flat stock scores waste universal O-negative bags early; step-down unit curves (20.54 &rarr; 4.0) cut shortages from 146.95 to 133.0.</p>
         <div class="topic-metric">Shortage 146.95 &rarr; 133.0 (values 20.54 &rarr; 4.0)</div>
       </article>
       <article class="topic-card" data-limit="feedback_or_delay">
         <div class="topic-meta"><span>12 · FRONTIER &amp; TUNING</span><span class="topic-limit">Feedback &amp; Delay</span></div>
         <div class="topic-title-row">
           <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0" stroke="#3a2e26"/><path d="M12 15l4-5" stroke="#9a4a22"/><circle cx="12" cy="15" r="1.5" fill="#3a2e26"/></svg></span>
-          <h3>Adaptive Step Sizes &amp; Multi-Start Tuning</h3>
+          <h3>Shift-Aware Step Sizes Cut Tracking Error 9.55x After a Mid-Run Shift</h3>
         </div>
-        <p>Shift-aware adaptive step sizes separate real shifts from noise; multi-start escapes poor valleys.</p>
+        <p>Fixed shrinking steps freeze at 25.736 error when averages move; shift-aware steps drop to 2.694 and multi-start escapes poor valleys.</p>
         <div class="topic-metric">Adaptive step 2.694 vs 25.736 error · Multi-start 2.387 &rarr; -1.463</div>
       </article>
     </div>
@@ -442,21 +442,21 @@
       <div class="section-title-row">
         <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 7v5l3 3" stroke="#9a4a22"/></svg></span>
         <div>
-          <p class="eyebrow">Field Outlook &amp; Applications</p>
-          <h2>Next 3–5 Years (2027–2030) &amp; Commercial Opportunities</h2>
+          <p class="eyebrow">2027–2030 Outlook &amp; Market Map</p>
+          <h2>Why Guardrails, Safety Buffers, and Two-Speed Control Outperform Raw AI Wrappers</h2>
         </div>
       </div>
     </div>
     <div class="xr-grid">
       <a class="launch-card copper" href="whitepaper.html#sec-7">
         <small>Whitepaper §7 · Deck Slide 18</small>
-        <strong>Where the Field Is Headed: Next 3–5 Years (2027–2030)</strong>
-        <span>How step-by-step decision rules pair with automated software assistants (AI agents), pre-trained weather and demand forecasts, two-speed grid and fleet control, and automated switching across the four rule families.</span>
+        <strong>AI Assistants Inside Physical Guardrails &amp; Two-Speed Control (2027–2030)</strong>
+        <span>How text-reading assistants gather snapshots while physical rules block impossible moves, pre-trained forecasts feed safety buffers, and platforms switch rule families when conditions shift.</span>
       </a>
       <a class="launch-card" href="whitepaper.html#sec-8">
         <small>Whitepaper §8 · Deck Slide 19</small>
-        <strong>Commercial &amp; Product Opportunities</strong>
-        <span>Concrete software products for battery dispatch, supply-chain safety-buffer tuning, clinical and materials optimal-learning labs, and multiagent fleet coordination—plus why proxy traps and rare extreme events break simple AI wrappers.</span>
+        <strong>Four Commercial Products Built Around Live Simulators &amp; Physical Bounds</strong>
+        <span>Concrete software for battery dispatch, supply-chain buffer tuning, clinical and materials test selection, and multi-team fleets—without the proxy traps that break simple wrappers.</span>
       </a>
     </div>
   </section>

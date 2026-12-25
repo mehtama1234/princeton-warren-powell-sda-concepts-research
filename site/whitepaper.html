@@ -360,65 +360,62 @@
   </header>
 
   <nav class="toc" aria-label="Table of Contents">
-    <h2>Report Sections</h2>
+    <h2>Causal Roadmap: What Breaks, Why It Breaks, and What Fixes It</h2>
     <div class="toc-grid">
-      <a href="#primer">0. Key Terms Before We Begin</a>
-      <a href="#sec-1">1. What Is a Step-by-Step Decision &amp; Five Parts</a>
-      <a href="#sec-2">2. Twelve Uncertainty Patterns &amp; Saved-Log Bias</a>
-      <a href="#sec-3">3. Four Rule Classes &amp; 5-Condition Test</a>
-      <a href="#sec-4">4. Safety-Buffer Planners vs. Step-Down Curves</a>
-      <a href="#sec-5">5. Rolling Lookaheads &amp; Multi-Team Systems</a>
-      <a href="#sec-6">6. Best-Next-Test Learning &amp; Adaptive Step Sizes</a>
-      <a href="#sec-7">7. Where the Field Is Headed: Next 3–5 Years (2027–2030)</a>
-      <a href="#sec-8">8. Commercial &amp; Product Opportunities</a>
+      <a href="#primer">0. Why Blurring World Rules with Decision Rules Breaks Planners</a>
+      <a href="#sec-1">1. Why Picking a Tool Before Mapping Timing Loses +87.25 Per Run</a>
+      <a href="#sec-2">2. Why Saved-Log Replay Overstates Live Profit by 144.0%</a>
+      <a href="#sec-3">3. How Cutoff Tuning and Safety Buffers Cut Shortages 3.16x</a>
+      <a href="#sec-4">4. Why Shape-Guided Future Scores and Step-Down Curves Beat Unguided Tables</a>
+      <a href="#sec-5">5. Why Hourly Re-Planning and Bias Tracking Cut Misses and Cost</a>
+      <a href="#sec-6">6. Why Best-Next-Test Selection and Shift-Aware Steps Beat Fixed Rules</a>
+      <a href="#sec-7">7. 2027–2030 Outlook: Why Assistants Need Physical Guardrails</a>
+      <a href="#sec-8">8. Commercial Opportunities &amp; Why Simple AI Wrappers Fail</a>
     </div>
   </nav>
 
   <section class="chapter" id="primer">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9a4a22"/></svg></span>
-      <h2>0. Key Terms Before We Begin</h2>
+      <h2>0. Blurring World Rules with Decision Rules Breaks Every Sequential Planner</h2>
     </div>
     <p>
-      Every problem in this report—whether dispatching trucks, charging a grid battery, or managing hospital blood bags—follows the same four-step daily loop:
+      Every operational loop—dispatching trucks, charging a grid battery, or managing hospital blood bags—runs on the same four daily steps. Confusing what you know now with what arrives later causes impossible moves and hidden losses:
     </p>
     <ul>
-      <li><strong>Today's snapshot (<code>S_t</code>):</strong> Everything you know right now before acting—physical stock on hand, current prices, and your best guesses about uncertain trends.</li>
-      <li><strong>Your allowed choice (<code>x_t</code>):</strong> The move you pick today inside hard physical limits, such as how many units to order, charge, or hold.</li>
-      <li><strong>New surprises that arrive later (<code>W_{t+1}</code>):</strong> Outside events you do not control that show up <em>after</em> your choice is locked in, such as customer demand, weather spikes, or delivery shortfalls.</li>
-      <li><strong>The update rule (<code>S^M</code>):</strong> The exact step that combines today's snapshot, your choice, and the surprise to give tomorrow's starting snapshot.</li>
+      <li><strong>Today's snapshot (<code>S_t</code>) — What you know before acting:</strong> Physical stock on hand, current prices, and your best estimates about uncertain trends.</li>
+      <li><strong>Your allowed choice (<code>x_t</code>) — Your move inside hard physical bounds:</strong> How many units to order, charge, or hold without breaking capacity, weight, or line limits.</li>
+      <li><strong>New surprises later (<code>W_{t+1}</code>) — Outside events after you act:</strong> Customer demand, weather spikes, or delivery shortfalls that arrive <em>after</em> your choice is locked in.</li>
+      <li><strong>The update rule (<code>S^M</code>) — Tomorrow's starting snapshot:</strong> The exact step that combines today's snapshot, your choice, and the surprise to set tomorrow's inventory and beliefs.</li>
     </ul>
     <p>
-      To pick your choice at each step, every method in operations research and AI falls into one of four plain-language rule families:
+      Every decision rule in operations research and AI falls into one of four plain-language families, each suited to a different operating condition:
     </p>
     <ul>
-      <li><strong>Simple rule (cutoff / PFA):</strong> Reads today's snapshot and acts instantly using tuned triggers (for example, buy power below \$40.78 and sell above \$54.97).</li>
-      <li><strong>Safety buffer (CFA):</strong> Keeps a fast average-forecast schedule intact and adds a tuned reserve cushion (such as 3.0 extra units) so normal surprises do not cause shortages.</li>
-      <li><strong>Learned future score (VFA / ADP):</strong> Attaches a learned score to your landing spot right after your move so you know whether holding stock for later beats selling now.</li>
-      <li><strong>Rolling look-ahead (DLA):</strong> Plans several steps into the future using fresh forecasts, executes only the first move, and re-plans at the next step.</li>
+      <li><strong>Instant price cutoff:</strong> Reads today's snapshot and fires on a tuned trigger (buy power below \$40.78, sell above \$54.97) in microseconds.</li>
+      <li><strong>Safety-buffer planner:</strong> Keeps a fast average-forecast schedule intact and adds a tuned reserve cushion (such as 3.0 extra units) so routine surprises do not cause shortages.</li>
+      <li><strong>Future-value score:</strong> Attaches a learned score to your landing spot right after your move so you know when holding stock for peak hours beats selling now.</li>
+      <li><strong>Rolling look-ahead:</strong> Plans several steps ahead using fresh forecasts, applies only the first move, and re-plans at the next step as new data arrives.</li>
     </ul>
   </section>
 
   <section class="chapter" id="sec-1">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9a4a22"/></svg></span>
-      <h2>1. Mapping Reality First &amp; The Five Universal Parts</h2>
+      <h2>1. Picking a Planner Before Mapping Timing Loses +87.25 Per Run; Separating Five Parts Cuts Violations to Zero</h2>
     </div>
     <p>
-      In a store, a grid battery, or a hospital blood bank, you make a choice each day, such as how much stock to order or how much power to store. Next, outside events you do not control happen, such as customer demand or weather. Then you see what is left tomorrow, count your profit or cost, and repeat the cycle.
+      In a store, a grid battery, or a hospital blood bank, you make a choice each day, wait for outside demand or weather, see what is left tomorrow, and count your profit or cost. Real-world systems often fail before any code runs because an analyst picks a favorite math tool first, before mapping what is known when you act versus what arrives later.
     </p>
     <p>
-      Real-world decisions often fail before any code runs. They fail when an analyst picks a favorite math tool first, before mapping what is known when you act versus what arrives later.
-    </p>
-    <p>
-      In <code>lab01_problem_framing_and_expertise_filtering</code> (200 test runs), forcing a fixed-schedule planner onto a daily stock problem dropped average profit from <strong>629.01</strong> to <strong>541.77</strong>. That lost <strong>87.25</strong> per run and nearly doubled shortages from <strong>848</strong> to <strong>1,574</strong> units—because it orders as if future demand were known in advance instead of updating after each day's sales arrive.
+      In <code>lab01_problem_framing_and_expertise_filtering</code> (200 test runs), forcing a fixed-schedule planner onto a daily stock problem dropped average profit from <strong>629.01</strong> to <strong>541.77</strong>. That lost <strong>87.25</strong> per run and nearly doubled shortages from <strong>848</strong> to <strong>1,574</strong> units—because a fixed schedule orders as if future demand were known in advance instead of updating after each day's sales arrive.
     </p>
     <div class="callout">
       <span class="limit-badge">information</span>
       <strong>Core Rule:</strong> Every choice is bounded by what information exists at the exact moment you act. Keeping the five-part world model separate from your decision rule keeps timing lags visible.
     </div>
     <p>
-      Warren Powell's five-part map (called the Universal Modeling Framework) shows that 15+ decision fields share five exact parts. You track your <strong>Current Snapshot</strong> (stock on hand, known facts, and uncertain guesses), your <strong>Move</strong> kept inside hard physical limits, <strong>Outside Events</strong> that arrive after you act, the <strong>Update Rule</strong> for tomorrow's snapshot, and your <strong>Goal</strong>. In <code>lab02</code> (150 test runs), enforcing explicit five-part limits cut physical boundary violations from <strong>1,602</strong> to <strong>0</strong> and raised reward from <strong>224.46</strong> to <strong>471.44</strong>.
+      Warren Powell's five-part map (the Universal Modeling Framework) shows that 15+ decision fields share five exact parts: your <strong>Current Snapshot</strong> (stock on hand, known facts, and uncertain guesses), your <strong>Move</strong> kept inside hard physical limits, <strong>Outside Events</strong> that arrive after you act, the <strong>Update Rule</strong> for tomorrow's snapshot, and your <strong>Goal</strong>. In <code>lab02</code> (150 test runs), enforcing explicit five-part limits cut physical boundary violations from <strong>1,602</strong> to <strong>0</strong> and raised reward from <strong>224.46</strong> to <strong>471.44</strong>.
     </p>
 
     <figure class="figure">
@@ -426,8 +423,8 @@
       <figcaption>
         <strong>Figure 1 — Five Universal Parts &amp; 5-Condition Winner Map:</strong>
         <span class="callout-num">1</span> Separating the five-part world model and physical move limits removes 1,602 boundary violations (Lab 02).
-        <span class="callout-num">2</span> All decision rules fall into 4 classes: direct cutoff rules, safety-buffer planners, future-value scores, and rolling lookaheads.
-        <span class="callout-num">3</span> In Lab 09, no single pure rule wins everywhere: a direct cutoff rule leads spike-heavy Regime 1 (<strong>69.91</strong>), a plain lookahead leads clean Regime 4 (<strong>287.93</strong>), and a blended Lookahead + Buffer wins noisy shifting Regime 5 (<strong>54.15</strong>).
+        <span class="callout-num">2</span> All decision rules fall into 4 classes: instant price cutoffs, safety-buffer planners, future-value scores, and rolling lookaheads.
+        <span class="callout-num">3</span> In Lab 09, no single pure rule wins everywhere: an instant cutoff leads spike-heavy Regime 1 (<strong>69.91</strong>), a plain lookahead leads clean Regime 4 (<strong>287.93</strong>), and a blended Lookahead + Buffer wins noisy shifting Regime 5 (<strong>54.15</strong>).
       </figcaption>
     </figure>
   </section>
@@ -435,30 +432,30 @@
   <section class="chapter" id="sec-2">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9a4a22"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
-      <h2>2. Twelve Uncertainty Patterns &amp; The Saved-Log Trap</h2>
+      <h2>2. Saved Logs Overstate Live Profit by 144.0% Because Past Records Miss Customer Reactions and Rare Spikes</h2>
     </div>
     <p>
       Outside events that arrive after you act are not one simple coin flip. They follow 12 distinct patterns, including measurement error, shifting forecasts, delivery shortfalls, rare extreme spikes, and customer demand that drops when you raise prices.
     </p>
     <p>
-      Testing a new rule on saved past logs silently assumes customers never react to your new prices. In <code>lab03_twelve_uncertainty_classes_and_exogenous_info</code> (500 steps), replaying a saved log predicted <strong>898.12</strong> profit while live day-by-day operation earned only <strong>368.01</strong>. That is an overstatement of <strong>530.11</strong> (<strong>144.0%</strong> of live profit).
+      Testing a new rule on saved past logs silently assumes customers never react to your new prices. In <code>lab03_twelve_uncertainty_classes_and_exogenous_info</code> (500 steps), replaying a saved log predicted <strong>898.12</strong> profit while live day-by-day operation earned only <strong>368.01</strong>—an overstatement of <strong>530.11</strong> (<strong>144.0%</strong> of live profit).
     </p>
     <div class="callout">
       <span class="limit-badge">sample_support</span>
-      <strong>Core Rule:</strong> Saved logs lack real examples for untested choices and rare spikes. You must run a live reaction simulator before deploying new rules.
+      <strong>Core Rule:</strong> Saved logs lack real examples for untested choices and rare spikes. Run a live reaction simulator before deploying new rules.
     </div>
   </section>
 
   <section class="chapter" id="sec-3">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9a4a22"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
-      <h2>3. Rule Search vs. Lookahead Planning</h2>
+      <h2>3. Paired Cutoff Tuning and a 3.0-Unit Safety Buffer Cut Shortages 3.16x Without Slowing Planners</h2>
     </div>
     <p>
-      Powell proves that every decision rule belongs to either <strong>Rule Search</strong> (direct cutoff rules and safety-buffer planners) or <strong>Lookahead</strong> (future-value scores and rolling lookahead plans).
+      Powell proves that every decision rule belongs to either <strong>Rule Search</strong> (instant cutoffs and safety-buffer planners) or <strong>Lookahead</strong> (future-value scores and rolling lookahead plans).
     </p>
     <ul>
-      <li><strong>Direct Cutoff Rules &amp; Offline Tuning (Lab 04):</strong> Direct rules turn what you see right now straight into a move (such as charging a battery below a low price and selling above a high price) in microseconds, with no planner running. Tuning battery price cutoffs offline by nudging all knobs together in two opposite settings on the exact same random price path (to cancel luck) took only <strong>2</strong> simulator calls per step over 60 steps. It shifted cutoffs from <code>(45.0, 55.0)</code> to <code>(40.78, 54.97)</code> and lifted profit from <strong>360.52</strong> to <strong>361.89</strong> (<code>feedback_or_delay</code>).</li>
+      <li><strong>Instant Price Cutoffs &amp; Paired Offline Tuning (Lab 04):</strong> Direct rules turn what you see right now straight into a move (charging a battery below a low price, selling above a high price) in microseconds, with no planner running. Tuning battery price cutoffs offline by nudging all knobs together in two opposite settings on the exact same random price path (to cancel luck) took only <strong>2</strong> simulator calls per step over 60 steps. It shifted cutoffs from <code>(45.0, 55.0)</code> to <code>(40.78, 54.97)</code> and lifted profit from <strong>360.52</strong> to <strong>361.89</strong> (<code>feedback_or_delay</code>).</li>
       <li><strong>Safety-Buffer Planners (Lab 05):</strong> An untuned average-forecast planner treats its forecast as 100% certain, scheduling with zero margin. Keeping that fast planner intact and tuning one safety reserve of <strong>3.0</strong> units in a simulator cut average cost by <strong>11.0%</strong> (<strong>744.526 &rarr; 662.605</strong>) and cut the shortage rate from <strong>0.494</strong> (49.4%) to <strong>0.1565</strong> (15.65%) (<code>incentive_or_proxy_gap</code>).</li>
     </ul>
 
@@ -494,13 +491,13 @@
   <section class="chapter" id="sec-4">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
-      <h2>4. Safety-Buffer Planners vs. Step-Down Value Curves</h2>
+      <h2>4. Shape-Guided Future Scores and Step-Down Curves Beat Unguided Tables That Chase Lucky Noise</h2>
     </div>
     <p>
-      Scoring future value at the <strong>post-decision position</strong> (right after your move and before tomorrow's news arrives) removes the random-outcome loop from the choice step, because your landing spot is known right after you act. Enforcing common-sense shape rules (more stored energy is always worth at least as much as less) shares updates across nearby stock levels. In <code>lab06_value_function_approximations_and_adp</code>, shape-guided future-value scoring raised average profit from <strong>50.117</strong> (short-sighted) to <strong>92.667</strong> (<strong>+42.55 per run</strong>). Unguided table learning (Q-learning) on a zero-average roulette game falsely showed a <strong>+3.4333</strong> upward error because picking the highest noisy estimate always selects lucky positive errors.
+      Scoring future value at the <strong>post-decision position</strong> (right after your move and before tomorrow's news arrives) removes the random-outcome loop from the choice step, because your landing spot is known right after you act. Enforcing common-sense shape rules (more stored energy is always worth at least as much as less) shares updates across nearby stock levels. In <code>lab06_value_function_approximations_and_adp</code>, shape-guided future-value scoring raised average profit from <strong>50.117</strong> (short-sighted) to <strong>92.667</strong> (<strong>+42.55 per run</strong>). Unguided table learning on a zero-average roulette game falsely showed a <strong>+3.4333</strong> upward error because picking the highest noisy estimate always selects lucky positive errors.
     </p>
     <p>
-      When stock counts have many types and ages (like hospital blood bags), <strong>step-down value curves</strong> put step-down unit values inside fast planners: the first emergency reserve unit prevents a severe shortage, while each extra unit adds less value. In <code>lab11_vector_resource_allocation_and_piecewise_vfas</code>, step-down curves learned unit values from <strong>20.54</strong> (unit 1) down to <strong>4.0</strong> (unit 4). That cut blood shortage cost from <strong>146.95</strong> to <strong>133.0</strong> and total cost from <strong>155.31</strong> to <strong>148.96</strong> (<code>waiting_or_movement</code>).
+      When stock counts have many types and ages (like hospital blood bags), <strong>step-down value curves</strong> place declining unit values directly inside fast planners: the first emergency reserve unit prevents a severe shortage, while each extra unit adds less value. In <code>lab11_vector_resource_allocation_and_piecewise_vfas</code>, step-down curves learned unit values from <strong>20.54</strong> (unit 1) down to <strong>4.0</strong> (unit 4). That cut blood shortage cost from <strong>146.95</strong> to <strong>133.0</strong> and total cost from <strong>155.31</strong> to <strong>148.96</strong> (<code>waiting_or_movement</code>).
     </p>
 
     <figure class="figure">
@@ -517,13 +514,13 @@
   <section class="chapter" id="sec-5">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9a4a22"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
-      <h2>5. Rolling Lookaheads &amp; Multi-Team Systems</h2>
+      <h2>5. Hourly Re-Planning Cuts Boundary Misses 62.8%; Bias Tracking Cuts Multi-Team Cost 3.28x</h2>
     </div>
     <p>
-      In <code>lab07_direct_lookahead_and_rolling_forecasts</code>, a fixed start-to-finish plan caused <strong>2,184.72</strong> average cost and <strong>7.263</strong> power-line boundary misses. Rolling re-planning (re-solving every hour as fresh forecasts arrive) cut misses to <strong>2.7</strong> (cost <strong>1,887.56</strong>). Adding an end-of-window reserve lowered cost further to <strong>1,876.12</strong> (misses <strong>2.85</strong>, <code>boundary_constraint</code>) by stopping the planner from draining stock right before the window cutoff.
+      In <code>lab07_direct_lookahead_and_rolling_forecasts</code>, a fixed start-to-finish plan caused <strong>2,184.72</strong> average cost and <strong>7.263</strong> power-line boundary misses because stale starting forecasts drifted out of bounds. Rolling re-planning (re-solving every hour as fresh forecasts arrive) cut misses to <strong>2.7</strong> (cost <strong>1,887.56</strong>). Adding an end-of-window reserve lowered cost further to <strong>1,876.12</strong> (misses <strong>2.85</strong>, <code>boundary_constraint</code>) by stopping the planner from draining stock right before the window cutoff.
     </p>
     <p>
-      Across multiple teams, Powell replaces huge joint hidden-state equations by separating the physical world from each decision-maker. Each team tracks its own beliefs and reporting biases. In <code>lab10_multiagent_umf_and_partial_observability</code>, learning the field team's <strong>4.104</strong> upward reporting bias cut central stock-game cost from <strong>21.786</strong> to <strong>6.638</strong> (<strong>3.28x</strong> drop). In a four-stage supply chain (the classic Beer Game), each tier reacted only to delayed local orders without seeing true customer demand or stock in transit, amplifying customer demand swings by <strong>5.663x</strong> (<code>information</code>).
+      Across multiple teams, Powell avoids huge joint hidden-state equations by separating the physical world from each decision-maker. Each team tracks its own beliefs and reporting biases. In <code>lab10_multiagent_umf_and_partial_observability</code>, learning the field team's <strong>4.104</strong> upward reporting bias cut central stock-game cost from <strong>21.786</strong> to <strong>6.638</strong> (<strong>3.28x</strong> drop). In a four-stage supply chain, each tier reacted only to delayed local orders without seeing true customer demand or stock in transit, amplifying customer demand swings by <strong>5.663x</strong> (<code>information</code>).
     </p>
 
     <figure class="figure">
@@ -540,26 +537,26 @@
   <section class="chapter" id="sec-6">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9a4a22"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
-      <h2>6. Best-Next-Test Learning &amp; Adaptive Step Sizes</h2>
+      <h2>6. Best-Next-Test Selection Needs Zero Knobs; Shift-Aware Step Sizes Cut Error 9.55x</h2>
     </div>
     <p>
-      When test budgets are tight, a <strong>Best-Next-Test rule (Knowledge Gradient)</strong> picks the test with the biggest expected one-step gain in the best final choice, with <strong>zero tunable knobs</strong> because it measures information gain directly in the units of expected final choice improvement. In <code>lab08_optimal_learning_and_knowledge_gradient</code> (12-test budget over 8 options), this Best-Next-Test rule reached <strong>0.61</strong> chance of picking the true best option (<strong>0.3935</strong> missed value). It beat equal testing (<strong>0.525</strong>, missed value <strong>0.6365</strong>) and greedy testing (<strong>0.375</strong>, missed value <strong>0.9853</strong>).
+      When test budgets are tight, a <strong>Best-Next-Test rule (Knowledge Gradient)</strong> picks the test with the biggest expected one-step gain in the best final choice, with <strong>zero tunable knobs</strong> because it measures information gain directly in units of expected final choice improvement. In <code>lab08_optimal_learning_and_knowledge_gradient</code> (12-test budget over 8 options), this rule reached <strong>0.61</strong> chance of picking the true best option (<strong>0.3935</strong> missed value). It beat equal testing (<strong>0.525</strong>, missed value <strong>0.6365</strong>) and greedy testing (<strong>0.375</strong>, missed value <strong>0.9853</strong>).
     </p>
     <p>
-      Finally, how much you trust each new noisy observation—your <strong>step size</strong>—is itself a step-by-step decision rule. In <code>lab12_stepsizes_and_nonconvex_policy_tuning</code>, after a mid-run shift, a fixed shrinking schedule stalled at <strong>25.736</strong> average squared error. A sign-flip rule (Kesten's rule) dropped to <strong>8.727</strong> and a shift-aware step rule (<strong>BAKF</strong>) tracked the shift at <strong>2.694</strong> average squared error (<strong>9.55x</strong> lower). Pairing with a multi-start selector (<strong>2-RSG</strong>, which runs multiple starting seeds and picks the lowest-error candidate on fresh test runs) improved bumpy rule tuning from <strong>2.387</strong> to <strong>-1.463</strong> (lower is better).
+      Finally, how much you trust each new noisy observation—your <strong>step size</strong>—is itself a step-by-step decision rule. In <code>lab12_stepsizes_and_nonconvex_policy_tuning</code>, after a mid-run shift, a fixed shrinking schedule stalled at <strong>25.736</strong> average squared error. A sign-flip rule (Kesten's rule) dropped to <strong>8.727</strong> and a shift-aware step rule (<strong>BAKF</strong>) tracked the shift at <strong>2.694</strong> average squared error (<strong>9.55x</strong> lower). Pairing with a multi-start selector (running multiple starting seeds and picking the lowest-error candidate on fresh test runs) improved bumpy rule tuning from <strong>2.387</strong> to <strong>-1.463</strong> (lower is better).
     </p>
 
     <figure class="figure">
       <img src="assets/diagrams/diag_04_optimal_learning_kg_stepsize.svg" alt="Knowledge Gradient and Adaptive Stepsizes" />
       <figcaption>
         <strong>Figure 4 — Best-Next-Test Learning &amp; Adaptive Step Sizes:</strong>
-        <span class="callout-num">1</span> Parameter-free Knowledge Gradient reaches <strong>0.61</strong> correct selection under a 12-test budget (Lab 08).
-        <span class="callout-num">2</span> Shift-aware BAKF sees one-sided shifts over random noise to reach <strong>2.694</strong> average squared error vs. <strong>25.736</strong> fixed (Lab 12).
-        <span class="callout-num">3</span> Multi-start 2-RSG improves bumpy tuning score from <strong>2.387 &rarr; -1.463</strong> (lower is better).
+        <span class="callout-num">1</span> Parameter-free Best-Next-Test reaches <strong>0.61</strong> correct selection under a 12-test budget (Lab 08).
+        <span class="callout-num">2</span> Shift-aware step sizes see one-sided shifts over random noise to reach <strong>2.694</strong> average squared error vs. <strong>25.736</strong> fixed (Lab 12).
+        <span class="callout-num">3</span> Multi-start selection improves bumpy tuning score from <strong>2.387 &rarr; -1.463</strong> (lower is better).
       </figcaption>
     </figure>
 
-    <h3>Summary Verification Ledger (All 12 Labs)</h3>
+    <h3>Reproducible Verification Ledger Across All 12 Decision Labs</h3>
     <table>
       <thead>
         <tr>
@@ -589,16 +586,16 @@
   <section class="chapter" id="sec-7">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 7v5l3 3" stroke="#9a4a22"/><path d="M17 3l4 4" stroke="#8f7d69"/></svg></span>
-      <h2>7. Where the Field Is Headed: Next 3–5 Years (2027–2030)</h2>
+      <h2>7. 2027–2030 Outlook: Better Forecasts Still Break Without Five-Part Physical Guardrails</h2>
     </div>
     <p>
-      Over the next three to five years, step-by-step decision analytics is merging with modern software tools that read messy text, predict weather and demand, and control physical machines in real time. The core shift is simple: forecasting software and text-reading assistants (often called AI agents) will no longer make final operational moves on their own. Instead, they will sit inside the five-part loop from Section 1, feeding cleaner snapshots and forecasts into rules that obey physical limits.
+      Over the next three to five years, step-by-step decision analytics is merging with software tools that read messy text, predict weather and demand, and control physical machines in real time. Forecasting software and text-reading assistants will no longer make final operational moves on their own. Instead, they will sit inside the five-part loop from Section 1, feeding cleaner snapshots and forecasts into rules that obey physical limits.
     </p>
     <ul>
-      <li><strong>Software Assistants Inside Five-Part Guardrails:</strong> Automated software assistants (AI agents that read emails, shipping delays, and sensor alerts) will gather Today's Snapshot (<code>S_t</code>) and update beliefs about what is missing. A separate decision layer will then check every proposed move against hard physical bounds—such as truck weight, battery charge, and power-line capacity—so a software assistant cannot order an impossible move (<code>boundary_constraint</code>).</li>
-      <li><strong>Large Pre-Trained Forecasts Feeding Buffers and Lookaheads:</strong> Pre-trained forecasting models (trained on years of weather, traffic, and price histories across many regions) will replace narrow single-site spreadsheets. Rather than treating a forecast as 100% certain, operators will plug those forecasts directly into safety-buffer planners and rolling lookahead windows that re-plan every hour as new weather or demand arrives.</li>
-      <li><strong>Real-Time Grid and Logistics Control at Two Speeds:</strong> Power grids, battery yards, and delivery fleets will split decisions by clock speed. Fast edge controllers will run microsecond price-cutoff rules when prices jump suddenly, while cloud planners will update step-down future-value scores and safety reserves every hour as wind, solar, and traffic conditions shift.</li>
-      <li><strong>Automated Selection Across the Four Rule Families:</strong> As Lab 09 proved, no single pure rule wins in steady, spike-heavy, and shifting operations at the same time. Over 2027–2030, decision platforms will watch live error rates and automatically switch between direct cutoffs, safety-buffer planners, future-value scores, rolling lookaheads, or blended rules whenever the outside pattern shifts.</li>
+      <li><strong>Software Assistants Inside Five-Part Guardrails:</strong> Automated assistants that read emails, shipping delays, and sensor alerts will gather Today's Snapshot (<code>S_t</code>) and update beliefs about what is missing. A separate decision layer will then check every proposed move against hard physical bounds—such as truck weight, battery charge, and power-line capacity—so an assistant cannot order an impossible move (<code>boundary_constraint</code>).</li>
+      <li><strong>Pre-Trained Forecasts Feeding Buffers and Lookaheads:</strong> Pre-trained forecasting models (trained on years of weather, traffic, and price histories across many regions) will replace narrow single-site spreadsheets. Rather than treating a forecast as 100% certain, operators will plug those forecasts directly into safety-buffer planners and rolling lookahead windows that re-plan every hour as new weather or demand arrives.</li>
+      <li><strong>Real-Time Grid and Fleet Control at Two Speeds:</strong> Power grids, battery yards, and delivery fleets will split decisions by clock speed. Fast edge controllers will run microsecond price-cutoff rules when prices jump suddenly, while cloud planners will update step-down future-value scores and safety reserves every hour as wind, solar, and traffic conditions shift.</li>
+      <li><strong>Automated Switching Across the Four Rule Families:</strong> As Lab 09 proved, no single pure rule wins in steady, spike-heavy, and shifting operations at the same time. Over 2027–2030, decision platforms will watch live error rates and switch between instant cutoffs, safety-buffer planners, future-value scores, rolling lookaheads, or blended rules whenever the outside pattern shifts.</li>
     </ul>
     <div class="callout">
       <span class="limit-badge">information</span>
@@ -609,24 +606,24 @@
   <section class="chapter" id="sec-8">
     <div class="chapter-head">
       <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#9a4a22"/><path d="M3 13h18" stroke="#8f7d69"/></svg></span>
-      <h2>8. Commercial &amp; Product Opportunities</h2>
+      <h2>8. Four Commercial Products Built on Live Simulators—and Why Simple AI Wrappers Break</h2>
     </div>
     <p>
       Because every physical business runs a daily loop of choices, surprises, and leftover stock, teams that build around the four rule families and live simulators can ship practical software without asking customers to rip out existing databases.
     </p>
     <ul>
-      <li><strong>Grid and Battery Dispatch Software:</strong> Startups and utility vendors can pair fast price-cutoff rules for sudden spikes with rolling lookahead plans and shape-guided future-value scores so commercial batteries buy cheap power, sell during peak hours, and stay inside power-line limits.</li>
+      <li><strong>Grid and Battery Dispatch Software:</strong> Vendors can pair instant price-cutoff rules for sudden spikes with rolling lookahead plans and shape-guided future-value scores so commercial batteries buy cheap power, sell during peak hours, and stay inside power-line limits.</li>
       <li><strong>Supply-Chain Safety-Buffer Tuning:</strong> Instead of replacing a factory's existing planning software, a focused product can keep the customer's fast average-forecast planner intact and tune safety reserves in a live reaction simulator—cutting total cost by <strong>11.0%</strong> and shortages from <strong>49.4%</strong> to <strong>15.65%</strong> as shown in Lab 05.</li>
-      <li><strong>Clinical and Materials Optimal-Learning Platforms:</strong> Drug-screening, battery-chemistry, and clinical-trial teams face tight time and money budgets across many candidate tests. Software built on parameter-free best-next-test rules (Knowledge Gradient, Lab 08) picks the single experiment with the highest expected gain in the final choice, with zero tuning knobs for lab scientists to guess.</li>
-      <li><strong>Multiagent Fleet and Multi-Team Coordination:</strong> Delivery networks, hospital blood banks, and regional warehouses lose money when each team reacts only to delayed local orders (amplifying demand swings <strong>5.663x</strong> in Lab 10). Coordination platforms that separate the shared physical inventory from each team's local beliefs and track reporting biases (cutting central cost <strong>3.28x</strong> in Lab 10) turn hidden local friction into measurable savings.</li>
+      <li><strong>Clinical and Materials Test-Selection Labs:</strong> Drug-screening, battery-chemistry, and clinical-trial teams face tight time and money budgets across many candidate tests. Software built on parameter-free best-next-test rules (Lab 08) picks the single experiment with the highest expected gain in the final choice, with zero tuning knobs for lab scientists to guess.</li>
+      <li><strong>Multi-Team Fleet Coordination:</strong> Delivery networks, hospital blood banks, and regional warehouses lose money when each team reacts only to delayed local orders (amplifying demand swings <strong>5.663x</strong> in Lab 10). Coordination platforms that separate shared physical inventory from each team's local beliefs and track reporting biases (cutting central cost <strong>3.28x</strong> in Lab 10) turn hidden local friction into measurable savings.</li>
     </ul>
 
-    <h3>Where Proxy Traps and Unmodeled Tail Risks Break Simple AI Wrappers</h3>
+    <h3>Proxy Traps and Unmodeled Tail Risks Break Simple AI Wrappers</h3>
     <p>
       Many early software products fail in production because they put a simple text-generating model (an AI wrapper) in front of a company spreadsheet without modeling physical limits or tomorrow's reactions. Two failure patterns appear repeatedly:
     </p>
     <ul>
-      <li><strong>Proxy Traps (<code>incentive_or_proxy_gap</code>):</strong> A proxy trap happens when software optimizes an easy-to-measure stand-in score—such as average daily cost, saved-log replay profit, or single-step click rate—instead of the real operational goal. In Lab 03, replaying saved logs predicted <strong>898.12</strong> profit while live operation earned only <strong>368.01</strong> (a <strong>144.0%</strong> overstatement), because saved logs missed how customers actually react to new prices.</li>
+      <li><strong>Proxy Traps (<code>incentive_or_proxy_gap</code>):</strong> A proxy trap happens when software optimizes an easy-to-measure stand-in score—such as average daily cost, saved-log replay profit, or single-step click rate—instead of the real operational goal. In Lab 03, replaying saved logs predicted <strong>898.12</strong> profit while live operation earned only <strong>368.01</strong> (a <strong>144.0%</strong> overstatement), because saved logs missed how customers react to new prices.</li>
       <li><strong>Unmodeled Tail Risks (<code>sample_support</code> &amp; <code>feedback_or_delay</code>):</strong> Rare extreme events—such as a once-in-ten-years freeze, a port closure, or a sudden shift in supplier lead times—rarely appear in routine training logs. A simple wrapper trained only on normal weeks has no example of those extremes, freezes when averages shift mid-run (as fixed step sizes did in Lab 12 at <strong>25.736</strong> error vs. <strong>2.694</strong> for shift-aware step sizes), and drains safety stock right when emergencies hit.</li>
     </ul>
     <div class="callout">
