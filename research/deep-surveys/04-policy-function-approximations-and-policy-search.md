@@ -29,5 +29,5 @@ When smooth calculus slopes are missing (such as sharp if-then cutoffs or black-
 
 ## Verified Sources for Direct Cutoff Rules and Offline Search
 - `raw-material/auto-ingested/orf-544-week-8-pfas-and-policy-search.txt` (ORF 544 Week 8, Pages 4–44: battery price-cutoff rule, straight-line rules, neural rules, coordinate nudging, paired two-call search, step-size sensitivity, and noisy one-variable search)
-- `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 71–77: noisy slope estimates, paired runs on the same random path $\omega$, two-evaluation simultaneous search, and scaling/step-size issues)
+- ORF 544 Week 3 Lecture Notes (`sha256: beec5b421a1992d0a91a9c9f09fa29911888cae6273414de067fa619174abcfd`) (Pages 71–77: noisy slope estimates, paired runs on the same random path $\omega$, two-evaluation simultaneous search, and scaling/step-size issues)
 - `raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md` (Direct cutoff and formula rules with no optimization solver running at decision time)

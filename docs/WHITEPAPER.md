@@ -2,7 +2,7 @@ Research Monograph · First-Principles Decision Analytics
 
 # Sequential Decision Analytics from First Principles: *Five Universal Parts and Four Rule Classes*
 
-A clear, first-principles synthesis of Warren Powell's five Princeton courses (Framing, Sequential Decision Analytics / ORF 411, RL & Stochastic Optimization / ORF 544, Optimal Learning, and Multi-Agent Team Optimization).
+A clear, first-principles synthesis of Warren Powell's five Princeton courses (Framing, Sequential Decision Analytics / ORF 411, RL & Optimization Under Uncertainty / ORF 544, Optimal Learning, and Multi-Agent Team Optimization).
 
 ## 0. Blurring World Rules with Decision Rules Breaks Every Sequential Planner
 

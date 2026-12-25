@@ -26,5 +26,5 @@ Starting with a favorite solver makes the analyst ask only the questions that so
 ## Verified Sources for Problem Framing and Expertise Filtering
 - `raw-material/auto-ingested/orf-411-2018-syllabus.txt` (ORF 411: Sequential Decision Analytics and Modeling, Fall 2018, pages 1–4)
 - `raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-first-half.txt` (Pages 55–57, 71–73: plain-English problem description, domain-expert conversation, and five core parts)
-- `raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt` (ORF 544: Stochastic Optimization and Learning, Spring 2019, pages 4–23: real applications across energy, drug discovery, materials, online retail, battery storage, and vehicle fleets)
+- `raw-material/auto-ingested/orf-544-week-1-introduction-and-overview.txt` (ORF 544: Optimization Under Uncertainty and Learning, Spring 2019, pages 4–23: real applications across energy, drug discovery, materials, online retail, battery storage, and vehicle fleets)
 - `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md` (Tool-first bias, plain-English framing checklist, and production fixed-schedule planners vs. cutoff rules vs. trial-and-error learning)

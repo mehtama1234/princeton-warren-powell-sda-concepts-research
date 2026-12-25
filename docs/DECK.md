@@ -10,7 +10,7 @@ Make a choice today, wait for outside events, see tomorrow's stock, and count yo
 
 ### 5 Courses Unified by One Loop
 
-Framing, Sequential Decision Analytics (ORF 411), RL & Stochastic Optimization (ORF 544), Optimal Learning, and Multi-Agent Systems (`warrenpowell.org`).
+Framing, Sequential Decision Analytics (ORF 411), RL & Optimization Under Uncertainty (ORF 544), Optimal Learning, and Multi-Agent Systems (`warrenpowell.org`).
 
 ### 12 Reproducible Case Studies
 

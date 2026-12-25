@@ -10,7 +10,7 @@ When a problem has hundreds or thousands of moving parts—such as power grid st
 $$\text{Choice}(S_t \mid \theta) = \arg\max_{x \in \mathcal{X}_t(\theta)} \text{ApproxScore}(S_t, x \mid \theta)$$
 where $\theta$ adjusts either the planner's constraint limits (such as extra reserve stock) or its cost numbers (such as extra rewards for serving delayed jobs). Those few numbers $\theta$ are then tuned in an outer simulator loop:
 $$\min_\theta \; \mathbb{E}\left\{ \sum_{t=0}^T \text{TrueCost}(S_t, \text{Choice}(S_t \mid \theta)) \right\}$$
-using simulator policy search (`orf-544-week-9-cfas-and-intro-to-mdp.txt`, Pages 3–5).
+using simulator policy search (ORF 544 Week 9 Lecture Notes, Pages 3–5).
 
 Three concrete examples appear in the inspected sources:
 1. **Supplier Ordering with Safety Reserves (Pages 7–9):** A plain average-forecast planner orders $\sum_p x_{tp} \ge \hat{D}_t$ to match expected demand $\hat{D}_t$. A safety-buffer planner changes that rule to $\sum_p x_{tp} \ge \hat{D}_t + \theta$, adding a tunable safety reserve $\theta$ to protect against demand spikes, shipping delays, and supplier shortfalls.
@@ -25,7 +25,7 @@ Three concrete examples appear in the inspected sources:
 - **Verified Outcome (`incentive_or_proxy_gap`):** When $\theta$ is left at zero or guessed badly, the planner's stand-in incentives drift away from true long-run cost. In `lab05_parametric_cost_function_approximations`, plain planning with zero reserve suffered **744.526** average cost and a **49.4%** (`0.494`) shortage rate; tuning a reserve of **3.0** units cut average cost by **11.0%** (**744.526** down to **662.605**) and cut the shortage rate to **15.65%** (`0.1565`).
 
 ## Verified Sources for Safety-Buffer Planners
-- **Primary Course Source:** `raw-material/auto-ingested/orf-544-week-9-cfas-and-intro-to-mdp.txt`
+- **Primary Course Source:** ORF 544 Week 9 Lecture Notes (parametric cost approximations and sequential decision models)
   - `sha256`: `0510fea80d95e33e19861d891db21f17b9d8a6e3d85b4a08bd65ed6c6d1b6e71`
   - `inspection_scope`: `selected_sections_read` (Pages 1–15, 40–51)
 - **Frontier Synthesis Anchor:** `raw-material/frontier-sources/parametric-cost-function-approximations.md`

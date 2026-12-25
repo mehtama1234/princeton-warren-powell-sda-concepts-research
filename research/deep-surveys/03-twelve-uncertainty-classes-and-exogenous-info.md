@@ -12,7 +12,7 @@ Across Weeks 3 and 7 of ORF 544, Powell lists **12 distinct patterns of uncertai
 1. **Measurement error:** Mistakes in reading the current state (such as a noisy sensor or an uncertain patient count).
 2. **Outside arrivals:** New external events combining a steady trend, everyday ups and downs, and rare sudden shifts.
 3. **Forecast error:** Mistakes in a forecast made today about an event that will happen later.
-4. **Hidden-state uncertainty:** Uncertainty in numbers estimated from past data (such as how worn a power transformer is, or a patient's true health).
+4. **Hidden-state uncertainty:** Uncertainty in numbers estimated from past data (such as how worn a power-grid substation unit is, or a patient's true health).
 5. **Test-to-test variation:** Different results when you repeat the exact same lab or field trial.
 6. **Model-number uncertainty:** Not knowing the exact fixed numbers inside your world equations (such as true price sensitivity).
 7. **Model-shape uncertainty:** Using simplified equations (such as a straight line) when the real world bends or curves.
@@ -32,5 +32,5 @@ Across Weeks 3 and 7 of ORF 544, Powell lists **12 distinct patterns of uncertai
 
 ## Verified Sources for the Twelve Uncertainty Classes
 - `raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt` (ORF 544 Week 7, Pages 4–17: starting snapshot $S_0$ vs. outside events $W_t$, passive vs. active information, and the distinct patterns of uncertainty)
-- `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 28–38: model uncertainty $S_0$, training-sample uncertainty $W_1, \dots, W_N$, and live-test uncertainty $\widehat{W}$)
+- ORF 544 Week 3 Lecture Notes (`sha256: beec5b421a1992d0a91a9c9f09fa29911888cae6273414de067fa619174abcfd`) (Pages 28–38: model uncertainty $S_0$, training-sample uncertainty $W_1, \dots, W_N$, and live-test uncertainty $\widehat{W}$)
 - `raw-material/auto-ingested/orf-411-2018-syllabus.txt` (Page 3: modeling uncertainty—past data counts, time series, drifting averages, sudden jumps, and hidden state switches)
