@@ -22,7 +22,7 @@ Powell's method (`rlso-20-chapter-architecture-and-convex-adp.md`, Claim 1; `orf
 ## Why Railroads, Blood Banks, and Power Grids Run Step-Down Linear Solvers
 
 - **Theory:** Using diminishing marginal value turns an exploding backward table over multi-unit stocks into a fast sequence of standard linear solvers.
-- **Research Labs:** Step-down curves and anchored cutting planes scale to hundreds of time steps and thousands of stock categories on ordinary CPUs, with zero GPU training.
+- **Research Labs:** Step-down curves and anchored cutting planes scale to hundreds of time steps and thousands of stock categories on ordinary CPUs, without needing GPU hardware.
 - **Real Operations:** Freight railroads (Norfolk Southern), blood banks, and hydro-thermal power grids use linear-solver step-down curves because every move must obey strict flow-conservation rules.
 - **Verified Outcome (`waiting_or_movement`):** In `lab11_vector_resource_allocation_and_piecewise_vfas`, step-down curves learned O-negative unit values from **20.54** (1st unit) down to **4.0** (4th unit), cutting blood shortage cost from **146.95** to **133.0** and total cost from **155.31** to **148.96**.
 
