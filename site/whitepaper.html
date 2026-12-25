@@ -5,22 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sequential Decision Analytics from First Principles — Whitepaper</title>
   <style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
     :root {
-      --bg-paper: #f3ede2;
-      --bg-surface: #ece4d5;
-      --bg-card: #fbf7f0;
-      --ink-primary: #2b2622;
-      --ink-heading: #3a2e26;
-      --ink-muted: #5a5047;
-      --accent-copper: #9a4a22;
-      --accent-taupe: #8f7d69;
-      --accent-sand: #e3b98f;
-      --border-warm: #d9cdba;
-      --border-strong: #8f7d69;
-      --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
+      --surface-alt: #ece4d5;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --line-strong: #8f7d69;
+      --espresso: #3a2e26;
+      --sand: #e3b98f;
+      --accent: #9b4019;
+      --rust: #9b4019;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg-paper: var(--bg);
+      --bg-surface: var(--surface-alt);
+      --bg-card: var(--surface);
+      --ink-primary: var(--ink);
+      --ink-heading: var(--espresso);
+      --ink-muted: var(--muted);
+      --accent-copper: var(--accent);
+      --accent-taupe: var(--line-strong);
+      --accent-sand: var(--sand);
+      --border-warm: var(--line);
+      --border-strong: var(--line-strong);
+      --font-serif: var(--font-display);
+      --font-sans: var(--font-body);
     }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+
 
     * { box-sizing: border-box; }
 
@@ -87,7 +145,7 @@
       font-family: var(--font-sans);
       font-size: 0.82rem;
       font-weight: 600;
-      color: #f3ede2;
+      color: #f4ede1;
       background-color: var(--accent-copper);
       border: 1.5px solid var(--accent-copper);
       padding: 0.42rem 0.9rem;
@@ -228,7 +286,7 @@
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 700;
-      color: #f3ede2;
+      color: #f4ede1;
       background: var(--ink-heading);
       padding: 0.22rem 0.55rem;
       border-radius: 4px;
@@ -271,7 +329,7 @@
       height: 19px;
       border-radius: 50%;
       background: var(--accent-copper);
-      color: #f3ede2;
+      color: #f4ede1;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
@@ -316,8 +374,8 @@
       @page { margin: 0.6in; }
       .topbar { display: none !important; }
       html, body {
-        background: #f3ede2 !important;
-        color: #2b2622 !important;
+        background: #f4ede1 !important;
+        color: #211a16 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -325,7 +383,7 @@
       section.chapter, .hero, .figure, .toc {
         break-inside: avoid;
         box-shadow: none;
-        background: #fbf7f0 !important;
+        background: #fbf8f2 !important;
       }
       .toc { background: #ece4d5 !important; }
     }
@@ -348,7 +406,7 @@
 <main class="container">
   <header class="hero">
     <p class="eyebrow">Research Monograph · First-Principles Decision Analytics</p>
-    <h1>Sequential Decision Analytics from First Principles: Five Universal Parts and Four Rule Classes</h1>
+    <h1>Sequential Decision Analytics from First Principles: <em>Five Universal Parts and Four Rule Classes</em></h1>
     <p class="subtitle">
       A clear, first-principles synthesis of Warren Powell's five Princeton courses (Framing, Sequential Decision Analytics / ORF 411, RL &amp; Stochastic Optimization / ORF 544, Optimal Learning, and Multi-Agent Team Optimization).
     </p>
@@ -376,7 +434,7 @@
 
   <section class="chapter" id="primer">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9a4a22"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9b4019"/></svg></span>
       <h2>0. Blurring World Rules with Decision Rules Breaks Every Sequential Planner</h2>
     </div>
     <p>
@@ -401,7 +459,7 @@
 
   <section class="chapter" id="sec-1">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9a4a22"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9b4019"/></svg></span>
       <h2>1. Picking a Planner Before Mapping Timing Loses +87.25 Per Run; Separating Five Parts Cuts Violations to Zero</h2>
     </div>
     <p>
@@ -431,7 +489,7 @@
 
   <section class="chapter" id="sec-2">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9a4a22"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9b4019"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
       <h2>2. Saved Logs Overstate Live Profit by 144.0% Because Past Records Miss Customer Reactions and Rare Spikes</h2>
     </div>
     <p>
@@ -448,7 +506,7 @@
 
   <section class="chapter" id="sec-3">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9a4a22"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9b4019"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
       <h2>3. Paired Cutoff Tuning and a 3.0-Unit Safety Buffer Cut Shortages 3.16x Without Slowing Planners</h2>
     </div>
     <p>
@@ -462,25 +520,25 @@
     <!-- Inline Coffee & Cream SVG Chart: Policy Search & 5-Regime Comparison -->
     <figure class="figure">
       <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="5-Regime Energy Storage Profit Comparison">
-        <rect x="0" y="0" width="820" height="220" rx="8" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.2"/>
+        <rect x="0" y="0" width="820" height="220" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
         <text x="20" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="#3a2e26">FIVE-REGIME ENERGY STORAGE PROFIT BY POLICY CLASS</text>
         <!-- Regime 1 -->
         <text x="20" y="60" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 1 (Extreme Spikes)</text>
-        <rect x="205" y="48" width="135" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
-        <text x="348" y="59" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Direct Cutoff: 69.91 (Winner)</text>
+        <rect x="205" y="48" width="135" height="14" fill="#9b4019" stroke="#3a2e26" stroke-width="1"/>
+        <text x="348" y="59" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9b4019">Direct Cutoff: 69.91 (Winner)</text>
         <rect x="205" y="65" width="124" height="10" fill="#8f7d69"/>
-        <text x="337" y="74" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a5047">Lookahead: 64.07 | Blend: 51.93</text>
+        <text x="337" y="74" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#54493f">Lookahead: 64.07 | Blend: 51.93</text>
         <!-- Regime 4 -->
         <text x="20" y="114" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 4 (Clean Forecasts)</text>
         <rect x="205" y="102" width="400" height="14" fill="#3a2e26"/>
         <text x="613" y="113" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#3a2e26">Lookahead: 287.93 (Winner)</text>
-        <text x="205" y="130" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="700" fill="#9a4a22">Direct Cutoff collapses: -51.84 (loss) | Blend: 33.12</text>
+        <text x="205" y="130" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="700" fill="#9b4019">Direct Cutoff collapses: -51.84 (loss) | Blend: 33.12</text>
         <!-- Regime 5 -->
         <text x="20" y="168" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#3a2e26">Regime 5 (Noisy Shift)</text>
-        <rect x="205" y="156" width="108" height="14" fill="#9a4a22" stroke="#3a2e26" stroke-width="1"/>
-        <text x="321" y="167" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9a4a22">Blended Lookahead+Buffer: 54.15 (Winner)</text>
+        <rect x="205" y="156" width="108" height="14" fill="#9b4019" stroke="#3a2e26" stroke-width="1"/>
+        <text x="321" y="167" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#9b4019">Blended Lookahead+Buffer: 54.15 (Winner)</text>
         <rect x="205" y="173" width="102" height="10" fill="#8f7d69"/>
-        <text x="315" y="182" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a5047">Direct Cutoff: 51.74 | Lookahead: 19.19</text>
+        <text x="315" y="182" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#54493f">Direct Cutoff: 51.74 | Lookahead: 19.19</text>
       </svg>
       <figcaption>
         <strong>Inline Chart 1:</strong> No single pure rule wins across steady, spike-heavy, and shifting operations.
@@ -490,7 +548,7 @@
 
   <section class="chapter" id="sec-4">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9b4019"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
       <h2>4. Shape-Guided Future Scores and Step-Down Curves Beat Unguided Tables That Chase Lucky Noise</h2>
     </div>
     <p>
@@ -513,7 +571,7 @@
 
   <section class="chapter" id="sec-5">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9a4a22"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9b4019"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
       <h2>5. Hourly Re-Planning Cuts Boundary Misses 62.8%; Bias Tracking Cuts Multi-Team Cost 3.28x</h2>
     </div>
     <p>
@@ -536,7 +594,7 @@
 
   <section class="chapter" id="sec-6">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9a4a22"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9b4019"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
       <h2>6. Best-Next-Test Selection Needs Zero Knobs; Shift-Aware Step Sizes Cut Error 9.55x</h2>
     </div>
     <p>
@@ -585,7 +643,7 @@
 
   <section class="chapter" id="sec-7">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 7v5l3 3" stroke="#9a4a22"/><path d="M17 3l4 4" stroke="#8f7d69"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 7v5l3 3" stroke="#9b4019"/><path d="M17 3l4 4" stroke="#8f7d69"/></svg></span>
       <h2>7. 2027–2030 Outlook: Better Forecasts Still Break Without Five-Part Physical Guardrails</h2>
     </div>
     <p>
@@ -605,7 +663,7 @@
 
   <section class="chapter" id="sec-8">
     <div class="chapter-head">
-      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#9a4a22"/><path d="M3 13h18" stroke="#8f7d69"/></svg></span>
+      <span class="icon-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#9b4019"/><path d="M3 13h18" stroke="#8f7d69"/></svg></span>
       <h2>8. Four Commercial Products Built on Live Simulators—and Why Simple AI Wrappers Break</h2>
     </div>
     <p>

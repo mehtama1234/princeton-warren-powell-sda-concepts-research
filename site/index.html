@@ -5,21 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Warren Powell's Sequential Decision Analytics — Course Portal</title>
 <style>
-  :root {
-    --bg: #f3ede2;
-    --surface: #fbf7f0;
-    --surface-alt: #ece4d5;
-    --ink: #2b2622;
-    --espresso: #3a2e26;
-    --muted: #5a5047;
-    --line: #d9cdba;
-    --line-strong: #8f7d69;
-    --accent: #9a4a22;
-    --sand: #e3b98f;
-    --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
-    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
   }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+  :root {
+    --bg: #f4ede1;
+    --surface: #fbf8f2;
+    --surface-alt: #ece4d5;
+    --line: #dccfba;
+    --ink: #211a16;
+    --muted: #54493f;
+    --line-strong: #8f7d69;
+    --espresso: #3a2e26;
+    --umber: #3a2e26;
+    --sand: #e3b98f;
+    --accent: #9b4019;
+    --rust: #9b4019;
+    --copper: #9b4019;
+    --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10);
+    --teal-soft: rgba(143, 125, 105, 0.10);
+    --umber-soft: rgba(58, 46, 38, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.55; }
 
@@ -150,35 +202,35 @@
 <main class="wrap">
   <section class="sd-opening-band">
     <p class="eyebrow">Warren Powell's Five Princeton Courses · warrenpowell.org</p>
-    <h1>Sequential Decision Analytics from First Principles</h1>
+    <h1>Sequential Decision Analytics <em>from First Principles</em></h1>
     <p class="dek">
       In a store, a grid battery, or a hospital blood bank, you make a choice each day, wait for outside events you do not control (such as customer demand or weather), see what is left tomorrow, and count your score. This 12-part guide across Warren Powell's five courses explains every mechanism in clear everyday language and verifies each result with reproducible simulations.
     </p>
     <div class="launch-grid">
       <a class="launch-card copper" href="deck.html">
         <div class="launch-head">
-          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4" stroke="#3a2e26"/></svg></span>
+          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4" stroke="#3a2e26"/></svg></span>
           <div><small>Presentation · 19 Slides</small><br><strong>Conference Slide Deck</strong></div>
         </div>
         <span>19 slides with key terms, 4 diagrams, Grid (G), Notes (N), outlook, and print-ready layout.</span>
       </a>
       <a class="launch-card" href="learn.html">
         <div class="launch-head">
-          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="#9a4a22"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="#8f7d69"/><path d="M13 16.5h7M16.5 13v7" stroke="#9a4a22"/></svg></span>
+          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="#9b4019"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="#8f7d69"/><path d="M13 16.5h7M16.5 13v7" stroke="#9b4019"/></svg></span>
           <div><small>Interactive · 12 Study Cards</small><br><strong>Interactive Study Cards</strong></div>
         </div>
         <span>Step-by-step causal chains, plain-word explanations, transfer puzzles, and worked examples.</span>
       </a>
       <a class="launch-card copper" href="whitepaper.html">
         <div class="launch-head">
-          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13H6z"/><path d="M15 3v5h5" stroke="#8f7d69"/><path d="M9 13h6M9 17h6" stroke="#3a2e26"/></svg></span>
+          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13H6z"/><path d="M15 3v5h5" stroke="#8f7d69"/><path d="M9 13h6M9 17h6" stroke="#3a2e26"/></svg></span>
           <div><small>Report · Full Guide</small><br><strong>Research Whitepaper</strong></div>
         </div>
         <span>Full guide covering the 5 parts, 4 rule classes, step-down values, best-next-test learning, and adaptive step sizes.</span>
       </a>
       <a class="launch-card" href="studio.html">
         <div class="launch-head">
-          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6" stroke="#9a4a22"/></svg></span>
+          <span class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6" stroke="#9b4019"/></svg></span>
           <div><small>Interactive · 5-Tab Workspace</small><br><strong>Course Studio</strong></div>
         </div>
         <span>Interactive sliders, 12 simulation results, transfer drills, and meaning review queue.</span>
@@ -189,7 +241,7 @@
   <section class="panel" id="primer">
     <div class="panel-head">
       <div class="section-title-row">
-        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9a4a22"/></svg></span>
+        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 8v5l3 2" stroke="#9b4019"/></svg></span>
         <div>
           <p class="eyebrow">How Every Decision Loop Works</p>
           <h2>Separate World Rules from Your Decision Rule Before Writing Code</h2>
@@ -239,7 +291,7 @@
   <section class="panel" id="limits-board">
     <div class="panel-head">
       <div class="section-title-row">
-        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 8h16M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z" stroke="#3a2e26"/><path d="M8 21h8" stroke="#9a4a22"/></svg></span>
+        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 8h16M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z" stroke="#3a2e26"/><path d="M8 21h8" stroke="#9b4019"/></svg></span>
         <div>
           <p class="eyebrow">Root-Cause Failure Map</p>
           <h2>Every Decision Failure Bottoms Out in One of Six Physical or Information Limits</h2>
@@ -285,7 +337,7 @@
   <section class="panel">
     <div class="panel-head">
       <div class="section-title-row">
-        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#9a4a22"/></svg></span>
+        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#9b4019"/></svg></span>
         <div>
           <p class="eyebrow">System Architecture Plates</p>
           <h2>Four Mechanisms That Stop Violations, Saved-Log Bias, and Shortages</h2>
@@ -316,7 +368,7 @@
   <section class="panel">
     <div class="panel-head">
       <div class="section-title-row">
-        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10" stroke="#3a2e26"/><circle cx="18" cy="18" r="2.5" stroke="#9a4a22"/></svg></span>
+        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10" stroke="#3a2e26"/><circle cx="18" cy="18" r="2.5" stroke="#9b4019"/></svg></span>
         <div>
           <p class="eyebrow">12 Verified Case Studies</p>
           <h2>How Framing, Buffers, Lookahead, and Adaptive Steps Cut Cost and Risk</h2>
@@ -328,7 +380,7 @@
       <article class="topic-card" data-limit="information">
         <div class="topic-meta"><span>01 · FOUNDATIONS</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9a4a22"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><polygon points="15 9 10 10 9 15 14 14 15 9" stroke="#9b4019"/></svg></span>
           <h3>Picking a Planner Before Mapping Timing Loses +87.25 Per Run</h3>
         </div>
         <p>Fixed schedules assume future demand is known in advance; framing choices and surprises first cuts shortages nearly in half.</p>
@@ -337,7 +389,7 @@
       <article class="topic-card" data-limit="boundary_constraint">
         <div class="topic-meta"><span>02 · FOUNDATIONS</span><span class="topic-limit">Physical Bounds</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5" stroke="#9a4a22"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="8" cy="19" r="2.5" stroke="#8f7d69"/><circle cx="16" cy="19" r="2.5" stroke="#8f7d69"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5" stroke="#9b4019"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="8" cy="19" r="2.5" stroke="#8f7d69"/><circle cx="16" cy="19" r="2.5" stroke="#8f7d69"/></svg></span>
           <h3>Separating Five World Parts Cuts Boundary Violations to Zero</h3>
         </div>
         <p>Mixing the rule with capacity bounds causes 1,602 impossible moves; isolating snapshot, move limits, surprises, updates, and goal fixes it.</p>
@@ -346,7 +398,7 @@
       <article class="topic-card" data-limit="sample_support">
         <div class="topic-meta"><span>03 · FOUNDATIONS</span><span class="topic-limit">Sample Support</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9a4a22"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-7 5-7 8 0s5-11 10-8" stroke="#9b4019"/><path d="M3 20h18" stroke="#8f7d69"/></svg></span>
           <h3>Saved Logs Overstate Live Profit by 144.0% When Customers React</h3>
         </div>
         <p>Replaying past logs ignores price-driven demand drops and rare spikes; live reaction simulation exposes the real return.</p>
@@ -355,7 +407,7 @@
       <article class="topic-card" data-limit="feedback_or_delay">
         <div class="topic-meta"><span>04 · FOUNDATIONS</span><span class="topic-limit">Feedback &amp; Delay</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9a4a22"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" stroke="#8f7d69"/><circle cx="9" cy="7" r="2.5" stroke="#9b4019"/><circle cx="15" cy="17" r="2.5" stroke="#3a2e26"/></svg></span>
           <h3>Paired Simulator Runs Tune Microsecond Cutoffs Without Slow Planners</h3>
         </div>
         <p>Heavy planners miss millisecond deadlines; nudging cutoff knobs on identical random paths cancels luck in two calls per step.</p>
@@ -364,7 +416,7 @@
       <article class="topic-card" data-limit="incentive_or_proxy_gap">
         <div class="topic-meta"><span>05 · POLICY RULES</span><span class="topic-limit">Proxy &amp; Incentive Gap</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="#3a2e26"/><path d="M9 12l2 2 4-4" stroke="#9a4a22"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="#3a2e26"/><path d="M9 12l2 2 4-4" stroke="#9b4019"/></svg></span>
           <h3>Adding a 3.0-Unit Safety Reserve Cuts Shortage Rates 3.16x</h3>
         </div>
         <p>Average-forecast planners treat predictions as certain and leave zero margin; tuning one safety buffer cuts cost 11.0%.</p>
@@ -373,7 +425,7 @@
       <article class="topic-card" data-limit="waiting_or_movement">
         <div class="topic-meta"><span>06 · POLICY RULES</span><span class="topic-limit">Waiting &amp; Movement</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 2 7-9" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 2 7-9" stroke="#9b4019"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
           <h3>Shape-Guided Future Scores Add +42.55 Profit and Block Table Error</h3>
         </div>
         <p>Unguided tables chase lucky noise (+3.4333 roulette error); scoring landing spots with common-sense shape rules values holding stock.</p>
@@ -382,7 +434,7 @@
       <article class="topic-card" data-limit="boundary_constraint">
         <div class="topic-meta"><span>07 · POLICY RULES</span><span class="topic-limit">Physical Bounds</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 9l3 3-3 3" stroke="#9a4a22"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 9l3 3-3 3" stroke="#9b4019"/></svg></span>
           <h3>Hourly Re-Planning Cuts Power-Line Misses 62.8% Over Fixed Schedules</h3>
         </div>
         <p>Stale starting forecasts drift past power-line limits; re-solving every hour with an end reserve lowers cost to 1,876.12.</p>
@@ -391,7 +443,7 @@
       <article class="topic-card" data-limit="information">
         <div class="topic-meta"><span>08 · POLICY RULES</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9a4a22"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#3a2e26"/><circle cx="12" cy="12" r="3" stroke="#9b4019"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#8f7d69"/></svg></span>
           <h3>Best-Next-Test Selection Picks the Winner Without Tuning Knobs</h3>
         </div>
         <p>Equal testing wastes runs on clear losers and greedy testing quits too early; valuing final-choice gain reaches 0.61 accuracy.</p>
@@ -400,7 +452,7 @@
       <article class="topic-card" data-limit="incentive_or_proxy_gap">
         <div class="topic-meta"><span>09 · FRONTIER &amp; TUNING</span><span class="topic-limit">Proxy &amp; Incentive Gap</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5" stroke="#3a2e26"/><circle cx="15" cy="12" r="5" stroke="#9a4a22"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5" stroke="#3a2e26"/><circle cx="15" cy="12" r="5" stroke="#9b4019"/></svg></span>
           <h3>No Pure Rule Wins Everywhere; Blended Rules Lead Noisy Shifts</h3>
         </div>
         <p>Direct cutoffs win extreme spikes (69.91), plain lookahead wins clean forecasts (287.93), and Lookahead + Buffer wins shifting markets (54.15).</p>
@@ -409,7 +461,7 @@
       <article class="topic-card" data-limit="information">
         <div class="topic-meta"><span>10 · FRONTIER &amp; TUNING</span><span class="topic-limit">Information</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9a4a22"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3" stroke="#3a2e26"/><circle cx="17" cy="7" r="3" stroke="#9b4019"/><circle cx="12" cy="17" r="3" stroke="#8f7d69"/><path d="M9.5 8.5l2.5 5.5M14.5 8.5l-2.5 5.5" stroke="#3a2e26"/></svg></span>
           <h3>Tracking Team Reporting Bias Cuts Central Cost 3.28x</h3>
         </div>
         <p>Uncoordinated tiers amplify demand swings 5.663x; separating physical stock from each team's beliefs and 4.104 bias cuts cost to 6.638.</p>
@@ -418,7 +470,7 @@
       <article class="topic-card" data-limit="waiting_or_movement">
         <div class="topic-meta"><span>11 · FRONTIER &amp; TUNING</span><span class="topic-limit">Waiting &amp; Movement</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9a4a22"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V6h4" stroke="#9b4019"/><path d="M4 20h16" stroke="#8f7d69"/></svg></span>
           <h3>Step-Down Unit Values Protect Scarce Blood Inside Fast Planners</h3>
         </div>
         <p>Flat stock scores waste universal O-negative bags early; step-down unit curves (20.54 &rarr; 4.0) cut shortages from 146.95 to 133.0.</p>
@@ -427,7 +479,7 @@
       <article class="topic-card" data-limit="feedback_or_delay">
         <div class="topic-meta"><span>12 · FRONTIER &amp; TUNING</span><span class="topic-limit">Feedback &amp; Delay</span></div>
         <div class="topic-title-row">
-          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0" stroke="#3a2e26"/><path d="M12 15l4-5" stroke="#9a4a22"/><circle cx="12" cy="15" r="1.5" fill="#3a2e26"/></svg></span>
+          <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0" stroke="#3a2e26"/><path d="M12 15l4-5" stroke="#9b4019"/><circle cx="12" cy="15" r="1.5" fill="#3a2e26"/></svg></span>
           <h3>Shift-Aware Step Sizes Cut Tracking Error 9.55x After a Mid-Run Shift</h3>
         </div>
         <p>Fixed shrinking steps freeze at 25.736 error when averages move; shift-aware steps drop to 2.694 and multi-start escapes poor valleys.</p>
@@ -440,7 +492,7 @@
   <section class="panel" id="outlook-opportunities">
     <div class="panel-head">
       <div class="section-title-row">
-        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 7v5l3 3" stroke="#9a4a22"/></svg></span>
+        <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#3a2e26"/><path d="M12 7v5l3 3" stroke="#9b4019"/></svg></span>
         <div>
           <p class="eyebrow">2027–2030 Outlook &amp; Market Map</p>
           <h2>Why Guardrails, Safety Buffers, and Two-Speed Control Outperform Raw AI Wrappers</h2>
